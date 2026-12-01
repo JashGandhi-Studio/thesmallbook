@@ -5,7 +5,9 @@
 // Secrets required (Edge Functions → push-notify → Settings → Secrets):
 //   ONESIGNAL_APP_ID    from your OneSignal app → Settings → Keys & IDs
 //   ONESIGNAL_REST_KEY  from the same page (REST API key)
-//   CRON_SECRET         any string you invent, e.g. tsb-cron-2026 (used by SQL #7)
+//   CRON_SECRET         any private string you invent (used by SQL #7) -
+//                       v424: never deploy the old printed example; invent
+//                       your own and use the same value in the cron SQL.
 // Optional:
 //   SUPABASE_SERVICE_ROLE_KEY  lets push_log claims bypass RLS cleanly
 //
@@ -102,11 +104,14 @@ Deno.serve(async (req: Request) => {
   // friendly health-check for browser tabs (carries no secrets, does nothing)
   if (req.method === "GET") return json(200, { ok: true, fn: "push-notify" });
   if (!APP || !REST) return json(500, { error: "set ONESIGNAL_APP_ID + ONESIGNAL_REST_KEY secrets" });
+  // v424: no shared secret configured = nobody is authorised. Fail closed,
+  // never open: an unset secret must shut the door, not remove the lock.
+  if (!CRON_SECRET) return json(500, { error: "set CRON_SECRET secret" });
   const body: any = await req.json().catch(() => ({}));
 
   // ---- daily nudge from pg_cron (SQL #7) - personalised per reader ----
   if (body.type === "nudge") {
-    if (CRON_SECRET && req.headers.get("x-cron-secret") !== CRON_SECRET) return json(401, { error: "bad cron secret" });
+    if (req.headers.get("x-cron-secret") !== CRON_SECRET) return json(401, { error: "bad cron secret" });
     const [nudges, profiles] = await Promise.all([
       sb("push_nudges?select=*&order=id.asc&limit=100"),
       sb("profiles?select=id,interests,notify_prefs&limit=10000"),

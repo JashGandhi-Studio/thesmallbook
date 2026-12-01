@@ -32,7 +32,7 @@ Commit/deploy with the rest of v205.
 4. Edge Functions → push-notify → **Settings → Secrets** → add:
    - `ONESIGNAL_APP_ID` = (from step 1)
    - `ONESIGNAL_REST_KEY` = (REST key from step 1)
-   - `CRON_SECRET` = `tsb-cron-2026` (or your own string - keep it matching SQL #7)
+   - `CRON_SECRET` = a private string you invent (keep it matching SQL #7)
 5. Redeploy once after adding secrets (Deploy button).
 
 ## 4) Point Database Webhooks at it (4 min)
@@ -46,7 +46,7 @@ Supabase Dashboard → **Database → Webhooks** → **New hook**, five times:
 | comments | INSERT | same                                                  |
 | posts    | INSERT | same                                                  |
 
-Method POST, and add ONE header row on each hook: name `x-tsb-hook`, value `tsb-cron-2026`
+Method POST, and add ONE header row on each hook: name `x-tsb-hook`, value the same private string you set as `CRON_SECRET`
 (the same string as CRON_SECRET - it's the function's bouncer now that Verify JWT is off).
 (Dashboard → Database → Webhooks lists them; you can delete/re-add any time - webhooks
 never touch your data.)
@@ -80,7 +80,7 @@ which is what lets the server push *your* events to *your* phone.
 2. **Message push:** second account sends you a DM → "💬 X: …" opens straight into the
    thread.
 3. **Nudge:** SQL Editor →
-   `select net.http_post(url:'https://<PROJECT>.supabase.co/functions/v1/push-notify', body:'{"type":"nudge"}', headers:jsonb_build_object('Content-Type','application/json','x-cron-secret','tsb-cron-2026'));`
+   `select net.http_post(url:'https://<PROJECT>.supabase.co/functions/v1/push-notify', body:'{"type":"nudge"}', headers:jsonb_build_object('Content-Type','application/json','x-cron-secret','YOUR-OWN-CRON-SECRET'));`
    → every subscribed device gets today's chapter nudge instantly.
 
 ## How the smart matching works (v207)

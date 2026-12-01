@@ -27,6 +27,39 @@
   var PLAYKEY = "tsb_audio_playing";      /* 1 = it was playing when you left, 0 = you paused it */
   var CANCELKEY = "tsb_audio_cancelled";  /* a swipe-away dismissal survives reloads; only an explicit new play or Continue lifts it */
   var FEEDCACHE = "tsb_feed_";
+  /* v423 · A DISMISSAL MUST SURVIVE THE DEVICE, NOT JUST THE STORAGE.
+     The dismissal used to live only in localStorage. On a phone whose
+     storage is full (the same phones that see the storage banner) that
+     write silently fails, on some WebViews localStorage is evicted, and
+     the account vault can rewind the key - so the swiped-away player
+     came back on some phones and not others. The dismissal now lives in
+     three stores at once: localStorage, a 30-day cookie (a separate
+     quota that stays writable when localStorage is full), and the
+     account-sync-proof rule that only an explicit Play, Continue or new
+     start clears it. Any one surviving store keeps the player away. */
+  var DISMISS_COOKIE = "tsb_ap_dismissed";
+  function dismissCookieGet() {
+    try {
+      var m = document.cookie.match(new RegExp("(?:^|; )" + DISMISS_COOKIE + "=(\\d+)"));
+      return m ? +m[1] : 0;
+    } catch (e) { return 0; }
+  }
+  function dismissMark() {
+    var now = Date.now();
+    jset(CANCELKEY, now);
+    try { sessionStorage.setItem(CANCELKEY, String(now)); } catch (e) {}
+    try { document.cookie = DISMISS_COOKIE + "=" + now + "; Max-Age=" + (30 * 24 * 3600) + "; Path=/; SameSite=Lax"; } catch (e) {}
+  }
+  function dismissClear() {
+    jset(CANCELKEY, 0);
+    try { sessionStorage.removeItem(CANCELKEY); } catch (e) {}
+    try { document.cookie = DISMISS_COOKIE + "=; Max-Age=0; Path=/; SameSite=Lax"; } catch (e) {}
+  }
+  function dismissRead() {
+    if (jget(CANCELKEY, 0)) return true;
+    try { if (sessionStorage.getItem(CANCELKEY)) return true; } catch (e) {}
+    return !!dismissCookieGet();
+  }
 
   function jget(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -1259,7 +1292,7 @@
     curItem = parkedItem;
     try { savePos(); } catch (e2) {}
     jset(PLAYKEY, 0);           /* dismissed means paused */
-    jset(CANCELKEY, Date.now()); /* and stays dismissed until a new play */
+    dismissMark(); /* and stays dismissed until a new play */
     keepAliveOff();
     unmountDock();
     try { window.dispatchEvent(new CustomEvent("tsb:ap-parked", { detail: { key: q ? q.key : "" } })); } catch (e3) {}
@@ -1270,14 +1303,14 @@
     return !!(l && l.type === "audio" && l.key);
   }
   function dismissed() {
-    return !!jget(CANCELKEY, 0);
+    return dismissRead();
   }
   /* only an explicit Continue or a new play calls this */
   function resurface() {
     try {
-      if (q) { jset(CANCELKEY, 0); mountDock(); paintAll(); return true; }
+      if (q) { dismissClear(); mountDock(); paintAll(); return true; }
       if (!parked()) return false;
-      jset(CANCELKEY, 0);
+      dismissClear();
       jset(PLAYKEY, 0);
       bootRestore();
       return true;
@@ -1286,7 +1319,7 @@
 
   function stopAll() {
     try { window.TSB_MEDIA.release("player"); } catch (e) {}
-    jset(CANCELKEY, Date.now());   /* cancelled is cancelled: no dock on reload */
+    dismissMark();   /* cancelled is cancelled: no dock on reload */
     /* v367: a swipe is a decision, and it has to hold on every surface.
        Clearing the last-played record as well means no page can rebuild a
        "continue listening" dock or card from a podcast you swiped away. */
@@ -1301,7 +1334,7 @@
     try { jset(LASTKEY, null); } catch (eL3) {}
     try { localStorage.removeItem("tsb_last_played"); } catch (eL4) {}
     jset(PLAYKEY, 0);
-    jset(CANCELKEY, Date.now());
+    dismissMark();
     unmountDock();
   }
 
@@ -1384,11 +1417,26 @@
      owns a playing audio element in the foreground, which is what keeps the
      narrated queue and the lock-screen controls alive when the phone is in a
      pocket. It is deliberately inaudible (volume 0.0001) and tiny. */
-  var keepAliveEl = null;
+  var keepAliveEl = null, keepAliveWatch = null;
   var KEEPALIVE_SRC = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+  /* v423 · background supervision: some phones pause a silent loop or drop
+     the media session when the screen locks. While the reader is listening,
+     check every few seconds and quietly restart whatever the system stopped,
+     so a narrated book keeps going in a pocket as far as the platform allows. */
+  function keepAliveSupervise() {
+    if (keepAliveWatch) return;
+    keepAliveWatch = setInterval(function () {
+      try {
+        if (!q || !playing()) return;
+        if (keepAliveEl && keepAliveEl.paused) { var p = keepAliveEl.play(); if (p && p.catch) p.catch(function () {}); }
+        if ("mediaSession" in navigator && navigator.mediaSession.playbackState !== "playing") navigator.mediaSession.playbackState = "playing";
+      } catch (e) {}
+    }, 4000);
+  }
   function keepAliveOn() {
     try {
-      if (keepAliveEl) return;
+      keepAliveSupervise();
+      if (keepAliveEl) { if (keepAliveEl.paused) { var pr0 = keepAliveEl.play(); if (pr0 && pr0.catch) pr0.catch(function () {}); } return; }
       keepAliveEl = new Audio(KEEPALIVE_SRC);
       keepAliveEl.loop = true;
       keepAliveEl.volume = 0.0001;
@@ -1404,6 +1452,7 @@
     } catch (e) { keepAliveEl = null; }
   }
   function keepAliveOff() {
+    if (keepAliveWatch) { clearInterval(keepAliveWatch); keepAliveWatch = null; }
     try {
       if (!keepAliveEl) return;
       keepAliveEl.pause();
@@ -1481,7 +1530,7 @@
         finish(ok ? "Kept this book and its voice on the phone."
                   : "Kept the book. Your phone's own voice will read it offline.");
       };
-      import("./tts-piper.mjs?v=343").then(function (m) {
+      import("./tts-piper.mjs?v=424").then(function (m) {
         if (!m || !m.download || !m.status) { vmDone(false); return; }
         m.status().then(function (all) {
           var here = (all || []).filter(function (x) { return x.lang === "en" && x.stored && x.tier === "basic"; })[0];
@@ -1531,7 +1580,7 @@
   /* ================= engine A: TTS ================= */
 
   function startTTS(queue) {
-    jset(CANCELKEY, 0);   /* an explicit new play lifts a swipe dismissal */
+    dismissClear();   /* an explicit new play lifts a swipe dismissal */
     T = window.TSB_TTS || window.TTS_ENGINE;
     try { if (window.TSB_LISTEN_FEED && TSB_LISTEN_FEED.learnPlay) TSB_LISTEN_FEED.learnPlay(queue); } catch (eL) {}
     try { if (window.TSB_TASTE && TSB_TASTE.signal) TSB_TASTE.signal({ bookId: queue && queue.bookId, title: (queue && queue.title) || "", by: (queue && (queue.by || queue.author)) || "", kind: "listen" }); } catch (eT) {}
@@ -1741,7 +1790,7 @@
        leans toward what you actually listened to today */
     try { if (window.TSB_LISTEN_FEED && TSB_LISTEN_FEED.learnPlay) TSB_LISTEN_FEED.learnPlay(queue); } catch (eL) {}
     try { if (window.TSB_TASTE && TSB_TASTE.signal) TSB_TASTE.signal({ bookId: queue && queue.bookId, title: (queue && queue.title) || "", by: (queue && (queue.by || queue.author)) || "", kind: "listen" }); } catch (eT) {}
-    jset(CANCELKEY, 0);   /* starting anything new lifts an old cancel; PLAYKEY follows the element's own play/pause events */
+    dismissClear();   /* starting anything new lifts an old cancel; PLAYKEY follows the element's own play/pause events */
     q = queue; curItem = queue.ch || 0;
     mountDock();
     playChapter(curItem, queue.seek || 0);
@@ -2353,7 +2402,7 @@
        exactly as it was left, paused stays paused and playing resumes.
        A swiped-away player has the dismissed flag set, so this returns
        quietly and the dock stays away until an explicit play. */
-    if (jget(CANCELKEY, 0)) return;
+    if (dismissRead()) return;
     var l = jget(LASTKEY, null);
     /* v406: a spoken book is a listening session too. It used to die
        silently on every page change because only real audio records
@@ -2559,7 +2608,7 @@
     resume: function (opt) {
       var l = jget(LASTKEY, null);
       if (!l) return;
-      jset(CANCELKEY, 0);   /* continue is the one key that undoes a cancel */
+      dismissClear();   /* continue is the one key that undoes a cancel */
       if (l.type === "book" && l.bookId) {
         var goR = function () { var qc = bookQueue(l.bookId, l.item || 0); if (qc) { qc.open = !!(opt && opt.open); startTTS(qc); } };
         if (window.TSB_LESSONS) TSB_LESSONS.ensure(l.bookId, goR); else goR();

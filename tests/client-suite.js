@@ -325,10 +325,10 @@ const C = window.TSB_COMMUNITY;
   const djSrc = fsp.readFileSync(pp.join(__dirname, "../js/data-full.js"), "utf8");
   const djArr = JSON.parse(djSrc.slice(djSrc.indexOf("["), djSrc.indexOf("];\nif (typeof window") + 1));
   const ntitle = t => t.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ");
-  ok("data.js parses: library grew to 650 books", djArr.length === 650, djArr.length + " books");
-  ok("4,853 lessons across the library", djArr.reduce((x, b) => x + b.lessons.length, 0) === 4853, "sum mismatch");
-  ok("all 650 book ids unique", new Set(djArr.map(b => b.id)).size === 650);
-  ok("all 650 titles unique (punctuation-normalized)", new Set(djArr.map(b => ntitle(b.title))).size === 650);
+  ok("data.js parses: library grew to 660 books", djArr.length === 660, djArr.length + " books");
+  ok("4,933 lessons across the library", djArr.reduce((x, b) => x + b.lessons.length, 0) === 4933, "sum mismatch");
+  ok("all 660 book ids unique", new Set(djArr.map(b => b.id)).size === 660);
+  ok("all 660 titles unique (punctuation-normalized)", new Set(djArr.map(b => ntitle(b.title))).size === 660);
   ok("every book complete (5+ lessons, 3+ quotes, 5-step plan, caveat, bigIdea)", djArr.every(b => b.lessons.length >= 5 && b.quotes.length >= 3 && b.actionPlan.length >= 5 && b.caveat && b.bigIdea && b.oneLiner));
   ok("every cover file exists in assets/covers/", djArr.every(b => fsp.existsSync(pp.join(__dirname, "../" + b.cover))));
   ok("every book has an SEO page in books/", djArr.every(b => fsp.existsSync(pp.join(__dirname, "../books/" + b.id + ".html"))));
@@ -338,7 +338,7 @@ const C = window.TSB_COMMUNITY;
   ok("You-window has Notif sound row + Sound test", lgSrc2.includes('id="soundRowY"') && lgSrc2.includes('id="youSoundTest"') && lgSrc2.includes("paintYSound"));
   const bkSrc2 = fsp.readFileSync(pp.join(__dirname, "../js/book.js"), "utf8");
   ok("share card: title baseline lowered + one-liner capped when title wraps", bkSrc2.includes("let y = 678;") && bkSrc2.includes("titleLines.length > 1 ? 2 : 3"));
-  ok("og image + alt refreshed (650 books · 4,853 lessons)", idxH.includes("650 books · 4,853 lessons") && idxH.includes("assets/og-image.png"));
+  ok("og image + alt refreshed (660 books · 4,933 lessons)", idxH.includes("660 books · 4,933 lessons") && idxH.includes("assets/og-image.png"));
   ok("no stale counts on key files (350 books / 2,176 / 2176 / 2170)", !/350 books|2,176|2176|2170|2,637 lessons|2637 lessons|308 autopsies|ALL 308|422 books|2,811|2811|311 autopsies|ALL 311/.test(djSrc + idxH + cssSrc + lgSrc2 + bkSrc2));
   const swSrc = fsp.readFileSync(pp.join(__dirname, "../sw.js"), "utf8");
   /* v252: these two used to hardcode the version, so every release broke them.
@@ -377,11 +377,11 @@ const C = window.TSB_COMMUNITY;
   }
   const onbSrc = fsp.readFileSync(pp.join(__dirname, "../js/onboard.js"), "utf8");
   const scnSrc = fsp.readFileSync(pp.join(__dirname, "../scan.html"), "utf8");
-  ok("onboarding and scanner use the live catalogue; About publishes current counts", onbSrc.includes("function books() { return window.BOOKS || []; }") && scnSrc.includes("window.TSB_TITLES") && scnSrc.includes("js/scan-titles.js") && abtH.includes("650 book summaries") && abtH.includes("4,853 lessons") && abtH.includes("559 failure case studies"));
+  ok("onboarding and scanner use the live catalogue; About publishes current counts", onbSrc.includes("function books() { return window.BOOKS || []; }") && scnSrc.includes("window.TSB_TITLES") && scnSrc.includes("js/scan-titles.js") && abtH.includes("660 book summaries") && abtH.includes("4,933 lessons") && abtH.includes("571 failure case studies"));
   const flSrc = fsp.readFileSync(pp.join(__dirname, "../js/failures.js"), "utf8");
   const flArr = JSON.parse(flSrc.slice(flSrc.indexOf("["), flSrc.lastIndexOf("]") + 1));
   ok("graveyard grew to 441 autopsies", flArr.length === 441, flArr.length + " autopsies");
-  ok("all 650 books carry a live graveyard link", djArr.every(b => b.graveLink && flArr.some(f => f.id === b.graveLink)), djArr.filter(b => !b.graveLink).map(b => b.id).join(","));
+  ok("all 660 books carry a live graveyard link", djArr.every(b => b.graveLink && flArr.some(f => f.id === b.graveLink)), djArr.filter(b => !b.graveLink).map(b => b.id).join(","));
   const newIds = new Set(["chanakya-neeti","yoga-sutras","bhagavad-gita","arthashastra","thirukkural","uncertain-glory","raja-yoga","three-thousand-stitches","kalam-effect","five-am-club","leader-no-title","think-on-these-things","heartfulness-way","karma-yoga","jnana-yoga","upanishads","essence-bhagavad-gita","celebrating-silence","mystics-musings","nudge","lessons-of-history","kaizen","discipline-equals-freedom","when-pink","undoing-project","richer-wiser-happier","noise","seeking-wisdom","essays-buffett","franklin-autobiography","shortness-of-life","enchiridion","guide-good-life","practicing-stoic","tao-te-ching","analects","dhammapada","little-book-beats-market","selfish-gene","short-history-nearly-everything","being-mortal","emperor-maladies","when-breath-becomes-air","lifespan","outlive","peaceful-warrior","the-prophet","inner-game-tennis","my-experiments-with-truth","what-i-talk-about-running"]);
   const nbooks = djArr.filter(b => newIds.has(b.id));
   ok("the 50 new books vary in lesson count (no fixed 5/6/7)", new Set(nbooks.map(b => b.lessons.length)).size >= 3, [...new Set(nbooks.map(b => b.lessons.length))].join(","));
@@ -403,7 +403,7 @@ const C = window.TSB_COMMUNITY;
   ok("v289: new graves carry origin + fall and stay em-dash free",
      graves29.every(g => { const i = gc29.indexOf('"' + g + '":{'); return i > -1 && /"origin":"/.test(gc29.slice(i, i + 1400)) && /"fall":"/.test(gc29.slice(i, i + 2800)); }) &&
      graves29.every(g => { const f29 = flArr.find(f => f.id === g); return f29 && !JSON.stringify(f29).includes(" - ") && !JSON.stringify(f29).includes(" - "); }));
-  ok("v289: counts move together (now 650 books / 4853 lessons / 441 autopsies)", djArr.length === 650 && djArr.reduce((x, b) => x + b.lessons.length, 0) === 4853 && flArr.length === 441);
+  ok("v289: counts move together (now 660 books / 4933 lessons / 441 autopsies)", djArr.length === 660 && djArr.reduce((x, b) => x + b.lessons.length, 0) === 4933 && flArr.length === 441);
 
   console.log("== v290: 28 new books (Desi Disruptors leads), 4 new graves, FREE vs GOLD side-by-side, NEW tag re-pointed ==");
   const new290 = new Set(["barbarians-gate","bhujia-barons","cold-start-problem","delivering-happiness","den-of-thieves","desi-disruptors","dhandha","first-90-days","for-the-love-of-india","hooked-nir-eyal","hp-way","iacocca","india-uninc","inspired-product","it-happened-in-india","jack-straight-from-the-gut","liars-poker","losing-my-virginity","lost-and-founder","made-in-japan","my-years-with-general-motors","obviously-awesome","onward","smartest-guys","the-marwaris","too-big-to-fail","toyota-way","turn-the-ship-around"]);
@@ -430,7 +430,7 @@ const C = window.TSB_COMMUNITY;
   ok("v290: FREE vs GOLD side-by-side on gold.html (12 honest rows)", gold290.includes('id="goldCompare"') && (gold290.match(/class="gcmp__row"/g) || []).length === 12 && gold290.includes("LIVE NOW") && gold290.includes("IN PRODUCTION") && gold290.includes("COMING SOON") && gold290.includes("LAUNCHING WITH GOLD"));
   ok("v290: gold comparison claims only verifiable features (no live-link row)", gold290.includes("OFFLINE + EXPORT") && gold290.includes("STUDIO PRO") && gold290.includes("₹999/yr") && gold290.includes("No auto-renewal"));
   ok("v290: gold page keeps the suite contract (ACTIVATE GOLD + live sheets)", gold290.includes("Redeem code") && gold290.includes("unlimited PDF cheat-sheets are LIVE today"));
-  ok("v290: counts move together (650 books / 4853 lessons / 441 autopsies)", djArr.length === 650 && djArr.reduce((x, b) => x + b.lessons.length, 0) === 4853 && flArr.length === 441);
+  ok("v290: counts move together (660 books / 4933 lessons / 441 autopsies)", djArr.length === 660 && djArr.reduce((x, b) => x + b.lessons.length, 0) === 4933 && flArr.length === 441);
   console.log("== v291: 10 Unknown originals (7 Indian, 3 international), THE TICKET joins the case file ==");
   const unk291 = ["chai-stall-ceo","crickets-balance-sheet","mandi-math","monsoon-portfolio","quiet-giant","rented-kingdom","right-idea-wrong-decade","tiffin-code","the-queue","wedding-economy"];
   const intl291 = ["quiet-giant","rented-kingdom","right-idea-wrong-decade"];
@@ -474,7 +474,7 @@ const C = window.TSB_COMMUNITY;
   const newGraves = ["facebook-beacon","bikram-yoga","toyota-recalls","ratings-fail","valeant-pharma","purdue-opioids","tobacco-denial","sugar-industry"];
   ok("8 brand-new autopsies written (pages + data + antidote book)", newGraves.every(g0 => fsp.existsSync(pp.join(__dirname, "../graveyard/" + g0 + ".html")) && flArr.some(f => f.id === g0 && f.book) && fsp.readFileSync(pp.join(__dirname, "../graveyard/" + g0 + ".html"), "utf8").includes("gantidote")));
   const ogPng = fsp.readFileSync(pp.join(__dirname, "../assets/og-image.png"));
-  ok("og image exists (1200x630 fresh)", ogPng.length > 15000 && idxH.includes("og:image:alt") && idxH.includes("4,853 lessons"));
+  ok("og image exists (1200x630 fresh)", ogPng.length > 15000 && idxH.includes("og:image:alt") && idxH.includes("4,933 lessons"));
 
   console.log("== v221: NEW tags on latest batch, install-to-home-screen, build markers ==");
   const cfgSrc = fsp.readFileSync(pp.join(__dirname, "../js/config.js"), "utf8");
@@ -1492,10 +1492,10 @@ const C = window.TSB_COMMUNITY;
        /now\(\) \+ 600/.test(V8JS));
     ok("before custom SMTP: the email LINK signs readers in too - nothing dead-ends",
        /handleFragmentSession/.test(V8JS) && /access_token=/.test(V8JS));
-    ok("THE AUTOPSY: every one of the 559 graves carries origin + fall - no more thin lessons",
+    ok("THE AUTOPSY: every one of the 571 graves carries origin + fall - no more thin lessons",
        fs.existsSync("js/graveyard-content.js") &&
-       (rd254("js/graveyard-content.js").match(/\"origin\":/g) || []).length === 559 &&
-       (rd254("js/graveyard-content.js").match(/\"fall\":/g) || []).length === 559);
+       (rd254("js/graveyard-content.js").match(/\"origin\":/g) || []).length === 571 &&
+       (rd254("js/graveyard-content.js").match(/\"fall\":/g) || []).length === 571);
     ok("the grave reader is a proper full-screen reading view with all four acts",
        /openAutopsy/.test(rd254("js/graveyard.js")) && /HOW IT STARTED/.test(rd254("js/graveyard.js")) &&
        /THE FALL/.test(rd254("js/graveyard.js")) && /FATAL MISTAKE/.test(rd254("js/graveyard.js")) &&
@@ -1729,8 +1729,8 @@ const C = window.TSB_COMMUNITY;
     }
     const sw292 = rd292("sw.js");
     ok("service worker precaches ask-modes-data.js", sw292.includes('"./js/ask-modes-data.js"'));
-    ok("cache name and bootguard build both say 415", /CACHE_VERSION = "tsb-v422"/.test(sw292) && /var BUILD = "422";/.test(rd292("js/bootguard.js")));
-    ok("login and settings say Build tsb-v422", rd292("login.html").includes("Build tsb-v422") && rd292("settings.html").includes("Build tsb-v422"));
+    ok("cache name and bootguard build both say 415", /CACHE_VERSION = "tsb-v424"/.test(sw292) && /var BUILD = "424";/.test(rd292("js/bootguard.js")));
+    ok("login and settings say Build tsb-v424", rd292("login.html").includes("Build tsb-v424") && rd292("settings.html").includes("Build tsb-v424"));
     ok("about.html changelog documents v292 and the 8 modes", /log-item__ver">v292</.test(rd292("about.html")) && rd292("about.html").includes("8 modes"));
     ok("no page still carries an old ?v=291", !glob292.some(f => /\?v=29[12]\b/.test(rd292(f))), glob292.filter(f => /\?v=29[12]\b/.test(rd292(f))).join(",") || "clean");
 
@@ -1804,7 +1804,7 @@ const C = window.TSB_COMMUNITY;
     const idx298 = fsp.readFileSync(pp.join(__dirname, "../index.html"), "utf8");
     ok("the homepage promise matches reality: free, account only to save", !/no signup/i.test(idx298) && rd293("about.html").includes("An account, only so your shelf and progress save"));
     ok("no manufactured urgency: closing-soon and the fake spots meter are gone", !idx298.includes("CLOSING SOON") && !idx298.includes("goldSpots") && !rd293("js/config.js").includes("GOLD_TAKEN") && idx298.includes("GO DEEPER"));
-    ok("the counters carry real numbers from the first frame, no zero flash", /id="statBooks">650</.test(idx298) && /id="statLessons">4853</.test(idx298));
+    ok("the counters carry real numbers from the first frame, no zero flash", /id="statBooks">660</.test(idx298) && /id="statLessons">4933</.test(idx298));
     ok("gold.html asks plainly instead of shouting", !/FIRST 500/.test(rd293("gold.html")) && /join tsb gold/i.test(rd293("gold.html")));
   }
 
@@ -1904,7 +1904,7 @@ const C = window.TSB_COMMUNITY;
     const topics = fsp.readdirSync(pp.join(__dirname, "../topics")).filter(f => f.endsWith(".html"));
     const authors = fsp.readdirSync(pp.join(__dirname, "../authors")).filter(f => f.endsWith(".html"));
     ok("topic shelves exist and are complete (15 topics + index)", topics.length === 16);
-    ok("author shelves exist for the whole library (478 writers + index)", authors.length === 479);
+    ok("author shelves exist for the whole library (487 writers + index)", authors.length === 488);
     const hub = rd302("topics/habits.html");
     const bookLinks = (hub.match(/href="\.\.\/books\/([a-z0-9-]+)\.html"/g) || []);
     ok("hub cards resolve to real book pages", bookLinks.length >= 10 && bookLinks.every(l => l));
@@ -2134,9 +2134,9 @@ const C = window.TSB_COMMUNITY;
     ok("v326: parents get a door to story time from the first screen", ob.includes("data-kids") && ob.includes("kids.html"));
     ok("v326: Today greets by name and time of day, with a pick and a because-you row", /Good morning/.test(fj) && /Good evening/.test(fj) && /function todaysPick/.test(fj) && /Because you picked/.test(fj));
     ok("v326: voice search uses the browser speech recogniser and only shows when it exists", /webkitSpeechRecognition/.test(fj) && /function voiceSearch/.test(fj) && /SR \? /.test(fj));
-    ok("v326: a real You page with the reading year ring", /id="filmYou"/.test(you) && /function initYou/.test(fj) && /js\/film\.js\?v=422/.test(you));
+    ok("v326: a real You page with the reading year ring", /id="filmYou"/.test(you) && /function initYou/.test(fj) && /js\/film\.js\?v=424/.test(you));
     ok("v326: the tab bar is Today, Library, Listen, You", /"Today"/.test(bar) && /"Listen"/.test(bar) && /you\.html/.test(bar) && bar.includes('["home", "library", "audio", "you"]'));
-    ok("v326: film styles and script ride on the main pages", ["index.html", "book.html", "about.html", "gold.html", "audio.html", "reader.html", "kids.html", "stories.html", "settings.html"].every(f => rd326(f).includes("css/film.css?v=422") && rd326(f).includes("js/film.js?v=422")));
+    ok("v326: film styles and script ride on the main pages", ["index.html", "book.html", "about.html", "gold.html", "audio.html", "reader.html", "kids.html", "stories.html", "settings.html"].every(f => rd326(f).includes("css/film.css?v=424") && rd326(f).includes("js/film.js?v=424")));
     ok("v326: the worker precaches the film files and the You page", sw.includes('"./css/film.css"') && sw.includes('"./js/film.js"') && sw.includes('"./you.html"'));
     ok("v326: Gold goes dark and gold, with honest monthly and yearly prices", /html\.fv-gold body/.test(fc) && /#0E0C09/.test(fc) && rd326("gold.html").includes("₹99 for 30 days") && rd326("gold.html").includes("No auto-renewal"));
     ok("v326: dark mode is warm night, not pure black", /#15120E/.test(fc));
@@ -2149,7 +2149,7 @@ const C = window.TSB_COMMUNITY;
     const f2 = rd328("js/film2.js"), c2 = rd328("css/film2.css"), fj = rd328("js/film.js"), ap = rd328("js/audioplayer.js"), sw = rd328("sw.js");
     console.log("== v328: the film-quality pass ==");
     const rd358 = f => require("fs").readFileSync(require("path").join(__dirname, "..", f), "utf8");
-    ok("v328: film2 styles and script ride on the main pages", ["index.html", "book.html", "reader.html", "settings.html", "about.html", "login.html", "audio.html", "you.html"].every(f => rd328(f).includes("js/film2.js?v=422") && rd328(f).includes("css/film2.css?v=422")));
+    ok("v328: film2 styles and script ride on the main pages", ["index.html", "book.html", "reader.html", "settings.html", "about.html", "login.html", "audio.html", "you.html"].every(f => rd328(f).includes("js/film2.js?v=424") && rd328(f).includes("css/film2.css?v=424")));
     ok("v328: the worker precaches film2", sw.includes('"./css/film2.css"') && sw.includes('"./js/film2.js"'));
     ok("v359: ONE question a day: the flippable mind pick card in the Today stream, and mindpick draws no second card", /function mindPickHtml/.test(rd358("js/film.js")) && rd358("js/film.js").includes("html += mindPickHtml();") && !/TODAY, ONE QUESTION/.test(rd358("js/mindpick.js").split("function placeDaily")[1].split("return;")[0] || "") && /return;/.test(rd358("js/mindpick.js")));
     ok("v328: the player follows the spoken line, in the full player and the mini player", ap.includes("tsb:ap-line") && f2.includes("tsb:ap-line") && f2.includes("fp-line") && f2.includes("ap-line"));
@@ -2178,7 +2178,7 @@ const C = window.TSB_COMMUNITY;
     ok("v329: TSB_ED spines match the edition palette", Object.keys(last).every(id => ED[id] === enc(last[id].bg) + enc(last[id].fg) + enc(last[id].ac)));
     ok("v329: Originals keep their own house covers", eds.filter(e => e.keep).length >= 30);
     ok("v329: Today has a TheSmallBook Originals shelf", fj.includes("function originalsHtml") && fj.includes("TheSmallBook Originals") && c2.includes(".ft-orig"));
-    ok("v329: Today and Stories ask the same weekly prompt", fj.includes("TSB_WEEKLY.current()") && rd329("index.html").includes("js/weekly.js?v=422"));
+    ok("v329: Today and Stories ask the same weekly prompt", fj.includes("TSB_WEEKLY.current()") && rd329("index.html").includes("js/weekly.js?v=424"));
     ok("v329: onboarding builds four picks plus one Original, each with a reason, swappable", ob.includes("origPool") && ob.includes("whyOf") && ob.includes("swapPick"));
     ok("v329: translation waits behind a frosted card, then lifts in place", f2.includes("TSB_TXVEIL") && f2.includes("f-txcard") && f2.includes("tsb:tx-fail") && lg.includes("tsb:tx-fail"));
     ok("v329: Stories feed is rebuilt (weekly prompt, quiet cards, offline library shelf)", /class="cmpage fst"/.test(st) && st.includes("stPrompt") && st.includes("niceDate") && c2.includes("body.fst"));
@@ -2301,7 +2301,7 @@ const C = window.TSB_COMMUNITY;
   }
 
   {
-    console.log("== v335: Gold in You, Story time only in You, smoother Read, 650 books ==");
+    console.log("== v335: Gold in You, Story time only in You, smoother Read, 660 books ==");
     const rd5 = (f) => fsp.readFileSync(pp.join(__dirname, "../" + f), "utf8");
     const fj5 = rd5("js/film.js"), f25 = rd5("js/film2.js"), c25 = rd5("css/film2.css"), st5 = rd5("settings.html");
     ok("v335: Gold members see their plan in You, never the 99 offer", fj5.includes("function goldCard()") && fj5.includes("You are Gold") && fj5.includes("fy-gold--on") && !fj5.includes("ICON.check"));
@@ -2320,12 +2320,12 @@ const C = window.TSB_COMMUNITY;
     const vp = rd6("js/tts-piper.mjs"), te = rd6("js/tts-engine.js"), desk = rd6("css/desktop-v336.css");
     const ob6 = rd6("js/onboard.js"), st6 = rd6("stories.html"), lg6 = rd6("login.html");
     const sync6 = rd6("supabase/sql/UPDATE-v337-reading-sync.sql"), retire6 = rd6("supabase/sql/RETIRE-v337-WEEKLY-DIGEST.sql");
-    ok("v336: the shelf is 650 books and 4,853 long lessons", djArr.length === 650 && djArr.reduce((n, b) => n + b.lessons.length, 0) === 4853 && djArr.filter(b => b.author === "Unknown").length === 55);
+    ok("v336: the shelf is 660 books and 4,933 long lessons", djArr.length === 660 && djArr.reduce((n, b) => n + b.lessons.length, 0) === 4933 && djArr.filter(b => b.author === "Unknown").length === 55);
     ok("v336: every new long lesson is loadable on demand", ["the-attention-garden", "the-scout-mindset", "the-age-of-ai", "the-listening-bench"].every(function (id) { return fsp.existsSync(pp.join(__dirname, "../data/lessons/" + id + ".js")) && djArr.some(b => b.id === id && b.lessons.length >= 8); }));
     ok("v406: lesson cards carry no generated visual handle graphic", !rd6("js/book.js").includes("lessonVisual") && !rd6("js/book.js").includes("visual handle for this exact idea"));
     ok("v336: TheSmallBook Voice Model is an opt-in on-device model", vp.includes("TheSmallBook Voice Model") && vp.includes("navigator.storage.getDirectory") && vp.includes("thesmallbook-voice-model") && vp.includes("hi_IN-pratham-medium") && te.includes("function speakModel") && te.includes("function openVoiceModel"));
     ok("v336: the full player opens the exact same voice chooser", rd6("js/audioplayer.js").includes("apVoiceModel") && rd6("js/audioplayer.js").includes("openVoiceModel"));
-    ok("v336: tablet and desktop redraw as a reading desk", desk.includes("min-width: 700px") && desk.includes("min-width: 1024px") && desk.includes("#tsbBar.tsb-bar") && rd6("index.html").includes("desktop-v336.css?v=422"));
+    ok("v336: tablet and desktop redraw as a reading desk", desk.includes("min-width: 700px") && desk.includes("min-width: 1024px") && desk.includes("#tsbBar.tsb-bar") && rd6("index.html").includes("desktop-v336.css?v=424"));
     ok("v349: a reader who set the app up sees the banner and is never taken through setup again",
        ob6.includes("var OB_V = 393") && ob6.includes("function alreadySetUp") && /if \(UPDATE\) return true;/.test(ob6) &&
        /if \(alreadySetUp\(\)\) \{ set\("tsb_onboarded", true\); set\("tsb_onboard_v", BUILD_NOW\); return false; \}/.test(ob6) &&
@@ -2349,7 +2349,7 @@ const C = window.TSB_COMMUNITY;
     console.log("== v338: smooth model listening, unified player and refreshed Originals ==");
     const rd8 = (f) => fsp.readFileSync(pp.join(__dirname, "../" + f), "utf8");
     const pip8 = rd8("js/tts-piper.mjs"), worker8 = rd8("js/tts-piper-worker.js"), eng8 = rd8("js/tts-engine.js"), audio8 = rd8("js/audioplayer.js"), book8 = rd8("js/book.js"), kids8 = rd8("js/kids.js");
-    ok("v412: model inference stays in a worker, and the worker is cached only after an explicit voice download", pip8.includes("new Worker") && worker8.includes("self.onmessage") && worker8.includes("InferenceSession.create") && !rd8("sw.js").includes('"./js/tts-piper.mjs"') && !rd8("sw.js").includes('"./js/tts-piper-worker.js"') && pip8.includes('"./js/tts-piper-worker.js?v=422"'));
+    ok("v412: model inference stays in a worker, and the worker is cached only after an explicit voice download", pip8.includes("new Worker") && worker8.includes("self.onmessage") && worker8.includes("InferenceSession.create") && !rd8("sw.js").includes('"./js/tts-piper.mjs"') && !rd8("sw.js").includes('"./js/tts-piper-worker.js"') && pip8.includes('"./js/tts-piper-worker.js?v=424"'));
     ok("v341: Listen on a book enters the broadcast player, never the old page player", book8.includes("One broadcast player across Listen and every book") && book8.includes("A.playBook(book.id, 0)") && audio8.includes("hintVoiceModel"));
     /* v346: the rule flipped on purpose. A model that is on the device is the
        voice, it is used without asking, and the queue still never dead-ends. */
@@ -2484,7 +2484,7 @@ const C = window.TSB_COMMUNITY;
 
     const film390 = read390("js/film.js"), onboard390 = read390("js/onboard.js"), sw390 = read390("sw.js"), boot390 = read390("js/bootguard.js");
     ok("Today uses taste picks, never a locked Original, and keeps the lunch line out of the morning", film390.includes("TSB_TASTE.picks(6)") && film390.includes("lockedOriginal") && film390.includes("function mindPickIds") && !film390.includes("Had lunch?") && film390.includes("h < 12 ? \"The day has room for one small idea.\""));
-    ok("build 410 rotates caches and delivers refreshed update content once", sw390.includes("tsb-v422") && boot390.includes('var BUILD = "422"') && onboard390.includes("var OB_V = 393") && onboard390.includes("fo-up-row"));
+    ok("build 410 rotates caches and delivers refreshed update content once", sw390.includes("tsb-v424") && boot390.includes('var BUILD = "424"') && onboard390.includes("var OB_V = 393") && onboard390.includes("fo-up-row"));
   }
   {
     const { JSDOM } = require("jsdom");
@@ -2525,7 +2525,7 @@ const C = window.TSB_COMMUNITY;
        authA.includes("function stateListen") && authA.includes("saved_episodes") && authA.includes("tsb_tts_pos_") && authA.includes("mergeListen"));
     ok("v406: a spoken book session is restored parked, not shouting",
        apA.includes('tsb_tts_session') && apA.includes("qc.restored = !autoB") && apA.includes("if (queue.restored)"));
-    ok("v406: kids gets the one shared player too", rdA("kids.html").includes("js/audioplayer.js?v=422"));
+    ok("v406: kids gets the one shared player too", rdA("kids.html").includes("js/audioplayer.js?v=424"));
     ok("v406: Kokoro English is a real voice choice and Hindi keeps Piper",
        teA.includes("Kokoro English") && teA.includes("tts-kokoro.mjs") && teA.includes('if (choice === "kokoro") choice = "basic"') &&
        fsp.existsSync(pp.join(__dirname, "../js/vendor/kokoro.web.js")) && fsp.existsSync(pp.join(__dirname, "../js/tts-kokoro.mjs")));
@@ -2579,7 +2579,7 @@ const C = window.TSB_COMMUNITY;
           sdD = rdD("js/show-discovery.js"), apD = rdD("js/audioplayer.js"), au9 = rdD("js/auth.js"),
           obD = rdD("js/onboard.js"), dskD = rdD("css/desktop-v336.css"), filmD = rdD("css/film.css");
     ok("v412: audio.html keeps the self-building shelves in one calm order",
-       auD.includes("js/listen-feed.js?v=422") && auD.includes('id="lnDaily"') && auD.includes('id="lnSimilar"') &&
+       auD.includes("js/listen-feed.js?v=424") && auD.includes('id="lnDaily"') && auD.includes('id="lnSimilar"') &&
        auD.indexOf('id="shelf-mine"') < auD.indexOf('id="lnDaily"') && auD.indexOf('id="lnDaily"') < auD.indexOf('id="shelf-books"') &&
        auD.indexOf('id="shelf-shows"') < auD.indexOf('id="lnSimilar"') && auD.indexOf('id="lnSimilar"') < auD.indexOf('id="shelf-originals"') &&
        !rdD("js/film2.js").includes('id = "fpRoom"') && !rdD("js/film2.js").includes("data-fr-ab"));
@@ -2646,11 +2646,11 @@ const C = window.TSB_COMMUNITY;
     const teF = fsp.readFileSync(pp.join(__dirname, "../js/tts-engine.js"), "utf8");
     const rdF = fsp.readFileSync(pp.join(__dirname, "../reader.html"), "utf8");
     ok("v412: swiping the player away is a dismissal that survives reloads",
-       /function parkSession/.test(apF) && /jset\(CANCELKEY, Date\.now\(\)\)/.test(apF) &&
-       /if \(jget\(CANCELKEY, 0\)\) return;/.test(apF) && /dismissed: dismissed/.test(apF));
+       /function parkSession/.test(apF) && /dismissMark\(\)/.test(apF) &&
+       /if \(dismissRead\(\)\) return;/.test(apF) && /dismissed: dismissed/.test(apF));
     ok("v412: only an explicit play or Continue lifts a dismissal",
-       /function resurface/.test(apF) && /jset\(CANCELKEY, 0\);   \/\* an explicit new play/.test(apF) &&
-       /jset\(CANCELKEY, 0\);   \/\* continue is the one key/.test(apF));
+       /function resurface/.test(apF) && /dismissClear\(\);   \/\* an explicit new play/.test(apF) &&
+       /dismissClear\(\);   \/\* continue is the one key/.test(apF));
     ok("v412: paused and playing are written from the real TTS state",
        /jset\(PLAYKEY, playing2 \? 1 : 0\)/.test(apF) && /jset\(PLAYKEY, playing\(\) \? 1 : 0\)/.test(apF) &&
        /q\.type !== "audio" && T && T\.resume/.test(apF));
@@ -2658,7 +2658,7 @@ const C = window.TSB_COMMUNITY;
     ok("v412: a failed Gold check retries twice, then stops instead of looping",
        (goldF.match(/return fresh\(attempt\)/g) || []).length === 2 && !goldF.includes("return fresh();"));
     ok("v412: the reader does not load the speech engine with the book text",
-       !rdF.includes("js/tts-engine.js") && rdF.includes("js/audioplayer.js?v=422") &&
+       !rdF.includes("js/tts-engine.js") && rdF.includes("js/audioplayer.js?v=424") &&
        apF.includes("sc.src = \"js/tts-engine.js?v=\""));
     ok("v412: the speech engine never restarts a book behind a page load",
        /function continueSession\(\) \{\s+return false;/.test(teF) && !teF.includes("if (pending && pending.on)") &&
@@ -2669,7 +2669,7 @@ const C = window.TSB_COMMUNITY;
       .map(function (f) { return fsp.readFileSync(pp.join(pseoRoot, f), "utf8"); })
       .join("\n");
     ok("v412: generated reading pages load the current shared build",
-       !pseoText.includes("?v=356") && (pseoText.match(/\?v=422/g) || []).length > 1300);
+       !pseoText.includes("?v=356") && (pseoText.match(/\?v=424/g) || []).length > 1300);
   }
 
   /* ================= v413: findable library, one Ask plus ================= */
@@ -2690,12 +2690,12 @@ const C = window.TSB_COMMUNITY;
     const failB413 = JSON.parse(failSrcB413.slice(failSrcB413.indexOf("[", failSrcB413.indexOf(".concat(")), failSrcB413.lastIndexOf("]") + 1));
     const failures413 = failA413.concat(failB413);
     ok("v413: every Graveyard case has a static case study page",
-       failures413.length === 559 && failures413.every(f => fsp.existsSync(pp.join(root413, "graveyard", f.id + ".html"))));
+       failures413.length === 571 && failures413.every(f => fsp.existsSync(pp.join(root413, "graveyard", f.id + ".html"))));
     const bookSrc413 = read413("js/data.js").split("\n", 1)[0];
     const books413 = JSON.parse(bookSrc413.slice(bookSrc413.indexOf("["), bookSrc413.lastIndexOf("]") + 1));
     const booksIndex413 = read413("books/index.html");
-    ok("v413: the complete book index links all 650 summaries",
-       books413.length === 650 && books413.every(b => booksIndex413.includes('href="' + b.id + '.html"')));
+    ok("v413: the complete book index links all 660 summaries",
+       books413.length === 660 && books413.every(b => booksIndex413.includes('href="' + b.id + '.html"')));
     const slug413 = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const authors413 = Array.from(new Set(books413.map(b => b.author).filter(a => a && a !== "Unknown")));
     ok("v413: every named author has an author shelf",
@@ -2748,7 +2748,7 @@ const C = window.TSB_COMMUNITY;
     const ngw414 = JSON.parse("[" + cfg414.match(/NEW_GRAVES_THIS_WEEK: \[([\s\S]*?)\n  \],/)[1] + "]");
     ok("v414: 29 new graves authored with pages", ngw414.length === 29 && ngw414.every(g => allFail414.some(f => f.id === g) && fsp.existsSync(pp.join(root414, "graveyard", g + ".html"))));
     const gc414 = read414("js/graveyard-content.js");
-    ok("v414: every grave carries origin and fall (559 deep entries)", (gc414.match(/\"origin\":/g) || []).length === 559 && (gc414.match(/\"fall\":/g) || []).length === 559);
+    ok("v414: every grave carries origin and fall (571 deep entries)", (gc414.match(/\"origin\":/g) || []).length === 571 && (gc414.match(/\"fall\":/g) || []).length === 571);
     const counts414 = {};
     books414.forEach(b => { counts414[b.graveLink] = (counts414[b.graveLink] || 0) + 1; });
     ok("v414: no grave is shared by more than three books", Math.max.apply(null, Object.values(counts414)) <= 3, String(Math.max.apply(null, Object.values(counts414))));
@@ -2922,7 +2922,7 @@ const C = window.TSB_COMMUNITY;
     const reco419 = R419("js/reco.js");
     ok("v419: one recommendation engine ranks taste and goal, minus seen, plus exploration",
        reco419.includes("window.TSB.recommend = recommend") && reco419.includes("tsb_served") && reco419.includes("exploreEvery") &&
-       R419("js/personalize.js").includes("TSB.recommend(3)") && R419("index.html").includes("js/reco.js?v=422"));
+       R419("js/personalize.js").includes("TSB.recommend(3)") && R419("index.html").includes("js/reco.js?v=424"));
     ok("v419: push-notify claims before it sends and honours preferences",
        R419("supabase/functions/push-notify/index.ts").includes("push_log") && R419("supabase/functions/push-notify/index.ts").includes("notify_prefs") &&
        R419("supabase/functions/push-notify/index.ts").includes("event id required"));
@@ -2946,7 +2946,7 @@ const C = window.TSB_COMMUNITY;
     ok("v419: audio positions already ride the account sync (audit C4, verified not rebuilt)",
        R419("js/auth.js").includes('audio_positions: prefixedPositions("tsb_audio_pos_")'));
     ok("v419: build stamps agree at 419",
-       boot419.includes('var BUILD = "422"') && R419("sw.js").includes('CACHE_VERSION = "tsb-v422"'));
+       boot419.includes('var BUILD = "424"') && R419("sw.js").includes('CACHE_VERSION = "tsb-v424"'));
   }
 
   /* ================= v420: founder analytics - counted visits, founder-only numbers ================= */
@@ -2959,7 +2959,7 @@ const C = window.TSB_COMMUNITY;
     ok("v420: sources are classes, never search terms or query strings",
        visit420.includes("Google search") && visit420.includes("Direct / link") && !visit420.includes("location.search.slice") && visit420.includes("keepalive: true"));
     ok("v420: the beacon rides every page, app and baked alike",
-       (() => { let n = 0, bad = 0; const walk = (d) => { for (const e of fsp.readdirSync(d, { withFileTypes: true })) { if (e.name === "node_modules" || e.name === ".git") continue; const p2 = pp.join(d, e.name); if (e.isDirectory()) walk(p2); else if (e.name.endsWith(".html")) { n++; if (!fsp.readFileSync(p2, "utf8").includes("js/visit.js?v=422")) bad++; } } }; walk(pp.join(__dirname, "..")); return n > 2000 && bad === 0; })());
+       (() => { let n = 0, bad = 0; const walk = (d) => { for (const e of fsp.readdirSync(d, { withFileTypes: true })) { if (e.name === "node_modules" || e.name === ".git") continue; const p2 = pp.join(d, e.name); if (e.isDirectory()) walk(p2); else if (e.name.endsWith(".html")) { n++; if (!fsp.readFileSync(p2, "utf8").includes("js/visit.js?v=424")) bad++; } } }; walk(pp.join(__dirname, "..")); return n > 2000 && bad === 0; })());
     const set420 = R420("settings.html");
     ok("v420: Settings carries a founder-only Analytics card",
        set420.includes('id="analyticsCard" hidden') && set420.includes('id="anaBody"') && set420.includes("TSB.identity") &&
@@ -2974,7 +2974,7 @@ const C = window.TSB_COMMUNITY;
     ok("v420: counting is disclosed on the legal page in plain words",
        R420("legal.html").includes("Visit counting:") && R420("legal.html").includes("only the founder can see the totals"));
     ok("v420: the beacon is precached and build stamps agree at 420",
-       R420("sw.js").includes('"./js/visit.js"') && R420("js/bootguard.js").includes('var BUILD = "422"') && R420("sw.js").includes('CACHE_VERSION = "tsb-v422"'));
+       R420("sw.js").includes('"./js/visit.js"') && R420("js/bootguard.js").includes('var BUILD = "424"') && R420("sw.js").includes('CACHE_VERSION = "tsb-v424"'));
   }
 
   /* ================= v421: the fix build - Notes, player, covers, walls ================= */
@@ -2983,7 +2983,7 @@ const C = window.TSB_COMMUNITY;
     const R421 = (f) => fsp.readFileSync(pp.join(__dirname, "../" + f), "utf8");
     const notes421 = R421("notes.html");
     ok("v421: the notebook's export string can no longer kill its own page",
-       notes421.split("js/visit.js").length === 2 && notes421.includes('"<\/body><\/html>";') && notes421.includes('<script src="js/visit.js?v=422" defer></script>'));
+       notes421.split("js/visit.js").length === 2 && notes421.includes('"<\/body><\/html>";') && notes421.includes('<script src="js/visit.js?v=424" defer></script>'));
     const ap421 = R421("js/audioplayer.js");
     ok("v421: the dock carries a close button and a sheet Close Player, both parking the session",
        ap421.includes('class="ap-close"') && ap421.includes('dock.querySelector(".ap-close").addEventListener("click", function () { parkSession(); })') && ap421.includes('id="apClosePlayer"'));
@@ -3028,7 +3028,59 @@ const C = window.TSB_COMMUNITY;
     ok("v422: the remaining thumb targets are truly 40px, armed against the older important rules",
        R422("css/film2.css").includes("html.film .pc-ab__save { width: 40px !important; height: 40px !important; }") && R422("css/film2.css").includes("body.fst .cm-follow { height: 40px !important; min-height: 40px !important; }") && R422("css/graveyard2.css").includes(".gy-chip { height: 40px; min-height: 40px; }") && R422("css/film2.css").includes("white-space: nowrap !important") && R422("css/film2.css").includes(".rnd-dock button { height: 40px !important; min-height: 40px !important; }"));
     ok("v422: build stamps agree at 422 and the runtime verifier is present",
-       R422("js/bootguard.js").includes('var BUILD = "422"') && R422("sw.js").includes('CACHE_VERSION = "tsb-v422"') && fsp.existsSync(pp.join(__dirname, "../tools/verify422.js")));
+       R422("js/bootguard.js").includes('var BUILD = "424"') && R422("sw.js").includes('CACHE_VERSION = "tsb-v424"') && fsp.existsSync(pp.join(__dirname, "../tools/verify422.js")));
+  }
+
+  /* v424 · security hardening: fail closed, DM integrity, flood walls */
+  {
+    const R424 = (f) => fsp.readFileSync(pp.join(__dirname, "../" + f), "utf8");
+    const push424 = R424("supabase/functions/push-notify/index.ts");
+    console.log("== v424: security hardening ==");
+    ok("v424: push-notify fails closed when CRON_SECRET is unset",
+       push424.includes('if (!CRON_SECRET) return json(500') &&
+       !push424.includes("if (CRON_SECRET && req.headers") &&
+       push424.includes('req.headers.get("x-cron-secret") !== CRON_SECRET'));
+    const sql424 = R424("supabase/sql/RUN-THIS-v424.sql");
+    const all424 = R424("supabase/sql/ALL-IN-ONE.sql");
+    ok("v424: a DM receiver can no longer rewrite the sender's words",
+       !all424.includes('"manage own dms" on public.messages for update') &&
+       sql424.includes('"edit own dms"') && sql424.includes('"mark dms read"') &&
+       sql424.includes("tsb_messages_guard") &&
+       sql424.includes("changed <@ array['read', 'hidden_for']") &&
+       all424.includes("rls_policies_ok_want_27") && !all424.includes("'manage own dms',"));
+    ok("v424: database flood guards cap posts, comments, DMs and kit orders",
+       ["tsb_posts_flood", "tsb_comments_flood", "tsb_messages_flood", "tsb_kit_orders_flood"]
+         .every((fn) => sql424.includes(fn)) &&
+       sql424.includes("interval '10 minutes'") && sql424.includes("kit_guard_want_1_if_v423_run"));
+    ok("v424: every page in the tree carries the script allowlist CSP",
+       (() => {
+         let bad = [];
+         const walk = (d) => {
+           for (const e of fsp.readdirSync(d, { withFileTypes: true })) {
+             if (e.name === "node_modules" || e.name === ".git") continue;
+             const p = pp.join(d, e.name);
+             if (e.isDirectory()) walk(p);
+             else if (e.name.endsWith(".html")) {
+               const h = fsp.readFileSync(p, "utf8");
+               if (!h.includes("script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'") ||
+                   !h.includes("https://cdn.onesignal.com") || !h.includes("worker-src 'self' blob:"))
+                 bad.push(p);
+             }
+           }
+         };
+         walk(pp.join(__dirname, ".."));
+         return bad.length === 0;
+       })());
+    ok("v424: robots.txt turns AI crawlers away while search stays welcome",
+       R424("robots.txt").includes("User-agent: GPTBot") &&
+       R424("robots.txt").includes("User-agent: ClaudeBot") &&
+       R424("robots.txt").includes("User-agent: Google-Extended") &&
+       R424("robots.txt").includes("User-agent: *\nAllow: /"));
+    ok("v424: no secret keys ship in client code",
+       (() => {
+         const files = ["js/config.js", "index.html", "login.html", "kit.html"];
+         return files.every((f) => !/service_role|SERVICE_ROLE_KEY\s*[:=]\s*"[A-Za-z0-9]/.test(R424(f)));
+       })());
   }
 
   console.log("RESULT: " + PASS + " passed, " + FAIL + " failed");
@@ -3122,22 +3174,22 @@ const C = window.TSB_COMMUNITY;
   console.log("== v400: the version, the bar, the room ==");
 
   const boot4 = rd4("js/bootguard.js");
-  ok("v400: one constant owns the build number", /var BUILD = "422";/.test(boot4) && /function stampBuild/.test(boot4));
+  ok("v400: one constant owns the build number", /var BUILD = "424";/.test(boot4) && /function stampBuild/.test(boot4));
   ok("v400: anything marked is stamped, so a page cannot print a stale build",
      boot4.indexOf("data-tsb-build") > 0 && boot4.indexOf("tsb-v[0-9]{3}") > 0);
 
   const about4 = rd4("about.html");
   ok("v400: About prints the latest build in three places",
-     about4.indexOf("You are on the latest build, tsb-v422") > 0 &&
-     about4.indexOf("Latest build: tsb-v422") > 0 &&
-     about4.indexOf("Build tsb-v422") > 0);
+     about4.indexOf("You are on the latest build, tsb-v424") > 0 &&
+     about4.indexOf("Latest build: tsb-v424") > 0 &&
+     about4.indexOf("Build tsb-v424") > 0);
   ok("v400: the changelog leads with this build, not with v361",
      /log-item__ver">v400</.test(about4) && /log-item__ver">v399</.test(about4) &&
      about4.indexOf("Build 400:") > 0 && about4.indexOf('log-item__ver">v361</') < 0);
   ok("v400: Legal and Settings print the same build",
-     rd4("legal.html").indexOf("Build tsb-v422") > 0 &&
-     rd4("settings.html").indexOf("Build tsb-v422") > 0 &&
-     rd4("login.html").indexOf("Build tsb-v422") > 0);
+     rd4("legal.html").indexOf("Build tsb-v424") > 0 &&
+     rd4("settings.html").indexOf("Build tsb-v424") > 0 &&
+     rd4("login.html").indexOf("Build tsb-v424") > 0);
 
   /* the selection used to be a pill behind the icon alone */
   ok("v400: the yellow selection wraps the icon AND the label",
@@ -3155,7 +3207,7 @@ const C = window.TSB_COMMUNITY;
   const pods4 = rd4("audio.html");
   ok("v400: the room has a front door, a room line and a jump bar",
      pods4.indexOf('id="lnHold"') > 0 && pods4.indexOf('id="lnRoomLine"') > 0 &&
-     pods4.indexOf('id="lnJump"') > 0 && pods4.indexOf("js/audioroom.js?v=422") > 0);
+     pods4.indexOf('id="lnJump"') > 0 && pods4.indexOf("js/audioroom.js?v=424") > 0);
   ok("v400: the door continues a real session, it does not invent one",
      /continueCard\(\)/.test(room4) && /id="lnResume"/.test(room4) && /TSB_AUDIO\.resume\(\{ open: true \}\)/.test(room4));
   ok("v400: with nothing played yet the door starts the first book on the shelf",

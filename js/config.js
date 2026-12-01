@@ -356,6 +356,33 @@ window.TSB_CONFIG = {
   DM_AUDIO: true,
   DM_THREADS: true,
 
+  /* 📦 v423 · THE CASE FILE KIT (physical product, kit.html).
+     Prices locked by the founder: Android ₹129 / iPhone ₹159 within 5 km,
+     +₹30 for 5-10 km, +₹60 beyond 10 km. The ₹99 first-order price exists
+     ONLY through a referral/coupon code handed out outside this app; put
+     the SHA-256 hex of each live code in COUPON_SHA256 (codes themselves
+     never ship in the source). COD or UPI (5-minute payment window),
+     delivery 5-10 days, cancel within 24 hours, one live order per buyer.
+     Orders land in the Supabase table kit_orders (RUN-THIS-v423.sql) and
+     in the buyer's WhatsApp hand-off below; OPERATOR_WHATSAPP is where
+     the new-order message is addressed. */
+  KIT: {
+    PRICE: { android: 129, iphone: 159 },
+    DISTANCE: [
+      { id: "near", label: "Within 5 km", add: 0 },
+      { id: "mid", label: "5 to 10 km", add: 30 },
+      { id: "far", label: "Beyond 10 km", add: 60 }
+    ],
+    FIRST_ORDER_PRICE: 99,
+    COUPON_SHA256: [],
+    UPI_ID: "9702510680@fam",
+    PAYEE_NAME: "TheSmallBook",
+    OPERATOR_WHATSAPP: "919702510680",
+    DELIVERY_DAYS: "5 to 10 days",
+    CANCEL_HOURS: 24,
+    UPI_WINDOW_MINUTES: 5
+  },
+
   /* Amazon Associates (India) - book buy links */
   AMAZON_TAG: "thesmallbook-21",
 

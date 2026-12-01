@@ -1034,7 +1034,7 @@
       '<h2 class="fab-sec">How a lesson is <i>made</i></h2><ol class="fab-steps">' + steps.map(function (x, i) { return '<li class="fab-rv" style="--i:' + i + '"><span>' + (i + 1) + "</span><div><b>" + x[0] + "</b><p>" + x[1] + "</p></div></li>"; }).join("") + "</ol>" +
       '<h2 class="fab-sec">The <i>people</i></h2><div class="fab-people">' +
         '<div class="fa-maker fab-rv"><span class="fa-maker__ph"><img src="assets/jash-gandhi.jpg" alt="Jash Gandhi, founder of TheSmallBook" width="600" height="684" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-noimg\')"><em>J</em></span>' +
-          '<div class="fa-maker__t"><small>FOUNDER AND BUILDER</small><b>Jash Gandhi</b><span>Reads, builds, ships. Mumbai, India.</span>' +
+          '<div class="fa-maker__t"><small>FOUNDER AND BUILDER</small><b>Jash Gandhi</b><span>Builds TheSmallBook with Python and AI/ML. Professional speaker; runs workshops. Mumbai, India.</span>' +
           '<a class="fa-maker__ig" href="https://instagram.com/jash._gandhi7" target="_blank" rel="noopener">@jash._gandhi7</a></div></div>' +
         person("", "N", "Nilay Shah", "Editor and book analyst", "The sharp eye behind every lesson", '<a href="mailto:nilay.shah1307@gmail.com">' + AIC.mail + "Email</a>") +
       "</div>" +

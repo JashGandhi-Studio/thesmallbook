@@ -329,7 +329,7 @@ one cron job. **Nothing is deleted, no existing table is altered, no data is tou
 If a run fails halfway, just fix and re-run - no cleanup needed.
 
 Before running: replace `https://YOUR-PROJECT.supabase.co` with your project URL (same
-one that's in js/config.js), and `tsb-cron-2026` with the same CRON_SECRET you set in
+one that's in js/config.js), and your own invented string with the same CRON_SECRET you set in
 the Edge Function's secrets (or leave both as-is if you kept the default).
 
 ```sql
@@ -379,7 +379,7 @@ select cron.schedule(
     select net.http_post(
       url: 'https://YOUR-PROJECT.supabase.co/functions/v1/push-notify',
       body: '{"type":"nudge"}',
-      headers: jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', 'tsb-cron-2026')
+      headers: jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', 'YOUR-OWN-CRON-SECRET')
     );
   $cron$
 );

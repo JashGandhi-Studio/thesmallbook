@@ -1,0 +1,289 @@
+/* ============================================================
+   v423 · CASE FILE KIT — CHECKOUT (kit.html)
+   Locked pricing (js/config.js → TSB_CONFIG.KIT): Android ₹129 /
+   iPhone ₹159 within 5 km, +₹30 (5–10 km), +₹60 (>10 km).
+   ₹99 first-order price ONLY via a referral/coupon code handed out
+   outside the app; codes are checked as SHA-256 hashes, never in
+   plain text. COD or UPI (5-minute window), delivery 5–10 days,
+   cancel within 24 hours, one live order per buyer.
+   Every order: unique ID + itemised bill, saved on this device,
+   inserted into Supabase kit_orders when reachable, and handed to
+   the operator on WhatsApp (the notification that always works).
+   ============================================================ */
+(function () {
+  "use strict";
+  var CFG = (window.TSB_CONFIG && window.TSB_CONFIG.KIT) || {};
+  var PRICES = CFG.PRICE || { android: 129, iphone: 159 };
+  var BANDS = CFG.DISTANCE || [
+    { id: "near", label: "Within 5 km", add: 0 },
+    { id: "mid", label: "5 to 10 km", add: 30 },
+    { id: "far", label: "Beyond 10 km", add: 60 }
+  ];
+  var FIRST = CFG.FIRST_ORDER_PRICE || 99;
+  var CANCEL_MS = (CFG.CANCEL_HOURS || 24) * 3600 * 1000;
+  var LS = "tsb_kit_orders";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var inr = function (n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); };
+  var fmtD = function (t) {
+    return new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  };
+
+  function loadOrders() {
+    try { var a = JSON.parse(localStorage.getItem(LS) || "[]"); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function saveOrders(a) { try { localStorage.setItem(LS, JSON.stringify(a)); } catch (e) {} }
+  function activeOrder() {
+    var a = loadOrders();
+    for (var i = a.length - 1; i >= 0; i--) {
+      if (a[i].status !== "cancelled" && a[i].status !== "delivered") return a[i];
+    }
+    return null;
+  }
+
+  function bandOf(id) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i].id === id) return BANDS[i]; return BANDS[0]; }
+  function chosen(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function totals(couponOk) {
+    var device = chosen("device") || "android";
+    var band = bandOf(chosen("band") || "near");
+    var base = couponOk ? FIRST : (PRICES[device] || 129);
+    return { device: device, band: band, base: base, delivery: band.add, total: base + band.add, couponOk: !!couponOk };
+  }
+
+  var couponOkNow = false;
+  function paintTotals() {
+    var t = totals(couponOkNow);
+    var lines = "";
+    lines += "<div><span>Case File Kit — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
+    lines += "<div><span>Delivery · " + esc(t.band.label) + "</span><b>" + (t.delivery ? inr(t.delivery) : "FREE") + "</b></div>";
+    $("kitLines").innerHTML = lines;
+    $("kitTotal").textContent = inr(t.total);
+    return t;
+  }
+
+  function sha256hex(text) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve("");
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    }).catch(function () { return ""; });
+  }
+  function checkCoupon(code) {
+    code = String(code || "").trim().toUpperCase();
+    if (!code || !CFG.COUPON_SHA256 || !CFG.COUPON_SHA256.length) return Promise.resolve(false);
+    return sha256hex(code).then(function (h) { return h && CFG.COUPON_SHA256.indexOf(h) !== -1; });
+  }
+
+  function newOrderId(existing) {
+    var alpha = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    var d = new Date();
+    var yy = String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+    for (var tries = 0; tries < 12; tries++) {
+      var rnd = "";
+      for (var i = 0; i < 5; i++) rnd += alpha[Math.floor(Math.random() * alpha.length)];
+      var body = "TSBK-" + yy + "-" + rnd;
+      var sum = 0; for (var j = 0; j < body.length; j++) sum += body.charCodeAt(j);
+      var id = body + alpha[sum % alpha.length];
+      if (!existing.some(function (o) { return o.id === id; })) return id;
+    }
+    return "TSBK-" + yy + "-" + Date.now().toString(36).toUpperCase();
+  }
+
+  function supabaseInsert(order) {
+    var C = window.TSB_CONFIG || {};
+    if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return Promise.resolve(false);
+    return fetch(C.SUPABASE_URL + "/rest/v1/kit_orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": C.SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + C.SUPABASE_ANON_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        order_id: order.id, buyer_name: order.name, phone: order.phone,
+        address: order.address, pincode: order.pincode, device: order.device,
+        band: order.band.id, base_paise: order.base * 100, delivery_paise: order.delivery * 100,
+        total_paise: order.total * 100, coupon_used: !!order.couponOk,
+        payment: order.payment, status: order.status
+      })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  function waText(order, kind) {
+    var lines = [
+      (kind === "cancel" ? "❌ CANCEL my Kit order" : "📦 NEW KIT ORDER") + " · TheSmallBook",
+      "Order ID: " + order.id,
+      "Name: " + order.name,
+      "Phone: " + order.phone,
+      "Address: " + order.address + " — " + order.pincode,
+      "Edition: " + (order.device === "iphone" ? "iPhone" : "Android") + " · Delivery: " + order.band.label,
+      "Kit: " + inr(order.base) + (order.couponOk ? " (₹99 referral first-order price)" : "") + " · Delivery fee: " + inr(order.delivery) + " · TOTAL: " + inr(order.total),
+      "Payment: " + order.payment + (order.payment === "UPI" ? " (paying within the 5-minute window)" : " (cash on delivery)"),
+      "Ordered: " + new Date(order.ts).toLocaleString("en-IN")
+    ];
+    return lines.join("\n");
+  }
+  function waLink(order, kind) {
+    return "https://wa.me/" + (CFG.OPERATOR_WHATSAPP || "") + "?text=" + encodeURIComponent(waText(order, kind));
+  }
+
+  var upiTimer = null;
+  function startUpiCountdown(order) {
+    var el = $("kitUpiClock"); if (!el) return;
+    var mins = CFG.UPI_WINDOW_MINUTES || 5;
+    var deadline = order.ts + mins * 60 * 1000;
+    clearInterval(upiTimer);
+    function tick() {
+      var left = deadline - Date.now();
+      if (left <= 0) {
+        el.textContent = "⏰ The 5-minute window has passed. You can still pay and send the screenshot on WhatsApp — we confirm UPI orders by hand.";
+        clearInterval(upiTimer); return;
+      }
+      var s = Math.ceil(left / 1000);
+      el.textContent = "⏱ Pay within " + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + " so we can lock your Kit at this price.";
+    }
+    tick(); upiTimer = setInterval(tick, 1000);
+  }
+
+  function billHTML(order) {
+    var canCancel = (Date.now() - order.ts) < CANCEL_MS && order.status !== "cancelled";
+    var eta1 = fmtD(order.ts + 5 * 864e5), eta2 = fmtD(order.ts + 10 * 864e5);
+    var h = "";
+    h += '<section class="kit-card"><h2>' + (order.status === "cancelled" ? "❌ Order cancelled" : "✅ Order placed — this is your bill") + "</h2>";
+    h += '<div class="kit-bill"><h3>🧾 TheSmallBook · Case File Kit</h3>';
+    h += '<div class="row"><span>Order ID</span><b>' + esc(order.id) + "</b></div>";
+    h += '<div class="row"><span>Ordered</span><b>' + esc(new Date(order.ts).toLocaleString("en-IN")) + "</b></div>";
+    h += '<div class="row"><span>Buyer</span><b>' + esc(order.name) + " · " + esc(order.phone) + "</b></div>";
+    h += '<div class="row"><span>Deliver to</span><b style="text-align:right;max-width:60%">' + esc(order.address) + " — " + esc(order.pincode) + "</b></div>";
+    h += '<div class="row"><span>Case File Kit (' + (order.device === "iphone" ? "iPhone" : "Android") + " edition)" + (order.couponOk ? " · referral first-order price" : "") + "</span><b>" + inr(order.base) + "</b></div>";
+    h += '<div class="row"><span>Delivery · ' + esc(order.band.label) + "</span><b>" + (order.delivery ? inr(order.delivery) : "FREE") + "</b></div>";
+    h += '<div class="row" style="border-top:2px dashed var(--ink);margin-top:6px;padding-top:6px"><span><b>Total (' + esc(order.payment) + ")</b></span><b>" + inr(order.total) + "</b></div>";
+    h += '<p class="kit-note">📦 Delivery between <b>' + eta1 + "</b> and <b>" + eta2 + "</b> (5–10 days). Keep this order ID — it is your bill and your tracking reference.</p>";
+    if (order.status !== "cancelled") {
+      h += '<p class="kit-note" id="kitSyncNote">' + (order.serverSynced
+        ? "✓ Received in our order book."
+        : "Saved on this device. Tap the WhatsApp button below so we receive it instantly.") + "</p>";
+    }
+    if (order.payment === "UPI" && order.status !== "cancelled") {
+      var upi = "upi://pay?pa=" + encodeURIComponent(CFG.UPI_ID || "") + "&pn=" + encodeURIComponent(CFG.PAYEE_NAME || "TheSmallBook") + "&am=" + order.total + "&cu=INR&tn=" + encodeURIComponent(order.id);
+      h += '<div class="kit-noprint"><a class="kit-cta" style="display:block;text-align:center;text-decoration:none" href="' + upi + '">📱 PAY ' + inr(order.total) + " BY UPI →</a>";
+      h += '<p class="kit-note" id="kitUpiClock"></p>';
+      h += '<p class="kit-note">UPI ID: <b>' + esc(CFG.UPI_ID || "") + "</b> · Amount: <b>" + inr(order.total) + "</b> · Note: <b>" + esc(order.id) + "</b></p></div>";
+    }
+    h += '<div class="kit-noprint" style="margin-top:10px">';
+    if (order.status !== "cancelled") {
+      h += '<a class="kit-cta" style="display:block;text-align:center;text-decoration:none;background:#1faa55" target="_blank" rel="noopener" href="' + waLink(order) + '">💬 SEND THIS ORDER TO US ON WHATSAPP →</a>';
+      h += '<button class="kit-ghost" onclick="window.print()">🖨 Print / save this bill</button>';
+      if (canCancel) h += '<button class="kit-ghost" id="kitCancelBtn">Cancel this order (within 24 hours)</button>';
+      else h += '<p class="kit-note">The 24-hour cancellation window for this order has closed. For anything else, WhatsApp us with your order ID.</p>';
+    } else {
+      h += '<p class="kit-note">This order is cancelled and will not be delivered. If you paid by UPI, WhatsApp us with this order ID for your refund.</p>';
+      h += '<a class="kit-ghost" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="' + waLink(order, "cancel") + '">💬 TELL US ON WHATSAPP</a>';
+    }
+    h += "</div></div></section>";
+    return h;
+  }
+
+  function paintMine() {
+    var a = loadOrders();
+    var mine = $("kitMine"); if (!mine) return;
+    if (!a.length) { mine.innerHTML = ""; return; }
+    var latest = a[a.length - 1];
+    mine.innerHTML = billHTML(latest);
+    if (latest.payment === "UPI" && latest.status !== "cancelled") startUpiCountdown(latest);
+    var cb = $("kitCancelBtn");
+    if (cb) cb.addEventListener("click", function () {
+      if (!window.confirm("Cancel order " + latest.id + "? This cannot be undone.")) return;
+      var arr = loadOrders();
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) arr[i].status = "cancelled";
+      saveOrders(arr);
+      if (window.TSB && TSB.toast) TSB.toast("Order cancelled. If you paid by UPI, WhatsApp us for the refund.");
+      paintMine(); syncFormLock();
+    });
+  }
+
+  function syncFormLock() {
+    var act = activeOrder();
+    var btn = $("kitSubmit"), err = $("kitErr");
+    if (!btn) return;
+    if (act) {
+      btn.disabled = true;
+      btn.textContent = "ONE LIVE ORDER AT A TIME ✓";
+      if (err) err.textContent = "You already have a live order (" + act.id + "). Cancel it below (within 24 hours) or wait for delivery before ordering another.";
+    } else {
+      btn.disabled = false;
+      btn.textContent = "PLACE ORDER →";
+      if (err && /live order/.test(err.textContent)) err.textContent = "";
+    }
+  }
+
+  function init() {
+    var form = $("kitForm"); if (!form) return;
+    paintTotals(); paintMine(); syncFormLock();
+    form.addEventListener("change", function () { paintTotals(); });
+    var coupon = $("kCoupon");
+    coupon.addEventListener("input", function () {
+      couponOkNow = false; paintTotals();
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var err = $("kitErr"); err.textContent = "";
+      if (activeOrder()) { syncFormLock(); var m = $("kitMine"); if (m) m.scrollIntoView({ behavior: "smooth" }); return; }
+      var name = $("kName").value.trim();
+      var phone = $("kPhone").value.replace(/\D/g, "");
+      if (phone.length === 12 && phone.indexOf("91") === 0) phone = phone.slice(2);
+      if (phone.length === 11 && phone[0] === "0") phone = phone.slice(1);
+      var addr = $("kAddr").value.trim();
+      var pin = $("kPin").value.replace(/\D/g, "");
+      if (name.length < 3) { err.textContent = "Please write your full name."; return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "That mobile number doesn't look right — 10 digits, starting 6–9."; return; }
+      if (addr.length < 12) { err.textContent = "Please write the full address (house, street, area, landmark)."; return; }
+      if (!/^\d{6}$/.test(pin)) { err.textContent = "PIN code is 6 digits."; return; }
+      var code = coupon.value;
+      checkCoupon(code).then(function (ok) {
+        couponOkNow = ok;
+        if (code.trim() && !ok) {
+          err.textContent = "That code isn't one of ours, so the ₹99 referral price can't be applied. Tap PLACE ORDER again to continue at the normal price.";
+          paintTotals();
+          code = ""; /* fall through and place at normal price on second tap */
+          coupon.dataset.tried = "1";
+          if (!coupon.dataset.confirmed) { coupon.dataset.confirmed = "1"; return; }
+        }
+        var t = paintTotals();
+        var orders = loadOrders();
+        var order = {
+          id: newOrderId(orders), ts: Date.now(), name: name, phone: phone, address: addr,
+          pincode: pin, device: t.device, band: { id: t.band.id, label: t.band.label },
+          base: t.base, delivery: t.delivery, total: t.total, couponOk: t.couponOk,
+          payment: chosen("payment") || "COD", status: "placed", serverSynced: false
+        };
+        orders.push(order); saveOrders(orders);
+        if (window.TSB && TSB.toast) TSB.toast("Order " + order.id + " placed. Your bill is below.");
+        paintMine(); syncFormLock();
+        supabaseInsert(order).then(function (okSync) {
+          var arr = loadOrders();
+          for (var i = 0; i < arr.length; i++) if (arr[i].id === order.id) arr[i].serverSynced = !!okSync;
+          saveOrders(arr);
+          var note = $("kitSyncNote");
+          if (note) note.textContent = okSync ? "✓ Received in our order book." : "Saved on this device. Tap the WhatsApp button below so we receive it instantly.";
+        });
+        var m = $("kitMine"); if (m) m.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

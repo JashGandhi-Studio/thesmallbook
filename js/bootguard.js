@@ -21,6 +21,28 @@
    the book's text is lost for the life of the page. This stub holds the payload
    and hands it to the real function as soon as it exists. */
 (function () {
+  /* v423: TSB.toast was called by the audio engine and half a dozen other
+     modules for years, but nothing ever defined it - every one of those
+     calls silently did nothing (including "this device has no voice").
+     It lives here because bootguard loads first on every page. Uses the
+     shared #toast element so it inherits the house styling everywhere. */
+  window.TSB = window.TSB || {};
+  if (!window.TSB.toast) {
+    window.TSB.toast = function (msg) {
+      try {
+        var t = document.getElementById("toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "toast"; t.className = "toast";
+          (document.body || document.documentElement).appendChild(t);
+        }
+        t.textContent = String(msg || "");
+        t.classList.add("show");
+        clearTimeout(window.__tsbToastT);
+        window.__tsbToastT = setTimeout(function () { try { t.classList.remove("show"); } catch (e) {} }, String(msg || "").length > 90 ? 5600 : 3200);
+      } catch (e) {}
+    };
+  }
   if (typeof window === "undefined" || window.TSB_LFILL_QUEUE) return;
   window.TSB_LFILL_QUEUE = [];
   var held = window.TSB_LFILL;
@@ -41,7 +63,7 @@
    memory, so the banner returned on every page load, and ANY setItem
    throw - a private-mode refusal, a bad key - counted as a full disk.
    Now the banner belongs to real quota failures only, shows at most
-   once per session and once per day (the dismissal is remembered in
+   once per session and, since v423, once per 30 days per acknowledgement (the dismissal is remembered in
    tsb_storage_warned_at, and "Don't show again" is permanent), says how
    much room is actually used, and offers one tap that frees only what
    the app can regenerate - service-worker caches, the on-device
@@ -73,17 +95,40 @@
     var n = String(err.name || ""), c = err.code;
     return n === "QuotaExceededError" || n === "NS_ERROR_DOM_QUOTA_REACHED" || c === 22 || c === 1014;
   }
+  /* v423: the reminder repeated because the memory of showing it lived in
+     the same full storage that caused it - and "Got it" only bought a day,
+     so a phone that stayed full was nagged daily forever. Now: showing the
+     banner stamps the memory immediately (ignoring it is also a decision),
+     "Got it" silences it for 30 days, and the stamp is mirrored into a
+     cookie - a separate quota that stays writable exactly when
+     localStorage cannot be written. A genuine new crisis after room was
+     freed and filled again still surfaces; a stuck phone does not nag. */
+  var ACK_MS = 30 * DAY;
+  function cookieGet(name) {
+    try {
+      var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=(\\d+)"));
+      return m ? +m[1] : 0;
+    } catch (e) { return 0; }
+  }
+  function cookieSet(name, val, ms) {
+    try { document.cookie = name + "=" + val + "; Max-Age=" + Math.max(1, Math.round(ms / 1000)) + "; Path=/; SameSite=Lax"; } catch (e) {}
+  }
   function suppressed() {
     try { if (localStorage.getItem(MUTE_KEY) === "1") return true; } catch (e) {}
+    if (cookieGet("tsb_storage_muted")) return true;
     try { if (sessionStorage.getItem(SHOWN_KEY) === "1") return true; } catch (e) {}
-    try {
-      var t = +(localStorage.getItem(WARN_KEY) || 0);
-      return !!t && (Date.now() - t) < DAY;
-    } catch (e) { return false; }
+    var t = 0;
+    try { t = +(localStorage.getItem(WARN_KEY) || 0); } catch (e) {}
+    t = Math.max(t, cookieGet("tsb_storage_ack"));
+    return !!t && (Date.now() - t) < ACK_MS;
   }
   function remember(permanent) {
     try { localStorage.setItem(WARN_KEY, String(Date.now())); } catch (e) {}
-    if (permanent) { try { localStorage.setItem(MUTE_KEY, "1"); } catch (e) {} }
+    cookieSet("tsb_storage_ack", Date.now(), ACK_MS);
+    if (permanent) {
+      try { localStorage.setItem(MUTE_KEY, "1"); } catch (e) {}
+      cookieSet("tsb_storage_muted", 1, 400 * DAY);
+    }
     try { sessionStorage.setItem(SHOWN_KEY, "1"); } catch (e) {}
   }
   /* only what the app can regenerate: caches, the device telemetry log,
@@ -157,7 +202,9 @@
         });
       });
       document.body.appendChild(d);
-      try { sessionStorage.setItem(SHOWN_KEY, "1"); } catch (e) {}
+      /* v423: stamp the showing itself, so closing the app on the banner
+         is not answered with the same banner tomorrow */
+      remember(false);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show);
     else show();
@@ -190,7 +237,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "422";
+  var BUILD = "424";
 window.TSB_BUILD = BUILD;   /* v322: every page knows its era - the tutorial replays once per era */
 
   /* v400: ONE place owns the version number.

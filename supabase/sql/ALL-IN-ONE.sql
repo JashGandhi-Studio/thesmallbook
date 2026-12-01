@@ -183,9 +183,47 @@ create policy "send dms" on public.messages for insert with check (auth.uid() = 
 drop policy if exists "del own dms" on public.messages;
 create policy "del own dms" on public.messages for delete using (auth.uid() = sender_id);
 drop policy if exists "manage own dms" on public.messages;
-create policy "manage own dms" on public.messages for update
-  using (auth.uid() = sender_id or auth.uid() = receiver_id)
-  with check (auth.uid() = sender_id or auth.uid() = receiver_id);
+-- v424: one broad update policy used to let the RECEIVER rewrite the
+-- sender's words. Updates are now split by role, and a guard trigger
+-- (below) enforces the column-level detail RLS cannot express: a
+-- receiver may only flip "read" / "hidden_for"; routing columns
+-- (id, sender_id, receiver_id, created_at) can never change.
+drop policy if exists "edit own dms" on public.messages;
+create policy "edit own dms" on public.messages for update
+  using (auth.uid() = sender_id)
+  with check (auth.uid() = sender_id);
+drop policy if exists "mark dms read" on public.messages;
+create policy "mark dms read" on public.messages for update
+  using (auth.uid() = receiver_id)
+  with check (auth.uid() = receiver_id);
+
+create or replace function public.tsb_messages_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  changed text[];
+begin
+  if new.id is distinct from old.id
+     or new.sender_id is distinct from old.sender_id
+     or new.receiver_id is distinct from old.receiver_id
+     or new.created_at is distinct from old.created_at then
+    raise exception 'a message cannot be re-routed after it is sent'
+      using errcode = 'check_violation';
+  end if;
+  if auth.uid() = old.receiver_id and auth.uid() is distinct from old.sender_id then
+    select array_agg(k) into changed from (
+      select key as k from jsonb_each(to_jsonb(new))
+      where (to_jsonb(new) -> key) is distinct from (to_jsonb(old) -> key)
+    ) s;
+    if changed is not null and not (changed <@ array['read', 'hidden_for']) then
+      raise exception 'the receiver can only mark a message read or hide it'
+        using errcode = 'check_violation';
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists messages_guard on public.messages;
+create trigger messages_guard before update on public.messages
+  for each row execute function public.tsb_messages_guard();
 
 -- progress: private to the reader
 drop policy if exists "own progress select" on public.progress;
@@ -194,6 +232,67 @@ drop policy if exists "own progress insert" on public.progress;
 create policy "own progress insert" on public.progress for insert with check (auth.uid() = user_id);
 drop policy if exists "own progress update" on public.progress;
 create policy "own progress update" on public.progress for update using (auth.uid() = user_id);
+
+-- ═══ v424 FLOOD GUARDS ═══
+-- RLS proves WHO is writing; it says nothing about HOW FAST. A throwaway
+-- account (human or bot) could post, comment or DM thousands of times.
+-- These BEFORE INSERT triggers cap writes per account at rates no reader
+-- can reach by hand. They fire for every role, including the app itself,
+-- and raise check_violation so the client sees an ordinary failure.
+
+create or replace function public.tsb_posts_flood() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.author_id is null then return new; end if;
+  if (select count(*) from public.posts
+       where author_id = new.author_id and created_at > now() - interval '1 hour') >= 10 then
+    raise exception 'slow down: too many posts in an hour' using errcode = 'check_violation';
+  end if;
+  if (select count(*) from public.posts
+       where author_id = new.author_id and created_at > now() - interval '1 day') >= 30 then
+    raise exception 'daily post limit reached' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+drop trigger if exists posts_flood on public.posts;
+create trigger posts_flood before insert on public.posts
+  for each row execute function public.tsb_posts_flood();
+
+create or replace function public.tsb_comments_flood() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.author_id is null then return new; end if;
+  if (select count(*) from public.comments
+       where author_id = new.author_id and created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'slow down: too many comments in an hour' using errcode = 'check_violation';
+  end if;
+  if (select count(*) from public.comments
+       where author_id = new.author_id and created_at > now() - interval '1 day') >= 150 then
+    raise exception 'daily comment limit reached' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+drop trigger if exists comments_flood on public.comments;
+create trigger comments_flood before insert on public.comments
+  for each row execute function public.tsb_comments_flood();
+
+create or replace function public.tsb_messages_flood() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.sender_id is null then return new; end if;
+  if (select count(*) from public.messages
+       where sender_id = new.sender_id and created_at > now() - interval '10 minutes') >= 60 then
+    raise exception 'slow down: too many messages in a few minutes' using errcode = 'check_violation';
+  end if;
+  if (select count(*) from public.messages
+       where sender_id = new.sender_id and created_at > now() - interval '1 day') >= 500 then
+    raise exception 'daily message limit reached' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+drop trigger if exists messages_flood on public.messages;
+create trigger messages_flood before insert on public.messages
+  for each row execute function public.tsb_messages_flood();
 
 -- nudges: the library writes them (seed below runs as owner), everyone reads
 drop policy if exists "read nudges" on public.push_nudges;
@@ -738,7 +837,7 @@ do $$ begin
     select net.http_post(
       url: 'https://YOUR-PROJECT.supabase.co/functions/v1/push-notify',
       body: '{"type":"nudge"}',
-      headers: jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', 'tsb-cron-2026')
+      headers: jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', 'REPLACE-WITH-YOUR-OWN-CRON-SECRET')
     );
   $cron$);
   raise notice 'Push cron scheduled - replace YOUR-PROJECT in the cron job with your project ref when you get a chance.';
@@ -761,9 +860,9 @@ select
      ('read all','write own','update own posts','delete own posts',
       'read all c','write own c','del own c','read all l','write own l','del own l',
       'read all p','upsert own p','update own p','read own dms','send dms','del own dms',
-      'manage own dms','own progress select','own progress insert','own progress update',
+      'edit own dms','mark dms read','own progress select','own progress insert','own progress update',
       'read nudges','read all f','write own f','del own f','tsb_requests_read','tsb_requests_write'))
-    as rls_policies_ok_want_26,
+    as rls_policies_ok_want_27,
   (select count(*) from pg_indexes
      where indexname in ('likes_user_post_uid','profiles_username_uid','follows_one_per_pair','follow_requests_pair'))
     as key_indexes_ok_want_4,

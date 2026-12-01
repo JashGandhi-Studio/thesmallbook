@@ -394,7 +394,7 @@ window.TTS_ENGINE = (function () {
     /* v412: Piper is a large model stack. It is imported lazily, only when
        speech or the voice picker actually needs it, so opening a reader can
        never be held up by the voice runtime or its wasm files. */
-    modelLoading = import("./tts-piper.mjs?v=422").then(function (m) { modelApi = m; return m; }).catch(function (e) { modelLoading = null; throw e; });
+    modelLoading = import("./tts-piper.mjs?v=424").then(function (m) { modelApi = m; return m; }).catch(function (e) { modelLoading = null; throw e; });
     return modelLoading;
   }
   function modelVoiceName() {
@@ -519,7 +519,7 @@ window.TTS_ENGINE = (function () {
     provider = "model";
     var ready = false; try { ready = localStorage.getItem("tsb_kokoro_ready") === "1"; } catch (e) {}
     if (!ready) return Promise.resolve({ ok: false, heard: 0, missing: true });
-    return import("./tts-kokoro.mjs?v=422").then(function (m) { return m.kokoroSpeak(text, speedV || 1.08); }).then(function (blob) {
+    return import("./tts-kokoro.mjs?v=424").then(function (m) { return m.kokoroSpeak(text, speedV || 1.08); }).then(function (blob) {
       return new Promise(function (resolve) {
         if (keep !== gen || !playing) { resolve({ ok: false, heard: 0 }); return; }
         playModelBlob(blob, text, speedV, function (ok) { if (ok) modelPlayed = true; resolve({ ok: !!ok, heard: ok ? 1 : 0 }); });
@@ -679,7 +679,7 @@ window.TTS_ENGINE = (function () {
       /* v356: from the first tap to the finished file, nothing speaks */
       voiceBusy = true;
       if (tier === "kokoro") {
-        import("./tts-kokoro.mjs?v=422").then(function (m) {
+        import("./tts-kokoro.mjs?v=424").then(function (m) {
           return m.loadKokoro(function (pr) {
             if (pr.phase === "model" && pr.total) b.querySelector("small").textContent = "Downloading " + Math.min(99, Math.round(pr.loaded / pr.total * 100)) + "%";
             else b.querySelector("small").textContent = "Making it available offline…";
@@ -926,7 +926,11 @@ window.TTS_ENGINE = (function () {
       var t2 = setTimeout(function () { if (!paused) { try { SPK.cancel(); } catch (e) {} end(began); } }, limit);
       webCancel = function () { end(false); };
       u.onstart = function () { began = true; clearTimeout(t1); };
-      u.onend = function () { end(true); };
+      /* v423: an utterance that ends without ever starting made no sound
+         (headless and broken-voice devices fire onend instantly with zero
+         voices). Counting it as "heard" is how the player used to report
+         playing over silence, so only a begun utterance counts. */
+      u.onend = function () { end(began); };
       u.onerror = function (e) { if (myGen !== gen) { fin = true; clearTimeout(t1); clearTimeout(t2); return; } end(false); };
       try {
         if (!webPrimed) { webPrimed = true; if (SPK.speaking || SPK.pending) SPK.cancel(); }
@@ -1048,8 +1052,13 @@ window.TTS_ENGINE = (function () {
   }
   function noSoundAtAll() {
     if (heardItems > 0) return;
+    /* v423: NEVER pretend. If no route has produced a single audible
+       sentence, stop the queue and admit it, then offer the one fallback
+       that can actually fix it (the downloadable voice model). Reporting
+       "playing" over silence is worse than not playing at all. */
+    try { stop(); } catch (e) {}
     if (window.TSB && TSB.toast) {
-      try { TSB.toast("This device has no reading voice installed. Install one in your phone's text to speech settings, or download TheSmallBook Voice Model."); } catch (e) {}
+      try { TSB.toast("No sound came out, so we stopped instead of pretending to play. Check silent mode and volume, or download the free Voice Model below."); } catch (e) {}
     }
     if (!voiceSkipped() && !prompting) { prompting = true; try { openVoiceModel("basic", function () { prompting = false; }); } catch (e) { prompting = false; } }
   }
@@ -1088,9 +1097,12 @@ window.TTS_ENGINE = (function () {
     const settle = (ok) => {
       if (g !== gen) return done(false);
       if (ok) { heardItems++; quietItems = 0; } else quietItems++;
-      /* four silent sentences in a row means the voice is not going to come
-         back on its own - say so once instead of turning pages in silence */
-      if (quietItems === 4) noSoundAtAll();
+      /* v423: two silent sentences before anything has ever been heard is
+         a verdict, not a coincidence - and when the device reports no
+         voices at all, a single silent sentence is verdict enough. Never
+         march the queue through a book in silence. */
+      if (heardItems === 0 && (quietItems >= 2 || (quietItems >= 1 && !voicesList().length))) noSoundAtAll();
+      else if (quietItems === 4) noSoundAtAll();
       done(ok);
     };
     const device = () => speakWeb(item.text, lang, spd, settle);
@@ -1276,6 +1288,7 @@ window.TTS_ENGINE = (function () {
   }
 
   function finish() {
+    bgStop();
     playing = false;
     curIdx = 0;
     /* the book is done: the saved position goes, so the next Listen starts it
@@ -1499,8 +1512,37 @@ window.TTS_ENGINE = (function () {
   });
 
   /* ---------- public API ---------- */
+  /* v423 · BACKGROUND SUPERVISION. The silent loop keeps the page alive on
+     Android, but phones still pause silent elements, interrupt the Web Audio
+     context the boost runs through, or stall the device voice when the
+     screen locks. While a book is playing, a quiet supervisor restarts
+     whichever of those the system stopped - as far as the web platform
+     allows. It never starts sound the reader did not ask for: it only
+     repairs playback already in progress. */
+  var bgWatch = null;
+  function bgSupervise() {
+    if (bgWatch) return;
+    bgWatch = setInterval(function () {
+      try {
+        if (!playing || paused) return;
+        if (silenceEl && silenceEl.paused) startSilence();
+        if (audioCtx && audioCtx.state === "suspended") { var pr = audioCtx.resume(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (provider === "web" && SPK && SPK.paused && !SPK.speaking) { try { SPK.resume(); } catch (e) {} }
+      } catch (e) {}
+    }, 5000);
+  }
+  function bgStop() { if (bgWatch) { clearInterval(bgWatch); bgWatch = null; } }
+  try {
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden || !playing || paused) return;
+      try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+      try { if (silenceEl && silenceEl.paused) startSilence(); } catch (e) {}
+    });
+  } catch (e) {}
+
   function stop() {
     gen++;
+    bgStop();
     webResume = null; webCancel = null; webBusy = false;                       // ← invalidate every in-flight async start
     playing = false;
     paused = false;
@@ -1636,6 +1678,7 @@ window.TTS_ENGINE = (function () {
     /* start the silent keep-alive loop - keeps the tab alive on the lock
        screen so the queue never freezes between chunks */
     startSilence();
+    bgSupervise();
     /* v347.2 · a session picked back up on a new page stays invisible:
        the reader closed the player, so the player does not come back */
     if (!silentStart) ensurePlayer(book);

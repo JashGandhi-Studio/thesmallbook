@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=422" as="style"><link rel="preload" href="css/film.css?v=422" as="style"><link rel="preload" href="css/film2.css?v=422" as="style"><link rel="preload" href="css/desktop-v336.css?v=422" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -38,7 +38,7 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=422">
+  <link rel="stylesheet" href="css/style.css?v=424">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="manifest" href="manifest.json">
@@ -334,6 +334,13 @@ setTimeout(ready,20000);
     .book-theater:active {
       cursor: grabbing;
     }
+
+    /* v423: the desk's closed book is the current 3D book (TSB3D) - real
+       spine, page edges, moving light - the old drawn book now only
+       carries the open reading spread. */
+    #book3dStage { position: relative; display: grid; place-items: center; min-height: calc(var(--book-h) + 26px); }
+    #book3dStage[hidden] { display: none; }
+    .book-theater.bk3-on #bookPhysical { visibility: hidden; }
 
     /* THE PHYSICAL 3D BOOK BODY */
     .book-physical {
@@ -1519,9 +1526,9 @@ setTimeout(ready,20000);
       background: #14110c !important;
     }
   </style>
-  <link rel="stylesheet" href="css/film.css?v=422">
-  <link rel="stylesheet" href="css/film2.css?v=422">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=422">
+  <link rel="stylesheet" href="css/film.css?v=424">
+  <link rel="stylesheet" href="css/film2.css?v=424">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=424">
   <script>try{var _l=JSON.parse(localStorage.getItem("tsb_lang")||"\"en\"");if(_l&&_l!=="en")document.documentElement.classList.add("f-txw")}catch(e){}</script>
   <link rel="canonical" href="https://thesmallbook.in/random.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -1560,9 +1567,10 @@ setTimeout(ready,20000);
   html.dark .rnd-nav-btn { background: rgba(31, 27, 22, .86) !important; color: #F3EDE2 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) !important; }
   html.dark .rnd-nav-btn--roll { background: #FFC800 !important; color: #16130F !important; }
 </style>
-<script src="js/tsb-store.js?v=422"></script>
-  <script src="js/telemetry.js?v=422"></script>
-  <script src="js/inapp-select.js?v=422" defer></script>
+<script src="js/book3d.js?v=424"></script>
+<script src="js/tsb-store.js?v=424"></script>
+  <script src="js/telemetry.js?v=424"></script>
+  <script src="js/inapp-select.js?v=424" defer></script>
 <style id="rndDock343">
   /* v343 · THE FOUR ACTIONS LEAVE THE HEADER
      They were crowding the wordmark into a corner. The header now carries the
@@ -1578,13 +1586,13 @@ setTimeout(ready,20000);
   .rnd-dock svg { width: 14px; height: 14px; }
   @media (max-width: 380px) { .rnd-dock button span { display: none; } .rnd-dock button { padding: 0 10px; } }
 </style>
-<script src="js/motion-344.js?v=422" defer></script>
-<link rel="stylesheet" href="css/splash.css?v=422">
+<script src="js/motion-344.js?v=424" defer></script>
+<link rel="stylesheet" href="css/splash.css?v=424">
 <script>/* v350: the opening screen is for readers who already set the app up, once per open. Decided before the first paint so nobody sees it flash. */try{var isEntry=/(^|\/)(index\.html)?$/.test(location.pathname);if(!isEntry||sessionStorage.getItem("tsb_splash")){document.documentElement.className+=" tsb-nosplash";}else{sessionStorage.setItem("tsb_splash","1");}}catch(e){document.documentElement.className+=" tsb-nosplash";}</script>
 </head>
 <body>
 <div id="tsbSplash" aria-hidden="true"><div class="sp-stage"><div class="sp-mark"><span class="sp-leaf sp-l"><svg viewBox="0 0 32 64" aria-hidden="true"><path d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z" fill="var(--mk-a,#16130F)"/></svg></span><span class="sp-leaf sp-r"><svg viewBox="32 0 32 64" aria-hidden="true"><path d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z" fill="var(--mk-b,#FFC800)"/></svg></span><span class="sp-spine"></span></div></div><div class="sp-word">The<i>Small</i>Book</div><div class="sp-bar"><i></i></div></div>
-<script src="js/splash.js?v=422" defer></script>
+<script src="js/splash.js?v=424" defer></script>
 <script>/* v348: buzz only after a real gesture, otherwise the browser blocks it and logs an error */
 window.TSB_TOUCHED = false;
 ["pointerdown","touchstart","keydown","click"].forEach(function (ev) {
@@ -1680,6 +1688,9 @@ window.TSB_TOUCHED = false;
 
     <!-- 3D Book Theater Viewport -->
     <div class="book-theater" id="bookTheater">
+
+      <!-- v423: the current 3D book holds the closed state -->
+      <div id="book3dStage" hidden></div>
       
       <!-- The Physical 3D Book Body -->
       <div class="book-physical is-closed swoop-from-library" id="bookPhysical">
@@ -1829,12 +1840,12 @@ window.TSB_TOUCHED = false;
 
   </main>
 
-  <script src="./js/bootguard.js?v=422"></script>
+  <script src="./js/bootguard.js?v=424"></script>
   <script>window.TSB_BOOT_OK = true;</script>
-  <script src="js/data.js?v=422"></script>
-  <script src="js/showcase.js?v=422"></script>
-  <script src="js/gold.js?v=422"></script>
-  <script src="js/share.js?v=422"></script>
+  <script src="js/data.js?v=424"></script>
+  <script src="js/showcase.js?v=424"></script>
+  <script src="js/gold.js?v=424"></script>
+  <script src="js/share.js?v=424"></script>
   <script>
     (function () {
       "use strict";
@@ -2081,6 +2092,32 @@ window.TSB_TOUCHED = false;
       var currentBook = null;
       var activeMode = "desk"; // "desk" | "shelves"
 
+      /* v423: the closed desk book is rendered by the shared 3D book
+         (js/book3d.js), the same object the book pages use. The legacy
+         drawn book only appears when the reader opens the spread. */
+      var book3dStage = document.getElementById("book3dStage");
+      var bk3On = false;
+      function deskBookWidth() {
+        try { return Math.max(168, Math.min(228, Math.round(bookTheater.clientWidth * 0.58))); }
+        catch (e) { return 210; }
+      }
+      function showBook3D(b) {
+        if (!window.TSB3D || !book3dStage || !b) return false;
+        try {
+          book3dStage.innerHTML = "";
+          book3dStage.appendChild(TSB3D.make(b, { w: deskBookWidth(), rest: -24, ajar: true }));
+          book3dStage.hidden = false;
+          bk3On = true;
+          bookTheater.classList.add("bk3-on");
+          return true;
+        } catch (e) { return false; }
+      }
+      function hideBook3D() {
+        bk3On = false;
+        if (book3dStage) { book3dStage.hidden = true; book3dStage.innerHTML = ""; }
+        if (bookTheater) bookTheater.classList.remove("bk3-on");
+      }
+
       // 3D Rotation & Physics Inertia State
       var rotY = -22;
       var rotX = 10;
@@ -2221,6 +2258,7 @@ window.TSB_TOUCHED = false;
       }
 
       function populateBook(b) {
+        currentBook = b;
         /* v336: caveat, plan and lesson text live in the book's own file */
         if (b && window.TSB_LESSONS && !TSB_LESSONS.ready(b.id)) { TSB_LESSONS.ensure(b.id, function () { populateBook(b); }); return; }
         currentBook = b;
@@ -2316,6 +2354,7 @@ window.TSB_TOUCHED = false;
       var opening = false;
       function openBook() {
         if (!bookPhysical || opening || bookPhysical.classList.contains("is-open")) return;
+        if (bk3On) hideBook3D();   /* v423: the spread takes the stage */
         var rm = false; try { rm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (eR) {}
         var door = document.getElementById("coverDoor"), spread = document.getElementById("openedSpread");
         if (rm || !door || !door.animate) { openBookNow(); return; }
@@ -2366,7 +2405,9 @@ window.TSB_TOUCHED = false;
         try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) {}
         if (labelOpenBtn) labelOpenBtn.textContent = "Open";
         if (btnToggleOpen) btnToggleOpen.classList.remove("is-active");
-        if (hintText) hintText.textContent = "Drag anywhere to spin 360° in 3D · Click to open";
+        /* v423: closing hands the desk back to the current 3D book */
+        if (currentBook && showBook3D(currentBook)) { if (hintText) hintText.textContent = "Drag the book to spin it \u00b7 Tap to turn it over \u00b7 Open to read"; }
+        else if (hintText) hintText.textContent = "Drag anywhere to spin 360° in 3D · Click to open";
         SoundFX.pageFlip();
       }
 
@@ -2420,6 +2461,9 @@ window.TSB_TOUCHED = false;
             // Update book details now that image is ready
             populateBook(bookData);
 
+            /* v423: the closed book on the desk is the current 3D book */
+            if (showBook3D(bookData) && hintText) hintText.textContent = "Drag the book to spin it \u00b7 Tap to turn it over \u00b7 Open to read";
+
             // Stop rotating animation and trigger realistic double-bounce settle landing
             bookPhysical.classList.remove("is-spinning-load");
             void bookPhysical.offsetWidth; // trigger reflow
@@ -2467,6 +2511,7 @@ window.TSB_TOUCHED = false;
          ========================================================= */
       if (bookTheater) {
         bookTheater.addEventListener("pointerdown", function (e) {
+          if (bk3On) return;   /* v423: the 3D book handles its own drag */
           if (bookPhysical.classList.contains("is-open")) return;
           isDragging = true;
           dragDistance = 0;
@@ -2604,10 +2649,10 @@ window.TSB_TOUCHED = false;
 
     })();
   </script>
-  <script src="js/stt.js?v=422"></script>
-  <script src="js/wordtap.js?v=422" defer></script>
-  <script src="js/film.js?v=422" defer></script>
-  <script src="js/film2.js?v=422" defer></script>
+  <script src="js/stt.js?v=424"></script>
+  <script src="js/wordtap.js?v=424" defer></script>
+  <script src="js/film.js?v=424" defer></script>
+  <script src="js/film2.js?v=424" defer></script>
 
 <script id="rndDock343js">
 (function () {
@@ -2639,9 +2684,9 @@ window.TSB_TOUCHED = false;
   });
 })();
 </script>
-<script src="js/mark.js?v=422" defer></script>
-<script src="js/pip-mind.js?v=422" defer></script>
-<script src="js/pip-ui.js?v=422" defer></script>
-<script src="js/visit.js?v=422" defer></script>
+<script src="js/mark.js?v=424" defer></script>
+<script src="js/pip-mind.js?v=424" defer></script>
+<script src="js/pip-ui.js?v=424" defer></script>
+<script src="js/visit.js?v=424" defer></script>
 </body>
 </html>

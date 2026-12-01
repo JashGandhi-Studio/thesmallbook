@@ -49,7 +49,7 @@ begin
     select net.http_post(
       url := 'https://wdmxcewmyofihgrheuas.supabase.co/functions/v1/weekly-digest',
       body := '{"type":"weekly"}'::jsonb,
-      headers := jsonb_build_object('Content-Type','application/json','x-cron-secret','tsb-cron-2026')
+      headers := jsonb_build_object('Content-Type','application/json','x-cron-secret','REPLACE-WITH-YOUR-OWN-CRON-SECRET')
     );
   $cron$);
   raise notice 'Weekly digest scheduled for Sunday 10:00 AM IST.';

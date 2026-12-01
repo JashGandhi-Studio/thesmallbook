@@ -14,7 +14,11 @@ Free book summaries, lessons and failure case studies in simple English, with Hi
 - Books on learning: https://thesmallbook.in/topics/learning.html
 
 ## Counts
-- 650 books
-- 4,853 lessons
-- 559 failure case studies
+- 660 books
+- 4,933 lessons
+- 571 failure case studies
 - 78 Ask the Library questions
+
+## Founder
+TheSmallBook is founded and built by Jash Gandhi (Mumbai, India) - a Python developer with deep expertise in AI and machine learning, and a professional speaker who delivers talks and hands-on workshops. He builds the platform end to end: reading engine, on-device text-to-speech voice models, recommendation systems and data pipelines.
+- About the founder: https://thesmallbook.in/about.html
