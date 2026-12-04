@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/deepdive.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -79,14 +79,14 @@ setTimeout(ready,20000);
       <span>The<span class="logo__small">Small</span>Book</span>
     </a>
     <div class="nav__links">
-      <a class="btn btn--yellow" href="index.html#library">📚 LIBRARY</a>
-      <a class="btn btn--red" href="audio.html">🎧 LISTEN</a>
+      <a class="btn btn--yellow" href="index.html#library">ðŸ“š LIBRARY</a>
+      <a class="btn btn--red" href="audio.html">ðŸŽ§ LISTEN</a>
     </div>
   </nav>
   <main class="dd-main">
     <div id="ddGate" hidden></div>
     <article class="dd-paper" id="ddPaper">
-      <div class="dd-head"><h1 class="dd-h1">Opening the dive…</h1></div>
+      <div class="dd-head"><h1 class="dd-h1">Opening the diveâ€¦</h1></div>
     </article>
     <section class="dd-index">
       <h3>Every deep dive on the shelf</h3>
@@ -121,7 +121,7 @@ setTimeout(ready,20000);
         var el = document.createElement("a");
         el.className = "dd-idx";
         el.href = "deepdive.html?id=" + d.id;
-        el.innerHTML = '<span class="dd-idx__t">' + esc(d.title) + '</span><span class="dd-idx__m">' + esc(d.chapterLabel) + " · " + d.minutes + ' min ' + (d.sample ? '· <b class="free">SAMPLE</b>' : '· 👑 GOLD') + '</span>';
+        el.innerHTML = '<span class="dd-idx__t">' + esc(d.title) + '</span><span class="dd-idx__m">' + esc(d.chapterLabel) + " Â· " + d.minutes + ' min ' + (d.sample ? 'Â· <b class="free">SAMPLE</b>' : 'Â· ðŸ‘‘ GOLD') + '</span>';
         w.appendChild(el);
       });
     })();
@@ -138,3 +138,4 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
+

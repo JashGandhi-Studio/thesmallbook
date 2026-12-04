@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Notifications, TheSmallBook">
   <meta property="og:description" content="Likes, comments, follows and messages, all in one quiet list.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/notifications.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
   <title>Notifications, TheSmallBook</title>
   <meta name="description" content="Your likes, comments, followers and messages, all in one place.">
   <link rel="manifest" href="manifest.json">
@@ -93,10 +93,10 @@ setTimeout(ready,20000);
         Clear all
       </button>
     </div>
-    <!-- v250 · follow requests from private accounts waiting on YOU -->
+    <!-- v250 Â· follow requests from private accounts waiting on YOU -->
     <div id="nReqs" hidden></div>
     <div id="nList" class="nt-list">
-      <div class="cm-empty cm-empty--sm">Loading your updates…</div>
+      <div class="cm-empty cm-empty--sm">Loading your updatesâ€¦</div>
     </div>
   </main>
 
@@ -154,17 +154,17 @@ setTimeout(ready,20000);
         : n.type === "follow" ? "started following you"
         : n.audio ? "sent you a voice message"
         : "sent you a message";
-      var cta = n.type === "dm" ? "Reply →" : n.type === "follow" ? "View profile →" : "Open story →";
+      var cta = n.type === "dm" ? "Reply â†’" : n.type === "follow" ? "View profile â†’" : "Open story â†’";
       var av = C.avaUrl(n.name, n.avatar, n.who);
       return '<div class="nt-row' + (unread ? " new" : " read") + '" data-nkey="' + C.esc(C.notifKey(n)) + '">' +
         '<a href="profile.html?id=' + n.who + '" aria-label="' + C.esc(n.name) + '"><span class="cm-ava cm-ava--lg">' + (av ? '<img src="' + C.esc(av) + '" alt="" loading="lazy">' : "<span>" + C.esc((n.name || "R").charAt(0).toUpperCase()) + "</span>") + '</span></a>' +
         '<div class="nt-row__meta">' +
-          '<b><a class="nt-name" href="profile.html?id=' + n.who + '">' + C.esc(n.name) + (C.isOfficial(n.who) ? '<span class="cm-vtick">✔</span>' : "") + '</a> <span>' + what + '</span></b>' +
-          (n.title ? '<em>“' + C.esc(n.title) + '”</em>' : "") +
+          '<b><a class="nt-name" href="profile.html?id=' + n.who + '">' + C.esc(n.name) + (C.isOfficial(n.who) ? '<span class="cm-vtick">âœ”</span>' : "") + '</a> <span>' + what + '</span></b>' +
+          (n.title ? '<em>â€œ' + C.esc(n.title) + 'â€</em>' : "") +
           (n.body ? '<em class="nt-body">' + C.esc(String(n.body)).slice(0, 90) + '</em>' : "") +
-          '<a class="nt-cta" href="' + href + '">' + cta + ' · <span class="cm-time">' + C.ago(n.at) + '</span></a>' +
+          '<a class="nt-cta" href="' + href + '">' + cta + ' Â· <span class="cm-time">' + C.ago(n.at) + '</span></a>' +
         '</div>' +
-        '<a class="nt-ico" href="' + href + '" aria-label="' + cta + '">' + (ICON[n.type] || "•") + '</a>' +
+        '<a class="nt-ico" href="' + href + '" aria-label="' + cta + '">' + (ICON[n.type] || "â€¢") + '</a>' +
       '</div>';
     }
 
@@ -201,7 +201,7 @@ setTimeout(ready,20000);
         return;
       }
       list.innerHTML = (filter === "all" && unread.length
-        ? '<div class="cm-sect">' + unread.length + ' unread · everything stays here as history</div>'
+        ? '<div class="cm-sect">' + unread.length + ' unread Â· everything stays here as history</div>'
         : '') + shown.map(row).join("");
     }
 
@@ -274,7 +274,7 @@ setTimeout(ready,20000);
           if (!clearBg) {
             clearBg = document.createElement("div");
             clearBg.className = "nt-clearbg";
-            clearBg.innerHTML = "<span>✕ Clear</span>";
+            clearBg.innerHTML = "<span>âœ• Clear</span>";
             var lr = list.getBoundingClientRect(), rr = nsw.row.getBoundingClientRect();
             clearBg.style.top = (rr.top - lr.top + list.scrollTop) + "px";
             clearBg.style.left = rr.left + "px";
@@ -326,7 +326,7 @@ setTimeout(ready,20000);
       }
       list.innerHTML = skeleton(4);
 
-      /* ---- v250 · PRIVATE-ACCOUNT FOLLOW REQUESTS ----------------------
+      /* ---- v250 Â· PRIVATE-ACCOUNT FOLLOW REQUESTS ----------------------
          A request IS a notification: it appears here, with the two buttons
          that decide it, so nobody has to go hunting. Accepting writes your
          own profile row only, the other phone then completes the follow. */
@@ -415,3 +415,4 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
+

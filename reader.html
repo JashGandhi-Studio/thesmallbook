@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- v390 · EARLY LESSON TEXT REACHES THE READER
+  <!-- v390 Â· EARLY LESSON TEXT REACHES THE READER
        Opening a book used to mean: parse a 1.2 MB catalogue, then ask for the chapter
        text, then paint. On a phone that is seconds of an empty page, and the 2.2 s
        guard used to reload the page instead of waiting, which is how a reader ended up
@@ -246,8 +246,8 @@
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
   <meta name="theme-color" content="#ffc800">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -973,7 +973,7 @@ setTimeout(ready,20000);
       color: #f2ead8;
     }
       /* ======================================================================
-       v356 · ONE THEME, EVERY SURFACE
+       v356 Â· ONE THEME, EVERY SURFACE
        The reader used to theme the page but not the furniture: in sepia the
        dock went dark-on-dark and the share pill disappeared. These rules are
        the last word, keyed off html[data-rm] which js/reader.js writes.
@@ -1065,14 +1065,14 @@ setTimeout(ready,20000);
       <p id="rmAuthor"></p>
     </div>
     <button id="rmLanguage" type="button" aria-label="Language"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 4 3.4 14 0 18M12 3c-3.4 4-3.4 14 0 18"/></svg><span id="rmLangLabel">Translate</span></button>
-    <button id="rmTools" type="button" aria-haspopup="dialog">Aa · Contents</button>
+    <button id="rmTools" type="button" aria-haspopup="dialog">Aa Â· Contents</button>
   </header>
 
   <!-- Reading Controls Floating Popover -->
   <div class="rm-tools-popover" id="rmToolsPopover" style="display:none;" role="dialog" aria-modal="false" aria-label="Reading Controls">
     <div class="rm-tools-head">
       <span class="rm-tools-title">READING CONTROLS</span>
-      <button type="button" class="rm-tools-close" id="rmToolsClose" aria-label="Close">✕</button>
+      <button type="button" class="rm-tools-close" id="rmToolsClose" aria-label="Close">âœ•</button>
     </div>
 
     <!-- Themes -->
@@ -1153,13 +1153,13 @@ setTimeout(ready,20000);
   </main>
 
   <footer class="rm-footer" translate="no">
-    <button id="rmPrev" class="rm-nav-btn" aria-label="Previous page">← Prev</button>
+    <button id="rmPrev" class="rm-nav-btn" aria-label="Previous page">â† Prev</button>
     <span id="rmPos" class="rm-pos" role="status" aria-live="polite"></span>
-    <button id="rmRead" class="rm-nav-btn rm-read-btn">✓ Mark Read</button>
-    <button id="rmNext" class="rm-nav-btn" aria-label="Next page">Next →</button>
+    <button id="rmRead" class="rm-nav-btn rm-read-btn">âœ“ Mark Read</button>
+    <button id="rmNext" class="rm-nav-btn" aria-label="Next page">Next â†’</button>
   </footer>
 
-  <!-- Legacy Aa · Contents Dialog preserved for headless test compatibility -->
+  <!-- Legacy Aa Â· Contents Dialog preserved for headless test compatibility -->
   <dialog id="rmDialog" class="rm-dialog" style="display:none;" aria-labelledby="rmDialogTitle">
     <h3 id="rmDialogTitle">Reading Controls</h3>
     <div class="rm-setting-row">
@@ -1202,7 +1202,7 @@ setTimeout(ready,20000);
   <!-- v385: the lesson text is requested by js/reader.js and the page rebuilds
        when it arrives. The old document.write injection raced the page code and
        lost on slower connections, which is how a book ended up wordless. -->
-  <script>/* v389 · THE WORDS ARRIVE WITH THE PAGE, NOT AFTER IT.
+  <script>/* v389 Â· THE WORDS ARRIVE WITH THE PAGE, NOT AFTER IT.
      What was here until 388 was actively harmful: 2.2 s after load it called
      location.reload() if the lesson file had not registered yet, and on the second
      pass it printed "This lesson did not load. Check your connection and try again."
@@ -1275,3 +1275,4 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
+

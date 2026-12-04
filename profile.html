@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Reader profile, TheSmallBook">
   <meta property="og:description" content="Stories, followers and the shelf of a TheSmallBook reader.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/profile.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
   <title>Profile, TheSmallBook Community</title>
   <meta name="description" content="A TheSmallBook community profile, posts, followers and activity.">
   <link rel="manifest" href="manifest.json">
@@ -97,8 +97,8 @@ setTimeout(ready,20000);
     var pid = (!q || q === "me") ? meId : q;
 
     async function boot() {
-      if (!C.enabled) { root.innerHTML = '<div class="cm-empty">☁️ Community cloud is warming up.</div>'; return; }
-      if (!pid) { root.innerHTML = '<div class="cm-empty"><b style="display:block;font:500 24px/1.2 var(--f-serif,Georgia,serif);margin-bottom:6px;color:var(--f-ink,#16130F)">Your page lives here.</b>Sign in to see your stories, likes and the readers you follow.<br><a class="cm-write" href="login.html">Sign in, it’s free</a></div>'; return; }
+      if (!C.enabled) { root.innerHTML = '<div class="cm-empty">â˜ï¸ Community cloud is warming up.</div>'; return; }
+      if (!pid) { root.innerHTML = '<div class="cm-empty"><b style="display:block;font:500 24px/1.2 var(--f-serif,Georgia,serif);margin-bottom:6px;color:var(--f-ink,#16130F)">Your page lives here.</b>Sign in to see your stories, likes and the readers you follow.<br><a class="cm-write" href="login.html">Sign in, itâ€™s free</a></div>'; return; }
       /* v250: arriving on someone's profile from a "started following you"
          (or like/comment) notification counts as reading it. DMs are left
          alone on purpose, those become read when you open the thread. */
@@ -155,7 +155,7 @@ setTimeout(ready,20000);
           '<div class="cm-profcard">' +
             avaHtml +
             '<div class="cm-profmain">' +
-              "<h1>" + C.esc(prof.name) + (C.isOfficial(pid) ? '<span class="cm-vtick">✔</span><span class="cm-founding">FOUNDING</span>' : "") + (mine && window.TSB_GOLD && TSB_GOLD.isGold() && !C.isOfficial(pid) ? '<span class="cm-goldtag">GOLD</span>' : "") + (mine ? " <i>(you)</i>" : "") + "</h1>" +
+              "<h1>" + C.esc(prof.name) + (C.isOfficial(pid) ? '<span class="cm-vtick">âœ”</span><span class="cm-founding">FOUNDING</span>' : "") + (mine && window.TSB_GOLD && TSB_GOLD.isGold() && !C.isOfficial(pid) ? '<span class="cm-goldtag">GOLD</span>' : "") + (mine ? " <i>(you)</i>" : "") + "</h1>" +
               '<span class="cm-idchip">@' + handle + "</span>" +
               (prof.bio ? '<p class="cm-bio">' + C.esc(prof.bio) + "</p>" : "") +
               (lkArr.length ? '<div class="cm-linksrow">' + lkArr.map(function (l) {
@@ -163,7 +163,7 @@ setTimeout(ready,20000);
                 return '<a class="cm-linkchip" href="' + url + '" target="_blank" rel="noopener">' + C.icon('link') + " " +
                   C.esc(String(l).replace(/^https?:\/\//i, "").slice(0, 42)) + "</a>";
               }).join("") + "</div>" : "") +
-              (priv ? '<span class="cm-lockpill">🔒 Private account, they approve followers</span>' : "") +
+              (priv ? '<span class="cm-lockpill">ðŸ”’ Private account, they approve followers</span>' : "") +
               '<div class="cm-statrow cm-statrow--pills">' +
                 '<span class="cm-pill"><b>' + posts.length + "</b> posts</span>" +
                 '<a class="cm-pill" href="profile.html?id=' + pid + '&view=followers" data-lsoc="followers"><b>' + fol.count + "</b> Followers</a>" +
@@ -171,7 +171,7 @@ setTimeout(ready,20000);
                 (mine ? '<span class="cm-pill"><b>' + likesGot + "</b> likes</span>" : "") +
               '</div>' +
               (progShown ? '<div class="cm-progpill">' + C.icon('book') + ' ' + progShown + " / " + ((window.BOOKS || []).reduce(function (a, b) { return a + (b.lessons ? b.lessons.length : 0); }, 0) || 2637).toLocaleString("en-IN") + " lessons read</div>" : "") +
-              (mine ? '<div class="cm-idbox"><span style="opacity:.7">Full ID</span> <b id="founderIdBox">' + pid + '</b>' + (C.isOfficial(pid) ? ' <span class="cm-vtick">✔</span> <span style="color:#0a7">verified</span>' : "") + ' <button class="cm-idcopy" onclick="try{navigator.clipboard.writeText(\'' + pid + '\')}catch(e){} ; this.textContent=\'✓\'; setTimeout(()=>this.textContent=\'Copy\',1500)">Copy</button></div>' : "") +
+              (mine ? '<div class="cm-idbox"><span style="opacity:.7">Full ID</span> <b id="founderIdBox">' + pid + '</b>' + (C.isOfficial(pid) ? ' <span class="cm-vtick">âœ”</span> <span style="color:#0a7">verified</span>' : "") + ' <button class="cm-idcopy" onclick="try{navigator.clipboard.writeText(\'' + pid + '\')}catch(e){} ; this.textContent=\'âœ“\'; setTimeout(()=>this.textContent=\'Copy\',1500)">Copy</button></div>' : "") +
             '</div>' +
             '<div class="cm-sharerow cm-sharerow--main">' +
               (mine
@@ -179,18 +179,18 @@ setTimeout(ready,20000);
                   '<a class="cm-dmbtn cm-dmbtn--big" href="dm.html">' + C.icon('chat') + " Messages</a>"
                 : priv
                 ? (reqd
-                    ? '<button class="cm-follow cm-follow--big is-req" data-pcancel="' + pid + '">' + C.icon('check') + " Requested ⏳</button>"
-                    : '<button class="cm-follow cm-follow--big" data-preq="' + pid + '">🔒 Request to follow</button>')
+                    ? '<button class="cm-follow cm-follow--big is-req" data-pcancel="' + pid + '">' + C.icon('check') + " Requested â³</button>"
+                    : '<button class="cm-follow cm-follow--big" data-preq="' + pid + '">ðŸ”’ Request to follow</button>')
                 : '<button class="cm-follow cm-follow--big' + (fol.mine ? " on" : "") + '" data-pfol="' + pid + '">' + (fol.mine ? C.icon('check') + " Subscribed" : C.icon('bell') + " SUBSCRIBE") + "</button>" +
                   '<a class="cm-dmbtn cm-dmbtn--big" href="dm.html?u=' + pid + '">' + C.icon('chat') + " Message</a>") +
             '</div>' +
             (mine
-              ? '<div class="cm-sharenote">' + C.icon('share') + ' This is your public card, share it from the ⬆ buttons</div>'
+              ? '<div class="cm-sharenote">' + C.icon('share') + ' This is your public card, share it from the â¬† buttons</div>'
               : "") +
             (mine
               ? '<div class="cm-profedit" id="profEdit">' +
                   '<label class="cm-lbl cm-lbl--file" for="pAva">Profile photo' +
-                  '<span class="upbtn">📷&nbsp; Choose photo</span><span class="upname" id="pAvaName">No file chosen</span>' +
+                  '<span class="upbtn">ðŸ“·&nbsp; Choose photo</span><span class="upname" id="pAvaName">No file chosen</span>' +
                   '<input id="pAva" type="file" accept="image/*" hidden></label>' +
                   '<label class="cm-lbl">Display name<input id="pName" class="setinput" maxlength="24" value="' + C.esc(prof.name) + '"></label>' +
                   '<label class="cm-lbl">Bio<input id="pBio" class="setinput" maxlength="120" value="' + C.esc(prof.bio || "") + '" placeholder="One line about you"></label>' +
@@ -199,13 +199,13 @@ setTimeout(ready,20000);
                 "</div>"
               : "") +
         "</header>" +
-        '<div class="cm-sect cm-sect--bar"><h2>' + (mine ? "📔 Your posts" : "✍️ Their posts") + '</h2><span class="cm-sect__n">' + posts.length + '</span></div>' +
+        '<div class="cm-sect cm-sect--bar"><h2>' + (mine ? "ðŸ“” Your posts" : "âœï¸ Their posts") + '</h2><span class="cm-sect__n">' + posts.length + '</span></div>' +
         '<div class="cm-feed cm-feed--tight" id="pfeed">' +
           (posts.length ? posts.map(card).join("") : '<div class="cm-empty cm-empty--sm">No stories yet.</div>') +
           libShelf() +
         "</div>";
 
-      /* v255 · the channel's complete shelf: on TheSmallBook's own profile,
+      /* v255 Â· the channel's complete shelf: on TheSmallBook's own profile,
          the library stories appear under the same name, minus the ones the
          channel has already published as real posts (those are listed above). */
       function libShelf() {
@@ -216,7 +216,7 @@ setTimeout(ready,20000);
           return sx && sx.title && !posted[String(sx.title).toLowerCase().trim()];
         });
         if (!rows.length) return "";
-        return '<div class="cm-sect">📚 From the library, ' + rows.length + ' more from this channel</div>' +
+        return '<div class="cm-sect">ðŸ“š From the library, ' + rows.length + ' more from this channel</div>' +
           rows.map(function (sx) {
             var words = String(sx.text || "").split(/\s+/).length;
             var cov = sx.cover
@@ -227,7 +227,7 @@ setTimeout(ready,20000);
               '<div class="cm-card__body">' +
                 '<a class="cm-card__title" href="story.html?id=' + encodeURIComponent(sx.id) + '">' + C.esc(sx.title) + "</a>" +
                 (sx.hook ? '<span class="cm-card__hook">' + C.esc(sx.hook) + "</span><br>" : "") +
-                '<span class="cm-time">' + C.esc(sx.date || "") + " · " + Math.max(1, Math.round(words / 200)) + " min</span>" +
+                '<span class="cm-time">' + C.esc(sx.date || "") + " Â· " + Math.max(1, Math.round(words / 200)) + " min</span>" +
               "</div></article>";
           }).join("");
       }
@@ -235,12 +235,12 @@ setTimeout(ready,20000);
       function card(p) {
         return '<article class="cm-card cm-card--row" data-post="' + p.id + '">' +
           '<a class="cm-card__cover cm-card__cover--sm" href="story.html?id=' + p.id + '">' +
-            (p.cover_url ? '<img src="' + C.esc(p.cover_url) + '" alt="" loading="lazy">' : '<span class="cm-quote">❝</span>') +
+            (p.cover_url ? '<img src="' + C.esc(p.cover_url) + '" alt="" loading="lazy">' : '<span class="cm-quote">â</span>') +
           "</a>" +
           '<div class="cm-card__body">' +
             '<a class="cm-card__title" href="story.html?id=' + p.id + '">' + C.esc(p.title) + "</a>" +
-            '<span class="cm-time">' + C.ago(p.created_at) + " · " + C.readMins(p.body) + " min" + (p.audio_url ? " · 🎧" : "") + "</span>" +
-            '<div class="cm-card__foot"><button class="cm-like" data-like="' + p.id + '">♥ <b>…</b></button>' +
+            '<span class="cm-time">' + C.ago(p.created_at) + " Â· " + C.readMins(p.body) + " min" + (p.audio_url ? " Â· ðŸŽ§" : "") + "</span>" +
+            '<div class="cm-card__foot"><button class="cm-like" data-like="' + p.id + '">â™¥ <b>â€¦</b></button>' +
             (mine ? '<button class="cm-del" data-del="' + p.id + '" title="Delete">' + C.icon('trash') + "</button>" : "") + "</div>" +
           "</div></article>";
       }
@@ -274,7 +274,7 @@ setTimeout(ready,20000);
         }
       });
       root.addEventListener("click", async function (e) {
-        /* v264 · private accounts: request / cancel from the profile itself */
+        /* v264 Â· private accounts: request / cancel from the profile itself */
         var rq = e.target.closest("[data-preq]");
         if (rq) {
           if (!C.signedIn()) { location.href = "login.html"; return; }
@@ -284,8 +284,8 @@ setTimeout(ready,20000);
             rq.classList.add("is-req");
             rq.removeAttribute("data-preq");
             rq.setAttribute("data-pcancel", pid);
-            rq.textContent = "Requested ⏳";
-            C.say("🔒 Request sent, they approve you from People.");
+            rq.textContent = "Requested â³";
+            C.say("ðŸ”’ Request sent, they approve you from People.");
           } catch (err) { C.say("Request failed, " + (err && err.message ? err.message : err)); }
           rq.disabled = false;
           return;
@@ -298,7 +298,7 @@ setTimeout(ready,20000);
             rc.classList.remove("is-req");
             rc.removeAttribute("data-pcancel");
             rc.setAttribute("data-preq", pid);
-            rc.textContent = "🔒 Request to follow";
+            rc.textContent = "ðŸ”’ Request to follow";
           } catch (err) {}
           rc.disabled = false;
           return;
@@ -336,7 +336,7 @@ setTimeout(ready,20000);
               '</div>' +
               '<span class="cm-socsheet__count" id="socCount"></span>' +
             '</header>' +
-            '<div class="cm-socsheet__list" id="socList"><p class="cm-empty cm-empty--sm">Loading…</p></div>' +
+            '<div class="cm-socsheet__list" id="socList"><p class="cm-empty cm-empty--sm">Loadingâ€¦</p></div>' +
           '</div>';
         document.body.appendChild(sheetEl);
         document.body.classList.add("cm-soc-open");
@@ -352,7 +352,7 @@ setTimeout(ready,20000);
       }
       function loadSocial(kind) {
         var listEl = sheetEl.querySelector("#socList");
-        listEl.innerHTML = '<p class="cm-empty cm-empty--sm">Loading…</p>';
+        listEl.innerHTML = '<p class="cm-empty cm-empty--sm">Loadingâ€¦</p>';
         (async function () {
           var ids = [];
           try {
@@ -369,12 +369,12 @@ setTimeout(ready,20000);
               '<div class="cm-person__top">' +
                 '<a class="cm-ava cm-ava--lg" href="profile.html?id=' + fid + '"><span>' + C.esc(String(fid).charAt(0).toUpperCase()) + "</span></a>" +
                 '<div class="cm-person__meta">' +
-                  '<a class="cm-name" href="profile.html?id=' + fid + '">Loading…</a>' +
+                  '<a class="cm-name" href="profile.html?id=' + fid + '">Loadingâ€¦</a>' +
                   '<span class="cm-time cm-socid">@' + fid.slice(0, 8) + "</span>" +
                 "</div>" +
               "</div>" +
               '<div class="cm-person__acts">' +
-                (isMeRow ? '<span class="cm-time">· you</span>' :
+                (isMeRow ? '<span class="cm-time">Â· you</span>' :
                   '<button class="cm-follow' + (myFol[fid] ? " on" : "") + '" data-socfol="' + fid + '">' + (myFol[fid] ? C.icon('check') + " Subscribed" : C.icon('bell') + " Subscribe") + "</button>" +
                   '<a class="cm-dmbtn" href="dm.html?u=' + fid + '" title="Message">' + C.icon('chat') + "</a>") +
               "</div>" +
@@ -409,7 +409,7 @@ setTimeout(ready,20000);
               nm2.textContent = pr.name || "Reader";
               var soc2 = el.querySelector(".cm-socid");
               if (soc2 && pr.username) soc2.textContent = "@" + String(pr.username).slice(0, 24);
-              if (C.isOfficial(fid)) nm2.insertAdjacentHTML("afterend", '<span class="cm-vtick">✔</span>');
+              if (C.isOfficial(fid)) nm2.insertAdjacentHTML("afterend", '<span class="cm-vtick">âœ”</span>');
             } catch (e) {}
           });
         })();
@@ -457,7 +457,7 @@ setTimeout(ready,20000);
       document.getElementById("shareId").addEventListener("click", function () {
         var txt = pid;
         copyTxt(txt);
-        this.textContent = "✓ Copied " + pid.slice(0, 8);
+        this.textContent = "âœ“ Copied " + pid.slice(0, 8);
         var self = this; setTimeout(function () { self.innerHTML = C.icon('user') + " Copy profile"; }, 1600);
       });
       async function makeShareCard() {
@@ -537,7 +537,7 @@ setTimeout(ready,20000);
         if (!f) return;
         try {
           var nmEl = document.getElementById("pAvaName");
-          if (nmEl) nmEl.textContent = "✓ " + f.name.slice(0, 22) + (f.name.length > 22 ? "…" : "");
+          if (nmEl) nmEl.textContent = "âœ“ " + f.name.slice(0, 22) + (f.name.length > 22 ? "â€¦" : "");
           var url = await C.upload(f, "tsb-avatars");
           await C.api("profiles?id=eq." + meId, { method: "PATCH", body: { avatar_url: url } });
           /* v356: the same photo now shows in You and in the corner badge */
@@ -586,3 +586,4 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
+

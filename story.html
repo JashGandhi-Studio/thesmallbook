@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
   <title>Story, TheSmallBook Community</title>
   <meta name="description" content="A reader story from TheSmallBook community, read, listen, like and comment.">
   <meta property="og:site_name" content="TheSmallBook">
@@ -105,7 +105,7 @@ setTimeout(ready,20000);
         author_name: s.author || "TheSmallBook",
         author_avatar: "",
         body: s.text || "",
-        subtitle: book ? "From the library · inspired by " + book : "From the library",
+        subtitle: book ? "From the library Â· inspired by " + book : "From the library",
         cover_url: s.cover || "",
         audio_url: "",
         kind: "story",
@@ -146,9 +146,9 @@ setTimeout(ready,20000);
          so it can never come back as new in the bell or the history list. */
       if (id) { try { C.notifMarkPost(id); } catch (e) {} }
       if (!p) {
-        root.innerHTML = '<div class="cm-empty" style="padding:48px 20px;text-align:center;">🕳️ This story is gone.<br><br>' +
+        root.innerHTML = '<div class="cm-empty" style="padding:48px 20px;text-align:center;">ðŸ•³ï¸ This story is gone.<br><br>' +
           '<small>It was deleted by its author, likes, comments and notifications for it are cleared too.</small><br><br>' +
-          '<a class="cm-write" href="stories.html">← Back to the stories feed</a></div>';
+          '<a class="cm-write" href="stories.html">â† Back to the stories feed</a></div>';
         setTimeout(function () { try { location.href = "stories.html"; } catch (e) {} }, 4000);
         return;
       }
@@ -178,7 +178,7 @@ setTimeout(ready,20000);
             '<div class="cm-postcard__who">' + (p._lib
               ? '<a class="cm-name cm-name--lib" href="profile.html?id=' + (window.TSB_COMMUNITY && TSB_COMMUNITY.OFFICIAL_ID || "tsb-library") + '">' + C.esc(p.author_name) + ' <span class="cm-vtick" title="Official channel of TheSmallBook"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a>'
               : '<a class="cm-name" href="profile.html?id=' + p.author_id + '">' + C.esc(p.author_name) + (C.isOfficial(p.author_id) ? '<span class="cm-vtick" title="Official channel"></span>' : "") + "</a>") +
-              '<span class="cm-time">' + C.ago(p.created_at) + " · " + C.readMins(p.body) + " min read</span></div>" +
+              '<span class="cm-time">' + C.ago(p.created_at) + " Â· " + C.readMins(p.body) + " min read</span></div>" +
             (p._lib ? '<span class="cm-libchip">From the library</span>' : (p.author_id !== meId ? '<button class="cm-follow' + (fol.mine ? " on" : "") + '" data-follow="' + p.author_id + '">' + (fol.mine ? "Following" : "Follow") + "</button>" : "")) +
           "</div>" +
           "<h1>" + C.esc(p.title) + "</h1>" +
@@ -186,7 +186,7 @@ setTimeout(ready,20000);
           (p.audio_url ? '<button class="cm-listenbig" data-audio="' + C.esc(p.audio_url) + '" data-title="' + C.esc(p.title) + '">' + C.icon('phone') + " Listen to the voice version</button>" : "") +
           '<div class="cm-rich">' + C.sanitize(p.body) + "</div>" +
           (p.tags && p.tags.length ? '<div class="cm-card__tags">' + p.tags.map(function (t) { return "<span># " + C.esc(t) + "</span>"; }).join("") + "</div>" : "") +
-          /* v250 · read receipts, the writer finally sees who read it */
+          /* v250 Â· read receipts, the writer finally sees who read it */
           '<div class="rr" id="readBy" hidden></div>' +
           '<div class="cm-bigacts">' +
             (p._lib ? "" : '<button class="cm-bigact cm-blike' + (like.mine ? " on" : "") + '" data-like="' + p.id + '"><span class="cm-bigact__ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.5c2-.2 3.9.9 5.6 3 1.7-2.1 3.6-3.2 5.6-3 3.4.3 5.2 3.7 3.6 6.9C19 15.6 12 20 12 20z"/></svg></span><b>' + like.count + " like" + (like.count === 1 ? "" : "s") + "</b></button>") +
@@ -203,12 +203,12 @@ setTimeout(ready,20000);
           : "<h2>" + C.icon('chat') + " " + cmts.length + " comment" + (cmts.length === 1 ? "" : "s") + "</h2>" +
             '<div id="cmtList">' + (cmts.length ? cmts.map(cm).join("") : '<p class="cm-empty cm-empty--sm">Be the first to say something kind.</p>') + "</div>" +
             (meId
-              ? '<div class="cm-cmtrow"><input id="cmtInput" class="setinput" maxlength="280" placeholder="Add a comment…"><button class="cm-pub cm-pub--sm" id="cmtSend">Send</button></div>'
+              ? '<div class="cm-cmtrow"><input id="cmtInput" class="setinput" maxlength="280" placeholder="Add a commentâ€¦"><button class="cm-pub cm-pub--sm" id="cmtSend">Send</button></div>'
               : '<a class="cm-write" href="login.html">Sign in to comment</a>')) +
         "</section>";
       try { C.protectMedia(root); } catch (e) {}
 
-      /* ---- v250 · READ RECEIPTS ----------------------------------------
+      /* ---- v250 Â· READ RECEIPTS ----------------------------------------
          Opening a story is the reading. It is logged once, on this device,
          straight into my own profile, and only if I left the receipt switch
          on in You. The writer sees a quiet pile of initials, never a list of
@@ -290,12 +290,12 @@ setTimeout(ready,20000);
           C.say("Like failed, " + (e && e.message ? e.message : e));
         }
       });
-      /* Instagram-style double-tap ♥ anywhere on the story */
+      /* Instagram-style double-tap â™¥ anywhere on the story */
       root.addEventListener("dblclick", async function (e) {
         if (p._lib) return;
         if (e.target.closest("a, button, input, .cm-comments")) return;
         var h = document.createElement("div");
-        h.className = "cm-bigheart"; h.textContent = "♥";
+        h.className = "cm-bigheart"; h.textContent = "â™¥";
         root.appendChild(h);
         setTimeout(function () { h.remove(); }, 950);
         if (likeBtn.classList.contains("on")) return;
@@ -310,16 +310,16 @@ setTimeout(ready,20000);
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var on = !this.classList.contains("on");
         this.classList.toggle("on", on);
-        this.textContent = on ? "✓ Following" : "+ Follow";
+        this.textContent = on ? "âœ“ Following" : "+ Follow";
         try { if (navigator.vibrate) navigator.vibrate(10); } catch (e0) {}
         try {
           await C.setFollow(p.author_id, on);
           var f = await C.followInfo(p.author_id);
           this.classList.toggle("on", f.mine);
-          this.textContent = f.mine ? "✓ Following" : "+ Follow";
+          this.textContent = f.mine ? "âœ“ Following" : "+ Follow";
         } catch (e) {
           this.classList.toggle("on", !on);
-          this.textContent = !on ? "✓ Following" : "+ Follow";
+          this.textContent = !on ? "âœ“ Following" : "+ Follow";
           C.say("Follow failed, " + (e && e.message ? e.message : e));
         }
       });
@@ -382,3 +382,4 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
+
