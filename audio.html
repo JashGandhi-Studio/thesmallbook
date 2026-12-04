@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/deepdive.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -236,9 +236,9 @@ setTimeout(ready,20000);
     var ow = document.getElementById("pcOriginals");
     ow.innerHTML = DD.map(function (d) {
       return '<a class="pc-orig__card" href="deepdive.html?id=' + d.id + '">' +
-        '<span class="pc-orig__play">â–¶</span>' +
-        '<span class="pc-orig__mid"><b>' + esc(d.title) + '</b><i>' + esc(d.chapterLabel) + " Â· " + d.minutes + ' min read Â· narrated by your app' + (d.sample ? ' Â· <b class="sample">SAMPLE</b>' : ' Â· ðŸ‘‘ GOLD') + '</i></span>' +
-        '<span class="pc-orig__go">OPEN &amp; LISTEN â†’ </span></a>';
+        '<span class="pc-orig__play">▶</span>' +
+        '<span class="pc-orig__mid"><b>' + esc(d.title) + '</b><i>' + esc(d.chapterLabel) + " · " + d.minutes + ' min read · narrated by your app' + (d.sample ? ' · <b class="sample">SAMPLE</b>' : ' · 👑 GOLD') + '</i></span>' +
+        '<span class="pc-orig__go">OPEN &amp; LISTEN → </span></a>';
     }).join("");
 
     /* show list: browse episodes in-app, play right here, or visit home.
@@ -287,7 +287,7 @@ setTimeout(ready,20000);
       var strip = (cat === "all" && mine.length)
         ? '<div class="pc-ab__mine"><b>YOUR SHOWS</b>' + mine.map(function (sid) {
             var sh3 = findShow(sid) || { name: sid };
-            return '<button class="pc-ab__minechip" data-feed="' + esc(sid) + '">' + esc(sh3.name) + ' â–¶</button>';
+            return '<button class="pc-ab__minechip" data-feed="' + esc(sid) + '">' + esc(sh3.name) + ' ▶</button>';
           }).join("") + '</div>'
         : "";
       var heart = function (sid) {
@@ -303,22 +303,22 @@ setTimeout(ready,20000);
           '<img class="pc-orig__art" src="' + esc(O.art) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<div class="pc-show__tx"><b>' + esc(O.name) + '</b><i>by ' + esc(O.host || "TheSmallBook Studio") + '</i>' +
           '<p>' + esc(O.why || "") + '</p>' +
-          '<span class="pc-show__acts"><button class="pc-play" data-feed="tsb-show">â–¶ PLAY</button>' +
-          '<button class="pc-browse" data-obrowse="1">â˜° ' + O.episodes.length + ' EPISODES</button></span></div></div>';
+          '<span class="pc-show__acts"><button class="pc-play" data-feed="tsb-show">▶ PLAY</button>' +
+          '<button class="pc-browse" data-obrowse="1">☰ ' + O.episodes.length + ' EPISODES</button></span></div></div>';
       }
       w.innerHTML = origCard + strip + list.slice(0, shown).map(function (s) {
         var play = s.rss
-          ? '<button class="pc-play" data-feed="' + esc(s.id) + '">â–¶ PLAY LATEST</button>'
+          ? '<button class="pc-play" data-feed="' + esc(s.id) + '">▶ PLAY LATEST</button>'
           : '';
         var browse = s.rss
-          ? '<button class="pc-browse" data-browse="' + esc(s.id) + '">â˜° BROWSE EPISODES</button>'
+          ? '<button class="pc-browse" data-browse="' + esc(s.id) + '">☰ BROWSE EPISODES</button>'
           : '';
         var home = "";   /* v322: no exits - the show belongs to the app */
         /* v331: the show's own artwork leads the card */
         return '<div class="pc-show pcx">' +
           heart(s.id) +
           '<div class="pcx-top">' + (s.art ? '<img class="pcx-art" src="' + esc(s.art) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="pcx-art pcx-art--wait" data-art-for="' + esc(s.id) + '"></span>') +
-          '<span class="pcx-hd"><span class="pcx-tag">' + esc(String(s.tag || "").replace(/\s*Â·\s*/g, " \u00b7 ")) + '</span>' +
+          '<span class="pcx-hd"><span class="pcx-tag">' + esc(String(s.tag || "").replace(/\s*·\s*/g, " \u00b7 ")) + '</span>' +
           '<b>' + esc(s.name) + '</b><i>with ' + esc(s.host) + '</i></span></div>' +
           '<p class="pcx-why">' + esc(s.why) + '</p>' +
           (s.start ? '<span class="pcx-start"><b>Start with</b> ' + esc(s.start) + '</span>' : "") +
@@ -384,7 +384,7 @@ setTimeout(ready,20000);
     function findShows() {
       if (!window.TSB_SHOWMORE) return;
       var btn = document.getElementById("pcFindShows");
-      if (btn) { btn.disabled = true; btn.textContent = "FETCHING FROM THE DIRECTORYâ€¦"; }
+      if (btn) { btn.disabled = true; btn.textContent = "FETCHING FROM THE DIRECTORY…"; }
       TSB_SHOWMORE.serve(3, function (got) {
         shown += got.length;
         paint();
@@ -442,7 +442,7 @@ setTimeout(ready,20000);
       var rec = AB[bid];
       var b = B.filter(function (x) { return x.id === bid; })[0] || {};
       var hi = rec.lang === "hi";
-      var dev = '<span class="pc-ab__dev"><b>' + esc(rec.dev || "à¤¹à¤¿à¤‚à¤¦à¥€") + '</b><i>HINDI MEIN</i></span>';
+      var dev = '<span class="pc-ab__dev"><b>' + esc(rec.dev || "हिंदी") + '</b><i>HINDI MEIN</i></span>';
       /* v321: the fallback travels in a data attribute, never in inline JS.
          The old onerror string broke on any title with an apostrophe - the
          parser hands &#39; back as a bare quote and the eval'd JS dies. */
@@ -456,12 +456,12 @@ setTimeout(ready,20000);
       var isSaved = saved().indexOf(bid) >= 0;
       return '<div class="pc-ab__card' + (hi ? " pc-ab__card--hi" : "") + '">' +
         '<span class="pc-ab__artwrap">' + cover +
-        '<button data-ab="' + esc(bid) + '">â–¶ PLAY</button></span>' +
+        '<button data-ab="' + esc(bid) + '">▶ PLAY</button></span>' +
         '<button class="pc-ab__save' + (isSaved ? " on" : "") + '" data-save="' + esc(bid) + '" aria-label="Save to your shelf">' + (isSaved ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="#E5484D" stroke="#E5484D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>') + '</button>' +
         '<b>' + esc(b.title || rec.title) + '</b>' +
         (rec.discovered && rec.desc && !hi ? '<span class="pc-ab__why">' + esc(rec.desc.slice(0, 150)) + '</span>' : "") +
         '<i>' + esc(rec.author || b.author || "anonymous") + '</i>' +
-        (hi ? '<span class="pc-ab__lang">à¤¹à¤¿à¤‚à¤¦à¥€</span>' : '') +
+        (hi ? '<span class="pc-ab__lang">हिंदी</span>' : '') +
         (rec.ch ? '<span class="pc-ab__ch">' + rec.ch + ' CHAPTERS</span>' : '') +
         '</div>';
     }
@@ -595,7 +595,7 @@ setTimeout(ready,20000);
           '<div class="pc-myshelf__imgwrap">' +
             '<img class="pc-myshelf__cover" src="' + esc(item.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';">' +
             '<div class="pc-myshelf__fallback" style="display:none;">' +
-              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? "ðŸ“– AUDIOBOOK" : "ðŸŽ™ï¸ PODCAST") + '</span>' +
+              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? "📖 AUDIOBOOK" : "🎙️ PODCAST") + '</span>' +
               '<b class="pc-myshelf__fb-title">' + esc(item.title) + '</b>' +
               '<i class="pc-myshelf__fb-sub">' + esc(item.subtitle) + '</i>' +
             '</div>' +
@@ -603,7 +603,7 @@ setTimeout(ready,20000);
           '<span style="font:800 8.5px var(--font-head);letter-spacing:1px;color:var(--muted,#666);margin-bottom:2px;">' + item.badge + '</span>' +
           '<b>' + esc(item.title) + '</b>' +
           '<i>' + esc(item.subtitle) + '</i>' +
-          '<button class="pc-myshelf__btn" data-shelfplay="' + item.type + ':' + esc(item.id) + '">â–¶ PLAY</button>' +
+          '<button class="pc-myshelf__btn" data-shelfplay="' + item.type + ':' + esc(item.id) + '">▶ PLAY</button>' +
           '</div>';
       }).join("");
 
@@ -763,7 +763,7 @@ setTimeout(ready,20000);
       var strip = (mine.length && !q && abFilter === "all")
         ? '<div class="pc-ab__mine"><b>YOUR AUDIO SHELF</b>' + mine.map(function (bid) {
             var rec = AB[bid] || {}; var b = B.filter(function (x) { return x.id === bid; })[0] || {};
-            return '<button class="pc-ab__minechip" data-ab="' + esc(bid) + '">' + esc((rec.dev ? rec.dev + " Â· " : "") + (b.title || rec.title || bid)) + ' â–¶</button>';
+            return '<button class="pc-ab__minechip" data-ab="' + esc(bid) + '">' + esc((rec.dev ? rec.dev + " · " : "") + (b.title || rec.title || bid)) + ' ▶</button>';
           }).join("") + '</div>'
         : "";
 
@@ -791,16 +791,16 @@ setTimeout(ready,20000);
           var b = B.filter(function (x) { return x.id === bid; })[0] || {};
           var t = (b.title || rec.title || "").toLowerCase();
           var a = (b.author || rec.author || "").toLowerCase();
-          var l = (rec.lang === "hi" ? "hindi à¤¹à¤¿à¤‚à¤¦à¥€" : "english");
+          var l = (rec.lang === "hi" ? "hindi हिंदी" : "english");
           return t.indexOf(q) !== -1 || a.indexOf(q) !== -1 || l.indexOf(q) !== -1;
         });
-        var fetchMoreBtn = '<button class="pc-ab__more" id="abFetchMoreLive" style="margin-top:16px;background:var(--yellow);color:var(--ink);border:var(--bw) solid var(--edge);font-weight:800">âœ¨ FETCH MORE â€œ' + esc(q).toUpperCase() + 'â€ FROM LIBRIVOX</button>';
+        var fetchMoreBtn = '<button class="pc-ab__more" id="abFetchMoreLive" style="margin-top:16px;background:var(--yellow);color:var(--ink);border:var(--bw) solid var(--edge);font-weight:800">✨ FETCH MORE “' + esc(q).toUpperCase() + '” FROM LIBRIVOX</button>';
         if (!mb.length) {
-          w.innerHTML = '<p class="pc-search__empty" style="margin:20px 0 12px">No local audiobooks found for â€œ' + esc(q) + 'â€.</p>' + fetchMoreBtn;
+          w.innerHTML = '<p class="pc-search__empty" style="margin:20px 0 12px">No local audiobooks found for “' + esc(q) + '”.</p>' + fetchMoreBtn;
           bindFetchLive(q);
           return;
         }
-        w.innerHTML = '<div style="width:100%;font:700 12px Space Grotesk,sans-serif;letter-spacing:1px;color:var(--muted,#666);margin:4px 0 10px;">MATCHING AUDIOBOOKS (' + mb.length + ') Â· STORED ON DEVICE</div>' +
+        w.innerHTML = '<div style="width:100%;font:700 12px Space Grotesk,sans-serif;letter-spacing:1px;color:var(--muted,#666);margin:4px 0 10px;">MATCHING AUDIOBOOKS (' + mb.length + ') · STORED ON DEVICE</div>' +
           mb.map(abCard).join("") + fetchMoreBtn;
         bindFetchLive(q);
         return;
@@ -811,7 +811,7 @@ setTimeout(ready,20000);
       if (left > 0) {
         tail = '<button class="pc-ab__more" id="abMore">+' + Math.min(FIRST_SHELF, left) + ' MORE AUDIOBOOKS (' + left + ' of ' + mb.length + ' left)</button>';
       } else {
-        tail = '<button class="pc-ab__more" id="abWant"' + (wantBusy ? " disabled" : "") + '>' + (wantBusy ? 'FETCHING FROM LIBRIVOX' + 'â€¦' : 'âœ¨ WANT MORE AUDIOBOOKS? THE APP FETCHES THEM') + '</button>' +
+        tail = '<button class="pc-ab__more" id="abWant"' + (wantBusy ? " disabled" : "") + '>' + (wantBusy ? 'FETCHING FROM LIBRIVOX' + '…' : '✨ WANT MORE AUDIOBOOKS? THE APP FETCHES THEM') + '</button>' +
           (gotCount() ? '<button class="pc-ab__more pc-ab__more--soft" id="abWantMore2">+' + FIRST_SHELF + ' MORE (' + gotCount() + ' fetched so far)</button>' : "");
       }
       w.innerHTML = strip + mb.slice(0, shown).map(abCard).join("") + tail;
@@ -823,18 +823,18 @@ setTimeout(ready,20000);
           btn._bound = 1;
           btn.addEventListener("click", function () {
             btn.disabled = true;
-            btn.textContent = "FETCHING VERIFIED AUDIOBOOKS FROM LIBRIVOXâ€¦";
+            btn.textContent = "FETCHING VERIFIED AUDIOBOOKS FROM LIBRIVOX…";
             if (window.TSB_ABMORE && TSB_ABMORE.searchTopic) {
               TSB_ABMORE.searchTopic(term, 6, function (recs) {
                 btn.disabled = false;
                 if (recs && recs.length) {
                   recs.forEach(function (r) { r._fetchedFor = String(term).toLowerCase(); });
-                  toast(recs.length + " new audiobooks on â€œ" + term + "â€ saved to your shelf!");
+                  toast(recs.length + " new audiobooks on “" + term + "” saved to your shelf!");
                   shown += recs.length;
                   paintShelf();
                   liveAudioSearch(term);
                 } else {
-                  toast("No additional recordings found on LibriVox for â€œ" + term + "â€.");
+                  toast("No additional recordings found on LibriVox for “" + term + "”.");
                   btn.textContent = "NO MORE RECORDINGS FOUND";
                 }
               });
@@ -949,7 +949,7 @@ setTimeout(ready,20000);
       if (btn && window.TSB_AUDIO) {
         var bid = btn.getAttribute("data-ab");
         if (!checkAuthForAudio(bid)) return;
-        btn.textContent = "LOADINGâ€¦";
+        btn.textContent = "LOADING…";
         TSB_AUDIO.playAudiobook(bid, { open: true });
         setTimeout(function () { paintShelf(); }, 2500);   /* restore the label either way */
       }
@@ -1002,4 +1002,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

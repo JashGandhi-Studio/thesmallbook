@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <script>
     /* theme + phone status bar BEFORE first paint (no flash).
        Rule 1: viewport-fit=cover in the viewport meta makes env(safe-area-inset-*) real.
@@ -26,7 +26,7 @@
   <meta property="og:url" content="https://thesmallbook.in/scan.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -510,7 +510,7 @@ setTimeout(ready,20000);
     }
     return out;
   }
-  /* levenshtein distance, handles OCR noise (POWERâ†’POWEF, HABITSâ†’HAB1TS) */
+  /* levenshtein distance, handles OCR noise (POWER→POWEF, HABITS→HAB1TS) */
   function levDist(a, b) {
     if (a === b) return 0;
     var m = a.length, n = b.length;
@@ -609,7 +609,7 @@ setTimeout(ready,20000);
               (art-type titles drawn by hand on the cover) */
            (bestExact >= 1 && bestAExact >= 2 && margin >= 0.1);
     } else {
-      /* single-word titles (Sapiens, Gritâ€¦) need an exact big-text phrase
+      /* single-word titles (Sapiens, Grit…) need an exact big-text phrase
          AND a clear margin, a lone word can appear in any subtitle */
       ok = bestPhrase && margin >= 0.3;
     }
@@ -748,4 +748,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

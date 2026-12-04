@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/studio.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Write, TheSmallBook">
   <meta property="og:description" content="Publish your story, your quote card or your voice, right from the phone.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/write.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Write, TheSmallBook Stories</title>
   <meta name="description" content="Write your story in a full-page editor with rich formatting, voice and autosaved drafts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +93,7 @@ setTimeout(ready,20000);
   </header>
 
   <main class="wr-wrap">
-    <input id="wTitle" class="wr-title" maxlength="90" placeholder="Title, the moment everything shiftedâ€¦">
+    <input id="wTitle" class="wr-title" maxlength="90" placeholder="Title, the moment everything shifted…">
     <input id="wSub" class="wr-sub" maxlength="140" placeholder="One-line hook (optional)">
     <div id="modeChip" class="wr-modechip" aria-hidden="true"></div>
     <div id="quoteLiveWrap" class="wr-quotelive" hidden>
@@ -124,10 +124,10 @@ setTimeout(ready,20000);
       <span class="wr-sep"></span>
       <button data-cmd="h1" title="Big heading">H1</button>
       <button data-cmd="h2" title="Heading">H2</button>
-      <button data-cmd="quote" title="Quote">â€œ</button>
+      <button data-cmd="quote" title="Quote">“</button>
       <span class="wr-sep"></span>
-      <button data-cmd="ul" title="Bullets">â€¢â‰¡</button>
-      <button data-cmd="ol" title="Numbered">1â‰¡</button>
+      <button data-cmd="ul" title="Bullets">•≡</button>
+      <button data-cmd="ol" title="Numbered">1≡</button>
       <button data-cmd="mono" title="Monospace block">&lt;/&gt;</button>
       <span class="wr-sep"></span>
       <select id="wFont" title="Editor font">
@@ -138,10 +138,10 @@ setTimeout(ready,20000);
       <span class="wr-sep wr-sep--inspire" style="display:none"></span>
     </div>
 
-    <div id="wBody" class="wr-ed" contenteditable="true" data-ph="Start writingâ€¦ your draft saves itself on this device, even if the tab closes. Publish whenever you're ready."></div>
+    <div id="wBody" class="wr-ed" contenteditable="true" data-ph="Start writing… your draft saves itself on this device, even if the tab closes. Publish whenever you're ready."></div>
 
     <section class="wr-meta">
-      <!-- v246: ONE compact attach bar, photo Â· video Â· voice in a single clean row. No stacked cards, no scrolling to add. -->
+      <!-- v246: ONE compact attach bar, photo · video · voice in a single clean row. No stacked cards, no scrolling to add. -->
       <div class="wr-card" id="addCard">
         <div class="wr-card__head">
           <span class="wr-card__title" id="addCardTitle">Add to your story</span>
@@ -164,12 +164,12 @@ setTimeout(ready,20000);
         <p class="wr-hint" id="addHint">A photo becomes your cover and card, tap the preview to reframe it in Studio. Video up to 2 minutes. Record or attach a voice note.</p>
       </div>
 
-      <div id="inspireInlineHint" class="wr-hint" style="text-align:center; margin:0 0 8px; font:500 11px 'Space Grotesk',sans-serif; color:#8f8a80; display:none;">Tip: Tap a pill above â†’ live library opens â†’ tap â€œUseâ€ to drop in.</div>
+      <div id="inspireInlineHint" class="wr-hint" style="text-align:center; margin:0 0 8px; font:500 11px 'Space Grotesk',sans-serif; color:#8f8a80; display:none;">Tip: Tap a pill above → live library opens → tap “Use” to drop in.</div>
 
       <label class="cm-lbl cm-lbl--chk">
         <input type="checkbox" id="wNoDl" checked>
         <b>View-only media</b>
-        <span>Readers can watch / listen, but not save, copy or download your cover, burst or voice. (Instagram-style; hold an edge of a video for 2Ã— speed)</span>
+        <span>Readers can watch / listen, but not save, copy or download your cover, burst or voice. (Instagram-style; hold an edge of a video for 2× speed)</span>
       </label>
       <label class="cm-lbl">Tags (comma separated)<input id="wTags" class="setinput" maxlength="80" placeholder="habits, money, failure"></label>
       <div class="wr-actions">
@@ -303,7 +303,7 @@ setTimeout(ready,20000);
     var quoteWrap = document.getElementById("quoteLiveWrap");
     var quoteCard = document.getElementById("quoteLiveCard");
     /* ================================================================
-       v250 Â· THE QUOTE PREVIEW, a true mirror of the card
+       v250 · THE QUOTE PREVIEW, a true mirror of the card
        The font, ratio, theme and text position you pick in Studio are kept
        here, so leaving the Studio no longer snaps the layout back to the old
        default. The "why this line hit you" text travels UNDER the card, on
@@ -385,7 +385,7 @@ setTimeout(ready,20000);
         "</div>";
     }
 
-    /* ---------- v250 Â· the Quote Desk (one sheet, no detours) ---------- */
+    /* ---------- v250 · the Quote Desk (one sheet, no detours) ---------- */
     function openStudio(cfg) {
       if (!window.TSB_STUDIO) { C.say("Studio is still loading, try again in a second."); return; }
       cfg = cfg || {};
@@ -427,7 +427,7 @@ setTimeout(ready,20000);
 
     /* the desk hands the whole quote back in one object, the page stays exactly
        where it was, and Studio opens only if the writer asked for a card */
-    /* v252 Â· THE MISSING LINK.
+    /* v252 · THE MISSING LINK.
        The desk finds the line and the photo; Studio designs it. But the photo
        you chose on the desk was never carried across, Studio opened with
        whatever cover the page happened to have, so searching for a photo on
@@ -506,7 +506,7 @@ setTimeout(ready,20000);
 
     if (location.search.indexOf("mode=quote") >= 0) {
       kind = "quote";
-      title.placeholder = "The quote itself, the line that stopped youâ€¦";
+      title.placeholder = "The quote itself, the line that stopped you…";
       sub.placeholder = "Who said it? (author, book, you)";
       document.querySelector("main").classList.add("wr-quote");
       modeChip.textContent = "Quote mode: a shareable card, not an essay";
@@ -540,7 +540,7 @@ setTimeout(ready,20000);
       renderQuoteLive();
       title.addEventListener("input", renderQuoteLive);
       sub.addEventListener("input", renderQuoteLive);
-      /* v267 Â· ONE door: the card itself (or the chip) is Studio.
+      /* v267 · ONE door: the card itself (or the chip) is Studio.
          What leaves Studio is a finished card, the feed shows it image-only
          (tag qcard). CLEAN COVER is the explicit "words outside the image" path. */
       var qCardReady = false, cleanCover = false;
@@ -602,7 +602,7 @@ setTimeout(ready,20000);
       // story mode
       modeChip.textContent = "Story mode: your story, your voice";
       modeChip.className = "wr-modechip wr-modechip--story";
-      body.setAttribute("data-ph", "Enter your story, what happened, what you felt, what you learnedâ€¦\n\nYour draft saves itself here. Publish when you\'re ready.");
+      body.setAttribute("data-ph", "Enter your story, what happened, what you felt, what you learned…\n\nYour draft saves itself here. Publish when you\'re ready.");
     }
     [title, sub, tags].forEach(function (el) { el.addEventListener("input", saveDraft); });
     body.addEventListener("input", saveDraft);
@@ -638,7 +638,7 @@ setTimeout(ready,20000);
       if (!lab) return;
       if (!f) { lab.textContent = "No file chosen"; return; }
       var nm = f.name || "file";
-      lab.textContent = "" + (nm.length > 24 ? nm.slice(0, 22) + "â€¦" : nm) + " Â· " + Math.max(1, Math.round(f.size / 1024)) + " KB";
+      lab.textContent = "" + (nm.length > 24 ? nm.slice(0, 22) + "…" : nm) + " · " + Math.max(1, Math.round(f.size / 1024)) + " KB";
     }
     // v246: compact attach bar, one tap opens the picker
     $("addPhotoBtn").addEventListener("click", function(){ $("wCover").click(); });
@@ -665,7 +665,7 @@ setTimeout(ready,20000);
       } catch (e) { C.say("Cover upload failed: " + e.message); }
     });
     /* v223 STORY CARD STUDIO, tap the cover preview to edit layout, filters & ratio */
-    // âœ¨ INSPIRE DESK, properly optimised: Quote â†’ [quotes,images], Stories â†’ [images,research] (not everywhere)
+    // ✨ INSPIRE DESK, properly optimised: Quote → [quotes,images], Stories → [images,research] (not everywhere)
     (function(){
       // v244: seed Inspire from what you ACTUALLY wrote, quote text, or the story's own words (title + body distilled)
       function storySeed(){
@@ -742,7 +742,7 @@ setTimeout(ready,20000);
           window.open("https://en.wikipedia.org/wiki/Special:Search?search="+encodeURIComponent(seed||""),"_blank");
         }
       }
-      // v243: Inspire perfectly embedded, Quote â†’ Quotes+Images, Story â†’ Images+Research (professional pills inside the card, not separate)
+      // v243: Inspire perfectly embedded, Quote → Quotes+Images, Story → Images+Research (professional pills inside the card, not separate)
       (function(){
         var subEl=document.getElementById("inspireEmbedSub");
         var b1=document.getElementById("inspEmbedBtn1");
@@ -751,14 +751,14 @@ setTimeout(ready,20000);
         function paintEmbed(){
           if(!subEl||!b1||!b2) return;
           if(kind==="quote"){
-            subEl.textContent="live, quotes & images Â· tap to fill your card";
+            subEl.textContent="live, quotes & images · tap to fill your card";
             b1.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Quotes'; b1.title="Browse live quotes, tap to fill";
             b2.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg> Images'; b2.title="Browse aesthetic images, use as card background";
             b1.style.background="#ffc800"; b2.style.background="#fff";
           } else {
-            subEl.textContent="live, images & research Â· tap to build your story";
+            subEl.textContent="live, images & research · tap to build your story";
             b1.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg> Images'; b1.title="Browse aesthetic cover images";
-            b2.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Research'; b2.title="Research YOUR story, Wiki Â· Wikiquote Â· Dictionary Â· readable books Â· essay starter";
+            b2.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Research'; b2.title="Research YOUR story, Wiki · Wikiquote · Dictionary · readable books · essay starter";
             b1.style.background="#ffc800"; b2.style.background="#fff";
           }
           if(embed) embed.style.display="flex";
@@ -827,7 +827,7 @@ setTimeout(ready,20000);
     });
     $("wRec").addEventListener("click", async function () {
       var st = $("wRecState");
-      if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); this.textContent = "Record"; st.textContent = "uploadingâ€¦"; return; }
+      if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); this.textContent = "Record"; st.textContent = "uploading…"; return; }
       try {
         var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         chunks = [];
@@ -847,7 +847,7 @@ setTimeout(ready,20000);
           } catch (e) { st.textContent = "upload failed: " + e.message; }
         };
         mediaRec.start();
-        this.textContent = "â¹ Stop & attach";
+        this.textContent = "⏹ Stop & attach";
         st.textContent = "Recording";
       } catch (e) { st.textContent = "mic blocked"; }
     });
@@ -863,8 +863,8 @@ setTimeout(ready,20000);
     });
 
     /* ---------- publish ---------- */
-    // v244: QUOTE + image â†’ ask HOW to publish: aesthetic card (quote baked INSIDE the image)
-    // or image & text separate. No image â†’ publish the text quote directly.
+    // v244: QUOTE + image → ask HOW to publish: aesthetic card (quote baked INSIDE the image)
+    // or image & text separate. No image → publish the text quote directly.
     /* the DB keeps titles at 90 characters (posts_title_len), clamp on our
        side at whole words, and if an older, stricter DB still says no,
        retry once with a shorter cut instead of failing the writer */
@@ -874,7 +874,7 @@ setTimeout(ready,20000);
       if (t.length <= m) return t;
       var cut = t.slice(0, m);
       var sp = cut.lastIndexOf(" ");
-      return (sp > m * 0.6 ? cut.slice(0, sp) : cut).replace(/[,;:\s]+$/, "") + "â€¦";
+      return (sp > m * 0.6 ? cut.slice(0, sp) : cut).replace(/[,;:\s]+$/, "") + "…";
     }
     var pubBusy = false;
     async function pub() {
@@ -885,7 +885,7 @@ setTimeout(ready,20000);
       if(!t){ C.say(kind==="quote" ? "Add the quote text first." : "Add a title first."); title.focus(); return; }
       if(kind!=="quote" && !bText){ C.say("Add a few lines to your story first."); body.focus(); return; }
       pubBusy = true;
-      $("pubBtn").textContent = "Publishingâ€¦";
+      $("pubBtn").textContent = "Publishing…";
       try {
         /* v250: a photo picked in the Quote Desk waits locally until now.
            nothing is uploaded for a draft the writer never publishes */
@@ -908,9 +908,9 @@ setTimeout(ready,20000);
         /* v250: the writer already answered this in the desk ("Open Studio",
            "photo + text below", "just the quote"), so we never ask twice.
            Anyone who skipped the desk still gets the choice. */
-        /* v267 Â· NO desk at publish, Studio already framed everything.
-           Studio card â†’ the feed shows the image alone (tag qcard; the quote
-           lives IN it). Clean cover â†’ the quote travels as text. An unframed
+        /* v267 · NO desk at publish, Studio already framed everything.
+           Studio card → the feed shows the image alone (tag qcard; the quote
+           lives IN it). Clean cover → the quote travels as text. An unframed
            photo is composed exactly like the Studio preview, the default,
            never a question. */
         /* v288: in quote mode the words live in the title, the body is empty -
@@ -1029,7 +1029,7 @@ setTimeout(ready,20000);
         localStorage.removeItem("tsb_story_draft");
       }
     } catch (e) {}
-    // âœ¨ Inspire Desk prefill from Stories/Library (so the feature is discoverable everywhere)
+    // ✨ Inspire Desk prefill from Stories/Library (so the feature is discoverable everywhere)
     try{
       var pre = null; try{ pre = JSON.parse(localStorage.getItem("tsb_inspire_prefill")||"null"); }catch(e){}
       if(pre && pre.q){
@@ -1080,7 +1080,7 @@ setTimeout(ready,20000);
 
 <script>
 /* ============================================================
-   v357 Â· A NOTE, NOT A CHAPTER
+   v357 · A NOTE, NOT A CHAPTER
    Reader writing is a margin note now: 200 words, counted as you type, with
    the last word kept rather than a silent cut. The counter stays quiet until
    you are past half way, so it is a help and not a nag.
@@ -1127,4 +1127,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

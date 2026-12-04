@@ -1,15 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Why Did Mt. Gox Fail? Case Study &amp; Lesson | TheSmallBook</title>
-  <meta name="description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site â†’ 70% of Bitcoin â†’ 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).â€¦">
+  <meta name="description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site → 70% of Bitcoin → 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).…">
   <meta name="author" content="Jash Gandhi">
   <link rel="canonical" href="https://thesmallbook.in/graveyard/mtgox-crypto.html">
   <meta property="og:title" content="Why Did Mt. Gox Fail? Case Study &amp; Lesson | TheSmallBook">
-  <meta property="og:description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site â†’ 70% of Bitcoin â†’ 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).â€¦">
+  <meta property="og:description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site → 70% of Bitcoin → 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).…">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thesmallbook.in/graveyard/mtgox-crypto.html">
   <meta property="og:site_name" content="TheSmallBook">
@@ -38,7 +38,7 @@
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why Did Mt. Gox Fail? (2014)","author":{"@type":"Person","name":"Jash Gandhi","url":"https://thesmallbook.in/about.html"},"publisher":{"@type":"Organization","name":"TheSmallBook","url":"https://thesmallbook.in"},"mainEntityOfPage":"https://thesmallbook.in/graveyard/mtgox-crypto.html","inLanguage":"en"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did Mt. Gox fail?","acceptedAnswer":{"@type":"Answer","text":"Infrastructure responsibility scaled 1000x while the operation stayed a hobby - custody of billions with the process discipline of a card-trading forum. Mt. Gox began as a Magic: The Gathering card exchange, pivoted to Bitcoin, and accidentally became custodian of 70% of world Bitcoin trading - run by one overwhelmedâ€¦"}},{"@type":"Question","name":"How much did Mt. Gox lose?","acceptedAnswer":{"@type":"Answer","text":"850,000 BTC (~$45B at later prices)"}},{"@type":"Question","name":"What is the lesson from Mt. Gox's failure?","acceptedAnswer":{"@type":"Answer","text":"If you hold other people's assets, security isn't a feature - it's the entire company. And for users: custody = trust; 'not your keys' was learned here, at $45B tuition."}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why Did Mt. Gox Fail? (2014)","author":{"@type":"Person","name":"Jash Gandhi","url":"https://thesmallbook.in/about.html"},"publisher":{"@type":"Organization","name":"TheSmallBook","url":"https://thesmallbook.in"},"mainEntityOfPage":"https://thesmallbook.in/graveyard/mtgox-crypto.html","inLanguage":"en"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did Mt. Gox fail?","acceptedAnswer":{"@type":"Answer","text":"Infrastructure responsibility scaled 1000x while the operation stayed a hobby - custody of billions with the process discipline of a card-trading forum. Mt. Gox began as a Magic: The Gathering card exchange, pivoted to Bitcoin, and accidentally became custodian of 70% of world Bitcoin trading - run by one overwhelmed…"}},{"@type":"Question","name":"How much did Mt. Gox lose?","acceptedAnswer":{"@type":"Answer","text":"850,000 BTC (~$45B at later prices)"}},{"@type":"Question","name":"What is the lesson from Mt. Gox's failure?","acceptedAnswer":{"@type":"Answer","text":"If you hold other people's assets, security isn't a feature - it's the entire company. And for users: custody = trust; 'not your keys' was learned here, at $45B tuition."}}]}]</script>
 <script src="../js/inapp-select.js?v=424" defer></script>
 <script src="../js/motion-344.js?v=424" defer></script>
 
@@ -47,7 +47,7 @@
   <link rel="alternate" hreflang="x-default" href="https://thesmallbook.in/graveyard/mtgox-crypto.html">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="twitter:title" content="Why Did Mt. Gox Fail? Case Study &amp; Lesson | TheSmallBook">
-  <meta name="twitter:description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site â†’ 70% of Bitcoin â†’ 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).â€¦">
+  <meta name="twitter:description" content="Mt. Gox (2014): free case study, no paywall. Magic Cards Site → 70% of Bitcoin → 850,000 Coins Gone. Loss: 850,000 BTC (~$45B at later prices).…">
   
 
   
@@ -73,34 +73,34 @@
       <span>The<span class="logo__small">Small</span>Book</span>
     </a>
     <div class="nav__links">
-      <a class="btn btn--yellow" href="../index.html#library">ðŸ“š LIBRARY</a>
-      <a class="btn btn--red" href="../graveyard.html">ðŸ’€ GRAVEYARD</a>
+      <a class="btn btn--yellow" href="../index.html#library">📚 LIBRARY</a>
+      <a class="btn btn--red" href="../graveyard.html">💀 GRAVEYARD</a>
     </div>
   </nav>
   <main class="seopage">
 
     <header class="ghero ghero--grave">
-      <div class="ghero__badge">ðŸ’€ CASE STUDY Â· MONEY</div>
-      <div class="ghero__em">ðŸŽ´</div>
+      <div class="ghero__badge">💀 CASE STUDY · MONEY</div>
+      <div class="ghero__em">🎴</div>
       <h1>Why Did Mt. Gox Fail?</h1>
-      <p class="ghero__title">Magic Cards Site â†’ 70% of Bitcoin â†’ 850,000 Coins Gone</p>
+      <p class="ghero__title">Magic Cards Site → 70% of Bitcoin → 850,000 Coins Gone</p>
       <div class="ghero__stats">
         <div class="ghero__stat"><b>2014</b><span>YEAR</span></div>
-        <div class="ghero__stat"><b>â˜ ï¸ MONEY</b><span>CAUSE</span></div>
-        <div class="ghero__stat ghero__stat--loss"><b>ðŸ’¸ 850,000 BTC (~$45B at later prices)</b><span>THE BURN</span></div>
+        <div class="ghero__stat"><b>☠️ MONEY</b><span>CAUSE</span></div>
+        <div class="ghero__stat ghero__stat--loss"><b>💸 850,000 BTC (~$45B at later prices)</b><span>THE BURN</span></div>
       </div>
     </header>
 
     <section class="seoblock">
-      <h2>ðŸ“œ What Happened</h2>
+      <h2>📜 What Happened</h2>
       <p>Mt. Gox began as a Magic: The Gathering card exchange, pivoted to Bitcoin, and accidentally became custodian of 70% of world Bitcoin trading - run by one overwhelmed developer with no security team, no version control at times, and cold wallets tracked loosely. Hackers siphoned coins for YEARS undetected. In 2014 it collapsed owing 850,000 BTC. Creditors waited a DECADE for partial repayment while the coins' value grew 100x.</p>
     </section>
     <section class="seoblock seoblock--mistake">
-      <h2>â˜ ï¸ The Fatal Mistake</h2>
+      <h2>☠️ The Fatal Mistake</h2>
       <p>Infrastructure responsibility scaled 1000x while the operation stayed a hobby - custody of billions with the process discipline of a card-trading forum.</p>
     </section>
     <section class="seoblock seoblock--lesson">
-      <h2>ðŸ§  The Lesson (Free for You)</h2>
+      <h2>🧠 The Lesson (Free for You)</h2>
       <p>If you hold other people's assets, security isn't a feature - it's the entire company. And for users: custody = trust; 'not your keys' was learned here, at $45B tuition.</p>
     </section>
     <section class="seoblock gantidote">
@@ -109,9 +109,9 @@
         <img class="gantidote__cover" src="../assets/covers/e-myth.webp" alt="The E-Myth Revisited cover" loading="lazy" width="120">
         <div class="gantidote__info">
           <b>The E-Myth Revisited</b>
-          <small>Michael E. Gerber Â· Business &amp; Startups Â· 6 lessons</small>
-          <p>The Entrepreneurial Myth: that businesses are started by entrepreneurs. Reality: they're started by TECHNICIANS having an 'entrepreneurial seizure' - the baker who assumes baking skill means bakery-running skill, theâ€¦</p>
-          <a class="gantidote__btn" href="../book.html?id=e-myth">ðŸ“– OPEN THE FULL INTERACTIVE BREAKDOWN â†’</a>
+          <small>Michael E. Gerber · Business &amp; Startups · 6 lessons</small>
+          <p>The Entrepreneurial Myth: that businesses are started by entrepreneurs. Reality: they're started by TECHNICIANS having an 'entrepreneurial seizure' - the baker who assumes baking skill means bakery-running skill, the…</p>
+          <a class="gantidote__btn" href="../book.html?id=e-myth">📖 OPEN THE FULL INTERACTIVE BREAKDOWN →</a>
         </div>
       </div>
     </section>
@@ -125,9 +125,9 @@
     </section>
     <section class="seoblock tsb-seo413-links">
       <h2>Keep digging</h2>
-      <p><a href="../graveyard/causes/money-failures.html">More money and market failures</a> Â· <a href="../graveyard.html">Open the full Graveyard</a></p>
+      <p><a href="../graveyard/causes/money-failures.html">More money and market failures</a> · <a href="../graveyard.html">Open the full Graveyard</a></p>
       <p><a href="../books/e-myth.html">Read the antidote book summary: The E-Myth Revisited</a></p>
-      <h3>Related failures</h3><ul><li><a href="republic-first-bank.html">Why did Republic First Bank fail?</a> <span class="seo413-small">2024 Â· The smaller echo of 2023</span></li><li><a href="paisabazaar.html">Why did PaisaBazaar fail?</a> <span class="seo413-small">2024 Â· India&#x27;s Biggest Loan Marketplace, Written Down 95%</span></li><li><a href="svb-bankrun.html">Why did Silicon Valley Bank fail?</a> <span class="seo413-small">2023 Â· The First Bank Run at Twitter Speed</span></li><li><a href="signature-bank-ny.html">Why did Signature Bank fail?</a> <span class="seo413-small">2023 Â· The Crypto Pivot That Sparked a 48-Hour Bank Run</span></li><li><a href="first-republic.html">Why did First Republic Bank fail?</a> <span class="seo413-small">2023 Â· The Bank That Catered to the Rich - and Died of a Run</span></li><li><a href="credit-suisse-end.html">Why did Credit Suisse fail?</a> <span class="seo413-small">2023 Â· 167 Years of Prestige, Death by a Thousand Scandals</span></li></ul>
+      <h3>Related failures</h3><ul><li><a href="republic-first-bank.html">Why did Republic First Bank fail?</a> <span class="seo413-small">2024 · The smaller echo of 2023</span></li><li><a href="paisabazaar.html">Why did PaisaBazaar fail?</a> <span class="seo413-small">2024 · India&#x27;s Biggest Loan Marketplace, Written Down 95%</span></li><li><a href="svb-bankrun.html">Why did Silicon Valley Bank fail?</a> <span class="seo413-small">2023 · The First Bank Run at Twitter Speed</span></li><li><a href="signature-bank-ny.html">Why did Signature Bank fail?</a> <span class="seo413-small">2023 · The Crypto Pivot That Sparked a 48-Hour Bank Run</span></li><li><a href="first-republic.html">Why did First Republic Bank fail?</a> <span class="seo413-small">2023 · The Bank That Catered to the Rich - and Died of a Run</span></li><li><a href="credit-suisse-end.html">Why did Credit Suisse fail?</a> <span class="seo413-small">2023 · 167 Years of Prestige, Death by a Thousand Scandals</span></li></ul>
       
     </section>
         <!-- tsb-seo414 -->
@@ -140,22 +140,22 @@
     </section>
     <section class="seoblock tsb-seo414-links">
       <h2>Keep digging</h2>
-      <p><a href="../graveyard/causes/money-failures.html">More money and market failures</a> Â· <a href="../graveyard.html">Open the full Graveyard</a></p>
+      <p><a href="../graveyard/causes/money-failures.html">More money and market failures</a> · <a href="../graveyard.html">Open the full Graveyard</a></p>
       <p><a href="../books/e-myth.html">Read the antidote book summary: The E-Myth Revisited</a></p>
-      <h3>Related failures</h3><ul><li><a href="republic-first-bank.html">Why did Republic First Bank fail?</a> <span class="seo413-small">2024 Â· The smaller echo of 2023</span></li><li><a href="paisabazaar.html">Why did PaisaBazaar fail?</a> <span class="seo413-small">2024 Â· India&#x27;s Biggest Loan Marketplace, Written Down 95%</span></li><li><a href="svb-bankrun.html">Why did Silicon Valley Bank fail?</a> <span class="seo413-small">2023 Â· The First Bank Run at Twitter Speed</span></li><li><a href="signature-bank-ny.html">Why did Signature Bank fail?</a> <span class="seo413-small">2023 Â· The Crypto Pivot That Sparked a 48-Hour Bank Run</span></li><li><a href="first-republic.html">Why did First Republic Bank fail?</a> <span class="seo413-small">2023 Â· The Bank That Catered to the Rich - and Died of a Run</span></li><li><a href="credit-suisse-end.html">Why did Credit Suisse fail?</a> <span class="seo413-small">2023 Â· 167 Years of Prestige, Death by a Thousand Scandals</span></li></ul>
+      <h3>Related failures</h3><ul><li><a href="republic-first-bank.html">Why did Republic First Bank fail?</a> <span class="seo413-small">2024 · The smaller echo of 2023</span></li><li><a href="paisabazaar.html">Why did PaisaBazaar fail?</a> <span class="seo413-small">2024 · India&#x27;s Biggest Loan Marketplace, Written Down 95%</span></li><li><a href="svb-bankrun.html">Why did Silicon Valley Bank fail?</a> <span class="seo413-small">2023 · The First Bank Run at Twitter Speed</span></li><li><a href="signature-bank-ny.html">Why did Signature Bank fail?</a> <span class="seo413-small">2023 · The Crypto Pivot That Sparked a 48-Hour Bank Run</span></li><li><a href="first-republic.html">Why did First Republic Bank fail?</a> <span class="seo413-small">2023 · The Bank That Catered to the Rich - and Died of a Run</span></li><li><a href="credit-suisse-end.html">Why did Credit Suisse fail?</a> <span class="seo413-small">2023 · 167 Years of Prestige, Death by a Thousand Scandals</span></li></ul>
       
     </section>
     <section class="seoblock seocta">
-      <a class="btn btn--red" href="../graveyard.html">ðŸ’€ EXPLORE ALL 559 FAILURE CASE STUDIES</a>
+      <a class="btn btn--red" href="../graveyard.html">💀 EXPLORE ALL 559 FAILURE CASE STUDIES</a>
       <p>Searchable, filterable, simple to read - they paid billions; you get the lesson.</p>
     </section>
   </main>
   <footer class="footer">
     <div class="head"><svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg> TheSmallBook</div>
     <p>Big books. Small reads. Original educational analyses - no book text reproduced. Support the authors: buy the full books.</p>
-    <p class="affnote">As an Amazon Associate, TheSmallBook earns from qualifying purchases. It keeps the library going. ðŸ’›</p>
-    <div class="credits">âœ¦ MADE BY JASH GANDHI âœ¦</div>
-    <p class="tiny"><a href="../about.html" style="color:inherit;">ABOUT</a>&nbsp;&nbsp;<strong><a href="../gold.html" style="color:inherit;">ðŸ‘‘ TSB GOLD</a></strong>&nbsp;&nbsp;MUMBAI, INDIA&nbsp;&nbsp;<strong>EIGHT MINUTES A BOOK</strong></p>
+    <p class="affnote">As an Amazon Associate, TheSmallBook earns from qualifying purchases. It keeps the library going. 💛</p>
+    <div class="credits">✦ MADE BY JASH GANDHI ✦</div>
+    <p class="tiny"><a href="../about.html" style="color:inherit;">ABOUT</a>&nbsp;&nbsp;<strong><a href="../gold.html" style="color:inherit;">👑 TSB GOLD</a></strong>&nbsp;&nbsp;MUMBAI, INDIA&nbsp;&nbsp;<strong>EIGHT MINUTES A BOOK</strong></p>
   </footer>
   <script src="../js/gate.js?v=424" defer></script>
 <script src="../js/mark.js?v=424" defer></script>

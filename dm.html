@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Messages, TheSmallBook">
   <meta property="og:description" content="Your private conversations on TheSmallBook.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/dm.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Messages, TheSmallBook</title>
   <meta name="description" content="Talk to readers in TheSmallBook community.">
   <link rel="manifest" href="manifest.json">
@@ -74,10 +74,10 @@ setTimeout(ready,20000);
   <header class="cm-top">
     <a class="cm-top__back" id="dmBack" href="stories.html?tab=people" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
     <h1 class="cm-top__t" id="dmTitle"><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Messages</h1>
-    <button class="cm-top__act" id="dmMenuBtn" hidden title="Chat options">â‹¯</button>
+    <button class="cm-top__act" id="dmMenuBtn" hidden title="Chat options">⋯</button>
   </header>
 
-  <!-- chat options popout (anchored under the â‹¯ dot) -->
+  <!-- chat options popout (anchored under the ⋯ dot) -->
   <div class="dm-pop" id="dmPop" hidden>
     <button id="popProfile"><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> View profile</button>
     <button id="popClear"><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg> Clear chat <small>(for me)</small></button>
@@ -102,11 +102,11 @@ setTimeout(ready,20000);
            thread, instead of a blocking alert() that hides the whole screen. -->
       <div class="dm-note" id="dmNote" role="status" aria-live="polite" hidden></div>
 
-      <!-- v313: swipe a bubble â†’ this bar previews what you are replying to -->
+      <!-- v313: swipe a bubble → this bar previews what you are replying to -->
       <div class="dm-replybar" id="dmReplyBar" hidden>
         <span class="dm-replybar__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7 4 12.2l5.5 5.2"/><path d="M4 12.2h9.4a6.4 6.4 0 0 1 6.4 6.4v1"/></svg></span>
         <div class="dm-replybar__txt"><b id="dmReplyWho"></b><span id="dmReplyPrev"></span></div>
-        <button type="button" class="dm-replybar__x" id="dmReplyX" aria-label="Cancel reply">âœ•</button>
+        <button type="button" class="dm-replybar__x" id="dmReplyX" aria-label="Cancel reply">✕</button>
       </div>
 
       <form class="dm-send" id="dmSend">
@@ -114,7 +114,7 @@ setTimeout(ready,20000);
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5.6v12.8M5.6 12h12.8"/></svg>
         </button>
         <div class="dm-field">
-          <input id="dmBody" class="dm-input" maxlength="1000" placeholder="Say something kindâ€¦" autocomplete="off" aria-label="Message">
+          <input id="dmBody" class="dm-input" maxlength="1000" placeholder="Say something kind…" autocomplete="off" aria-label="Message">
           <button class="dm-micbtn" id="dmMic" type="button"
                   title="Hold to record a voice message" aria-label="Hold to record a voice message">
             <span class="vsrc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.2v.9a6.5 6.5 0 0 0 13 0v-.9"/><path d="M12 18.6V22"/><path d="M8.6 22h6.8"/></svg></span>
@@ -130,9 +130,9 @@ setTimeout(ready,20000);
     <div class="dm-picker__card">
       <div class="dm-picker__head">
         <b><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Recommend a book</b>
-        <button id="pkX" aria-label="Close">âœ•</button>
+        <button id="pkX" aria-label="Close">✕</button>
       </div>
-      <div class="pk-search"><span><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="pkSearch" placeholder="Search booksâ€¦" autocomplete="off"></div>
+      <div class="pk-search"><span><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="pkSearch" placeholder="Search books…" autocomplete="off"></div>
       <div class="dm-picker__list" id="pkList"></div>
     </div>
   </div>
@@ -190,7 +190,7 @@ setTimeout(ready,20000);
     }
 
     async function loadList() {
-      list.innerHTML = '<div class="cm-empty cm-empty--sm">Loading messagesâ€¦</div>';
+      list.innerHTML = '<div class="cm-empty cm-empty--sm">Loading messages…</div>';
       var rows = [];
       try { rows = await C.myMessages(200); } catch (e) {}
       rows = rows.filter(function (m) { return !(m.hidden_for || []).some(function (h) { return h === meId; }); });
@@ -209,10 +209,10 @@ setTimeout(ready,20000);
         var lastTxt = cv.last.book_id ? C.icon('book') + " recommended a book" : C.esc(cv.last.body).slice(0, 60);
         var unread = rows.filter(function (m) { return m.sender_id === cv.user_id && m.read === false; }).length;
         var lastTick = (cv.last.sender_id === meId)
-          ? '<span class="dm-tick dm-tick--mini' + (cv.last.read ? " read" : "") + '">âœ“âœ“</span>' : "";
+          ? '<span class="dm-tick dm-tick--mini' + (cv.last.read ? " read" : "") + '">✓✓</span>' : "";
         a.className = "dm-row" + (unread ? " dm-row--unread" : "");
         a.innerHTML = '<a class="dm-row__ava" href="profile.html?id=' + cv.user_id + '">' + ava(prof, cv.user_id) + "</a>" +
-          '<a class="dm-row__meta" href="dm.html?u=' + cv.user_id + '"><b>' + C.esc(prof ? prof.name : "Reader") + (C.isOfficial(cv.user_id) ? '<span class="cm-vtick">âœ”</span>' : "") + (unread ? '<b class="dm-unread">' + unread + "</b>" : "") + "</b>" +
+          '<a class="dm-row__meta" href="dm.html?u=' + cv.user_id + '"><b>' + C.esc(prof ? prof.name : "Reader") + (C.isOfficial(cv.user_id) ? '<span class="cm-vtick">✔</span>' : "") + (unread ? '<b class="dm-unread">' + unread + "</b>" : "") + "</b>" +
           "<span>" + lastTxt + " " + lastTick + "</span></a>" +
           '<a class="dm-row__side" href="dm.html?u=' + cv.user_id + '"><span class="cm-time">' + C.ago(cv.last.created_at) + "</span>" + C.icon('chat') + "</a>";
         list.appendChild(a);
@@ -239,7 +239,7 @@ setTimeout(ready,20000);
       if (!b) return "";
       return '<a class="dm-book" href="book.html?id=' + b.id + '">' +
         '<img src="' + C.esc(b.cover || "") + '" alt="" onerror="this.style.display=\'none\'">' +
-        "<div><b>" + C.esc(b.title) + "</b><span>" + C.esc(b.author) + "</span><em>Open in library â†’</em></div></a>";
+        "<div><b>" + C.esc(b.title) + "</b><span>" + C.esc(b.author) + "</span><em>Open in library →</em></div></a>";
     }
 
     function playChatChime(type) {
@@ -320,22 +320,22 @@ setTimeout(ready,20000);
           for (var ri = 0; ri < rows.length; ri++) { if (rows[ri].id === m.reply_to) { src = rows[ri]; break; } }
           if (src) {
             var srcMine = src.sender_id === meId;
-            var srcBody = String(src.body || "").trim() || (src.audio_url ? "ðŸŽ™ï¸ Voice message" : (src.book_id ? "ðŸ“– Book" : ""));
+            var srcBody = String(src.body || "").trim() || (src.audio_url ? "🎙️ Voice message" : (src.book_id ? "📖 Book" : ""));
             var who = srcMine ? "You" : ((prof && prof.name ? prof.name : "Reader").split(" ")[0]);
             strip = '<button type="button" class="dm-quote" data-jump="' + C.esc(src.id) + '" aria-label="Jump to replied message">' +
-              "<b>â†© " + C.esc(who) + "</b><span>" + C.esc(String(srcBody).slice(0, 110)) + "</span></button>";
+              "<b>↩ " + C.esc(who) + "</b><span>" + C.esc(String(srcBody).slice(0, 110)) + "</span></button>";
           }
         }
         return '<div class="dm-bub' + (mineRow ? " me" : "") + (m.audio_url ? " dm-bub--voice" : "") + '" data-mid="' + m.id + '" data-mine="' + (mineRow ? 1 : 0) + '" data-body="' + C.esc(body) + '">' +
           strip +
           (m.book_id ? bookCard(m.book_id) : "") +
           /* v250: the real player, ring progress, scrubbable waveform,
-             elapsed/total and 1Ã— 1.5Ã— 2Ã—. The bare <audio controls> is gone. */
+             elapsed/total and 1× 1.5× 2×. The bare <audio controls> is gone. */
           (m.audio_url && V ? V.playerHTML(m.audio_url, { mine: mineRow, label: "Voice message" }) : "") +
           (m.audio_url && !V ? '<audio class="dm-audio" controls preload="none" src="' + C.esc(m.audio_url) + '"></audio>' : "") +
           (body.trim() ? "<span>" + C.esc(body) + "</span>" : "") +
-          "<em>" + C.ago(m.created_at) + (m.edited_at ? " Â· edited" : "") + "</em>" +
-          (mineRow ? '<span class="dm-tick' + (isRead ? " read" : "") + '" title="' + (isRead ? "Read" : "Sent") + '">' + "âœ“âœ“" + "</span>" : "") +
+          "<em>" + C.ago(m.created_at) + (m.edited_at ? " · edited" : "") + "</em>" +
+          (mineRow ? '<span class="dm-tick' + (isRead ? " read" : "") + '" title="' + (isRead ? "Read" : "Sent") + '">' + "✓✓" + "</span>" : "") +
         "</div>";
       }).join("") || '<div class="cm-empty cm-empty--sm">Say hello. Your first message starts the chat.</div>';
       if (V) V.mountPlayers(msgs);
@@ -368,15 +368,15 @@ setTimeout(ready,20000);
       hideReplyBar();
       playChatChime("send");
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (e2) {}
-      /* optimistic bubble: âœ“ = just sent, then âœ“âœ“ once the server confirms */
+      /* optimistic bubble: ✓ = just sent, then ✓✓ once the server confirms */
       var pend = document.createElement("div");
       pend.className = "dm-bub me dm-bub--pend";
-      pend.innerHTML = "<span>" + C.esc(body) + '</span><em>just now</em><span class="dm-tick pending">âœ“</span>';
+      pend.innerHTML = "<span>" + C.esc(body) + '</span><em>just now</em><span class="dm-tick pending">✓</span>';
       msgs.appendChild(pend); msgs.scrollTop = msgs.scrollHeight;
       try {
         var res = await C.sendDM(uid, body, "", replyTo ? { reply_to: replyTo } : null);
         var tick = pend.querySelector(".dm-tick");
-        if (tick) { tick.className = "dm-tick"; tick.textContent = "âœ“âœ“"; }
+        if (tick) { tick.className = "dm-tick"; tick.textContent = "✓✓"; }
         pend.classList.remove("dm-bub--pend");
         if (res && res.id) pend.setAttribute("data-mid", res.id);
         clearTimeout(tyIdle); C.typingClear().catch(function () {});
@@ -391,7 +391,7 @@ setTimeout(ready,20000);
       }
     });
 
-    /* v313: swipe a bubble sideways â†’ reply to it -------------------------- */
+    /* v313: swipe a bubble sideways → reply to it -------------------------- */
     var replyBar = document.getElementById("dmReplyBar");
     var replyTarget = null;
     var peerFirst = "Reader";
@@ -400,8 +400,8 @@ setTimeout(ready,20000);
       replyTarget = bub;
       var mine = bub.getAttribute("data-mine") === "1";
       var txt = String(bub.getAttribute("data-body") || "").trim();
-      if (!txt) txt = bub.classList.contains("dm-bub--voice") ? "ðŸŽ™ï¸ Voice message" : "ðŸ“– Book";
-      document.getElementById("dmReplyWho").textContent = "â†© Replying to " + (mine ? "yourself" : peerFirst);
+      if (!txt) txt = bub.classList.contains("dm-bub--voice") ? "🎙️ Voice message" : "📖 Book";
+      document.getElementById("dmReplyWho").textContent = "↩ Replying to " + (mine ? "yourself" : peerFirst);
       document.getElementById("dmReplyPrev").textContent = txt.slice(0, 120);
       replyBar.hidden = false;
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (e2) {}
@@ -466,11 +466,11 @@ setTimeout(ready,20000);
       setTimeout(function () { t.classList.remove("dm-flash"); }, 1100);
     });
 
-    /* live read receipts: while the thread is open, poll lightly; blue âœ“âœ“ when they read */
+    /* live read receipts: while the thread is open, poll lightly; blue ✓✓ when they read */
     /* ---- voice messages + reading-thread meta ---- */
-    /* ---- ðŸŽ™ï¸ voice notes (v250) ------------------------------------
-       Hold to record Â· release to send Â· slide up to review (Delete/Send)
-       Â· quick tap for hands-free. Live waveform, mm:ss timer, 2:00 cap,
+    /* ---- 🎙️ voice notes (v250) ------------------------------------
+       Hold to record · release to send · slide up to review (Delete/Send)
+       · quick tap for hands-free. Live waveform, mm:ss timer, 2:00 cap,
        correct mime per browser, inline errors instead of alert(). */
     var dmMic = document.getElementById("dmMic");
     var dmBody = document.getElementById("dmBody");
@@ -505,8 +505,8 @@ setTimeout(ready,20000);
       for (var i = 0; i < 26; i++) bars += "<i></i>";
       b.innerHTML = '<div class="dm-vup"><span class="dm-vup__spin"></span>' +
         '<span class="dm-vup__wave">' + bars + '</span>' +
-        '<b>Uploading voice note' + (sec ? " Â· " + V.mmss(sec) : "") + 'â€¦</b></div>' +
-        '<em>just now</em><span class="dm-tick pending">âœ“</span>';
+        '<b>Uploading voice note' + (sec ? " · " + V.mmss(sec) : "") + '…</b></div>' +
+        '<em>just now</em><span class="dm-tick pending">✓</span>';
       msgs.appendChild(b);
       msgs.scrollTop = msgs.scrollHeight;
       return b;
@@ -521,7 +521,7 @@ setTimeout(ready,20000);
           if (!dmMic) return;
           var live = (st === "recording" || st === "review");
           dmMic.classList.toggle("is-live", live);
-          /* v250: a live note shows the âœ“ (tap = send), and while it is LOCKED
+          /* v250: a live note shows the ✓ (tap = send), and while it is LOCKED
              the note keeps recording after you let go, exactly like WhatsApp */
           dmMic.classList.toggle("is-lock", live);
           dmMic.classList.toggle("is-send", false);
@@ -543,7 +543,7 @@ setTimeout(ready,20000);
             await loadThread();
             /* v250: a voice reply clears the peer's unread note too */
             try { C.notifMarkPeer(uid).catch(function () {}); } catch (e2) {}
-            note("Voice note sent Â· " + V.mmss(meta.duration), "good");
+            note("Voice note sent · " + V.mmss(meta.duration), "good");
           } catch (err) {
             pend.classList.add("dm-bub--fail");
             setTimeout(function () { try { pend.remove(); } catch (e) {} }, 2600);
@@ -554,7 +554,7 @@ setTimeout(ready,20000);
     }
     syncMicMode();
 
-    /* ---- v344 Â· "is typingâ€¦" -------------------------------------------
+    /* ---- v344 · "is typing…" -------------------------------------------
        Three small dots under the last bubble, the way every messenger does
        it, aligned with THEIR side of the thread. It reads the peer's one
        typing row every three seconds and fades back out on its own the
@@ -635,7 +635,7 @@ setTimeout(ready,20000);
 
     /* ---- message actions: LONG PRESS, exactly as you asked -------------
        A tap is for listening, reading and following a link. The three
-       destructive verbs (edit Â· delete for me Â· delete for everyone) only
+       destructive verbs (edit · delete for me · delete for everyone) only
        appear when you deliberately hold the bubble, so tapping a voice note
        to play it can never pop a menu over it. */
     var ctx = document.getElementById("ctxPop");
@@ -718,7 +718,7 @@ setTimeout(ready,20000);
       catch (err) { C.say("Couldn't hide, " + (err && err.message ? err.message : err) + " (run SQL #6)"); }
     });
 
-    /* ---- chat options: flipping â‹¯ popout ---- */
+    /* ---- chat options: flipping ⋯ popout ---- */
     var pop = document.getElementById("dmPop"), menuBtn = document.getElementById("dmMenuBtn");
     menuBtn.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -749,7 +749,7 @@ setTimeout(ready,20000);
         return '<div class="pk-row" data-book="' + b.id + '">' +
           '<img src="' + C.esc(b.cover || "") + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
           "<div><b>" + C.esc(b.title) + "</b><span>" + C.esc(b.author) + "</span></div>" +
-          '<span class="pk-acts"><button class="pk-rec" type="button" data-book="' + b.id + '">ï¼‹ Recommend this book</button></span>' +
+          '<span class="pk-acts"><button class="pk-rec" type="button" data-book="' + b.id + '">＋ Recommend this book</button></span>' +
           "</div>";
       }).join("") || '<p class="cm-empty cm-empty--sm">No book matched that.</p>';
     }
@@ -886,7 +886,7 @@ setTimeout(ready,20000);
 
       ovl.innerHTML =
         '<div style="background:var(--paper,#fffdf5);border:var(--bw) solid var(--edge);border-radius:18px;box-shadow:var(--sh-3);max-width:390px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-sizing:border-box;">' +
-          '<button id="noteCloseBtn" style="position:absolute;top:14px;right:14px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">âœ•</button>' +
+          '<button id="noteCloseBtn" style="position:absolute;top:14px;right:14px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">✕</button>' +
           '<h3 style="font:800 17px var(--font-head);margin:0 0 4px;letter-spacing:0.5px;">24-HOUR NOTE</h3>' +
           '<p style="font-size:12px;color:var(--muted,#666);margin:0 0 14px;">Floating over your avatar for friends for 24 hours.</p>' +
           
@@ -894,14 +894,14 @@ setTimeout(ready,20000);
           '<input id="noteTextInput" maxlength="60" placeholder="What is on your mind today?" value="' + C.esc(cur.note_text || "") + '" style="width:100%;border:var(--bw) solid var(--edge);border-radius:14px;padding:10px;font:600 13px var(--font-body);margin-bottom:14px;background:#fff;color:#111;box-sizing:border-box;">' +
 
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-            '<label style="font:800 10.5px var(--font-head);letter-spacing:1px;margin:0;">â CHOOSE AN INSPIRE DESK QUOTE</label>' +
-            '<button type="button" id="openInspireDeskBtn" style="background:var(--yellow,#ffc800);border:1px solid var(--edge);border-radius:9px;font:800 9.5px var(--font-head);padding:3px 8px;cursor:pointer;">âœ¨ BROWSE QUOTES</button>' +
+            '<label style="font:800 10.5px var(--font-head);letter-spacing:1px;margin:0;">❝ CHOOSE AN INSPIRE DESK QUOTE</label>' +
+            '<button type="button" id="openInspireDeskBtn" style="background:var(--yellow,#ffc800);border:1px solid var(--edge);border-radius:9px;font:800 9.5px var(--font-head);padding:3px 8px;cursor:pointer;">✨ BROWSE QUOTES</button>' +
           '</div>' +
           '<div id="inspireDeskTray" style="display:none;background:#f6f1e8;border:var(--bw) solid var(--edge);border-radius:14px;padding:8px;margin-bottom:12px;max-height:160px;overflow-y:auto;"></div>' +
           '<input id="noteQuoteInput" maxlength="120" placeholder="Book quote or author..." value="' + C.esc(cur.quote_text || "") + '" style="width:100%;border:var(--bw) solid var(--edge);border-radius:14px;padding:10px;font:600 13px var(--font-body);margin-bottom:16px;background:#fff;color:#111;box-sizing:border-box;">' +
 
           '<div style="display:flex;gap:8px;">' +
-            '<button id="saveNoteBtn" style="flex:1;background:var(--yellow,#ffc800);border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;box-shadow:var(--sh-2);">SHARE NOTE (24H) ðŸš€</button>' +
+            '<button id="saveNoteBtn" style="flex:1;background:var(--yellow,#ffc800);border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;box-shadow:var(--sh-2);">SHARE NOTE (24H) 🚀</button>' +
             (cur.note_text || cur.quote_text ? '<button id="delNoteBtn" style="background:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;color:#d64545;">CLEAR</button>' : "") +
           '</div>' +
         '</div>';
@@ -917,7 +917,7 @@ setTimeout(ready,20000);
             inspireTray.style.display = "block";
             inspireTray.innerHTML = INSPIRED_QUOTES.map(function (q, qidx) {
               return '<div class="dm-inspire-item" data-qidx="' + qidx + '" style="padding:8px 10px;margin-bottom:5px;border-radius:12px;border:1px solid var(--edge);background:#fff;cursor:pointer;font-size:12px;line-height:1.35;">' +
-                '<i style="font-family:Newsreader, Georgia,serif;">â€œ' + C.esc(q.quote) + 'â€</i><br><b style="font-size:10.5px;color:#666;">- ' + C.esc(q.author) + '</b>' +
+                '<i style="font-family:Newsreader, Georgia,serif;">“' + C.esc(q.quote) + '”</i><br><b style="font-size:10.5px;color:#666;">- ' + C.esc(q.author) + '</b>' +
               '</div>';
             }).join("");
             inspireTray.querySelectorAll(".dm-inspire-item").forEach(function (it) {
@@ -974,15 +974,15 @@ setTimeout(ready,20000);
       var ovl = document.createElement("div");
       ovl.style.cssText = "position:fixed;inset:0;background:rgba(17,17,17,0.65);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);";
 
-      var quoteHtml = n.quote_text ? '<blockquote style="border-left:var(--bw) solid var(--edge);padding-left:10px;font:italic 13px Newsreader, Georgia,serif;margin:10px 0;">â€œ' + C.esc(n.quote_text) + 'â€' + (n.quote_author ? '<br><small>- ' + C.esc(n.quote_author) + '</small>' : '') + '</blockquote>' : '';
+      var quoteHtml = n.quote_text ? '<blockquote style="border-left:var(--bw) solid var(--edge);padding-left:10px;font:italic 13px Newsreader, Georgia,serif;margin:10px 0;">“' + C.esc(n.quote_text) + '”' + (n.quote_author ? '<br><small>- ' + C.esc(n.quote_author) + '</small>' : '') + '</blockquote>' : '';
 
       var replyBtn = (k !== "me")
-        ? '<button id="noteReplyBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--ink,#111);color:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);cursor:pointer;margin-top:14px;">' + C.icon("chat") + ' REPLY IN CHAT â†’</button>'
+        ? '<button id="noteReplyBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--ink,#111);color:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);cursor:pointer;margin-top:14px;">' + C.icon("chat") + ' REPLY IN CHAT →</button>'
         : '<button id="noteEditBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--yellow,#ffc800);color:#111;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);cursor:pointer;margin-top:14px;box-shadow:var(--sh-2);">EDIT YOUR NOTE</button>';
 
       ovl.innerHTML =
         '<div style="background:var(--paper,#fffdf5);border:var(--bw) solid var(--edge);border-radius:18px;box-shadow:var(--sh-3);max-width:340px;width:100%;padding:22px;position:relative;box-sizing:border-box;">' +
-          '<button id="popCloseBtn" style="position:absolute;top:12px;right:12px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">âœ•</button>' +
+          '<button id="popCloseBtn" style="position:absolute;top:12px;right:12px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">✕</button>' +
           '<div style="font:800 11px var(--font-head);letter-spacing:1px;color:var(--muted,#666);margin-bottom:8px;">24-HOUR NOTE</div>' +
           (n.note_text ? '<p style="font:700 15px var(--font-body);margin:0 0 10px;color:var(--ink,#111);">' + C.esc(n.note_text) + '</p>' : '') +
           quoteHtml + replyBtn +
@@ -997,7 +997,7 @@ setTimeout(ready,20000);
           ovl.remove();
           var inp = document.getElementById("mInput");
           if (inp) {
-            inp.value = "Replying to note: â€œ" + (n.note_text || n.quote_text || "") + "â€ - ";
+            inp.value = "Replying to note: “" + (n.note_text || n.quote_text || "") + "” - ";
             inp.focus();
           }
         });
@@ -1079,4 +1079,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

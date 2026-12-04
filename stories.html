@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Stories, TheSmallBook">
   <meta property="og:description" content="True reader stories and the library's own channel, lessons people actually lived.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://thesmallbook.in/stories.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Stories, TheSmallBook Community</title>
   <meta name="description" content="Read, write and listen to real reader stories, rich text, voice stories and quote cards, with likes, comments and follows.">
   <link rel="manifest" href="manifest.json">
@@ -114,15 +114,15 @@ setTimeout(ready,20000);
 
   <div id="finder" class="cm-finder" hidden>
     <div class="cm-finder__card">
-      <div class="dm-picker__head"><b><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Find readers</b><button id="finderX" aria-label="Close finder">âœ•</button></div>
-      <div class="pk-search"><span><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="finderQ" placeholder="Search name or idâ€¦" autocomplete="off"></div>
+      <div class="dm-picker__head"><b><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Find readers</b><button id="finderX" aria-label="Close finder">✕</button></div>
+      <div class="pk-search"><span><svg class="tsb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="finderQ" placeholder="Search name or id…" autocomplete="off"></div>
       <div class="cm-finder__count" id="finderCount"></div>
       <div class="cm-finder__list" id="finderList"></div>
     </div>
   </div>
 
   <div id="reels" class="cm-reels" hidden>
-    <button class="cm-reels__x" id="reelsX" aria-label="Close bursts">âœ•</button>
+    <button class="cm-reels__x" id="reelsX" aria-label="Close bursts">✕</button>
     <div class="cm-reels__track" id="reelsTrack"></div>
   </div>
 
@@ -156,7 +156,7 @@ setTimeout(ready,20000);
       /* continue card first */
       var cont = A.continueCard();
       if (cont) {
-        var c = tile("â©", "Continue: " + cont.title, cont.itemLabel, function () { A.resume(); }, "CONTINUE", "lt-tag--go");
+        var c = tile("⏩", "Continue: " + cont.title, cont.itemLabel, function () { A.resume(); }, "CONTINUE", "lt-tag--go");
         c.classList.add("lt-tile--cont");
         sc.appendChild(c);
       }
@@ -164,31 +164,31 @@ setTimeout(ready,20000);
       BOOK_PICK.forEach(function (id) {
         var b = bookById(id);
         if (!b) return;
-        sc.appendChild(tile("ðŸ“š", b.title, "all " + b.lessons.length + " lessons, spoken", function () { A.playBook(b.id, 0); }, "SPOKEN BY YOUR APP"));
+        sc.appendChild(tile("📚", b.title, "all " + b.lessons.length + " lessons, spoken", function () { A.playBook(b.id, 0); }, "SPOKEN BY YOUR APP"));
       });
       /* full audiobooks, real narrators, LibriVox */
       var AB = window.TSB_AUDIOBOOKS || {};
       ["meditations", "richest-man-babylon", "siddhartha"].forEach(function (id) {
         if (!AB[id]) return;
         var b = bookById(id);
-        sc.appendChild(tile("ðŸ“–", b ? b.title : (AB[id].title || id), "full audiobook, real narrator", function () { A.playAudiobook(id); }, "AUDIOBOOK", "lt-tag--go"));
+        sc.appendChild(tile("📖", b ? b.title : (AB[id].title || id), "full audiobook, real narrator", function () { A.playAudiobook(id); }, "AUDIOBOOK", "lt-tag--go"));
       });
       /* podcasts, streaming from the shows' own feeds */
       var shows = (window.TSB_PODCASTS && window.TSB_PODCASTS.shows) || [];
       ["wtf-nikhil", "founders-senra", "figuring-out"].forEach(function (sid) {
         var sh2 = shows.filter(function (x) { return x.id === sid; })[0];
         if (!sh2) return;
-        sc.appendChild(tile("ðŸŽ™ï¸", sh2.name, "latest episode, plays here", function () { A.playFeed(sh2); }, "PODCAST", "lt-tag--go"));
+        sc.appendChild(tile("🎙️", sh2.name, "latest episode, plays here", function () { A.playFeed(sh2); }, "PODCAST", "lt-tag--go"));
       });
       /* deep dive narrations (data module: TSB_DEEPDIVES) */
       var dives = window.TSB_DEEPDIVES || (D && D.all && D.all()) || [];
       dives.filter(function (d) { return DIVE_PICK.indexOf(d.id) >= 0; }).slice(0, 2).forEach(function (d) {
-        sc.appendChild(tile("ðŸª‘", d.title, (d.minutes || 6) + " min narration", function () { location.href = "deepdive.html?id=" + d.id + "&listen=1"; }, d.sample ? "FREE NARRATION" : "TSB GOLD"));
+        sc.appendChild(tile("🪑", d.title, (d.minutes || 6) + " min narration", function () { location.href = "deepdive.html?id=" + d.id + "&listen=1"; }, d.sample ? "FREE NARRATION" : "TSB GOLD"));
       });
       /* a link out to the full audio room */
       var more = document.createElement("a");
       more.className = "lt-more"; more.href = "podcasts.html";
-      more.textContent = "THE AUDIO ROOM â†’";
+      more.textContent = "THE AUDIO ROOM →";
       sc.appendChild(more);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 400); });
@@ -199,7 +199,7 @@ setTimeout(ready,20000);
   <script src="js/community.js?v=424"></script>
   <script src="js/weekly.js?v=424"></script>
   <script>
-  /* v329 Â· the weekly prompt sits on top, like the film: one question a week, one line to answer */
+  /* v329 · the weekly prompt sits on top, like the film: one question a week, one line to answer */
   (function () {
     var el = document.getElementById("stPrompt");
     if (!el || !window.TSB_WEEKLY) { if (el) el.remove(); return; }
@@ -234,7 +234,7 @@ setTimeout(ready,20000);
       return out;
     }
 
-    /* ðŸŽ¯ personalisation: keywords from the reader's onboarding shelves */
+    /* 🎯 personalisation: keywords from the reader's onboarding shelves */
     function interestKeys() {
       var keys = [];
       try {
@@ -374,8 +374,8 @@ setTimeout(ready,20000);
           (p.subtitle ? '<p class="cm-card__sub">' + C.esc(p.subtitle) + "</p>" : "") +
           (p.tags && p.tags.length ? '<div class="cm-card__tags">' + p.tags.slice(0, 4).map(function (t) { return "<span># " + C.esc(t) + "</span>"; }).join("") + "</div>" : "") +
           '<div class="cm-card__foot">' +
-            '<button class="cm-like" data-like="' + p.id + '" aria-label="Heart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.5c2-.2 3.9.9 5.6 3 1.7-2.1 3.6-3.2 5.6-3 3.4.3 5.2 3.7 3.6 6.9C19 15.6 12 20 12 20z"/></svg> <b>â€¦</b></button>' +
-            '<a class="cm-cmts" href="story.html?id=' + p.id + '#comments">' + C.icon('chat') + " <b>â€¦</b></a>" +
+            '<button class="cm-like" data-like="' + p.id + '" aria-label="Heart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.5c2-.2 3.9.9 5.6 3 1.7-2.1 3.6-3.2 5.6-3 3.4.3 5.2 3.7 3.6 6.9C19 15.6 12 20 12 20z"/></svg> <b>…</b></button>' +
+            '<a class="cm-cmts" href="story.html?id=' + p.id + '#comments">' + C.icon('chat') + " <b>…</b></a>" +
             (p.audio_url ? '<button class="cm-listen" data-audio="' + C.esc(p.audio_url) + '" data-title="' + C.esc(p.title) + '">Listen</button>' : "") +
             '<span class="cm-read">' + C.readMins(p.body) + " min</span>" +
             (p.author_id === meId ? '<button class="cm-del" data-del="' + p.id + '" title="Delete my story">' + C.icon('trash') + "</button>" : "") +
@@ -411,12 +411,12 @@ setTimeout(ready,20000);
         '<p class="cm-weekly__s">One official question every week, same for every reader. Answer it and your story joins the shelf.</p>' +
         '<div class="cm-weekly__row">' +
         (answered
-          ? '<span class="cm-weekly__done">âœ“ You replied this week</span>' +
-            '<a class="cm-weekly__cta cm-weekly__cta--ghost" href="' + TSB_WEEKLY.replyHref(wk) + '">Write one more â†’</a>'
-          : '<a class="cm-weekly__cta" href="' + TSB_WEEKLY.replyHref(wk) + '">Answer this week\u2019s prompt â†’</a>') +
+          ? '<span class="cm-weekly__done">✓ You replied this week</span>' +
+            '<a class="cm-weekly__cta cm-weekly__cta--ghost" href="' + TSB_WEEKLY.replyHref(wk) + '">Write one more →</a>'
+          : '<a class="cm-weekly__cta" href="' + TSB_WEEKLY.replyHref(wk) + '">Answer this week\u2019s prompt →</a>') +
         '</div></section>';
     }
-    /* ---------- ðŸ“š LIBRARY STORIES ----------
+    /* ---------- 📚 LIBRARY STORIES ----------
        The shelf used to be reader posts only, and with a young community that
        means an almost-empty page. Every library story ships with the app, needs
        no network, and reads exactly like a reader post, so the shelf is alive
@@ -427,7 +427,7 @@ setTimeout(ready,20000);
       return all.filter(function (s) {
         if (!s || !s.id || !s.title || seen[s.id]) return false;
         seen[s.id] = 1;
-        /* v255 Â· ONE CHANNEL: a story the official account already published
+        /* v255 · ONE CHANNEL: a story the official account already published
            as a real post yields to that post, never the same story twice */
         return !hide[String(s.title).toLowerCase().trim()];
       }).sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
@@ -548,7 +548,7 @@ setTimeout(ready,20000);
         try {
           var f = await C.followInfo(b.getAttribute("data-follow"));
           b.classList.toggle("on", f.mine);
-          b.textContent = f.mine ? "âœ“ Following" : "+ Follow";
+          b.textContent = f.mine ? "✓ Following" : "+ Follow";
         } catch (e) {}
       });
     }
@@ -572,7 +572,7 @@ setTimeout(ready,20000);
       if (p.likesGot)  stats.push(C.icon("heart") + " " + p.likesGot);
       if (p.followers) stats.push(C.icon("user") + " " + p.followers + (p.followers === 1 ? " follower" : " followers"));
       if (p.progress)  stats.push(C.icon("book") + " " + p.progress + "/3138 read");
-      /* v250 Â· LAST SEEN, real, private by choice. A reader who switched
+      /* v250 · LAST SEEN, real, private by choice. A reader who switched
          "show my last seen" off publishes nothing, so this line simply
          disappears for them and nobody can infer anything. */
       var active = "";
@@ -676,7 +676,7 @@ setTimeout(ready,20000);
 
       var fol = {};
       if (C.signedIn()) { try { (await C.followingIds()).forEach(function (id) { fol[id] = 1; }); } catch (e) {} }
-      /* v250 fix Â· window.TSB_AUTH only appears AFTER auth.js finishes its
+      /* v250 fix · window.TSB_AUTH only appears AFTER auth.js finishes its
          async boot, so a bare TSB_AUTH reference at first paint is undefined
          and any identity work silently vanished. C.me() reads the session
          straight from storage, so it is there immediately, and we re-render
@@ -684,7 +684,7 @@ setTimeout(ready,20000);
       var me = null;
       if (C.signedIn()) me = whoAmI();
 
-      /* v250 Â· private accounts. Nobody is hidden any more, but a private
+      /* v250 · private accounts. Nobody is hidden any more, but a private
          reader only gains a follower once THEY say yes. Settling here means
          an accept made on the other phone becomes a real follow on this one. */
       var waits = [];
@@ -739,7 +739,7 @@ setTimeout(ready,20000);
         (isVid ? '<video class="cm-reel__vid" src="' + C.esc(p.cover_url) + '" preload="metadata" playsinline></video>' : "") +
         '<div class="cm-reel__grad"></div>' +
         '<div class="cm-reel__body">' +
-          (p.kind === "quote" ? '<span class="cm-reel__q">â</span>' : "") +
+          (p.kind === "quote" ? '<span class="cm-reel__q">❝</span>' : "") +
           '<a class="cm-reel__who" href="story.html?id=' + p.id + '">' +
             '<div class="cm-ava">' + (C.avaUrl(p.author_name, p.author_avatar, p.author_id) ? '<img src="' + C.esc(C.avaUrl(p.author_name, p.author_avatar, p.author_id)) + '" alt="">' : "<span>" + C.esc((p.author_name || "R").charAt(0).toUpperCase()) + "</span>") + "</div>" +
             "<b>" + C.esc(p.author_name) + (C.isOfficial(p.author_id) ? '<span class="cm-vtick"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : "") + "</b>" +
@@ -747,7 +747,7 @@ setTimeout(ready,20000);
           '<h3 class="cm-reel__t">' + C.esc(p.title) + "</h3>" +
           (p.subtitle ? '<p class="cm-reel__s">' + C.esc(p.subtitle) + "</p>" : "") +
           '<div class="cm-reel__acts">' +
-            '<button class="cm-like" data-rlike="' + p.id + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> <b>â€¦</b></button>' +
+            '<button class="cm-like" data-rlike="' + p.id + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> <b>…</b></button>' +
             (p.audio_url ? '<button class="cm-listen" data-audio="' + C.esc(p.audio_url) + '" data-title="' + C.esc(p.title) + '">Listen</button>' : "") +
             '<a class="cm-cmts" href="story.html?id=' + p.id + '">' + C.icon('chat') + " Open</a>" +
           "</div>" +
@@ -776,7 +776,7 @@ setTimeout(ready,20000);
           (under ? '<p class="cm-reel__s">' + C.esc(under) + '</p>' : "") +
           '<div class="cm-reel__acts">' +
             '<span class="cm-reel__metaline">' + Math.max(1, Math.round(words / 200)) + " min read</span>" +
-            '<a class="cm-cmts" href="story.html?id=' + encodeURIComponent(s.id) + '">' + C.icon('chat') + " Read it â†’</a>" +
+            '<a class="cm-cmts" href="story.html?id=' + encodeURIComponent(s.id) + '">' + C.icon('chat') + " Read it →</a>" +
           "</div>" +
         "</div></article>";
     }
@@ -799,7 +799,7 @@ setTimeout(ready,20000);
     function paintBurstEnd() {
       var el = burstEnd();
       if (!el) return;
-      el.innerHTML = burstBusy ? "Loading more burstsâ€¦"
+      el.innerHTML = burstBusy ? "Loading more bursts…"
         : (burstDone ? "You\u2019re all caught up.<br><small>Reader bursts come from the community, the library ones above never run out.</small>" : "");
     }
 
@@ -845,7 +845,7 @@ setTimeout(ready,20000);
       if (fresh.length && !document.getElementById("burstPill")) {
         var d = document.createElement("button");
         d.id = "burstPill"; d.className = "cm-burstpill";
-        d.textContent = "â¬† " + fresh.length + " new burst" + (fresh.length > 1 ? "s" : "") + ", tap to refresh";
+        d.textContent = "⬆ " + fresh.length + " new burst" + (fresh.length > 1 ? "s" : "") + ", tap to refresh";
         d.addEventListener("click", function () { d.remove(); openBursts(); });
         ov.appendChild(d);
       }
@@ -854,7 +854,7 @@ setTimeout(ready,20000);
     function openBursts() {
       var ov = document.getElementById("reels"), track = document.getElementById("reelsTrack");
       burstSeen = {}; burstOffset = 0; burstDone = false; burstBusy = false; burstLibDone = false;
-      track.innerHTML = '<div class="cm-empty">Loading burstsâ€¦</div><div class="cm-burstend" id="burstEnd"></div>';
+      track.innerHTML = '<div class="cm-empty">Loading bursts…</div><div class="cm-burstend" id="burstEnd"></div>';
       track.scrollTop = 0;
       ov.hidden = false;
       if (!track.getAttribute("data-init")) {
@@ -960,7 +960,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         });
         var h = document.createElement("span");
         h.className = "cm-heart";
-        h.textContent = "â™¥";
+        h.textContent = "♥";
         cov.appendChild(h);
         setTimeout(function () { h.remove(); }, 900);
       } catch (err) {}
@@ -984,7 +984,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         });
         var h = document.createElement("span");
         h.className = "cm-heart";
-        h.textContent = "â™¥";
+        h.textContent = "♥";
         cov.appendChild(h);
         setTimeout(function () { h.remove(); }, 900);
       } catch (err) {}
@@ -1009,8 +1009,8 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
 
       ovl.innerHTML =
         '<div style="background:var(--paper,#fffdf5);border:var(--bw) solid var(--edge);border-radius:18px;box-shadow:var(--sh-3);max-width:390px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-sizing:border-box;">' +
-          '<button id="noteCloseBtn" style="position:absolute;top:14px;right:14px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">âœ•</button>' +
-          '<div style="font-size:26px;margin-bottom:4px;">ðŸ’­</div>' +
+          '<button id="noteCloseBtn" style="position:absolute;top:14px;right:14px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">✕</button>' +
+          '<div style="font-size:26px;margin-bottom:4px;">💭</div>' +
           '<h3 style="font:800 17px var(--font-head);margin:0 0 4px;letter-spacing:0.5px;">24-HOUR PROFILE NOTE</h3>' +
           '<p style="font-size:12px;color:var(--muted,#666);margin:0 0 14px;">Floating over your photo for friends for 24 hours.</p>' +
 
@@ -1025,7 +1025,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
           '<input id="noteQuoteInput" maxlength="120" placeholder="Book quote or author..." value="' + C.esc(cur.quote_text || "") + '" style="width:100%;border:var(--bw) solid var(--edge);border-radius:14px;padding:10px;font:600 13px var(--font-body);margin-bottom:16px;background:#fff;color:#111;box-sizing:border-box;">' +
 
           '<div style="display:flex;gap:8px;">' +
-            '<button id="saveNoteBtn" style="flex:1;background:var(--yellow,#ffc800);border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;box-shadow:var(--sh-2);">SHARE NOTE (24H) ðŸš€</button>' +
+            '<button id="saveNoteBtn" style="flex:1;background:var(--yellow,#ffc800);border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;box-shadow:var(--sh-2);">SHARE NOTE (24H) 🚀</button>' +
             (cur.note_text || cur.quote_text ? '<button id="delNoteBtn" style="background:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:12px;font:800 12px var(--font-head);cursor:pointer;color:#d64545;">CLEAR</button>' : "") +
           '</div>' +
         '</div>';
@@ -1041,7 +1041,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
             inspireTray.style.display = "block";
             inspireTray.innerHTML = INSPIRED_QUOTES.map(function (q, qidx) {
               return '<div class="cm-inspire-item" data-qidx="' + qidx + '" style="padding:8px 10px;margin-bottom:5px;border-radius:12px;border:1px solid var(--edge);background:#fff;cursor:pointer;font-size:12px;line-height:1.35;">' +
-                '<i style="font-family:Newsreader, Georgia,serif;">â€œ' + C.esc(q.quote) + 'â€</i><br><b style="font-size:10.5px;color:#666;">- ' + C.esc(q.author) + '</b>' +
+                '<i style="font-family:Newsreader, Georgia,serif;">“' + C.esc(q.quote) + '”</i><br><b style="font-size:10.5px;color:#666;">- ' + C.esc(q.author) + '</b>' +
               '</div>';
             }).join("");
             inspireTray.querySelectorAll(".cm-inspire-item").forEach(function (it) {
@@ -1098,15 +1098,15 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       var ovl = document.createElement("div");
       ovl.style.cssText = "position:fixed;inset:0;background:rgba(17,17,17,0.65);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);";
 
-      var quoteHtml = n.quote_text ? '<blockquote style="border-left:var(--bw) solid var(--edge);padding-left:10px;font:italic 13px Newsreader, Georgia,serif;margin:10px 0;">â€œ' + C.esc(n.quote_text) + 'â€' + (n.quote_author ? '<br><small>- ' + C.esc(n.quote_author) + '</small>' : '') + '</blockquote>' : '';
+      var quoteHtml = n.quote_text ? '<blockquote style="border-left:var(--bw) solid var(--edge);padding-left:10px;font:italic 13px Newsreader, Georgia,serif;margin:10px 0;">“' + C.esc(n.quote_text) + '”' + (n.quote_author ? '<br><small>- ' + C.esc(n.quote_author) + '</small>' : '') + '</blockquote>' : '';
 
       var actionBtn = (nuid !== "me")
-        ? '<a href="dm.html?u=' + encodeURIComponent(nuid) + '" style="display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--ink,#111);color:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);text-decoration:none;margin-top:14px;">' + C.icon("chat") + ' REPLY IN CHAT â†’</a>'
-        : '<button id="noteEditBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--yellow,#ffc800);color:#111;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);cursor:pointer;margin-top:14px;box-shadow:var(--sh-2);">âœï¸ EDIT YOUR NOTE</button>';
+        ? '<a href="dm.html?u=' + encodeURIComponent(nuid) + '" style="display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--ink,#111);color:#fff;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);text-decoration:none;margin-top:14px;">' + C.icon("chat") + ' REPLY IN CHAT →</a>'
+        : '<button id="noteEditBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--yellow,#ffc800);color:#111;border:var(--bw) solid var(--edge);border-radius:17px;padding:10px;font:800 12px var(--font-head);cursor:pointer;margin-top:14px;box-shadow:var(--sh-2);">✏️ EDIT YOUR NOTE</button>';
 
       ovl.innerHTML =
         '<div style="background:var(--paper,#fffdf5);border:var(--bw) solid var(--edge);border-radius:18px;box-shadow:var(--sh-3);max-width:340px;width:100%;padding:22px;position:relative;box-sizing:border-box;">' +
-          '<button id="popCloseBtn" style="position:absolute;top:12px;right:12px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">âœ•</button>' +
+          '<button id="popCloseBtn" style="position:absolute;top:12px;right:12px;background:none;border:none;font:800 20px sans-serif;cursor:pointer;color:var(--ink,#111);">✕</button>' +
           '<div style="font:800 11px var(--font-head);letter-spacing:1px;color:var(--muted,#666);margin-bottom:8px;">24-HOUR NOTE</div>' +
           (n.note_text ? '<p style="font:700 15px var(--font-body);margin:0 0 10px;">' + C.esc(n.note_text) + '</p>' : '') +
           quoteHtml + actionBtn +
@@ -1162,29 +1162,29 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var on2 = !t.classList.contains("on");
         t.classList.toggle("on", on2);
-        t.textContent = on2 ? "Following âœ“" : "+ Follow";
+        t.textContent = on2 ? "Following ✓" : "+ Follow";
         try { if (navigator.vibrate) navigator.vibrate(10); } catch (e0) {}
         try {
           await C.setFollow(t.getAttribute("data-pfol"), on2);
         } catch (err) {
           t.classList.toggle("on", !on2);
-          t.textContent = !on2 ? "Following âœ“" : "+ Follow";
+          t.textContent = !on2 ? "Following ✓" : "+ Follow";
           C.say("Follow failed, " + (err && err.message ? err.message : err));
         }
         return;
       }
-      /* ---- v250 Â· private accounts ---- */
+      /* ---- v250 · private accounts ---- */
       if ((t = e.target.closest("[data-preq]"))) {
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var pidReq = t.getAttribute("data-preq");
         t.classList.add("is-req");
         t.removeAttribute("data-preq");
         t.setAttribute("data-pcancel", pidReq);
-        t.textContent = "Requested â³";
+        t.textContent = "Requested ⏳";
         try { if (navigator.vibrate) navigator.vibrate(10); } catch (e0) {}
         try {
           await C.requestFollow(pidReq);
-          C.say("ðŸ”’ Request sent, they'll see it the moment they open the app.");
+          C.say("🔒 Request sent, they'll see it the moment they open the app.");
           renderPeople(true);
         } catch (err) {
           t.classList.remove("is-req");
@@ -1210,7 +1210,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         try {
           var rp = peopleCache.filter(function (x) { return x.id === t.getAttribute("data-reqok"); })[0];
           await C.acceptFollowRequest(rp || { id: t.getAttribute("data-reqok"), name: "" });
-          C.say("âœ… Accepted, they now follow you.");
+          C.say("✅ Accepted, they now follow you.");
           renderPeople(true);
         } catch (err) { C.say("Couldn't accept, " + (err && err.message ? err.message : err)); }
         t.disabled = false;
@@ -1246,15 +1246,15 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var on2 = !t.classList.contains("on");
         t.classList.toggle("on", on2);
-        t.textContent = on2 ? "âœ“ Following" : "+ Follow";
+        t.textContent = on2 ? "✓ Following" : "+ Follow";
         try {
           await C.setFollow(t.getAttribute("data-follow"), on2);
           var f = await C.followInfo(t.getAttribute("data-follow"));
           t.classList.toggle("on", f.mine);
-          t.textContent = f.mine ? "âœ“ Following" : "+ Follow";
+          t.textContent = f.mine ? "✓ Following" : "+ Follow";
         } catch (err) {
           t.classList.toggle("on", !on2);
-          t.textContent = !on2 ? "âœ“ Following" : "+ Follow";
+          t.textContent = !on2 ? "✓ Following" : "+ Follow";
           C.say("Follow failed, " + (err && err.message ? err.message : err));
         }
         return;
@@ -1289,7 +1289,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         });
         var h = document.createElement("span");
         h.className = "cm-heart";
-        h.textContent = "â™¥";
+        h.textContent = "♥";
         cov.appendChild(h);
         setTimeout(function () { h.remove(); }, 900);
       } catch (err) {}
@@ -1307,7 +1307,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         '<svg class="inline-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px;display:block;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
         '<h3 style="font-family:var(--font-head);font-size:1.25rem;margin:0 0 8px;color:var(--ink);">Sign in to Write</h3>' +
         '<p style="font-size:0.88rem;line-height:1.5;color:var(--sub,#555);margin:0 0 20px;">Please sign in or create an account to publish your own takeaways, voice stories, and participate in community discussions.</p>' +
-        '<a href="login.html" class="tsb-auth-gate-btn">SIGN IN / CREATE ACCOUNT â†’</a>' +
+        '<a href="login.html" class="tsb-auth-gate-btn">SIGN IN / CREATE ACCOUNT →</a>' +
         '<button type="button" id="tsbAuthGateDismiss" class="tsb-auth-gate-cancel">Continue reading stories</button>' +
         '</div>';
       document.body.appendChild(gate);
@@ -1344,11 +1344,11 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
             '<a class="cm-ava cm-ava--lg" href="profile.html?id=' + p.id + '">' + (av ? '<img src="' + C.esc(av) + '" alt="">' : "<span>" + C.esc((p.name || "R").charAt(0).toUpperCase()) + "</span>") + "</a>" +
             '<div class="cm-person__meta">' +
               '<a class="cm-name" href="profile.html?id=' + p.id + '">' + C.esc(p.name || "Reader") + (C.isOfficial(p.id) ? '<span class="cm-vtick"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : "") + "</a>" +
-              '<span class="cm-time cm-socid">@' + String(p.username || p.id).slice(0, 24) + (p._posts ? " Â· " + C.icon('pencil') + " " + p._posts + " post" + (p._posts === 1 ? "" : "s") : "") + (p.progress ? " Â· " + C.icon('book') + " " + p.progress + " lessons" : "") + "</span>" +
+              '<span class="cm-time cm-socid">@' + String(p.username || p.id).slice(0, 24) + (p._posts ? " · " + C.icon('pencil') + " " + p._posts + " post" + (p._posts === 1 ? "" : "s") : "") + (p.progress ? " · " + C.icon('book') + " " + p.progress + " lessons" : "") + "</span>" +
             "</div>" +
           "</div>" +
           '<div class="cm-person__acts">' +
-            (p.id === meNow ? '<span class="cm-time">Â· you</span>' :
+            (p.id === meNow ? '<span class="cm-time">· you</span>' :
               '<button class="cm-follow" data-ffol="' + p.id + '">' + C.icon('bell') + " Subscribe</button>" +
               '<a class="cm-dmbtn" href="dm.html?u=' + p.id + '" title="Message">' + C.icon('chat') + "</a>") +
           "</div>" +
@@ -1358,7 +1358,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         C.followingIds().then(function (ids) {
           ids.forEach(function (i) {
             var b = list.querySelector('[data-ffol="' + i + '"]');
-            if (b) { b.classList.add("on"); b.textContent = "Subscribed âœ“"; }
+            if (b) { b.classList.add("on"); b.textContent = "Subscribed ✓"; }
           });
         }).catch(function () {});
       }
@@ -1367,7 +1367,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       var ov = document.getElementById("finder");
       ov.hidden = false;
       var list = document.getElementById("finderList");
-      list.innerHTML = '<p class="cm-empty cm-empty--sm">Loading readersâ€¦</p>';
+      list.innerHTML = '<p class="cm-empty cm-empty--sm">Loading readers…</p>';
       try { finderAll = (await C.listProfiles(120)) || []; } catch (e) { finderAll = []; }
       try { var pcA = await C.postCounts(400); finderAll.forEach(function (p) { p._posts = pcA[p.id] || 0; }); } catch (e) {}
       finderRender(document.getElementById("finderQ").value);
@@ -1418,4 +1418,3 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

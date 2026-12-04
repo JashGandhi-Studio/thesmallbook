@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/store.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Sign in, TheSmallBook">
   <meta property="og:description" content="Create a free account or sign in, your shelf, streak and progress follow you to every device. 13+ with an honest age check.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/login.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <link rel="manifest" href="manifest.json">
   <title>Sign in, TheSmallBook</title>
   <meta name="description" content="Your TheSmallBook window: sign in with Google to sync your shelf, streak and progress, then tune the app: darkness, text size, colour and language.">
@@ -66,7 +66,7 @@ setTimeout(ready,20000);
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <!-- v263 Â· the login skin lives in css/style.css (the .lg layer) -->
+  <!-- v263 · the login skin lives in css/style.css (the .lg layer) -->
   <link rel="stylesheet" href="css/film.css?v=424">
   <link rel="stylesheet" href="css/film2.css?v=424">
   <link rel="stylesheet" href="css/desktop-v336.css?v=424">
@@ -95,7 +95,7 @@ setTimeout(ready,20000);
     <span class="lg-live__cover" style="left:3%;top:56%;--dur:21s;--dl:-2s;--r0:8deg"><img src="assets/covers/deep-work.jpg" alt="" loading="lazy"></span>
     <span class="lg-live__cover" style="left:44%;top:-4%;--dur:25s;--dl:-11s;--r0:-4deg"><img src="assets/covers/zero-to-one.jpg" alt="" loading="lazy"></span>
   </div>
-  <a class="youpage__x" href="index.html" aria-label="Back to the library">âœ•</a>
+  <a class="youpage__x" href="index.html" aria-label="Back to the library">✕</a>
     <main class="youcard lgcard">
       <header class="lghero">
         <span class="lghero__shape lghero__shape--ring" aria-hidden="true"></span>
@@ -114,7 +114,7 @@ setTimeout(ready,20000);
         <button class="yotab" id="tabSignin" type="button" role="tab" aria-selected="false">SIGN IN</button>
       </div>
 
-      <!-- v257 Â· the Google banner leads BOTH tabs, first time it ends at a
+      <!-- v257 · the Google banner leads BOTH tabs, first time it ends at a
            short "claim your @name + set a password" menu, never a silent drop-in -->
       <button class="yougoogle" id="signinGoogle">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.4-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.9 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>
@@ -137,7 +137,7 @@ setTimeout(ready,20000);
         <p class="lgsec">YOUR LOGIN</p>
         <div class="lgi">
           <input class="yoin" id="suMail" type="email" autocomplete="email" placeholder="Email">
-          <span class="lgi__ic" aria-hidden="true">âœ‰ï¸</span>
+          <span class="lgi__ic" aria-hidden="true">✉️</span>
         </div>
         <div class="yopass lgi">
           <input class="yoin" id="suPass" type="password" autocomplete="new-password" minlength="8" placeholder="Password, at least 8 characters">
@@ -159,42 +159,42 @@ setTimeout(ready,20000);
         </div>
         <label class="yotick">
           <input type="checkbox" id="suAdult">
-          <span class="yotick__box" aria-hidden="true">âœ“</span>
+          <span class="yotick__box" aria-hidden="true">✓</span>
           <span class="yotick__t">I confirm I am <b>13 or older</b>, and I accept the <a href="legal.html#terms">terms</a> &amp; <a href="legal.html#privacy">privacy policy</a>.</span>
         </label>
-        <button class="yogo" id="btnCreate" type="submit">CREATE MY ACCOUNT â†’</button>
+        <button class="yogo" id="btnCreate" type="submit">CREATE MY ACCOUNT →</button>
       </form>
 
       <form class="yoform" id="paneSignin" hidden novalidate>
         <div class="lgi">
           <input class="yoin" id="siMail" type="text" autocomplete="username" spellcheck="false" placeholder="Email or @username, both work">
-          <span class="lgi__ic" aria-hidden="true">âœ‰ï¸</span>
+          <span class="lgi__ic" aria-hidden="true">✉️</span>
         </div>
         <div class="yopass lgi">
           <input class="yoin" id="siPass" type="password" autocomplete="current-password" placeholder="Password">
           <span class="lgi__ic" aria-hidden="true"><svg class="inline-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
           <button class="yoeye" type="button" data-eye="siPass" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-        <button class="yogo" id="btnSignin" type="submit">SIGN IN â†’</button>
-        <!-- v394 Â· both of these need a mail provider. Off unless TSB_CONFIG.OTP_ENABLED. -->
+        <button class="yogo" id="btnSignin" type="submit">SIGN IN →</button>
+        <!-- v394 · both of these need a mail provider. Off unless TSB_CONFIG.OTP_ENABLED. -->
         <button class="yoforgot" id="btnForgot" type="button" data-otp hidden>Forgot password? Email me a reset code</button>
-        <button class="yoforgot" id="btnCodeLogin" type="button" data-otp hidden style="margin-top:2px;">âœ‰ï¸ Or sign in with a code I'll get by email</button>
+        <button class="yoforgot" id="btnCodeLogin" type="button" data-otp hidden style="margin-top:2px;">✉️ Or sign in with a code I'll get by email</button>
         <p class="yohint">Joined with Google before? The Google button above still works, or send yourself a code and choose a password for the same account.</p>
       </form>
 
-      <!-- v258 Â· THE CODE, one pane, three jobs: confirm a new account,
+      <!-- v258 · THE CODE, one pane, three jobs: confirm a new account,
            sign in by email code, or unlock a new password after "forgot" -->
       <form class="yoform" id="paneCode" hidden novalidate>
-        <p class="yocode__t" id="codeTitle">ðŸ“§ Check your inbox, enter the 6-digit code</p>
-        <input class="yoin yocode__in" id="codeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢" aria-label="The 6-digit code from your email">
+        <p class="yocode__t" id="codeTitle">📧 Check your inbox, enter the 6-digit code</p>
+        <input class="yoin yocode__in" id="codeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="The 6-digit code from your email">
         <div class="yopass lgi" id="codePwWrap" hidden>
           <input class="yoin" id="codePw" type="password" autocomplete="new-password" minlength="8" placeholder="Choose a new password, at least 8 characters">
           <span class="lgi__ic" aria-hidden="true"><svg class="inline-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
           <button class="yoeye" type="button" data-eye="codePw" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-        <button class="yogo" id="btnCode" type="submit">VERIFY & CONTINUE â†’</button>
+        <button class="yogo" id="btnCode" type="submit">VERIFY & CONTINUE →</button>
         <button class="yoforgot" id="btnCodeResend" type="button">Resend the code</button>
-        <button class="yoforgot" id="btnCodeBack" type="button">â† Back to sign in</button>
+        <button class="yoforgot" id="btnCodeBack" type="button">← Back to sign in</button>
         <p class="yocode__hint" id="codeLifetime">The code arrives by email, works once, and expires <b>30 minutes</b> after it is sent. Nothing is posted from your email account.</p>
       </form>
 
@@ -206,7 +206,7 @@ setTimeout(ready,20000);
     </main>
   </div>
 
-  <!-- ============ v257 Â· FIRST GOOGLE VISIT: THE FINISH-LINE ============
+  <!-- ============ v257 · FIRST GOOGLE VISIT: THE FINISH-LINE ============
        Google's own screen already asked "allow TheSmallBook to see your
        name, email and photo?", this menu shows exactly that, then asks
        for the two things Google can't give: an @username and a password.
@@ -244,7 +244,7 @@ setTimeout(ready,20000);
         </div></details>
         <label class="yotick">
           <input type="checkbox" id="finAdult">
-          <span class="yotick__box" aria-hidden="true">âœ“</span>
+          <span class="yotick__box" aria-hidden="true">✓</span>
           <span class="yotick__t">I accept the <a href="legal.html#terms">terms</a> and <a href="legal.html#privacy">privacy policy</a>.</span>
         </label>
         <button class="yogo" id="btnFinish" type="submit">Enter TheSmallBook</button>
@@ -271,7 +271,7 @@ setTimeout(ready,20000);
         <span class="acc__cloud" id="accCloud" title="Progress syncs privately to your account"><svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>SYNCED</span>
       </section>
 
-      <!-- ðŸ‘‘ TSB Gold Status Card in You section (Active Members) -->
+      <!-- 👑 TSB Gold Status Card in You section (Active Members) -->
       <section class="acc__goldcard" id="youGoldCard" style="display:none; margin: 12px 0 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span style="display:inline-flex; align-items:center; gap:6px; font-family:var(--font-head); font-size:11.5px; letter-spacing:1px; background:var(--ink); color:var(--yellow); padding:5px 12px; border-radius:999px;">
@@ -283,14 +283,14 @@ setTimeout(ready,20000);
         <p style="margin:0; font-size:12px; line-height:1.55;">Your membership is fully active. Enjoy unlimited PDF cheat-sheets, human audio, and Studio Pro without watermarks.</p>
       </section>
 
-      <!-- ðŸ‘‘ TSB Gold Upgrade Card (Apple-clean presentation for non-Gold readers) -->
+      <!-- 👑 TSB Gold Upgrade Card (Apple-clean presentation for non-Gold readers) -->
       <section class="acc__upgradecard" id="youUpgradeCard">
         <div class="acc__upgradetop">
           <span class="acc__goldtag">
             <svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path><circle cx="12" cy="19" r="1"></circle></svg>
             TSB GOLD
           </span>
-          <span class="acc__upgradeprice">â‚¹99 / mo</span>
+          <span class="acc__upgradeprice">₹99 / mo</span>
         </div>
         <p class="acc__upgradedesc">Elevate your daily reading with studio audio narrations, executive cheat-sheet PDFs, and full offline packs.</p>
         <div class="acc__perkslist">
@@ -336,8 +336,8 @@ setTimeout(ready,20000);
             <span class="st-banner__chip" id="stBanChip">GOLD OR 3 STORIES</span>
           </span>
           <b><svg class="inline-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>TSB STORE</b>
-          <small>Kindle Â· Audible Â· Spotify Â· GitHub, 40 real perks, verified monthly</small>
-          <span class="st-banner__go">OPEN THE STORE â†’</span>
+          <small>Kindle · Audible · Spotify · GitHub, 40 real perks, verified monthly</small>
+          <span class="st-banner__go">OPEN THE STORE →</span>
         </a>
       </section>
 
@@ -354,12 +354,12 @@ setTimeout(ready,20000);
         <h2><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>Settings</h2>
         <p class="yset__sub">Every setting has its own room. Open a department, change what you need, back in one tap.</p>
         <div class="ydept">
-          <button class="ydept__row" data-sub="subActivity"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><span class="ydept__t">My activity<b>Your reading ring, streak & life in the app</b></span><i>â†’</i></button>
-          <button class="ydept__row" data-sub="subLook"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"></path></svg></span><span class="ydept__t">Look &amp; feel<b>Dark mode Â· library view Â· text &amp; app size Â· fonts Â· bar colour</b></span><i>â†’</i></button>
-          <button class="ydept__row" data-sub="subNotif"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span><span class="ydept__t">Notifications &amp; sound<b>Pop-ups Â· ding Â· push when the app is closed</b></span><i>â†’</i></button>
-          <button class="ydept__row" data-sub="subPrivacy"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><span class="ydept__t">Privacy<b>Public account Â· last seen Â· read receipts Â· requests</b></span><i>â†’</i></button>
-          <button class="ydept__row" data-sub="subAccount"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span class="ydept__t">Account &amp; keys<b>Name Â· @name Â· my ID</b></span><i>â†’</i></button>
-          <a class="ydept__row" href="settings.html" style="text-decoration:none;color:inherit"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span class="ydept__t">All settings<b>Text size Â· fonts Â· sound Â· display Â· language Â· data</b></span><i>â†’</i></a>
+          <button class="ydept__row" data-sub="subActivity"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><span class="ydept__t">My activity<b>Your reading ring, streak & life in the app</b></span><i>→</i></button>
+          <button class="ydept__row" data-sub="subLook"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"></path></svg></span><span class="ydept__t">Look &amp; feel<b>Dark mode · library view · text &amp; app size · fonts · bar colour</b></span><i>→</i></button>
+          <button class="ydept__row" data-sub="subNotif"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span><span class="ydept__t">Notifications &amp; sound<b>Pop-ups · ding · push when the app is closed</b></span><i>→</i></button>
+          <button class="ydept__row" data-sub="subPrivacy"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><span class="ydept__t">Privacy<b>Public account · last seen · read receipts · requests</b></span><i>→</i></button>
+          <button class="ydept__row" data-sub="subAccount"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span class="ydept__t">Account &amp; keys<b>Name · @name · my ID</b></span><i>→</i></button>
+          <a class="ydept__row" href="settings.html" style="text-decoration:none;color:inherit"><span class="ydept__ic"><svg class="inline-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span class="ydept__t">All settings<b>Text size · fonts · sound · display · language · data</b></span><i>→</i></a>
         </div>
         <div class="yquick">
           <button class="setbtn" id="langBtn"><svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> English</button>
@@ -368,7 +368,7 @@ setTimeout(ready,20000);
         </div>
       </section>
 
-      <!-- v266 Â· THE IDEA AUTOPSY, the graveyard cross-examines your startup -->
+      <!-- v266 · THE IDEA AUTOPSY, the graveyard cross-examines your startup -->
       <section class="iaudban-wrap">
         <button class="iaudban" data-sub="subAudit" type="button">
           <span class="iaudban__deco iaudban__deco--ring" aria-hidden="true"></span>
@@ -376,33 +376,33 @@ setTimeout(ready,20000);
           <span class="iaudban__deco iaudban__deco--tri" aria-hidden="true"></span>
           <span class="iaudban__chip" aria-hidden="true"><svg class="inline-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></span>
           <span class="iaudban__main">
-            <span class="iaudban__eyebrow">FROM THE GRAVEYARD Â· 360 CASE FILES</span>
+            <span class="iaudban__eyebrow">FROM THE GRAVEYARD · 360 CASE FILES</span>
             <span class="iaudban__t">THE IDEA AUTOPSY</span>
             <span class="iaudit__sub">About to build something? The graveyard cross-examines it, four honest meters, an ordered plan, and the companies that already died trying.</span>
           </span>
-          <span class="iaudban__go">CROSS-EXAMINE MY IDEA âš¡</span>
+          <span class="iaudban__go">CROSS-EXAMINE MY IDEA ⚡</span>
         </button>
       </section>
 
-      <!-- About, professional placement, not hidden at the very bottom. You â†’ guide in one tap -->
+      <!-- About, professional placement, not hidden at the very bottom. You → guide in one tap -->
       <section class="acc__about" style="margin:2px 0">
         <a href="about.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fffdf5 0%,#fff6d9 55%,#fff3c4 100%);border:var(--bw) solid var(--edge);border-radius:22px;box-shadow:var(--sh-2);padding:12px 14px;text-decoration:none;color:#111">
-          <span style="flex:none;width:38px;height:38px;display:grid;place-items:center;background:#111;color:#ffc800;border-radius:17px;font-size:18px">â“˜</span>
+          <span style="flex:none;width:38px;height:38px;display:grid;place-items:center;background:#111;color:#ffc800;border-radius:17px;font-size:18px">ⓘ</span>
           <span style="flex:1;min-width:0">
             <b style="display:block;font:800 12.5px 'Space Grotesk',sans-serif;letter-spacing:.3px">About & feature guide</b>
-            <span style="display:block;font:600 11px 'Space Grotesk',sans-serif;color:#6b7280;margin-top:2px">How the app works, 30-sec demos for every feature Â· what's new</span>
+            <span style="display:block;font:600 11px 'Space Grotesk',sans-serif;color:#6b7280;margin-top:2px">How the app works, 30-sec demos for every feature · what's new</span>
           </span>
-          <span style="flex:none;font:800 11px 'Space Grotesk',sans-serif;background:#ffc800;border:var(--bw) solid var(--edge);border-radius:999px;padding:6px 10px;box-shadow:var(--sh-1)">OPEN â†’</span>
+          <span style="flex:none;font:800 11px 'Space Grotesk',sans-serif;background:#ffc800;border:var(--bw) solid var(--edge);border-radius:999px;padding:6px 10px;box-shadow:var(--sh-1)">OPEN →</span>
         </a>
       </section>
 
       <section class="acc__menu">
-        <a class="accrow" href="index.html#library"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span> My shelf &amp; library <i>â†’</i></a>
-        <a class="accrow" href="write.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span> Write a story <i>â†’</i></a>
-        <a class="accrow" href="chat.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span> Ask the library <i>â†’</i></a>
-        <a class="accrow" href="graveyard.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M12 2v20M2 12h20"/></svg></span> The Graveyard <i>â†’</i></a>
-        <a class="accrow accrow--about" href="about.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span> About & feature guide <i>â†’</i></a>
-        <a class="accrow" href="store.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span> TSB Store, perks & coupons <i>â†’</i></a>
+        <a class="accrow" href="index.html#library"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span> My shelf &amp; library <i>→</i></a>
+        <a class="accrow" href="write.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span> Write a story <i>→</i></a>
+        <a class="accrow" href="chat.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span> Ask the library <i>→</i></a>
+        <a class="accrow" href="graveyard.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M12 2v20M2 12h20"/></svg></span> The Graveyard <i>→</i></a>
+        <a class="accrow accrow--about" href="about.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span> About & feature guide <i>→</i></a>
+        <a class="accrow" href="store.html"><span><svg class="inline-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span> TSB Store, perks & coupons <i>→</i></a>
       </section>
 
       <!-- Legal, About, Terms & Privacy embedded in You (no hunting) -->
@@ -412,7 +412,7 @@ setTimeout(ready,20000);
           <span style="font:600 10px 'Space Grotesk',sans-serif;color:#6b7280;">thesmallbook.in@gmail.com</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <a href="about.html" style="flex:1 1 90px;text-align:center;border:var(--bw) solid var(--edge);background:#ffc800;border-radius:999px;padding:8px 10px;font:800 11px 'Space Grotesk',sans-serif;text-decoration:none;color:#111;box-shadow:var(--sh-1);">â“˜ About</a>
+          <a href="about.html" style="flex:1 1 90px;text-align:center;border:var(--bw) solid var(--edge);background:#ffc800;border-radius:999px;padding:8px 10px;font:800 11px 'Space Grotesk',sans-serif;text-decoration:none;color:#111;box-shadow:var(--sh-1);">ⓘ About</a>
           <a href="legal.html#terms" style="flex:1 1 90px;text-align:center;border:var(--bw) solid var(--edge);background:#fff;border-radius:999px;padding:8px 10px;font:700 11px 'Space Grotesk',sans-serif;text-decoration:none;color:#111;">Terms</a>
           <a href="legal.html#privacy" style="flex:1 1 90px;text-align:center;border:var(--bw) solid var(--edge);background:#fff;border-radius:999px;padding:8px 10px;font:700 11px 'Space Grotesk',sans-serif;text-decoration:none;color:#111;">Privacy</a>
           <a href="mailto:thesmallbook.in@gmail.com" style="flex:1 1 90px;text-align:center;border:var(--bw) solid var(--edge);background:#fff;border-radius:999px;padding:8px 10px;font:700 11px 'Space Grotesk',sans-serif;text-decoration:none;color:#111;">Contact</a>
@@ -420,9 +420,9 @@ setTimeout(ready,20000);
         <p style="margin:8px 0 0;font:500 10px 'Space Grotesk',sans-serif;color:#8f8a80;line-height:1.4;text-align:center;">By using TheSmallBook you agree to our Terms & Privacy. Your data stays on your device and syncs only if you sign in with Google. No ads, no trackers, no selling your reading history.</p>
       </section>
 
-      <!-- v264 Â· THE SETTINGS ROOMS, each department opens as its own window -->
+      <!-- v264 · THE SETTINGS ROOMS, each department opens as its own window -->
       <section class="accsub" id="subActivity" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">ðŸ“Š My activity</span><span class="accsub__tag" id="actLvl">-</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">📊 My activity</span><span class="accsub__tag" id="actLvl">-</span></header>
         <div class="accsub__body">
           <div class="actlevel">
             <div class="actlevel__row"><span class="actlevel__name" id="actLevelName">Level</span><span class="actlevel__next" id="actLevelNext"></span></div>
@@ -439,13 +439,13 @@ setTimeout(ready,20000);
             <div class="actdonut__side">
               <div class="actk"><b id="actLessons">0</b><span>lessons read</span></div>
               <div class="actk"><b id="actBooks">0</b><span class="actk__m"><svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg> books finished</span></div>
-              <div class="actk"><b id="actBadges">0</b><span>ðŸ… badges earned</span></div>
+              <div class="actk"><b id="actBadges">0</b><span>🏅 badges earned</span></div>
             </div>
           </div>
           <div class="actcards">
-            <div class="actcard actcard--a"><span>ðŸ”¥ FREQUENCY</span><b id="actStreak">0</b><small>day streak</small></div>
-            <div class="actcard actcard--b"><span>ðŸ“† VISITS</span><b id="actVisits">0</b><small>times here</small></div>
-            <div class="actcard actcard--c"><span>ðŸ¤ ON SHELF</span><b id="actSaved">0</b><small>saved to read</small></div>
+            <div class="actcard actcard--a"><span>🔥 FREQUENCY</span><b id="actStreak">0</b><small>day streak</small></div>
+            <div class="actcard actcard--b"><span>📆 VISITS</span><b id="actVisits">0</b><small>times here</small></div>
+            <div class="actcard actcard--c"><span>🤍 ON SHELF</span><b id="actSaved">0</b><small>saved to read</small></div>
           </div>
           <div class="actpills">
             <a class="actpill" href="profile.html?id=me"><b id="actPosts">0</b> posts</a>
@@ -457,61 +457,61 @@ setTimeout(ready,20000);
       </section>
 
       <section class="accsub" id="subLook" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">ðŸŽ¨ Look &amp; feel</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">🎨 Look &amp; feel</span></header>
         <div class="accsub__body">
-          <div class="yset__row"><span class="yset__lbl">Darkness</span><div class="yset__ctl" id="themeRow"><button class="setopt setopt--sm" data-theme="light">â˜€ï¸<small>Day</small></button><button class="setopt setopt--sm" data-theme="dark">ðŸŒ™<small>Night</small></button></div></div>
-          <div class="yset__row"><span class="yset__lbl">Library look</span><div class="yset__ctl" id="libviewRow"><button class="setopt setopt--sm" data-libview="cozy" title="Cozy cards">ðŸ›‹ï¸<small>Cozy</small></button><button class="setopt setopt--sm" data-libview="compact" title="Compact grid">ðŸ—‚ï¸<small>Compact</small></button><button class="setopt setopt--sm" data-libview="list" title="List rows">ðŸ“‘<small>List</small></button></div></div>
+          <div class="yset__row"><span class="yset__lbl">Darkness</span><div class="yset__ctl" id="themeRow"><button class="setopt setopt--sm" data-theme="light">☀️<small>Day</small></button><button class="setopt setopt--sm" data-theme="dark">🌙<small>Night</small></button></div></div>
+          <div class="yset__row"><span class="yset__lbl">Library look</span><div class="yset__ctl" id="libviewRow"><button class="setopt setopt--sm" data-libview="cozy" title="Cozy cards">🛋️<small>Cozy</small></button><button class="setopt setopt--sm" data-libview="compact" title="Compact grid">🗂️<small>Compact</small></button><button class="setopt setopt--sm" data-libview="list" title="List rows">📑<small>List</small></button></div></div>
           <div class="yset__row"><span class="yset__lbl">Text size</span><div class="yset__ctl" id="fontRow"><button class="setopt setopt--sm" data-font="0">A<small>Small</small></button><button class="setopt setopt--sm setopt--md" data-font="1">A<small>Comfy</small></button><button class="setopt setopt--sm setopt--lg" data-font="2">A<small>Big</small></button></div></div>
-          <div class="yset__row"><span class="yset__lbl">App size</span><div class="yset__ctl"><button class="setopt setopt--sm" data-appsize="small" title="Smaller">ðŸ¤<small>Tiny</small></button><button class="setopt setopt--sm" data-appsize="default" title="Default (locked)">ðŸ“±<small>Just right</small></button><button class="setopt setopt--sm" data-appsize="big" title="Big">ðŸ”<small>Big</small></button><button class="setopt setopt--sm" data-appsize="bigger" title="Bigger">ðŸ”Ž<small>Huge</small></button></div></div>
-          <div class="yset__row"><span class="yset__lbl">Font style</span><div class="yset__ctl"><button class="setopt setopt--sm" data-fontstyle="modern" title="Modern">ðŸ–‹ï¸<small>Modern</small></button><button class="setopt setopt--sm" data-fontstyle="serif" title="Bookish serif">ðŸ“œ<small>Bookish</small></button><button class="setopt setopt--sm" data-fontstyle="clean" title="Clean sans">ðŸ”³<small>Clean</small></button></div></div>
+          <div class="yset__row"><span class="yset__lbl">App size</span><div class="yset__ctl"><button class="setopt setopt--sm" data-appsize="small" title="Smaller">🤏<small>Tiny</small></button><button class="setopt setopt--sm" data-appsize="default" title="Default (locked)">📱<small>Just right</small></button><button class="setopt setopt--sm" data-appsize="big" title="Big">🔍<small>Big</small></button><button class="setopt setopt--sm" data-appsize="bigger" title="Bigger">🔎<small>Huge</small></button></div></div>
+          <div class="yset__row"><span class="yset__lbl">Font style</span><div class="yset__ctl"><button class="setopt setopt--sm" data-fontstyle="modern" title="Modern">🖋️<small>Modern</small></button><button class="setopt setopt--sm" data-fontstyle="serif" title="Bookish serif">📜<small>Bookish</small></button><button class="setopt setopt--sm" data-fontstyle="clean" title="Clean sans">🔳<small>Clean</small></button></div></div>
           <div class="yset__row"><span class="yset__lbl">Bar colour</span><div class="yset__ctl yset__sw" id="accentRow"><button data-accent="#ffc800" style="--sw:#ffc800" aria-label="Yellow"></button><button data-accent="#ff8a3d" style="--sw:#ff8a3d" aria-label="Orange"></button><button data-accent="#ff90e8" style="--sw:#ff90e8" aria-label="Pink"></button><button data-accent="#00c48c" style="--sw:#00c48c" aria-label="Green"></button><button data-accent="#4d7cff" style="--sw:#4d7cff" aria-label="Blue"></button></div></div>
-          <div class="yset__row" data-installwrap><span class="yset__lbl">Install app</span><div class="yset__ctl"><button class="setopt setopt--sm" data-install title="Install on home screen">ðŸ“²<small>Home screen</small></button></div></div>
+          <div class="yset__row" data-installwrap><span class="yset__lbl">Install app</span><div class="yset__ctl"><button class="setopt setopt--sm" data-install title="Install on home screen">📲<small>Home screen</small></button></div></div>
         </div>
       </section>
 
       <section class="accsub" id="subNotif" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">ðŸ”” Notifications &amp; sound</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">🔔 Notifications &amp; sound</span></header>
         <div class="accsub__body">
-          <div class="yset__row"><span class="yset__lbl">Pop-up alerts</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPopBtn">On âœ“</button><span class="cm-time" id="youPopHint">toast pops at the top</span></div></div>
-          <div class="yset__row"><span class="yset__lbl">Notif sound</span><div class="yset__ctl" id="soundRowY"><button class="setopt setopt--sm" data-sound="ding" title="Soft ding">ðŸ””<small>Ding</small></button><button class="setopt setopt--sm" data-sound="chime" title="Bright chime">ðŸŽ<small>Chime</small></button><button class="setopt setopt--sm" data-sound="pop" title="Pop">ðŸ”Š<small>Pop</small></button><button class="setopt setopt--sm" data-sound="off" title="Off">ðŸ”‡<small>Off</small></button></div></div>
-          <div class="yset__row"><span class="yset__lbl">Sound test</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youSoundTest" title="Play a test sound">â–¶ Play</button></div></div>
-          <div class="yset__row"><span class="yset__lbl">Daily phone note</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPushBtn">ðŸ“² Enable push</button><span class="cm-time">one thoughtful nudge, even when the app is closed</span></div></div>
-          <div class="yset__row"><span class="yset__lbl">The ledger</span><div class="yset__ctl"><a class="setopt setopt--sm" href="notifications.html">ðŸ”” Open notifications</a></div></div>
+          <div class="yset__row"><span class="yset__lbl">Pop-up alerts</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPopBtn">On ✓</button><span class="cm-time" id="youPopHint">toast pops at the top</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">Notif sound</span><div class="yset__ctl" id="soundRowY"><button class="setopt setopt--sm" data-sound="ding" title="Soft ding">🔔<small>Ding</small></button><button class="setopt setopt--sm" data-sound="chime" title="Bright chime">🎐<small>Chime</small></button><button class="setopt setopt--sm" data-sound="pop" title="Pop">🔊<small>Pop</small></button><button class="setopt setopt--sm" data-sound="off" title="Off">🔇<small>Off</small></button></div></div>
+          <div class="yset__row"><span class="yset__lbl">Sound test</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youSoundTest" title="Play a test sound">▶ Play</button></div></div>
+          <div class="yset__row"><span class="yset__lbl">Daily phone note</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPushBtn">📲 Enable push</button><span class="cm-time">one thoughtful nudge, even when the app is closed</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">The ledger</span><div class="yset__ctl"><a class="setopt setopt--sm" href="notifications.html">🔔 Open notifications</a></div></div>
         </div>
       </section>
 
       <section class="accsub" id="subPrivacy" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">ðŸ”’ Privacy</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">🔒 Privacy</span></header>
         <div class="accsub__body">
-          <div class="yset__row"><span class="yset__lbl">Public account</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPublicBtn">Public âœ“</button><span class="cm-time" id="youPublicHint">shown in ðŸ‘¥ People</span></div></div>
-          <div class="yset__row"><span class="yset__lbl">Last seen</span><div class="yset__ctl ysw"><button class="ysw__sw on" id="youLastBtn" type="button" role="switch" aria-checked="true" aria-label="Show my last seen"><i></i></button><span class="ysw__lbl" id="youLastLbl">Visible</span><span class="cm-time" id="youLastHint">readers see â€œActive 10 mins agoâ€</span></div></div>
-          <div class="yset__row"><span class="yset__lbl">Read receipts</span><div class="yset__ctl ysw"><button class="ysw__sw on" id="youHearBtn" type="button" role="switch" aria-checked="true" aria-label="Show that I read a story"><i></i></button><span class="ysw__lbl" id="youHearLbl">On</span><span class="cm-time" id="youHearHint">writers see â€œread by Nâ€</span></div></div>
-          <div class="yset__row" id="youReqRow" hidden><span class="yset__lbl">Follow requests</span><div class="yset__ctl"><a class="setopt setopt--sm" id="youReqLink" href="stories.html?tab=people">0 waiting â†’</a><span class="cm-time">your private account: accept them in ðŸ‘¥ People</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">Public account</span><div class="yset__ctl"><button class="setopt setopt--sm" id="youPublicBtn">Public ✓</button><span class="cm-time" id="youPublicHint">shown in 👥 People</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">Last seen</span><div class="yset__ctl ysw"><button class="ysw__sw on" id="youLastBtn" type="button" role="switch" aria-checked="true" aria-label="Show my last seen"><i></i></button><span class="ysw__lbl" id="youLastLbl">Visible</span><span class="cm-time" id="youLastHint">readers see “Active 10 mins ago”</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">Read receipts</span><div class="yset__ctl ysw"><button class="ysw__sw on" id="youHearBtn" type="button" role="switch" aria-checked="true" aria-label="Show that I read a story"><i></i></button><span class="ysw__lbl" id="youHearLbl">On</span><span class="cm-time" id="youHearHint">writers see “read by N”</span></div></div>
+          <div class="yset__row" id="youReqRow" hidden><span class="yset__lbl">Follow requests</span><div class="yset__ctl"><a class="setopt setopt--sm" id="youReqLink" href="stories.html?tab=people">0 waiting →</a><span class="cm-time">your private account: accept them in 👥 People</span></div></div>
         </div>
       </section>
 
       <section class="accsub" id="subAudit" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">âš¡ The Idea Autopsy</span><span class="accsub__tag" translate="no">360 GRAVES</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">⚡ The Idea Autopsy</span><span class="accsub__tag" translate="no">360 GRAVES</span></header>
         <div class="accsub__body">
           <div class="iaudit">
-            <p class="iaudit__intro">Tell it what youâ€™re building. The audit reads it like an investor who buried <b>360 companies</b>, then answers with <b>four meters</b>, <b>an ordered plan</b>, <b>who already built it</b> and <b>who already died trying</b>.</p>
+            <p class="iaudit__intro">Tell it what you’re building. The audit reads it like an investor who buried <b>360 companies</b>, then answers with <b>four meters</b>, <b>an ordered plan</b>, <b>who already built it</b> and <b>who already died trying</b>.</p>
             <div id="iauditBody"></div>
           </div>
         </div>
       </section>
 
       <section class="accsub" id="subAccount" hidden>
-        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">â†</button><span class="accsub__t">ðŸ‘¤ Account &amp; keys</span></header>
+        <header class="accsub__top"><button class="accsub__back" data-subback aria-label="Back to settings">←</button><span class="accsub__t">👤 Account &amp; keys</span></header>
         <div class="accsub__body">
-          <div class="yset__row"><span class="yset__lbl">Your name</span><div class="yset__ctl" style="gap:6px;"><input id="youNameInput" class="setinput" type="text" maxlength="24" placeholder="Display name"><button class="setopt setopt--sm" id="youNameSave" title="Save name">âœ“</button></div></div>
-          <div class="yset__row" id="youUserRow" hidden><span class="yset__lbl">Your @name</span><div class="yset__ctl" style="gap:6px;flex-wrap:wrap;"><input id="youUserName" class="setinput" type="text" maxlength="20" spellcheck="false" autocomplete="username" placeholder="claim your @name" style="min-width:130px;"><button class="setopt setopt--sm" id="youUserSave" title="Save @name">âœ“</button><span class="cm-time" id="youUserHint">small letters, numbers, _, how people find you</span></div></div>
-          <div class="yset__row"><span class="yset__lbl">My ID</span><div class="yset__ctl"><code id="youId" class="cm-idcode">-</code><button class="setopt setopt--sm" id="youIdCopy" title="Copy my ID">â§‰</button></div></div>
-          <div class="yset__row"><span class="yset__lbl">The finish line</span><div class="yset__ctl"><a class="setopt setopt--sm" href="profile.html?id=me">ðŸ“” Open my public profile</a></div></div>
+          <div class="yset__row"><span class="yset__lbl">Your name</span><div class="yset__ctl" style="gap:6px;"><input id="youNameInput" class="setinput" type="text" maxlength="24" placeholder="Display name"><button class="setopt setopt--sm" id="youNameSave" title="Save name">✓</button></div></div>
+          <div class="yset__row" id="youUserRow" hidden><span class="yset__lbl">Your @name</span><div class="yset__ctl" style="gap:6px;flex-wrap:wrap;"><input id="youUserName" class="setinput" type="text" maxlength="20" spellcheck="false" autocomplete="username" placeholder="claim your @name" style="min-width:130px;"><button class="setopt setopt--sm" id="youUserSave" title="Save @name">✓</button><span class="cm-time" id="youUserHint">small letters, numbers, _, how people find you</span></div></div>
+          <div class="yset__row"><span class="yset__lbl">My ID</span><div class="yset__ctl"><code id="youId" class="cm-idcode">-</code><button class="setopt setopt--sm" id="youIdCopy" title="Copy my ID">⧉</button></div></div>
+          <div class="yset__row"><span class="yset__lbl">The finish line</span><div class="yset__ctl"><a class="setopt setopt--sm" href="profile.html?id=me">📔 Open my public profile</a></div></div>
         </div>
       </section>
 
       <button class="acc__out" id="signoutBtn">Sign out</button>
-      <p class="youfine">Build tsb-v424 Â· Your reading data lives on your device and syncs privately to your account. We never post without asking. Â· <a href="about.html" style="color:inherit;text-decoration:underline;font-weight:800">â“˜ About & feature guide</a> Â· <a href="legal.html" style="color:inherit;text-decoration:underline;font-weight:800">âš– Legal & privacy</a></p>
+      <p class="youfine">Build tsb-v424 · Your reading data lives on your device and syncs privately to your account. We never post without asking. · <a href="about.html" style="color:inherit;text-decoration:underline;font-weight:800">ⓘ About & feature guide</a> · <a href="legal.html" style="color:inherit;text-decoration:underline;font-weight:800">⚖ Legal & privacy</a></p>
     </main>
   </div>
 
@@ -531,12 +531,12 @@ setTimeout(ready,20000);
       window.TSB_COMMUNITY.whenReady(async function () {
         try {
           var txt = "GOLD OR 3 STORIES", on = false;
-          if (window.TSB_GOLD && TSB_GOLD.isGold()) { txt = "UNLOCKED ðŸ’›"; on = true; }
+          if (window.TSB_GOLD && TSB_GOLD.isGold()) { txt = "UNLOCKED 💛"; on = true; }
           else {
             var u = window.TSB_COMMUNITY.me();
             if (u) {
               var rows = await window.TSB_COMMUNITY.listPosts({ author: u.id });
-              if ((rows || []).length >= 3) { txt = "UNLOCKED âœï¸"; on = true; }
+              if ((rows || []).length >= 3) { txt = "UNLOCKED ✍️"; on = true; }
             }
           }
           chip.textContent = txt;
@@ -633,7 +633,7 @@ setTimeout(ready,20000);
         try {
           var read = TSB.progress.totalRead();
           var lv = TSB.levelFor(read);
-          document.getElementById("accLevelName").textContent = (lv.name || "Reader") + " Â· " + read + " lessons";
+          document.getElementById("accLevelName").textContent = (lv.name || "Reader") + " · " + read + " lessons";
           document.getElementById("accLevelNext").textContent = lv.next ? (lv.next.at - read) + " to " + lv.next.name : "MAX LEVEL";
           var pct = lv.next ? Math.min(100, Math.round(((read - lv.at) / (lv.next.at - lv.at)) * 100)) : 100;
           document.getElementById("accLevelFill").style.width = pct + "%";
@@ -660,7 +660,7 @@ setTimeout(ready,20000);
       }
       try { window.addEventListener("tsbgold", renderAccount); } catch (e) {}
 
-      /* ---- v264 Â· THE SETTINGS ROOMS, departments open as full windows,
+      /* ---- v264 · THE SETTINGS ROOMS, departments open as full windows,
               starting with MY ACTIVITY: the reading ring, streak and life ---- */
       function paintActivity() {
         function g(id) { return document.getElementById(id); }
@@ -684,7 +684,7 @@ setTimeout(ready,20000);
           var lv = TSB.levelFor(read);
           put("actLevelName", lv.name || "Reader");
           put("actLevelNext", lv.next ? (lv.next.at - read) + " lessons to " + lv.next.name : "MAX LEVEL");
-          put("actLvl", "LVL Â· " + (lv.name || "Reader"));
+          put("actLvl", "LVL · " + (lv.name || "Reader"));
           var lp = lv.next ? Math.min(100, Math.round(((read - lv.at) / (lv.next.at - lv.at)) * 100)) : 100;
           var fill = g("actLevelFill"); if (fill) fill.style.width = lp + "%";
         } catch (e) {}
@@ -725,7 +725,7 @@ setTimeout(ready,20000);
 
       function swap() {
         var u = (window.TSB_AUTH && TSB_AUTH.user) ? TSB_AUTH.user() : null;
-        /* v257 Â· first Google visit must NOT drop straight into the app.
+        /* v257 · first Google visit must NOT drop straight into the app.
            it stops at the finish-line: what Google shared + @name + password + 13+ */
         if (u && TSB_AUTH.needsFinish && TSB_AUTH.needsFinish()) {
           vIn.hidden = true; vAcc.hidden = true; vFin.hidden = false;
@@ -741,7 +741,7 @@ setTimeout(ready,20000);
         paintTheme(); paintFont(); paintAccent(); paintLang();
       }
 
-      /* ---- v258 Â· the @name desk, old accounts and new ones claim or
+      /* ---- v258 · the @name desk, old accounts and new ones claim or
          change their handle any time. "Taken" is decided by the DATABASE
          (set_my_username runs on the server); this phone only shows it. ---- */
       var userDeskBusy = false;
@@ -765,20 +765,20 @@ setTimeout(ready,20000);
         if (!/^[a-z0-9_]{3,20}$/.test(v)) { hint.textContent = "3-20 characters, small letters, numbers, _"; inp.focus(); return; }
         /* keeping the @name you already are is a success, never a trip to the register */
         var curNow = ((window.TSB_AUTH && TSB_AUTH.user ? (TSB_AUTH.user().user_metadata || {}).username : "") || "").toLowerCase();
-        if (curNow && v === curNow) { hint.textContent = "âœ“ @" + v + " is already yours, all set."; return; }
-        userDeskBusy = true; btn.textContent = "â€¦";
-        hint.textContent = "checking the registerâ€¦";
+        if (curNow && v === curNow) { hint.textContent = "✓ @" + v + " is already yours, all set."; return; }
+        userDeskBusy = true; btn.textContent = "…";
+        hint.textContent = "checking the register…";
         try {
           var r = await TSB_AUTH.setMyUsername(v);
-          if (r && r.ok) { hint.textContent = "âœ“ @" + v + " is yours, change any time"; inp.value = v; renderAccount(); }
+          if (r && r.ok) { hint.textContent = "✓ @" + v + " is yours, change any time"; inp.value = v; renderAccount(); }
           else if (r && r.code === "taken") hint.textContent = "This name is already taken, try another spelling.";
           else if (r && r.code === "bad") hint.textContent = "3-20 characters, small letters, numbers, _";
           else hint.textContent = "couldn't save, try once more";
         } catch (e) { hint.textContent = "couldn't save, try once more"; }
-        userDeskBusy = false; btn.textContent = "âœ“";
+        userDeskBusy = false; btn.textContent = "✓";
       });
 
-      /* ---- v257 Â· the finish-line menu ---- */
+      /* ---- v257 · the finish-line menu ---- */
       var FIN_HANDLE = /^[a-z0-9_]{3,20}$/, finFree = false, finLast = "", finTimer = null;
       function finGo() {
         var ret = "";
@@ -823,7 +823,7 @@ setTimeout(ready,20000);
           var free = mineU && u === mineU ? true : ((window.TSB_AUTH && TSB_AUTH.usernameFree) ? await TSB_AUTH.usernameFree(u) : true);
           if (el.value !== u) return;
           finFree = free; finLast = u;
-          st.textContent = free ? "âœ“ free" : "taken";
+          st.textContent = free ? "✓ free" : "taken";
           st.className = "youser__state " + (free ? "is-ok" : "is-bad");
         }, 420);
       });
@@ -851,7 +851,7 @@ setTimeout(ready,20000);
           var tk2 = document.getElementById("finAdult").closest(".yotick"); if (tk2) { tk2.classList.remove("yotick--nudge"); void tk2.offsetWidth; tk2.classList.add("yotick--nudge"); }
           return; }
         var btn = document.getElementById("btnFinish");
-        btn.disabled = true; btn.textContent = "One momentâ€¦";
+        btn.disabled = true; btn.textContent = "One moment…";
         TSB_AUTH.finishGoogleAccount({ username: handle, password: pass, display: disp, birth_year: yr }).then(function (r) {
           btn.disabled = false; btn.textContent = "Enter TheSmallBook";
           if (r && r.ok) {
@@ -870,7 +870,7 @@ setTimeout(ready,20000);
       });
 
 
-      /* ================= v253 Â· EMAIL + PASSWORD ================= */
+      /* ================= v253 · EMAIL + PASSWORD ================= */
       (function () {
         var $ = function (id) { return document.getElementById(id); };
         var strip = $("yoStrip"), stripTimer = null;
@@ -903,7 +903,7 @@ setTimeout(ready,20000);
           tc.classList.toggle("on", create); ts.classList.toggle("on", !create);
           tc.setAttribute("aria-selected", create); ts.setAttribute("aria-selected", !create);
           pc.hidden = !create; ps.hidden = create;
-          qx("paneCode").hidden = true;   /* v258 Â· the code step is its own pane */
+          qx("paneCode").hidden = true;   /* v258 · the code step is its own pane */
           strip.hidden = true;
           /* the hero headline follows the tab, like the big apps */
           var t = qx("lgTitle"), sub = qx("lgSub");
@@ -913,13 +913,13 @@ setTimeout(ready,20000);
             : "Enter your details to keep your shelf, streak and progress.";
         }
         function qx(id) { return document.getElementById(id); }
-        /* pre-open the right pane: #signin â†’ sign in, #code from the You sheet */
+        /* pre-open the right pane: #signin → sign in, #code from the You sheet */
         if (location.hash === "#signin" || location.hash === "#code") tab(false);
-        /* v292 Â· a returning reader (this device has held an account) lands on SIGN IN; everyone else sees CREATE first */
+        /* v292 · a returning reader (this device has held an account) lands on SIGN IN; everyone else sees CREATE first */
         else { try { if (!location.hash && localStorage.getItem("tsb_display_name")) tab(false); } catch (e) {} }
         tc.addEventListener("click", function () { tab(true); });
         ts.addEventListener("click", function () { tab(false); });
-        /* (v258 Â· hash pre-open moved above) */
+        /* (v258 · hash pre-open moved above) */
 
         /* show/hide password eyes */
         document.querySelectorAll(".yoeye").forEach(function (b) {
@@ -932,7 +932,7 @@ setTimeout(ready,20000);
 
         function busy(btn, on, label) {
           btn.disabled = on;
-          btn.textContent = on ? "One momentâ€¦" : label;
+          btn.textContent = on ? "One moment…" : label;
         }
 
         /* ---- CREATE ACCOUNT, the full card ------------------------ */
@@ -952,7 +952,7 @@ setTimeout(ready,20000);
           var free = mineU && u === mineU ? true : ((window.TSB_AUTH && TSB_AUTH.usernameFree) ? await TSB_AUTH.usernameFree(u) : true);
             if (el.value !== u) return;                    // kept typing
             userFree = free; lastChecked = u;
-            st.textContent = free ? "âœ“ free" : "taken";
+            st.textContent = free ? "✓ free" : "taken";
             st.className = "youser__state " + (free ? "is-ok" : "is-bad");
           }, 420);
         });
@@ -965,35 +965,35 @@ setTimeout(ready,20000);
 
         $("paneCreate").addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!(window.TSB_AUTH && TSB_AUTH.enabled)) { show("Sign-in is being set up, please enjoy the free library ðŸ’›"); return; }
+          if (!(window.TSB_AUTH && TSB_AUTH.enabled)) { show("Sign-in is being set up, please enjoy the free library 💛"); return; }
           var first = $("suFirst").value.trim(), last = $("suLast").value.trim(),
               handle = $("suUser").value, name = $("suName").value.trim() || first,
               mail = $("suMail").value.trim(), pass = $("suPass").value,
               mo = $("suMonth").value, yr = +$("suYear").value;
           if (!first) { show("Add your first name."); $("suFirst").focus(); return; }
           if (!HANDLE.test(handle)) { show("Usernames are 3-20 characters: small letters, numbers, underscore."); $("suUser").focus(); return; }
-          if (handle !== lastChecked) { show("Checking that usernameâ€¦ one second, then submit again."); $("suUser").focus(); return; }
+          if (handle !== lastChecked) { show("Checking that username… one second, then submit again."); $("suUser").focus(); return; }
           if (!userFree) { show("That username is taken, try another spelling."); $("suUser").focus(); return; }
           if (!mailOk(mail)) { show("That email doesn't look right, check the spelling."); $("suMail").focus(); return; }
           if (pass.length < 8) { show("Passwords need at least 8 characters."); $("suPass").focus(); return; }
           var age = ageOf(mo, yr);
           if (age < 0) { show("Tell us your birth month and year, it keeps the library safe for everyone."); $("suMonth").focus(); return; }
           if (age < 13) {
-            show("TheSmallBook is for readers 13 and over. The library will still be here when you're 13 ðŸ’›");
+            show("TheSmallBook is for readers 13 and over. The library will still be here when you're 13 💛");
             return;
           }
           if (!$("suAdult").checked) { show("One tick left: confirm you're 13 or older."); $("suAdult").focus();
             var tk = $("suAdult").closest(".yotick"); if (tk) { tk.classList.remove("yotick--nudge"); void tk.offsetWidth; tk.classList.add("yotick--nudge"); }
             return; }
-          var btn = $("btnCreate"); busy(btn, true, "CREATE MY ACCOUNT â†’");
+          var btn = $("btnCreate"); busy(btn, true, "CREATE MY ACCOUNT →");
           TSB_AUTH.signUpEmail({ first: first, last: last, username: handle, display: name }, mail, pass, yr).then(function (r) {
-            busy(btn, false, "CREATE MY ACCOUNT â†’");
+            busy(btn, false, "CREATE MY ACCOUNT →");
             if (r && r.ok && r.confirmed) {
               show("Account created, welcome to TheSmallBook, " + first + "!", "ok");
               setTimeout(gojump, 600);
             } else if (r && r.ok && r.needsConfirm) {
               openCode("signup", mail);
-              show("ðŸ“§ Code sent to " + mail + ", enter it to finish. Your @" + handle + " stays reserved.", "ok");
+              show("📧 Code sent to " + mail + ", enter it to finish. Your @" + handle + " stays reserved.", "ok");
             } else if (r && r.code === "exists") {
               tab(false);
               show("That email already has an account, sign in below (or reset the password).");
@@ -1010,7 +1010,7 @@ setTimeout(ready,20000);
         /* ---- SIGN IN ---- */
         $("paneSignin").addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!(window.TSB_AUTH && TSB_AUTH.enabled)) { show("Sign-in is being set up, please enjoy the free library ðŸ’›"); return; }
+          if (!(window.TSB_AUTH && TSB_AUTH.enabled)) { show("Sign-in is being set up, please enjoy the free library 💛"); return; }
           var cool = TSB_AUTH.authCooldown ? TSB_AUTH.authCooldown() : 0;
           if (cool > 0) {
             var cm0 = Math.ceil(cool / 60);
@@ -1027,10 +1027,10 @@ setTimeout(ready,20000);
             show("That doesn't look like an email or an @username, check the spelling."); $("siMail").focus(); return;
           }
           if (!pass) { show("Enter your password."); $("siPass").focus(); return; }
-          var btn = $("btnSignin"); busy(btn, true, "SIGN IN â†’");
+          var btn = $("btnSignin"); busy(btn, true, "SIGN IN →");
           TSB_AUTH.signInId(id, pass).then(function (r) {
-            busy(btn, false, "SIGN IN â†’");
-            if (r && r.ok) { show("Welcome back ðŸ’›", "ok"); setTimeout(gojump, 500); return; }
+            busy(btn, false, "SIGN IN →");
+            if (r && r.ok) { show("Welcome back 💛", "ok"); setTimeout(gojump, 500); return; }
             if (r && r.code === "locked") {
               var mins = Math.ceil((r.wait || 600) / 60);
               show("Too many wrong tries, sign-in is locked for " + mins + " minutes. Your shelf is safe; try again after.");
@@ -1052,7 +1052,7 @@ setTimeout(ready,20000);
           });
         });
 
-        /* ---- v258 Â· THE CODE PANE, confirm Â· sign-in codes Â· new password ----
+        /* ---- v258 · THE CODE PANE, confirm · sign-in codes · new password ----
            One pane, three jobs. The code is created and checked on Supabase's
            server; this page only types it through. */
         var codeMode = "login", codeEmail = "", codePwArmed = false;
@@ -1061,12 +1061,12 @@ setTimeout(ready,20000);
           qx("paneCreate").hidden = true; qx("paneSignin").hidden = true; qx("paneCode").hidden = false;
           qx("codePwWrap").hidden = true;
           qx("codeIn").disabled = false; qx("codeIn").value = ""; qx("codePw").value = "";
-          qx("btnCode").textContent = mode === "reset" ? "VERIFY CODE â†’" : "VERIFY & CONTINUE â†’";
+          qx("btnCode").textContent = mode === "reset" ? "VERIFY CODE →" : "VERIFY & CONTINUE →";
           qx("codeTitle").innerHTML = mode === "signup"
-            ? 'ðŸ“§ Almost there! Enter the 6-digit code we emailed to <b></b>, your @name stays reserved while you do.'
+            ? '📧 Almost there! Enter the 6-digit code we emailed to <b></b>, your @name stays reserved while you do.'
             : mode === "reset"
-            ? 'ðŸ“§ To choose a new password, enter the 6-digit code we emailed to <b></b>'
-            : 'ðŸ“§ We emailed a 6-digit sign-in code to <b></b>';
+            ? '📧 To choose a new password, enter the 6-digit code we emailed to <b></b>'
+            : '📧 We emailed a 6-digit sign-in code to <b></b>';
           qx("codeTitle").querySelector("b").textContent = codeEmail;
           strip.hidden = true;
           if (typeof startClock === "function") startClock();
@@ -1106,9 +1106,9 @@ setTimeout(ready,20000);
         }
         function codeBusy(on) {
           var b = qx("btnCode"); b.disabled = on;
-          b.textContent = on ? "One momentâ€¦"
-            : codePwArmed ? "SAVE NEW PASSWORD â†’"
-            : codeMode === "reset" ? "VERIFY CODE â†’" : "VERIFY & CONTINUE â†’";
+          b.textContent = on ? "One moment…"
+            : codePwArmed ? "SAVE NEW PASSWORD →"
+            : codeMode === "reset" ? "VERIFY CODE →" : "VERIFY & CONTINUE →";
         }
         if (window.TSB_CONFIG && window.TSB_CONFIG.OTP_ENABLED === true) {
           Array.prototype.forEach.call(document.querySelectorAll("[data-otp]"), function (b) { b.hidden = false; });
@@ -1161,7 +1161,7 @@ setTimeout(ready,20000);
           var again = function (r) {
             btn.disabled = false;
             if (r && r.ok === false && r.code === "slow") { slowSay(r); return; }
-            show("ðŸ“§ Fresh code sent, give it ~30 seconds, then check the newest email.", "ok");
+            show("📧 Fresh code sent, give it ~30 seconds, then check the newest email.", "ok");
             startClock();
           };
           if (codeMode === "login") TSB_AUTH.requestLoginCode(codeEmail).then(again);
@@ -1179,7 +1179,7 @@ setTimeout(ready,20000);
             codeBusy(true);
             TSB_AUTH.setPassword(pw).then(function (r) {
               codeBusy(false);
-              if (r && r.ok) { show("âœ“ New password saved, welcome back!", "ok"); setTimeout(gojump, 800); }
+              if (r && r.ok) { show("✓ New password saved, welcome back!", "ok"); setTimeout(gojump, 800); }
               else show("Couldn't save it, try once more.");
             });
             return;
@@ -1195,12 +1195,12 @@ setTimeout(ready,20000);
                 codePwArmed = true;
                 qx("codePwWrap").hidden = false;
                 qx("codeIn").disabled = true;
-                qx("btnCode").textContent = "SAVE NEW PASSWORD â†’";
-                show("âœ“ Code confirmed, now choose your new password.", "ok");
+                qx("btnCode").textContent = "SAVE NEW PASSWORD →";
+                show("✓ Code confirmed, now choose your new password.", "ok");
                 setTimeout(function () { qx("codePw").focus(); }, 150);
                 return;
               }
-              show(codeMode === "signup" ? "âœ“ Email confirmed, welcome to TheSmallBook!" : "Welcome back ðŸ’›", "ok");
+              show(codeMode === "signup" ? "✓ Email confirmed, welcome to TheSmallBook!" : "Welcome back 💛", "ok");
               setTimeout(gojump, 700);
             } else if (r && r.code === "code") {
               show("That code didn't match. Open the newest email and enter its 6 digits, or tap Resend if it has expired.");
@@ -1219,7 +1219,7 @@ setTimeout(ready,20000);
 
       document.getElementById("signinGoogle").addEventListener("click", function () {
         if (window.TSB_AUTH && TSB_AUTH.enabled && TSB_AUTH.signIn) TSB_AUTH.signIn("google");
-        else this.textContent = "Sign-in is being set up, please enjoy the free library ðŸ’›";
+        else this.textContent = "Sign-in is being set up, please enjoy the free library 💛";
       });
       /* v267: the password-setup row retired from the room, the flow lives
          at signup and at the finish line, where it belongs. Binding is
@@ -1229,15 +1229,15 @@ setTimeout(ready,20000);
         var b = this, inp = document.getElementById("youPassInput"), hint = document.getElementById("youPassHint");
         if (!inp) return;
         var pw = inp.value;
-        if (!pw || pw.length < 8) { if (hint) hint.textContent = "8+ characters, then âœ“"; return; }
-        b.textContent = "â€¦";
+        if (!pw || pw.length < 8) { if (hint) hint.textContent = "8+ characters, then ✓"; return; }
+        b.textContent = "…";
         try {
           var r = await TSB_AUTH.setPassword(pw);
-          b.textContent = "âœ“";
-          if (hint) hint.textContent = r && r.ok ? "âœ“ password set, email + password now works" : "couldn't set it, try once more";
+          b.textContent = "✓";
+          if (hint) hint.textContent = r && r.ok ? "✓ password set, email + password now works" : "couldn't set it, try once more";
           if (r && r.ok) inp.value = "";
-        } catch (e) { b.textContent = "âœ“"; if (hint) hint.textContent = "couldn't set it, try once more"; }
-        setTimeout(function () { b.textContent = "âœ“"; }, 1500);
+        } catch (e) { b.textContent = "✓"; if (hint) hint.textContent = "couldn't set it, try once more"; }
+        setTimeout(function () { b.textContent = "✓"; }, 1500);
       });
       document.getElementById("signoutBtn").addEventListener("click", function () {
         if (window.TSB_AUTH && TSB_AUTH.confirmLogout) TSB_AUTH.confirmLogout();
@@ -1251,7 +1251,7 @@ setTimeout(ready,20000);
   </script>
 
 <script>
-/* ðŸ“š library display mode, shared by Settings page & You window */
+/* 📚 library display mode, shared by Settings page & You window */
 (function () {
   function applyLibView(v) {
     document.documentElement.classList.toggle("tsb-libview-compact", v === "compact");
@@ -1281,7 +1281,7 @@ setTimeout(ready,20000);
   <script src="js/paywall.js?v=424"></script>
   <script src="js/onboard.js?v=424" defer></script>
 <script>
-      /* ðŸ”¤ font style */
+      /* 🔤 font style */
       function paintFontStyle() {
         var cur = "modern";
         try { cur = JSON.parse(localStorage.getItem("tsb_fontstyle")) || "modern"; } catch (e) {}
@@ -1299,7 +1299,7 @@ setTimeout(ready,20000);
       });
       paintFontStyle();
 
-      /* ðŸ‘¤ display name */
+      /* 👤 display name */
       function wireName(inputId, btnId) {
         var inp = document.getElementById(inputId), btn = document.getElementById(btnId);
         if (!inp || !btn) return;
@@ -1314,7 +1314,7 @@ setTimeout(ready,20000);
       wireName("displayNameInput", "saveName");
       wireName("youNameInput", "youNameSave");
 
-      /* ðŸ“ˆ reading progress */
+      /* 📈 reading progress */
       function paintProgress() {
         var all = (window.TSB && TSB.progress && TSB.progress.all) ? TSB.progress.all() : {};
         var read = 0, books = 0;
@@ -1326,12 +1326,12 @@ setTimeout(ready,20000);
           if (b.firstElementChild) b.firstElementChild.style.width = Math.max(pct, 1) + "%";
         });
         document.querySelectorAll("[data-progtxt]").forEach(function (t) {
-          t.textContent = read.toLocaleString("en-IN") + " of " + totalS + " lessons read Â· " + books + " book" + (books === 1 ? "" : "s") + " opened";
+          t.textContent = read.toLocaleString("en-IN") + " of " + totalS + " lessons read · " + books + " book" + (books === 1 ? "" : "s") + " opened";
         });
       }
       paintProgress();
 
-      /* ðŸŽ¯ live preference re-tune */
+      /* 🎯 live preference re-tune */
       document.addEventListener("click", function (e) {
         if (!e.target.closest("[data-repref]")) return;
         if (window.TSB_ONBOARD && TSB_ONBOARD.start) TSB_ONBOARD.start();
@@ -1359,8 +1359,8 @@ setTimeout(ready,20000);
       var cp = document.getElementById("youIdCopy");
       if (cp) cp.addEventListener("click", function () {
         if (navigator.clipboard) navigator.clipboard.writeText(u.id.slice(0, 8));
-        cp.textContent = "âœ“";
-        setTimeout(function () { cp.textContent = "â§‰"; }, 1200);
+        cp.textContent = "✓";
+        setTimeout(function () { cp.textContent = "⧉"; }, 1200);
       });
 
       /* v250 notifications badge, UNREAD, not "newer than my last visit".
@@ -1402,9 +1402,9 @@ setTimeout(ready,20000);
       var popHint = document.getElementById("youPopHint");
       function paintPop() {
         var on = localStorage.getItem("tsb_notif_pop") !== "0";
-        popBtn.textContent = on ? "On âœ“" : "Off";
+        popBtn.textContent = on ? "On ✓" : "Off";
         popBtn.classList.toggle("on", on);
-        popHint.textContent = on ? "toast pops at the top" : "red dot only, check ðŸ”” here";
+        popHint.textContent = on ? "toast pops at the top" : "red dot only, check 🔔 here";
       }
       paintPop();
       popBtn.addEventListener("click", function () {
@@ -1438,17 +1438,17 @@ setTimeout(ready,20000);
               window.OneSignalDeferred.push(function (OS) { connect(OS).then(resolve).catch(reject); });
             });
           } else await connect(window.OneSignal);
-          self.textContent = "ðŸ“² Daily push on âœ“";
+          self.textContent = "📲 Daily push on ✓";
         } catch (e) { C.say("Push setup failed, " + (e && e.message ? e.message : e)); }
       });
 
       // Weekly email is a separate, explicit opt-in. The browser never sends
       // an address itself: the secure server looks it up only at send time.
-      /* ---- v250 Â· presence switches + private-account handshake ----------
+      /* ---- v250 · presence switches + private-account handshake ----------
          Two honest switches, both off-by-choice and both instant:
-           Â· Last seen, paused means NOTHING about my visits is published,
+           · Last seen, paused means NOTHING about my visits is published,
              so there is nothing for anyone to read.
-           Â· Read receipts, off means the stories I open are not recorded
+           · Read receipts, off means the stories I open are not recorded
              against my name. Writers keep the count of people who share.
          The handshake below also settles any request the other phone has
          already accepted, so a private follow becomes real from here. */
@@ -1506,7 +1506,7 @@ setTimeout(ready,20000);
               var row = document.getElementById("youReqRow");
               var link = document.getElementById("youReqLink");
               if (row) row.hidden = false;
-              if (link) { link.textContent = waits.length + " waiting â†’"; }
+              if (link) { link.textContent = waits.length + " waiting →"; }
               C.say("\ud83d\udd10 " + waits.length + (waits.length === 1 ? " person wants" : " people want") + " to follow you, accept in People.");
             }
           } catch (e7) {}
@@ -1547,4 +1547,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-

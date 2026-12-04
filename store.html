@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <!--tsb-pre--><link rel="preload" href="css/style.css?v=424" as="style"><link rel="preload" href="css/store.css?v=424" as="style"><link rel="preload" href="css/film.css?v=424" as="style"><link rel="preload" href="css/film2.css?v=424" as="style"><link rel="preload" href="css/desktop-v336.css?v=424" as="style">
 <!--/tsb-pre-->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'self' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Store, TheSmallBook">
   <meta property="og:description" content="Unlock Gold and the rest of the library.">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=424">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://thesmallbook.in/store.html">
   <meta property="og:type" content="website">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Store, TheSmallBook</title>
   <meta name="description" content="Real offers for readers: free trials, student plans, book deals and new-user drops, official programs only, verified monthly.">
   <link rel="manifest" href="manifest.json">
@@ -72,13 +72,13 @@ setTimeout(ready,20000);
 <div id="tsbSplash" aria-hidden="true"><div class="sp-stage"><div class="sp-mark"><span class="sp-leaf sp-l"><svg viewBox="0 0 32 64" aria-hidden="true"><path d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z" fill="var(--mk-a,#16130F)"/></svg></span><span class="sp-leaf sp-r"><svg viewBox="32 0 32 64" aria-hidden="true"><path d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z" fill="var(--mk-b,#FFC800)"/></svg></span><span class="sp-spine"></span></div></div><div class="sp-word">The<i>Small</i>Book</div><div class="sp-bar"><i></i></div></div>
 <script src="js/splash.js?v=424" defer></script>
   <header class="st-top">
-    <a class="back" href="login.html" aria-label="Back to You">â†</a>
-    <h1>ðŸ›ï¸ TSB store</h1>
+    <a class="back" href="login.html" aria-label="Back to You">←</a>
+    <h1>🛍️ TSB store</h1>
     <span class="st-top__ver"><i></i>LIVE</span>
   </header>
 
   <section class="st-hero" id="stHero">
-    <div class="st-hero__kicker">FOR READERS Â· OFFICIAL PROGRAMS ONLY</div>
+    <div class="st-hero__kicker">FOR READERS · OFFICIAL PROGRAMS ONLY</div>
     <h2>Real perks. <em>Zero junk codes.</em></h2>
     <p>Free trials, student plans and book deals, every one an official brand program, hand-checked monthly. The food-delivery and cab coupons everybody already knows are gone on purpose: what is left is what actually saves a reader money.</p>
     <div class="st-stats" id="stStats"></div>
@@ -88,48 +88,48 @@ setTimeout(ready,20000);
 
   <section class="st-unlock" id="stUnlock" hidden>
     <h2>Unlock the full shelf</h2>
-    <p>3 editorâ€™s picks are open for everyone. The rest unlock two ways, pay once, or write:</p>
+    <p>3 editor’s picks are open for everyone. The rest unlock two ways, pay once, or write:</p>
     <div class="st-unlock__paths">
       <div class="st-path st-path--gold">
-        <b>ðŸ’› TSB GOLD</b>
-        <p>â‚¹999/yr, full store plus no watermark, Pro filters, audio &amp; PDFs.</p>
-        <button id="stGoldBtn" type="button">GET GOLD â†’</button>
+        <b>💛 TSB GOLD</b>
+        <p>₹999/yr, full store plus no watermark, Pro filters, audio &amp; PDFs.</p>
+        <button id="stGoldBtn" type="button">GET GOLD →</button>
       </div>
       <div class="st-path st-path--writer">
-        <b>âœï¸ THE INSIDER PATH</b>
-        <p>Publish 3 stories to the community â†’ store unlocked free, forever.</p>
-        <button id="stWriteBtn" type="button">WRITE A STORY â†’</button>
+        <b>✍️ THE INSIDER PATH</b>
+        <p>Publish 3 stories to the community → store unlocked free, forever.</p>
+        <button id="stWriteBtn" type="button">WRITE A STORY →</button>
         <span class="st-prog" id="stProg"></span>
       </div>
     </div>
   </section>
 
-  <div class="st-sec"><h3>â³ OUR OWN, ACTUALLY LIMITED</h3><span>no fake countdowns - these end when the batch ends</span></div>
+  <div class="st-sec"><h3>⏳ OUR OWN, ACTUALLY LIMITED</h3><span>no fake countdowns - these end when the batch ends</span></div>
   <div class="st-own">
     <div class="st-owncard">
       <span class="st-own__tag">FIRST 500 ONLY</span>
-      <b>THE EARLY LOCK Â· â‚¹999/yr, forever</b>
+      <b>THE EARLY LOCK · ₹999/yr, forever</b>
       <p>Gold locks at a third off for the first 500 members, and that price never rises for you. Cheat-sheets unlimited today, human audio and deep dives the day they drop.</p>
-      <button type="button" onclick="location.href='gold.html'">CLAIM THE LOCK â†’</button>
+      <button type="button" onclick="location.href='gold.html'">CLAIM THE LOCK →</button>
     </div>
     <div class="st-owncard">
       <span class="st-own__tag">EVERY SAT + SUN</span>
-      <b>THE WEEKEND SHEET PACK Â· +2 free sheets</b>
+      <b>THE WEEKEND SHEET PACK · +2 free sheets</b>
       <p>Every weekend the whole app gets 2 bonus cheat-sheets on top of the usual free ones - any book, no login needed. Turns itself off Monday, comes back Saturday. Print, write, keep.</p>
-      <button type="button" onclick="location.href='index.html#library'">PICK A BOOK â†’</button>
+      <button type="button" onclick="location.href='index.html#library'">PICK A BOOK →</button>
     </div>
     <div class="st-owncard">
       <span class="st-own__tag">FOREVER, ONCE EARNED</span>
-      <b>THE INSIDER PATH Â· store free for writers</b>
+      <b>THE INSIDER PATH · store free for writers</b>
       <p>Publish 3 stories to the community and the full store unlocks free, forever. Real work, real reward - your words pay the door fee.</p>
-      <button type="button" onclick="location.href='write.html'">WRITE YOUR FIRST â†’</button>
+      <button type="button" onclick="location.href='write.html'">WRITE YOUR FIRST →</button>
     </div>
   </div>
 
-  <div class="st-sec"><h3>ðŸ“¡ OFFER RADAR</h3><span>the official hubs we sweep, so you do not have to</span></div>
+  <div class="st-sec"><h3>📡 OFFER RADAR</h3><span>the official hubs we sweep, so you do not have to</span></div>
   <div class="st-rail st-radar" id="stRadar" hidden></div>
 
-  <div class="st-sec"><h3>âœ¦ EDITORâ€™S PICKS</h3><span>the ones actually worth your time</span></div>
+  <div class="st-sec"><h3>✦ EDITOR’S PICKS</h3><span>the ones actually worth your time</span></div>
   <div class="st-rail" id="stPicks"></div>
 
   <div class="st-sec"><h3>ALL SHELVES</h3><span>tap a card to reveal</span></div>
@@ -167,4 +167,3 @@ setTimeout(ready,20000);
 <script src="js/visit.js?v=424" defer></script>
 </body>
 </html>
-
