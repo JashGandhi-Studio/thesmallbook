@@ -208,15 +208,27 @@
   };
 
   /* ---------- streak ---------- */
+  /* v426: THE STREAK LIVES ON THE READER'S CLOCK, not on UTC. This used
+     to take the day from toISOString() (UTC), so in India the streak day
+     rolled at 5:30 AM: reading at 1 AM counted as yesterday, and a
+     reader who opened the app on two consecutive local days could still
+     watch the streak reset. One local-day definition now serves the
+     streak, the day log and the reading birthday alike. */
+  function localDayNum(t) {
+    t = (t == null ? Date.now() : t);
+    return Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / 864e5);
+  }
+  function localDayKey(t) { return new Date(localDayNum(t) * 864e5).toISOString().slice(0, 10); }
   const streak = {
     touch() {
-      const today = new Date().toISOString().slice(0, 10);
+      const dn = localDayNum();
+      const today = localDayKey();
       const s = get("tsb_streak", { last: "", count: 0 });
       if (s.last === today) return s.count;
-      const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      const yesterday = new Date((dn - 1) * 864e5).toISOString().slice(0, 10);
       /* v331: Gold's streak freeze. Miss exactly one day and, once a month,
          the streak carries on instead of resetting. */
-      const dayBefore = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
+      const dayBefore = new Date((dn - 2) * 864e5).toISOString().slice(0, 10);
       let frozen = false;
       try {
         const month = today.slice(0, 7);

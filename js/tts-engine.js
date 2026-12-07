@@ -394,7 +394,7 @@ window.TTS_ENGINE = (function () {
     /* v412: Piper is a large model stack. It is imported lazily, only when
        speech or the voice picker actually needs it, so opening a reader can
        never be held up by the voice runtime or its wasm files. */
-    modelLoading = import("./tts-piper.mjs?v=424").then(function (m) { modelApi = m; return m; }).catch(function (e) { modelLoading = null; throw e; });
+    modelLoading = import("./tts-piper.mjs?v=427").then(function (m) { modelApi = m; return m; }).catch(function (e) { modelLoading = null; throw e; });
     return modelLoading;
   }
   function modelVoiceName() {
@@ -519,7 +519,7 @@ window.TTS_ENGINE = (function () {
     provider = "model";
     var ready = false; try { ready = localStorage.getItem("tsb_kokoro_ready") === "1"; } catch (e) {}
     if (!ready) return Promise.resolve({ ok: false, heard: 0, missing: true });
-    return import("./tts-kokoro.mjs?v=424").then(function (m) { return m.kokoroSpeak(text, speedV || 1.08); }).then(function (blob) {
+    return import("./tts-kokoro.mjs?v=427").then(function (m) { return m.kokoroSpeak(text, speedV || 1.08); }).then(function (blob) {
       return new Promise(function (resolve) {
         if (keep !== gen || !playing) { resolve({ ok: false, heard: 0 }); return; }
         playModelBlob(blob, text, speedV, function (ok) { if (ok) modelPlayed = true; resolve({ ok: !!ok, heard: ok ? 1 : 0 }); });
@@ -573,7 +573,7 @@ window.TTS_ENGINE = (function () {
   function whenVoiceReady(fn, tries) {
     tries = tries || 0;
     if (!voiceBusy) { fn(); return; }
-    if (tries > 1200) { fn(); return; }          /* five minutes, then never hang */
+    if (tries > 160) { fn(); return; }           /* v426: forty seconds, then never hang - the line is read anyway */
     setTimeout(function () { whenVoiceReady(fn, tries + 1); }, 250);
   }
   /* The one honest question: the model is not starting. Retry it, or choose
@@ -679,7 +679,7 @@ window.TTS_ENGINE = (function () {
       /* v356: from the first tap to the finished file, nothing speaks */
       voiceBusy = true;
       if (tier === "kokoro") {
-        import("./tts-kokoro.mjs?v=424").then(function (m) {
+        import("./tts-kokoro.mjs?v=427").then(function (m) {
           return m.loadKokoro(function (pr) {
             if (pr.phase === "model" && pr.total) b.querySelector("small").textContent = "Downloading " + Math.min(99, Math.round(pr.loaded / pr.total * 100)) + "%";
             else b.querySelector("small").textContent = "Making it available offline…";
@@ -903,7 +903,7 @@ window.TTS_ENGINE = (function () {
       else if (pref === "female" && vGender !== "female") u.pitch = 1.28;
       else u.pitch = 1;
       u.volume = 1;
-      var fin = false, began = false;
+      var fin = false, began = false, spokeAt = 0;
       webBusy = true;
       var limit = 4000 + (t.length / Math.max(0.5, speedV)) * 110;
       function end(ok) {
@@ -930,11 +930,23 @@ window.TTS_ENGINE = (function () {
          (headless and broken-voice devices fire onend instantly with zero
          voices). Counting it as "heard" is how the player used to report
          playing over silence, so only a begun utterance counts. */
-      u.onend = function () { end(began); };
+      /* v426: several phone voices (a number of OEM Android builds) never
+         fire onstart at all, yet speak perfectly and fire onend on time.
+         On those phones every line counted as silence, so the book
+         "stopped after two sentences" and the voice sheet appeared. An
+         ending that arrives after a plausible speaking time for the text
+         is a heard line; an instant ending is still silence. */
+      u.onend = function () {
+        if (began) return end(true);
+        var el = spokeAt ? Date.now() - spokeAt : 0;
+        var expect = (String(t).length / Math.max(0.5, speedV)) * 66;
+        end(el >= 600 && el >= expect * 0.4);
+      };
       u.onerror = function (e) { if (myGen !== gen) { fin = true; clearTimeout(t1); clearTimeout(t2); return; } end(false); };
       try {
         if (!webPrimed) { webPrimed = true; if (SPK.speaking || SPK.pending) SPK.cancel(); }
         if (SPK.paused && !paused) SPK.resume();
+        spokeAt = Date.now();
         SPK.speak(u);
       } catch (e) { end(false); }
     }
@@ -1034,24 +1046,51 @@ window.TTS_ENGINE = (function () {
   function clearVoiceSkip() { try { localStorage.removeItem(SKIP_KEY); } catch (e) {} }
 
   function hintVoiceModel(laterMs) {
-    /* pages outside the player (kids, story) still get one quiet offer */
+    /* pages outside the player (kids, story) still get one quiet offer.
+       v425: the offer is the small card (offerVoiceModel), never the
+       full-screen chooser - it must not stop a book that is playing.
+       The chooser still exists, one deliberate tap away in the player. */
     if (modelChoice() || modelHinted || prompting || voiceSkipped()) return;
     modelHinted = true;
     setTimeout(function () {
       if (!playing || paused) return;
       if (modelChoice() || prompting || voiceSkipped()) return;
-      prompting = true;
-      try {
-        openVoiceModel("basic", function (ok) {
-          prompting = false;
-          if (ok) { clearVoiceSkip(); try { if (playing && !paused && !modelChoice()) seekTo(curIdx); } catch (e) {} }
-          else skipVoiceFor(30);
-        });
-      } catch (e) { prompting = false; }
+      try { offerVoiceModel(); } catch (e) {}
     }, laterMs || 20000);
   }
+  /* v426: has the reader actually touched THIS page yet? When a book
+     resumes itself after a page change, no tap has happened here, and
+     browsers that keep speech mute until a gesture would otherwise be
+     read as "the voice is broken". The first real tap also primes the
+     voice: one silent utterance inside a genuine gesture is what
+     unlocks speech on iOS and several Android builds. */
+  var gestureSeen = false;
+  try {
+    var markGesture426 = function () {
+      if (gestureSeen) return;
+      gestureSeen = true;
+      try { if (SPK && window.SpeechSynthesisUtterance) { var pu = new SpeechSynthesisUtterance(" "); pu.volume = 0; SPK.speak(pu); } } catch (eP) {}
+      try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (eC) {}
+    };
+    document.addEventListener("pointerdown", markGesture426, true);
+    document.addEventListener("keydown", markGesture426, true);
+  } catch (eG426) {}
   function noSoundAtAll() {
     if (heardItems > 0) return;
+    if (!gestureSeen) {
+      /* the book tried to resume itself on a fresh page and the browser
+         kept it mute: park it paused, keep the exact place, make no
+         fuss - no stop, no toast, no download sheet. The dock shows
+         the play button, and the first tap brings the voice back. */
+      try { if (SPK) SPK.cancel(); } catch (e) {}
+      paused = true;
+      try { savePos(curIdx); } catch (e2) {}
+      saveSession(false);
+      setMediaPlaybackState("paused");
+      updatePlayer();
+      emitProgress();
+      return;
+    }
     /* v423: NEVER pretend. If no route has produced a single audible
        sentence, stop the queue and admit it, then offer the one fallback
        that can actually fix it (the downloadable voice model). Reporting
@@ -1083,8 +1122,12 @@ window.TTS_ENGINE = (function () {
     if (window.TSB) { try { window.TSB.achv.award("listener"); } catch (e) {} }
     const g = gen;
     if (!playing || paused) return done(false);
-    /* a download in progress means nobody speaks yet, in any voice */
-    if (voiceWaiting()) {
+    /* a download in progress means nobody speaks yet, in any voice -
+       but only once (v426): if the wait already happened and the
+       download is still not done, the phone voice reads this line
+       rather than holding the whole book hostage to a download. */
+    if (voiceWaiting() && !item.__waited) {
+      item.__waited = true;
       updatePlayer && updatePlayer();
       whenVoiceReady(function () {
         if (g !== gen || !playing || paused) return done(false);
@@ -1096,7 +1139,7 @@ window.TTS_ENGINE = (function () {
     const spd = speed;
     const settle = (ok) => {
       if (g !== gen) return done(false);
-      if (ok) { heardItems++; quietItems = 0; } else quietItems++;
+      if (ok) { heardItems++; quietItems = 0; skipStreak = 0; stallCount = 0; } else quietItems++;
       /* v423: two silent sentences before anything has ever been heard is
          a verdict, not a coincidence - and when the device reports no
          voices at all, a single silent sentence is verdict enough. Never
@@ -1164,24 +1207,17 @@ window.TTS_ENGINE = (function () {
       });
       return;
     }
-    /* 2 - the first Listen on this device asks for the voice once. Download it
-       and it lives here for good; choose the phone voice and we stop asking.
-       Either answer ends in sound, never in a blank page. */
+    /* 2 - v425 · SOUND FIRST, MODEL SECOND. This branch used to stop the
+       book and open a full-screen voice-model question before a single
+       word was spoken - on every page, until it was answered - which is
+       exactly how Listen "never played" and the sheet "came again and
+       cancelled it". Now the phone voice reads the line immediately
+       (the Kids room has always worked this way) and the model is
+       offered afterwards as a small card that never interrupts. A model
+       already downloaded and chosen still speaks from branch 1 above. */
     if (modelLang(lang) && !voiceSkipped() && !prompting && probeState === "done") {
-      prompting = true;
-      openVoiceModel("basic", function (ok) {
-        prompting = false;
-        if (g !== gen) return done(false);
-        if (ok) {
-          clearVoiceSkip();
-          /* the model is stored now: speak this very line with it */
-          if (playing && !paused) speakItem(item, done);
-          else done(false);
-        } else {
-          skipVoiceFor(30);
-          if (playing && !paused) device(); else done(false);
-        }
-      });
+      device();
+      try { hintVoiceModel(12000); } catch (eHint2) {}
       return;
     }
     /* 3 - studio voice is a Gold extra, and it is never waited on for long */
@@ -1214,6 +1250,7 @@ window.TTS_ENGINE = (function () {
     try { onProgress(curIdx, queue.length, !!playing && !paused); } catch (e) {}
   }
   let lastLessonIdx = -2, watch = null;
+  var stallIdx = -1, stallCount = 0, skipStreak = 0, stallToastShown = false;
   /* v346 · A QUEUE NEVER GOES SILENT.
      If a voice stops mid-sentence (a worker that hung, a stream that never
      delivered, a decoder that died), the old runner simply waited forever -
@@ -1229,15 +1266,28 @@ window.TTS_ENGINE = (function () {
       if (g !== gen) return;
       try { if (currentAudio) { currentAudio.pause(); } } catch (e) {}
       try { if (SPK) SPK.cancel(); } catch (e) {}
+      /* v426: count the stalls on THIS line. One stall is a hiccup and
+         the line restarts; three stalls on one line means the line (or
+         the voice) is broken, so the book moves on - and if lines keep
+         dying, the phone voice takes over rather than marching a whole
+         book past the reader in silence. It can never loop forever. */
+      if (at === stallIdx) stallCount++; else { stallIdx = at; stallCount = 1; }
       if (modelChoice()) {
-        /* v347: a stored model stays the voice. Restart this line on the
-           model; if it has already failed three times, move the book on
-           rather than looping on one sentence. */
         modelStrikes++;
         if (!modelPlayed) { voiceTrouble(); }
-        else if (modelStrikes % 3 === 0) { /* v347.1 · silence, not a toast */ }
         modelFails = 0;
       } else { modelFails = 3; }
+      if (stallCount >= 3) {
+        stallCount = 0; stallIdx = -1; skipStreak++;
+        if (skipStreak >= 3 && modelChoice()) {
+          try { localStorage.setItem("tsb_voice_model", ""); } catch (eS) {}
+          storedChoice = ""; probeState = "idle"; provider = "web"; skipStreak = 0;
+          if (!stallToastShown) { stallToastShown = true; if (window.TSB && TSB.toast) { try { TSB.toast("The voice model kept stalling, so your phone voice has taken over. The book carries on."); } catch (eT) {} } }
+          seekTo(curIdx);
+        } else if (curIdx < queue.length - 1) seekTo(curIdx + 1);
+        else seekTo(curIdx);
+        return;
+      }
       seekTo(curIdx);
     }, 15000);
   }
@@ -1250,6 +1300,10 @@ window.TTS_ENGINE = (function () {
     if (curIdx >= queue.length) { finish(); return; }
     const item = queue[curIdx];
     emitProgress();
+    /* v426: the exact line is saved as the book advances, not only when
+       lessons change or the app politely closes - a killed app, a dead
+       battery or a crashed tab still leaves the reader on their line. */
+    savePos(curIdx); saveSession(playing && !paused);
     /* v346: every lesson is a fresh chance for the voice model. Listening must
        not fall back to the phone voice for the whole book because one line
        failed while the model was still waking up. */
@@ -1658,6 +1712,25 @@ window.TTS_ENGINE = (function () {
   function playParts(parts, startAt) {
     startQueue(parts, null, startAt);
   }
+  /* v425 · LOAD, DO NOT SPEAK. A session restored on a new page used to
+     mount the dock without ever loading this engine's queue - so the
+     play button had literally nothing to play and Listen looked broken
+     after every page change. loadParts parks the queue inside the
+     engine, paused at the saved line; resume() then starts it like any
+     other paused book. */
+  function loadParts(parts, startAt) {
+    stop();
+    queue = parts || [];
+    curIdx = Math.max(0, Math.min(queue.length - 1, (startAt | 0) || 0));
+    sessionItem = curIdx;
+    playing = true;
+    paused = true;
+    modelFails = 0; quietItems = 0; heardItems = 0; modelStrikes = 0; modelPlayed = false;
+    savePos(curIdx);
+    saveSession(false);
+    updatePlayer();
+    emitProgress();
+  }
   function startQueue(parts, book, startAt) {
     stop();
     queue = parts;
@@ -1889,6 +1962,9 @@ window.TTS_ENGINE = (function () {
     voiceDownloaded: function () { return !!modelChoice(); },
     playBook: playBook,
     playParts: playParts,
+    loadParts: loadParts,
+    queueLen: function () { return queue.length; },
+    heard: function () { return heardItems; },   /* v426: lines that truly made sound this session */
     /* translate intro/template strings into the target language (cached) */
     translate: function (strings, lang) { return trBatch(strings, lang); },
     stop: stop,

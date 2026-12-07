@@ -11906,3 +11906,13 @@ html.dark .cmp-frow { border-top-color: #3a332a; }
    with the brand ring, in both themes. */
 :focus-visible { outline: 2px solid #8A6D00; outline-offset: 2px; }
 html.dark :focus-visible { outline-color: #FFC800; }
+
+/* v427: graves inside the library search */
+.gv-strip { grid-column: 1 / -1; background: var(--paper, #FBF8F1); border: var(--border, 1.5px solid #16130F); box-shadow: var(--shadow, 0 10px 24px -14px rgba(40,28,10,.25)); border-radius: 20px; padding: 16px 18px; margin-bottom: 4px; }
+.gv-strip__head { font: 800 11px/1.3 var(--font-head, sans-serif); letter-spacing: .12em; text-transform: uppercase; opacity: .85; margin-bottom: 10px; }
+.gv-strip__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.gv-chip { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; background: rgba(22,19,15,.05); border: 1px solid rgba(22,19,15,.14); border-radius: 14px; padding: 9px 13px; max-width: 300px; transition: transform .15s ease, box-shadow .15s ease; }
+.gv-chip:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(40,28,10,.35); }
+.gv-chip b { font-size: 13.5px; }
+.gv-chip span { font-size: 11.5px; opacity: .72; line-height: 1.35; }
+.search-hit-grave .search-hit-gemoji { font-size: 19px; width: 40px; text-align: center; flex: none; }

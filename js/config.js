@@ -383,6 +383,17 @@ window.TSB_CONFIG = {
     UPI_WINDOW_MINUTES: 5
   },
 
+  /* 👤 v425 · THE FOUNDER, for the About card and search engines.
+     When you create your LinkedIn, paste the full profile URL below
+     (e.g. "https://www.linkedin.com/in/jash-gandhi-..."). The About
+     page then shows the LinkedIn button automatically, and
+     docs/LINKEDIN-SETUP.md lists the two schema spots to add it to
+     so Google connects your name, your photo and TheSmallBook. */
+  FOUNDER: {
+    NAME: "Jash Gandhi",
+    LINKEDIN: "https://www.linkedin.com/in/meetjashgandhi"
+  },
+
   /* Amazon Associates (India) - book buy links */
   AMAZON_TAG: "thesmallbook-21",
 

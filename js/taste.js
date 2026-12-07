@@ -238,16 +238,40 @@
     var sameProfile = saved && (!saved.profile || saved.profile === profile);
     var prev = (sameProfile && saved.ids || []).map(byId).filter(Boolean);
     var dr = drift();
-    /* how much of yesterday survives. Small movement of taste keeps the feed. */
-    var keep = prev.length ? (dr < 0.12 ? n - 1 : dr < 0.3 ? Math.max(1, n - 2) : 0) : 0;
+    /* how much of yesterday survives. v426: stability used to mean the
+       same books for a week; the feed read as a stuck record. At most
+       ONE familiar anchor may carry over (and never two days running),
+       so every day brings fresh suggestions while still feeling known
+       to the reader instead of rebuilt from scratch. */
+    var served = get("tsb_taste_served", {}) || {};
+    var prog = get("tsb_progress", {}) || {};
+    /* a book the reader is part-way through is not "repeated" - it is
+       a book they may rightly be invited to continue. */
+    function inProgress(id) {
+      var rows = prog[id];
+      return Array.isArray(rows) && rows.length > 0 && !m.finished[id];
+    }
+    function stale(id) {
+      var d = served[id];
+      if (d == null || inProgress(id)) return false;
+      return (now() - d) < 10 * DAY;
+    }
+    var keep = prev.length ? (dr < 0.12 ? 1 : dr < 0.3 ? 1 : 0) : 0;
     var picked = [], used = {};
     for (var i = 0; i < keep && i < prev.length; i++) {
       var p = prev[i];
-      if (!p || m.finished[p.id]) continue;
+      if (!p || m.finished[p.id] || stale(p.id)) continue;
       picked.push(p); used[p.id] = 1;
     }
     var rndSeed = hash(today + "|" + Object.keys(m.cats).join(","));
-    var pool = books().filter(function (b) { return !used[b.id] && !m.finished[b.id]; });
+    var pool = books().filter(function (b) { return !used[b.id] && !m.finished[b.id] && !stale(b.id); });
+    /* the library is huge, but never starve the feed if the reader has
+       genuinely churned through everything fresh within ten days */
+    if (pool.length < n && books().length >= n) {
+      var old = books().filter(function (b) { return !used[b.id] && !m.finished[b.id] && !inProgress(b.id); });
+      old.sort(function (a, b) { return (served[a.id] || 0) - (served[b.id] || 0); });
+      pool = pool.concat(old);
+    }
     pool.forEach(function (b, i) {
       var r = ((rndSeed = (rndSeed * 1664525 + 1013904223) >>> 0) % 1000) / 1000;
       b.__s = score(b, m, r);
@@ -257,16 +281,19 @@
     var catsUsed = {};
     picked.forEach(function (b) { catsUsed[catOf(b)] = 1; });
     pool.forEach(function (b) {
-      if (picked.length >= n) return;
+      if (picked.length >= n || used[b.id]) return;
       if (catsUsed[catOf(b)]) return;
-      picked.push(b); catsUsed[catOf(b)] = 1;
+      picked.push(b); used[b.id] = 1; catsUsed[catOf(b)] = 1;
     });
     pool.forEach(function (b) {
-      if (picked.length >= n) return;
-      if (picked.indexOf(b) >= 0) return;
-      picked.push(b);
+      if (picked.length >= n || used[b.id]) return;
+      picked.push(b); used[b.id] = 1;
     });
     picked.forEach(function (b) { delete b.__s; });
+    /* v426: remember what was suggested, so tomorrow does not offer it
+       again (ten-day memory, in-progress books exempt). */
+    picked.forEach(function (b) { if (!inProgress(b.id)) served[b.id] = now(); });
+    set("tsb_taste_served", served);
     set("tsb_taste_slots", { day: today, profile: profile, ids: picked.map(function (b) { return b.id; }), drift: Math.round(dr * 100) / 100 });
     return picked.slice(0, n);
   }
@@ -316,7 +343,13 @@
     });
     return chosen.map(function (o) {
       var list = books().filter(function (b) { return catOf(b) === o.cat && !m.finished[b.id]; });
+      /* v426: rotate the window daily - a journey used to show the same
+         five titles forever because the sort was a fixed hash. */
       list.sort(function (a, b) { return (hash(a.id) % 97) - (hash(b.id) % 97); });
+      if (list.length > 5) {
+        var off = hash(dayKey()) % Math.max(1, list.length - 5);
+        list = list.slice(off).concat(list.slice(0, off));
+      }
       return { cat: o.cat, title: o.p.t, blurb: o.p.b, tint: o.p.tint, books: list.slice(0, 5) };
     }).filter(function (j) { return j.books.length >= 3; });
   }

@@ -1035,7 +1035,8 @@
       '<h2 class="fab-sec">The <i>people</i></h2><div class="fab-people">' +
         '<div class="fa-maker fab-rv"><span class="fa-maker__ph"><img src="assets/jash-gandhi.jpg" alt="Jash Gandhi, founder of TheSmallBook" width="600" height="684" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-noimg\')"><em>J</em></span>' +
           '<div class="fa-maker__t"><small>FOUNDER AND BUILDER</small><b>Jash Gandhi</b><span>Builds TheSmallBook with Python and AI/ML. Professional speaker; runs workshops. Mumbai, India.</span>' +
-          '<a class="fa-maker__ig" href="https://instagram.com/jash._gandhi7" target="_blank" rel="noopener">@jash._gandhi7</a></div></div>' +
+          '<a class="fa-maker__ig" href="https://instagram.com/jash._gandhi7" target="_blank" rel="noopener">@jash._gandhi7</a>' +
+          ((window.TSB_CONFIG && TSB_CONFIG.FOUNDER && TSB_CONFIG.FOUNDER.LINKEDIN) ? '<a class="fa-maker__ig" href="' + TSB_CONFIG.FOUNDER.LINKEDIN + '" target="_blank" rel="noopener">in · LinkedIn</a>' : '') + '</div></div>' +
         person("", "N", "Nilay Shah", "Editor and book analyst", "The sharp eye behind every lesson", '<a href="mailto:nilay.shah1307@gmail.com">' + AIC.mail + "Email</a>") +
       "</div>" +
       '<h2 class="fab-sec">Four <i>promises</i></h2><div class="fab-prom">' + promises.map(function (x, i) { return '<div class="fab-rv" style="--i:' + i + '"><span>0' + (i + 1) + "</span><b>" + x[0] + "</b><p>" + x[1] + "</p></div>"; }).join("") + "</div>" +
@@ -1045,7 +1046,8 @@
       '<h2 class="fab-sec">Say <i>hello</i></h2><div class="fab-contact">' +
         '<a href="mailto:thesmallbook.in@gmail.com"><span class="fab-ic">' + AIC.mail + '</span><span><b>thesmallbook.in@gmail.com</b><small>Support, partnerships and press. We reply within a day.</small></span></a>' +
         '<a href="https://instagram.com/thesmallbook.in" target="_blank" rel="noopener"><span class="fab-ic">' + AIC.cam + '</span><span><b>@thesmallbook.in</b><small>New books every week, behind the scenes</small></span></a>' +
-        '<a href="https://github.com/JashGandhi-Studio/thesmallbook" target="_blank" rel="noopener"><span class="fab-ic">' + AIC.code + "</span><span><b>GitHub</b><small>The code behind the app</small></span></a></div>" +
+        '<a href="https://github.com/JashGandhi-Studio/thesmallbook" target="_blank" rel="noopener"><span class="fab-ic">' + AIC.code + "</span><span><b>GitHub</b><small>The code behind the app</small></span></a>" +
+        ((window.TSB_CONFIG && TSB_CONFIG.FOUNDER && TSB_CONFIG.FOUNDER.LINKEDIN) ? '<a href="' + TSB_CONFIG.FOUNDER.LINKEDIN + '" target="_blank" rel="noopener"><span class="fab-ic">' + AIC.code + '</span><span><b>LinkedIn</b><small>Jash Gandhi, founder - connect</small></span></a>' : '') + "</div>" +
       '<details class="fab-legal"><summary>Terms and privacy' + IC.down + '</summary><div class="fab-legal__in"></div><a href="legal.html">The full plain-words rulebook</a></details>' +
       '<p class="fab-aff">As an Amazon Associate, TheSmallBook earns from qualifying purchases. It helps keep the library going.</p>' +
       '<p class="fab-end"><span class="fs-logo">THE<b>SMALL</b>BOOK</span><br>Made with chai in Mumbai. Version ' + esc((window.TSB_FILM2 && TSB_FILM2.version) || "328") + "</p>";

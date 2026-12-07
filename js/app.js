@@ -145,9 +145,13 @@
       return words.every((w) => titleLower.includes(w) || authorLower.includes(w) || catLower.includes(w));
     });
 
+    const gLive427 = graveHitsFor427(v);
     if (!hits.length) {
       searchLiveOut.style.display = "block";
-      searchLiveOut.innerHTML = `<div class="search-live-empty">No titles match “${escHTML(v)}”. Press search to look inside every lesson.</div>`;
+      searchLiveOut.innerHTML = gLive427.length
+        ? `<div class="search-live-header"><span>From the Graveyard</span></div>` + gLive427.slice(0, 3).map(graveRowHTML427).join("")
+        : `<div class="search-live-empty">No titles match “${escHTML(v)}”. Press search to look inside every lesson.</div>`;
+      if (!window.TSB_GRAVE_INDEX) ensureGraves427(() => renderLiveTitleSearch(searchInput.value));
       return;
     }
 
@@ -173,6 +177,7 @@
         </div>`;
     }
 
+    if (gLive427.length) html += `<div class="search-live-header"><span>From the Graveyard</span></div>` + gLive427.slice(0, 3).map(graveRowHTML427).join("");
     searchLiveOut.innerHTML = html;
     const moreBtn = document.getElementById("searchLiveMoreBtn");
     if (moreBtn) {
@@ -247,10 +252,51 @@
     return m[b.length][a.length];
   }
 
+
+  /* ---------- v427: the library search learned the Graveyard ---------- */
+  function ensureGraves427(cb) {
+    if (window.TSB_GRAVE_INDEX) { cb(); return; }
+    if (ensureGraves427.q) { ensureGraves427.q.push(cb); return; }
+    ensureGraves427.q = [cb];
+    const sc = document.createElement("script");
+    sc.src = "js/grave-index.js?v=427";
+    sc.onload = () => { const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
+    sc.onerror = () => { window.TSB_GRAVE_INDEX = []; const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
+    document.head.appendChild(sc);
+  }
+
+  function graveHitsFor427(v) {
+    const idx = window.TSB_GRAVE_INDEX;
+    if (!idx || !v) return [];
+    const q = String(v).toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const hits = idx.filter((g) => {
+      const hay = (g[1] + " " + g[2] + " " + g[3]).toLowerCase();
+      return words.every((w) => hay.includes(w));
+    });
+    hits.sort((a, b) => a[1].toLowerCase().indexOf(words[0]) - b[1].toLowerCase().indexOf(words[0]));
+    return hits.slice(0, 6);
+  }
+
+  function graveRowHTML427(g) {
+    return `<a class="search-hit-item search-hit-grave" href="graveyard/${encodeURIComponent(g[0])}.html">
+          <span class="search-hit-gemoji" aria-hidden="true">\u{1FAA6}</span>
+          <div class="search-hit-info">
+            <div class="search-hit-title">${escHTML(g[1])}</div>
+            <div class="search-hit-meta">${escHTML(g[2])}</div>
+          </div>
+          <svg class="search-hit-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>`;
+  }
+
   /* ---------- RENDER ---------- */
   function render() {
     /* v336: lesson text arrives on the first real search, then results refresh */
     if (query && query.length >= 4 && window.TSB_LESSONS && !render._all) { render._all = 1; TSB_LESSONS.all(function () { render(); }); }
+    /* v427: graves join the search results when they match */
+    if (query && !window.TSB_GRAVE_INDEX && !render._gv427) { render._gv427 = 1; ensureGraves427(function () { render(); }); }
+    const gHits427 = query ? graveHitsFor427(query) : [];
     let results = BOOKS.filter((b) => {
       let inCat;
       if (activeCat === "ALL") inCat = true;
@@ -297,18 +343,24 @@
     }
 
     results = sortBooks(results);
-    grid.innerHTML = "";
+    const stripHTML427 = gHits427.length
+      ? `<div class="gv-strip"><div class="gv-strip__head">\u{1F480} From the Graveyard - the failures behind the lessons</div><div class="gv-strip__row">` +
+        gHits427.map((g) => `<a class="gv-chip" href="graveyard/${encodeURIComponent(g[0])}.html"><b>${escHTML(g[1])}</b><span>${escHTML(g[2])}</span></a>`).join("") + "</div></div>"
+      : "";
+    grid.innerHTML = stripHTML427;
 
     if (!results.length) {
       const qSafe = String(query || "").replace(/[&<>"']/g, "");
       const fe = (ic, t, p, extra) => `<div class="fe fe--lib"><span class="fe-ic">${ic}</span><b>${t}</b><p>${p}</p>${extra || ""}</div>`;
-      const msg = activeCat === "❤️ MY SHELF" && !query
+      const msg = gHits427.length && query
+        ? fe('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>', "Not a book - it is a cautionary tale", "No book matches, but the Graveyard keeps this story. Start with the autopsy above.")
+        : activeCat === "❤️ MY SHELF" && !query
         ? fe('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>', "Your shelf is empty", "Tap the heart on any book to keep it here.")
         : activeCat === "🇮🇳 INDIAN" && !query
         ? fe('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>', "Indian books are on the way", "New ones land every week.")
         : fe('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>', query ? "Not on the shelf yet" : "No books here", query ? "Check the spelling, or ask us to add <i>" + qSafe + "</i>." : "Try another shelf or a search.",
             query ? `<button type="button" class="fe-btn rq-inline" data-request="${qSafe}">Request this book</button>` : "");
-      grid.innerHTML = msg;
+      grid.innerHTML = stripHTML427 + msg;
       return;
     }
 
@@ -782,7 +834,27 @@
       if (!force && dayNum === shownDay && sparkOffset === 0) return;
       shownDay = dayNum;
 
-      const spark = getTodaySpark(dayNum, sparkOffset);
+      /* v426: a spark is a promise of freshness. Remember which books
+         already sparkled in the last two weeks and stride past them, so
+         the daily card stops repeating the same title on a short cycle
+         (the goal-category pool narrows on weekdays, so repeats showed
+         up long before the catalogue's real variety did). */
+      let spark = getTodaySpark(dayNum, sparkOffset);
+      try {
+        const sparkShown = JSON.parse(localStorage.getItem("tsb_spark_shown") || "{}");
+        let sparkTries = 0;
+        while (spark && sparkShown[spark.bookId] && sparkShown[spark.bookId] > Date.now() - 14 * 864e5 && sparkTries < 12) {
+          sparkOffset += 97;
+          spark = getTodaySpark(dayNum, sparkOffset);
+          sparkTries++;
+        }
+        if (spark) {
+          sparkShown[spark.bookId] = Date.now();
+          const sparkKeys = Object.keys(sparkShown);
+          if (sparkKeys.length > 300) sparkKeys.slice(0, sparkKeys.length - 300).forEach((k) => { delete sparkShown[k]; });
+          localStorage.setItem("tsb_spark_shown", JSON.stringify(sparkShown));
+        }
+      } catch (e) {}
       if (!spark) return;
 
       const streak = (window.TSB && window.TSB.streak) ? window.TSB.streak.count() : 0;

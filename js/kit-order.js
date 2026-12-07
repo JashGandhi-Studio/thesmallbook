@@ -64,7 +64,7 @@
   function paintTotals() {
     var t = totals(couponOkNow);
     var lines = "";
-    lines += "<div><span>Case File Kit — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
+    lines += "<div><span>Case File Kit · Case 002 — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
     lines += "<div><span>Delivery · " + esc(t.band.label) + "</span><b>" + (t.delivery ? inr(t.delivery) : "FREE") + "</b></div>";
     $("kitLines").innerHTML = lines;
     $("kitTotal").textContent = inr(t.total);
@@ -162,7 +162,7 @@
     var eta1 = fmtD(order.ts + 5 * 864e5), eta2 = fmtD(order.ts + 10 * 864e5);
     var h = "";
     h += '<section class="kit-card"><h2>' + (order.status === "cancelled" ? "❌ Order cancelled" : "✅ Order placed — this is your bill") + "</h2>";
-    h += '<div class="kit-bill"><h3>🧾 TheSmallBook · Case File Kit</h3>';
+    h += '<div class="kit-bill"><h3>🧾 TheSmallBook · Case File Kit · Case 002: Who Killed Loom &amp; Lark?</h3>';
     h += '<div class="row"><span>Order ID</span><b>' + esc(order.id) + "</b></div>";
     h += '<div class="row"><span>Ordered</span><b>' + esc(new Date(order.ts).toLocaleString("en-IN")) + "</b></div>";
     h += '<div class="row"><span>Buyer</span><b>' + esc(order.name) + " · " + esc(order.phone) + "</b></div>";

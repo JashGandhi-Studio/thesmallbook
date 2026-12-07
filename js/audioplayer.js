@@ -70,6 +70,7 @@
   var AU = null;             /* HTMLAudio (audio engine) */
   var q = null;              /* active queue */
   var curItem = 0;
+  var lastPartIdx = 0;       /* v426: the exact spoken line, for saves that survive a killed app */
   var dock = null, sheet = null;
   var sleepAt = 0, sleepTimer = null;
 
@@ -96,9 +97,12 @@
     b.lessons.slice(0, freeLessons).forEach(function (l, i) {
       items.push({ label: (i + 1) + ". " + l.title, sub: "Lesson " + (i + 1) + " of " + b.lessons.length, part: parts.length });
       parts.push({ text: "Lesson " + (i + 1) + ". " + l.title + ".", pause: 180 });
-      parts.push({ text: l.summary, pause: 260 });
-      parts.push({ text: "From the book: " + l.example, pause: 260 });
-      parts.push({ text: "Do this: " + l.action, pause: 320 });
+      /* v426: if a lesson's text has not arrived (offline, failed load),
+         the narrator skips what does not exist - it never reads the word
+         "undefined" aloud, and never invents a lesson to fill the gap. */
+      if (l.summary) parts.push({ text: l.summary, pause: 260 });
+      if (l.example) parts.push({ text: "From the book: " + l.example, pause: 260 });
+      if (l.action) parts.push({ text: "Do this: " + l.action, pause: 320 });
     });
     if (isLocked) {
       items.push({ label: "Unlock the rest", sub: "One-time unlock", part: parts.length, gate: true });
@@ -1090,9 +1094,45 @@
     if (q && q.type === "audio") return AU && !AU.paused;
     return T && T.playing && !T.paused;
   }
+  /* v426: the narrator is fetched on demand on pages that do not ship it.
+     If it is missing when a control is tapped, the tap used to die in
+     silence (if (!T) return). Now the tap loads the engine, then acts. */
+  function ensureEngine(cb) {
+    T = window.TSB_TTS || window.TTS_ENGINE || T;
+    if (T && T.playParts) { cb(); return; }
+    if (ensureEngine._busy) { (ensureEngine._q = ensureEngine._q || []).push(cb); return; }
+    ensureEngine._busy = true; ensureEngine._q = [cb];
+    var sc = document.createElement("script");
+    sc.src = "js/tts-engine.js?v=" + ((document.querySelector('script[src*="audioplayer.js?v="]') || {}).src || "v=0").split("v=").pop();
+    sc.onload = function () {
+      T = window.TSB_TTS || window.TTS_ENGINE || null;
+      ensureEngine._busy = false;
+      var qs = ensureEngine._q || []; ensureEngine._q = [];
+      qs.forEach(function (f) { try { f(); } catch (e) {} });
+    };
+    sc.onerror = function () {
+      ensureEngine._busy = false; ensureEngine._q = [];
+      toast("This browser cannot speak yet.");
+    };
+    document.head.appendChild(sc);
+  }
+  /* v426: a self-resumed book that the browser held mute waits for the
+     first ordinary tap - not on a button, link or the player itself,
+     whose own handlers own those taps - and starts speaking. One try,
+     one minute, then it forgets and the play button is the way. */
+  function armTapResume() {
+    var fn = function (e) {
+      var t = e && e.target;
+      if (t && t.closest && t.closest("a,button,input,select,textarea,label,#tsbAp,[data-act]")) return;
+      document.removeEventListener("pointerdown", fn, true);
+      try { if (q && q.type !== "audio" && T && T.paused) { T.resume(); jset(PLAYKEY, 1); paintPlay(); } } catch (eR) {}
+    };
+    document.addEventListener("pointerdown", fn, true);
+    setTimeout(function () { document.removeEventListener("pointerdown", fn, true); }, 60000);
+  }
   function toggle() {
     if (q && q.type === "audio") {
-      if (!AU) return;
+      if (!AU) { try { playChapter(curItem); } catch (e) {} return; }
       if (AU.paused) {
         AU.play().then(function () { try { window.TSB_MEDIA.claim("player"); } catch (e) {} }).catch(function () { parkNote(); });
       } else {
@@ -1102,10 +1142,31 @@
       setTimeout(paintPlay, 120);
       return;
     }
-    if (!T) return;
+    /* v426: a tap with no engine loaded yet loads it, then acts - the
+       button is never simply dead. */
+    if (!T || !T.playParts) { ensureEngine(function () { toggle(); }); return; }
+    var wantPlay = !(T.playing && !T.paused);
     if (T.playing && !T.paused) { T.pause(); jset(PLAYKEY, 0); paintPlay(); }
     else if (T.paused) { T.resume(); jset(PLAYKEY, 1); paintPlay(); }
+    else if (T.loadParts && q && q.parts) {
+      /* v425: the engine was never loaded on this page (a restore that
+         predates loadParts, or a queue rebuilt by resurface) - load it
+         parked at the current lesson, then start it for real. */
+      var atPart = (q.items[curItem] || {}).part || 0;
+      try { T.loadParts(q.parts, atPart); T.resume(); jset(PLAYKEY, 1); paintPlay(); }
+      catch (eT) { seekItem(curItem); }
+    }
     else { seekItem(curItem); }
+    /* v426: trust, then verify. If a play tap leaves the engine silent
+       and unpaused nine hundred milliseconds later, rebuild it parked
+       at the reader's line and start it once more, properly. */
+    if (wantPlay) setTimeout(function () {
+      if (!q || q.type === "audio" || !T) return;
+      if (T.playing && !T.paused) return;
+      try {
+        if (T.loadParts && q.parts) { T.loadParts(q.parts, (q.items[curItem] || {}).part || 0); T.resume(); jset(PLAYKEY, 1); paintPlay(); }
+      } catch (eV) {}
+    }, 900);
   }
   function nextItem() {
     if (!q || curItem >= q.items.length - 1) return;
@@ -1530,7 +1591,7 @@
         finish(ok ? "Kept this book and its voice on the phone."
                   : "Kept the book. Your phone's own voice will read it offline.");
       };
-      import("./tts-piper.mjs?v=424").then(function (m) {
+      import("./tts-piper.mjs?v=427").then(function (m) {
         if (!m || !m.download || !m.status) { vmDone(false); return; }
         m.status().then(function (all) {
           var here = (all || []).filter(function (x) { return x.lang === "en" && x.stored && x.tier === "basic"; })[0];
@@ -1562,7 +1623,7 @@
   }
   function savePos() {
     if (!q) return;
-    jset(LASTKEY, { key: q.key, item: curItem, type: q.type, bookId: q.bookId || null, title: q.title, at: Date.now() });
+    jset(LASTKEY, { key: q.key, item: curItem, type: q.type, bookId: q.bookId || null, title: q.title, part: lastPartIdx || 0, at: Date.now() });
     /* v356: what a reader listens to is taste, not just what they tap.
        One signal per book per session, so a long listen does not flood it. */
     if (q.bookId) {
@@ -1614,9 +1675,16 @@
     T.onProgress(function (idx, total, playing2) {
       if (!q) return;
       jset(PLAYKEY, playing2 ? 1 : 0);
-      var item = 0;
-      for (var i = 0; i < q.items.length; i++) if (idx >= q.items[i].part) item = i;
-      if (item !== curItem) { curItem = item; savePos(); }
+      /* v426: the engine's terminal (0, 0, false) signal used to reset
+         the reader to lesson zero and SAVE it - so any early voice
+         failure quietly wiped the place in the book. A stop signal is
+         not a position. Real progress also records the exact line. */
+      if (total > 0) {
+        var item = 0;
+        for (var i = 0; i < q.items.length; i++) if (idx >= q.items[i].part) item = i;
+        curItem = item;
+        if (idx !== lastPartIdx) { lastPartIdx = idx; savePos(); }
+      }
       /* v328: tell the player room which line is being spoken */
       try { window.dispatchEvent(new CustomEvent("tsb:ap-line", { detail: { idx: idx, total: total, playing: !!playing2, text: (q.parts && q.parts[idx]) ? q.parts[idx].text : "" } })); } catch (eL) {}
       if (dock) {
@@ -1629,12 +1697,28 @@
     var from = q.from || 0;
     if (from > 0) { curItem = from; }
     var startAt = (from > 0 && q.items && q.items[from]) ? q.items[from].part : 0;
+    /* v426: a restore carries the exact line it stopped on, not just the
+       lesson - the book picks up mid-thought, where it actually stopped */
+    if (typeof queue.startPart === "number" && queue.startPart > startAt && q.parts && queue.startPart < q.parts.length) startAt = queue.startPart;
     /* v406: a restored spoken book mounts the same player, parked at
        the lesson it stopped on, and waits for the tap. It never
        starts shouting just because a page loaded. */
-    if (queue.restored) { jset(PLAYKEY, 0); savePos(); paintAll(); paintPlay(); try { parkNote(); } catch (eP) {} return true; }
+    if (queue.restored) {
+      jset(PLAYKEY, 0); savePos(); paintAll(); paintPlay(); try { parkNote(); } catch (eP) {}
+      /* v425: park the queue INSIDE the engine too. Without this the
+         engine held no lines at all, so the dock's play button - the
+         one control the reader is told to tap - did nothing, on every
+         page, after every pause-and-move. That was the dead player. */
+      try { if (T.loadParts) T.loadParts(q.parts, startAt); } catch (eL) {}
+      return true;
+    }
     try { T.playParts(q.parts, startAt); } catch (e) { return false; }
     jset(PLAYKEY, 1);
+    /* v426: this book resumed itself after a page change. If the browser
+       keeps it mute until a real tap, the engine parks it - and the first
+       tap anywhere that is not a button or a link brings the voice back,
+       the way the podcast player already behaves. */
+    if (queue.autoResume) armTapResume();
     try { if (window.TSB && TSB.telemetry) TSB.telemetry.log("listen_start", { type: "tts" }); } catch (e) {}
     savePos(); paintAll();
     /* v397: the room opens the same full player; a book being read does not */
@@ -1701,7 +1785,28 @@
           safeAu.currentTime = a.currentTime || 0;
           safeAu.play().catch(function () {});
         } catch (errRec) {}
+        return;
       }
+      /* v426: a stream that simply will not load (a dead episode file, a
+         moved feed) used to leave the dock spinning forever with a dead
+         play button. Say so, keep the place, and move to the next one. */
+      try {
+        var prE = dock && dock.querySelector(".ap-prog"); if (prE) prE.classList.remove("loading");
+        if (!q || q.type !== "audio") return;
+        var itE = q.items[curItem] || {};
+        if (!itE.src) return;
+        if (!itE._retried) {
+          itE._retried = 1;
+          var auE = ensureAU();
+          auE.src = cleanAudioUrl(itE.src);
+          auE.playbackRate = jget(SPEEDKEY, 1);
+          auE.play().catch(function () {});
+          return;
+        }
+        toast(curItem < q.items.length - 1 ? "That one would not stream, so we moved to the next." : "That one would not stream. Your place is kept.");
+        if (curItem < q.items.length - 1) playChapter(curItem + 1, 0);
+        else { paintPlay(); parkNote(); }
+      } catch (eE) {}
     });
     return a;
   }
@@ -2410,7 +2515,7 @@
        when the player record is missing. */
     if (!l || !l.key) {
       var ts = jget("tsb_tts_session", null);
-      if (ts && ts.book) l = { type: "book", key: "book:" + ts.book, bookId: ts.book, item: ts.item || 0, title: "" };
+      if (ts && ts.book) l = { type: "book", key: "book:" + ts.book, bookId: ts.book, item: 0, part: ts.item || 0, title: "" };
     }
     if (!l || !l.key) return;
     if (l.type === "book" || (l.type === "doc" && l.bookId)) {
@@ -2423,6 +2528,8 @@
         if (!qc) return;
         qc.restored = !autoB;
         qc.from = l.item || 0;
+        qc.startPart = Math.max(0, l.part || 0);   /* v426: the exact line, not just the lesson */
+        qc.autoResume = autoB;                     /* v426: it was playing - try to keep it playing */
         startTTS(qc);
       };
       if (window.TSB_LESSONS && TSB_LESSONS.ensure) TSB_LESSONS.ensure(bidB, goB); else goB();

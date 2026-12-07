@@ -27,7 +27,9 @@ def load_full():
     return json.loads(subprocess.check_output(['node', '-e', js]))
 
 def grave_ids():
-    js = 'const fs=require("fs");const s=fs.readFileSync("js/failures.js","utf8");const m=s.match(/"id"\\s*:\\s*"([^"]+)"|\\bid\\s*:\\s*"([^"]+)"/g)||[];console.log(JSON.stringify(m.map(x=>x.replace(/.*"([^"]+)"$/,"$1"))))'
+    # v426: the app merges failures.js AND failures-extra.js; a graveLink
+    # into either register is valid, so the intake checks both.
+    js = 'const fs=require("fs");const s=fs.readFileSync("js/failures.js","utf8")+fs.readFileSync("js/failures-extra.js","utf8");const m=s.match(/"id"\\s*:\\s*"([^"]+)"|\\bid\\s*:\\s*"([^"]+)"/g)||[];console.log(JSON.stringify(m.map(x=>x.replace(/.*"([^"]+)"$/,"$1"))))'
     return set(json.loads(subprocess.check_output(['node', '-e', js])))
 
 new = []

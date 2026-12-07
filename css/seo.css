@@ -1,0 +1,238 @@
+/* ============================================================
+   THESMALLBOOK - SEO FILM LAYER (v426)
+   ------------------------------------------------------------
+   The pages Google sends people to (book summaries, authors,
+   the graveyard, topic shelves) used to wear the old newspaper
+   chrome while the app itself wears the film UI. This layer
+   restyles those pages in the app's own design language -
+   paper, ink, storybook yellow, soft film shadows, Newsreader
+   display type - without touching their content, structure or
+   URLs, so nothing Google has indexed changes underneath it.
+
+   Scoped to pages that carry a .seopage main column. :has() is
+   supported by every modern browser; where it is missing the
+   page simply keeps the old look, it never breaks.
+   ============================================================ */
+
+body:has(> .seopage),
+body:has(> main.seopage) {
+  --seo-paper: #FBF8F1;
+  --seo-card: #FFFFFF;
+  --seo-ink: #16130F;
+  --seo-ink2: #3B352D;
+  --seo-mu: #6E6658;
+  --seo-line: #ECE5D6;
+  --seo-yel: #FFC800;
+  --seo-yel-soft: #FFF1BF;
+  --seo-night: #15120E;
+  --seo-serif: "Newsreader", Georgia, "Noto Serif Devanagari", serif;
+  --seo-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  --seo-sh: 0 18px 40px -18px rgba(40, 28, 10, .22);
+  --seo-sh-sm: 0 10px 24px -14px rgba(40, 28, 10, .24);
+  background:
+    radial-gradient(900px 420px at 12% -80px, rgba(255, 200, 0, .13), transparent 60%),
+    radial-gradient(760px 380px at 92% 0, rgba(233, 196, 106, .10), transparent 55%),
+    var(--seo-paper);
+  color: var(--seo-ink);
+  font-family: var(--seo-sans);
+}
+html.dark body:has(> .seopage),
+html.dark body:has(> main.seopage) {
+  --seo-paper: #15120E;
+  --seo-card: #1F1B16;
+  --seo-ink: #F3EDE2;
+  --seo-ink2: #D9D0C1;
+  --seo-mu: #A39A8A;
+  --seo-line: #2C2620;
+  --seo-yel-soft: #3A2F12;
+}
+
+/* ---------- the top bar: same quiet bar the app opens with ---------- */
+body:has(> .seopage) .nav,
+body:has(> main.seopage) .nav {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--seo-paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--seo-line);
+  padding: 10px 18px;
+}
+body:has(> .seopage) .logo,
+body:has(> main.seopage) .logo {
+  font-family: var(--seo-serif); font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--seo-ink); font-size: 1.25rem;
+}
+body:has(> .seopage) .logo .logo__mark,
+body:has(> main.seopage) .logo .logo__mark { filter: drop-shadow(0 4px 10px rgba(40, 28, 10, .25)); }
+body:has(> .seopage) .btn,
+body:has(> main.seopage) .btn {
+  display: inline-flex; align-items: center; min-height: 40px;
+  border-radius: 999px; border: 1.5px solid var(--seo-ink);
+  padding: 8px 16px; font-family: var(--seo-sans); font-weight: 700;
+  font-size: .78rem; letter-spacing: .04em; text-decoration: none;
+  box-shadow: 0 3px 0 var(--seo-ink); transition: transform .16s ease, box-shadow .16s ease;
+}
+body:has(> .seopage) .btn:active,
+body:has(> main.seopage) .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--seo-ink); }
+body:has(> .seopage) .btn--yellow,
+body:has(> main.seopage) .btn--yellow { background: var(--seo-yel); color: #16130F; }
+html.dark body:has(> .seopage) .btn--yellow,
+html.dark body:has(> main.seopage) .btn--yellow { border-color: #000; box-shadow: 0 3px 0 #000; }
+body:has(> .seopage) .btn--red,
+body:has(> main.seopage) .btn--red { background: var(--seo-night); color: #F3EDE2; }
+html.dark body:has(> .seopage) .btn--red,
+html.dark body:has(> main.seopage) .btn--red { background: #2A1512; }
+
+/* ---------- the reading column ---------- */
+.seopage { max-width: 920px; margin: 0 auto; padding: 30px 20px 70px; }
+
+/* ---------- hero: a film card, not a poster ---------- */
+.seohero {
+  background: var(--seo-card); color: var(--seo-ink);
+  border: 1px solid var(--seo-line); border-radius: 24px;
+  box-shadow: var(--seo-sh); padding: 34px 36px 30px; margin-bottom: 26px;
+  position: relative; overflow: hidden;
+}
+.seohero::after {
+  content: ""; position: absolute; inset: auto -60px -90px auto;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 0, .20), transparent 65%);
+  pointer-events: none;
+}
+.seocrumb {
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--seo-mu); opacity: 1; margin-bottom: 14px;
+}
+.seocrumb a { color: var(--seo-mu); text-decoration: none; border-bottom: 1px dotted var(--seo-mu); }
+.seohero h1 {
+  font-family: var(--seo-serif); font-weight: 600; text-transform: none;
+  letter-spacing: -.01em; line-height: 1.08;
+  font-size: clamp(1.9rem, 4.6vw, 2.8rem); color: var(--seo-ink);
+}
+.seometa { font-size: .86rem; font-weight: 600; color: var(--seo-mu); margin-top: 10px; opacity: 1; }
+.seocover {
+  border: 1px solid var(--seo-line); border-radius: 12px;
+  box-shadow: var(--seo-sh); margin: 18px 0 8px; transform: rotate(-1.5deg);
+  aspect-ratio: 2 / 3; height: auto;
+}
+@media (min-width: 720px) {
+  .seohero .seocover { float: right; margin: 4px 0 12px 26px; width: 168px; }
+}
+.seotagline {
+  font-family: var(--seo-serif); font-size: 1.14rem; line-height: 1.5;
+  color: var(--seo-ink2); margin: 14px 0 18px;
+}
+.seolang { font-size: .8rem; font-weight: 600; color: var(--seo-mu); opacity: 1; margin-top: 14px; }
+.seohero .btn { position: relative; z-index: 1; }
+
+/* ---------- content cards ---------- */
+.seoh2 {
+  font-family: var(--seo-serif); font-weight: 600; text-transform: none;
+  letter-spacing: 0; font-size: 1.55rem; color: var(--seo-ink); margin: 34px 0 4px;
+}
+.seoblock {
+  background: var(--seo-card); color: var(--seo-ink);
+  border: 1px solid var(--seo-line); border-radius: 20px;
+  box-shadow: var(--seo-sh-sm); padding: 24px 28px; margin-top: 16px;
+}
+.seoblock h2, .seoblock h3 {
+  font-family: var(--seo-serif); font-weight: 600; text-transform: none;
+  letter-spacing: 0; font-size: 1.28rem; line-height: 1.25; color: var(--seo-ink);
+  margin-bottom: 8px;
+}
+.seoblock h2 { font-size: 1.45rem; }
+.seoblock p { font-size: .99rem; line-height: 1.7; color: var(--seo-ink2); margin-top: 8px; }
+.seoblock p strong { color: var(--seo-ink); }
+.seoblock ol, .seoblock ul { font-size: .97rem; line-height: 1.65; color: var(--seo-ink2); }
+.seoblock a { color: var(--seo-ink); font-weight: 700; text-decoration-color: var(--seo-yel); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.seochapter {
+  font-size: .72rem !important; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--seo-mu); opacity: 1;
+}
+.seoblock--mistake { background: #FDF0EE; border-color: #F2D4CE; }
+.seoblock--lesson { background: #F0F7EC; border-color: #D7E7C8; }
+html.dark .seoblock--mistake { background: #2B1714; border-color: #453026; }
+html.dark .seoblock--lesson { background: #16241A; border-color: #27392A; }
+.seocta { text-align: center; }
+.seocta .btn { margin-bottom: 10px; }
+
+/* author + index cards */
+.seo413-card { display: flex; gap: 18px; align-items: flex-start; }
+.seo413-card img { border-radius: 10px; box-shadow: var(--seo-sh-sm); border: 1px solid var(--seo-line); flex: none; }
+.seo413-card h2 { margin-top: 0; }
+.seo413-small { font-size: .78rem; font-weight: 600; color: var(--seo-mu); }
+@media (max-width: 560px) {
+  .seo413-card { flex-direction: column; }
+  .seo413-card img { width: 92px; height: auto; }
+}
+
+/* ---------- the graveyard hero keeps its night, gains the film frame ---------- */
+.ghero {
+  border-radius: 24px; box-shadow: var(--seo-sh);
+  border: 1px solid #3A1512; padding: 42px 26px 32px;
+}
+.ghero h1 { font-family: var(--seo-serif); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.ghero__title { font-family: var(--seo-serif); }
+.ghero__stat { border-radius: 14px; }
+
+/* ---------- footer: one quiet night band ---------- */
+body:has(> .seopage) .footer,
+body:has(> main.seopage) .footer {
+  background: var(--seo-night); color: #F3EDE2;
+  border-top: none; margin-top: 10px;
+}
+body:has(> .seopage) .footer a,
+body:has(> main.seopage) .footer a { color: #D9D0C1; }
+body:has(> .seopage) .footer__brand,
+body:has(> main.seopage) .footer__brand { font-family: var(--seo-serif); }
+
+/* small screens: honest padding, no squeeze */
+@media (max-width: 640px) {
+  .seopage { padding: 20px 14px 56px; }
+  .seohero { padding: 26px 22px 24px; border-radius: 20px; }
+  .seoblock { padding: 20px 20px; border-radius: 18px; }
+  body:has(> .seopage) .btn, body:has(> main.seopage) .btn { font-size: .72rem; padding: 7px 12px; }
+}
+
+/* focus must stay visible on every one of these pages */
+body:has(> .seopage) a:focus-visible,
+body:has(> main.seopage) a:focus-visible,
+body:has(> .seopage) button:focus-visible,
+body:has(> main.seopage) button:focus-visible {
+  outline: 3px solid var(--seo-yel); outline-offset: 2px; border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(> .seopage) .btn, body:has(> main.seopage) .btn { transition: none; }
+}
+
+/* ================================================================
+   v427 - THE DESK: wide screens stop wasting half the window.
+   At 1080px and up the static pages become a two-column reading
+   desk: the hero and closing cards take the full width, and the
+   lesson and evidence cards pair into a card wall instead of one
+   long single file down the middle of a dark room. Phones keep
+   exactly the single calm column they always had. */
+@media (min-width: 1080px) {
+  .seopage {
+    max-width: 1160px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 26px;
+    align-items: stretch;
+    padding-top: 40px;
+  }
+  .seopage > * { min-width: 0; }
+  .seopage > .seohero, .seopage > .ghero, .seopage > .seocta,
+  .seopage > .ghero { max-width: none; margin-left: 0; margin-right: 0; }
+  .seopage > .seoblock--quotes, .seopage > .tsb-seo413-links {
+    grid-column: 1 / -1;
+  }
+  .seopage > .seoblock:has(> h3) { grid-column: auto; }
+  .seoblock p { max-width: 72ch; }
+  .seohero { display: flow-root; padding: 38px 44px 34px; }
+  .seohero h1 { font-size: clamp(40px, 4.2vw, 58px); }
+  .seohero .seocover { width: 210px; float: right; margin: 2px 0 10px 36px; }
+  .seoblock h2 { font-size: 30px; }
+}
+@media (min-width: 1600px) {
+  .seopage { max-width: 1240px; }
+}

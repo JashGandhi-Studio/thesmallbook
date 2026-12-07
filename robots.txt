@@ -57,3 +57,4 @@ Disallow: /dm.html
 Disallow: /notifications.html
 Disallow: /scan.html
 Sitemap: https://thesmallbook.in/sitemap.xml
+Sitemap: https://thesmallbook.in/sitemap-images.xml

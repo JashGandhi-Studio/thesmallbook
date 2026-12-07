@@ -27,6 +27,20 @@
   function user() { try { return window.TSB_AUTH && TSB_AUTH.user ? TSB_AUTH.user() : null; } catch (e) { return null; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  /* v426: checkout must never die in silence. An auth script that failed
+     to load or a network that hung used to strand buyers on the "getting
+     ready" spinner forever - the button looked broken and the sale was
+     lost. Every await now has a guard and a clock, and every failure
+     lands somewhere honest: sign-in, or the UPI sheet. */
+  async function token() { try { if (window.TSB_AUTH && TSB_AUTH.token) return await TSB_AUTH.token(); } catch (e) {} return null; }
+  function fetchT(url, opts, ms) {
+    var ctl = null;
+    try { ctl = new AbortController(); opts = opts || {}; opts.signal = ctl.signal; } catch (e) {}
+    var p = fetch(url, opts);
+    if (!ctl) return p;
+    return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { try { ctl.abort(); } catch (e) {} rej(new Error("timeout")); }, ms || 12000); })]);
+  }
+
   /* ---------- the sheet ---------- */
   var sheet = null, stopPoll = false;
   var IC = {
@@ -107,10 +121,10 @@
   /* ---------- server ---------- */
   async function createOrder(plan) {
     var c = C();
-    var tk = await TSB_AUTH.token();
+    var tk = await token();
     if (!tk) return { ok: false, code: "sign-in" };
     try {
-      var res = await fetch(c.SUPABASE_URL + "/functions/v1/gold-order", {
+      var res = await fetchT(c.SUPABASE_URL + "/functions/v1/gold-order", {
         method: "POST",
         headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json" },
         body: JSON.stringify({ plan: plan })
@@ -179,8 +193,19 @@
       return;
     }
     show("spin", "Getting " + esc(P.name) + " ready", "&#8377;" + P.inr + ", " + esc(P.sub) + ".");
-    var order = await createOrder(plan);
-    var gw = await loadGateway();
+    var order, gw;
+    try {
+      /* signed in a moment ago, but the token is not there (auth still
+         settling, or its script never loaded): say sign-in, never spin */
+      if (!(await token())) {
+        try { sessionStorage.setItem("tsb_auth_return", "gold.html#buy-" + plan); } catch (e) {}
+        show("wait", "Sign in to get " + esc(P.name), "Gold lives on your account, so it follows you to every phone and never gets lost.",
+          [{ t: "Sign in", fn: function () { location.href = "login.html"; } }, { t: "Not now", ghost: true, fn: close }]);
+        return;
+      }
+      order = await createOrder(plan);
+      gw = await loadGateway();
+    } catch (e) { manual(plan, null); return; }
     if (order.ok && gw) {
       close();
       stopPoll = false;
@@ -217,10 +242,10 @@
       "&am=" + P.inr + ".00&cu=INR&tn=" + encodeURIComponent("TheSmallBook " + P.name + (tr ? " " + tr : "")) + (tr ? "&tr=" + encodeURIComponent(tr) : "");
   }
   async function callClaim(payload) {
-    var c = C(), tk = await TSB_AUTH.token();
+    var c = C(), tk = await token();
     if (!tk) return { ok: false, error: "Sign in first." };
     try {
-      var res = await fetch(c.SUPABASE_URL + "/functions/v1/upi-claim", {
+      var res = await fetchT(c.SUPABASE_URL + "/functions/v1/upi-claim", {
         method: "POST",
         headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -308,11 +333,11 @@
       e.preventDefault();
       var code = inp.value.trim().toUpperCase();
       if (!/^TSB-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { msg.textContent = "That does not look like a code yet."; return; }
-      var c = C(), tk = await TSB_AUTH.token();
+      var c = C(), tk = await token();
       if (!tk) { msg.textContent = "Sign in first."; return; }
       var btn = f.querySelector("button"); btn.disabled = true;
       try {
-        var res = await fetch(c.SUPABASE_URL + "/functions/v1/redeem-gold", { method: "POST", headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) });
+        var res = await fetchT(c.SUPABASE_URL + "/functions/v1/redeem-gold", { method: "POST", headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) });
         var r = await res.json().catch(function () { return {}; });
         btn.disabled = false;
         if (res.ok && r.ok) { try { if (window.TSB_GOLD && TSB_GOLD.check) await TSB_GOLD.check(); } catch (er) {} done({ plan: "gold_yearly" }); return; }
@@ -321,10 +346,14 @@
     });
   }
 
-  /* back from sign-in with a plan waiting */
+  /* back from sign-in with a plan waiting. Auth can take a moment to
+     settle after the redirect; v426 waits for it instead of giving up
+     silently on the very tap the reader came back for. */
+  var resumeTries = 0;
   function resume() {
     var m = /^#buy-(gold_monthly|gold_yearly|pdf_75d)$/.exec(location.hash || "");
-    if (!m || !user()) return;
+    if (!m) return;
+    if (!user()) { if (resumeTries++ < 5) setTimeout(resume, 800); return; }
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     start(m[1]);
   }

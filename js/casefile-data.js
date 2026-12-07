@@ -4,9 +4,231 @@
    contradictions, no guaranteed answer: the Founder alone reads
    every verdict, closes the case, and names the winner. No AI
    solves this, because there is nothing to retrieve: it must be
-   REASONED. Swap CASE_001 content for a new week's case.
+   REASONED. Case 001 (NovaChai) now lives in the museum below; the live case is 002.
    ============================================================ */
 window.TSB_CASEFILE = {
+  id: "case-002-loom-and-lark",
+  no: "002",
+  title: "Who Killed Loom & Lark?",
+  seal: "THE VERDICT IS SEALED",
+  line: "A handloom label loved by forty thousand customers dies the week its warehouse 'catches fire'. The fire officer found three separate starting points. The insurance had been doubled eleven days earlier.",
+  closed: "Fifteen documents. One month. The Founder reads every verdict himself and closes the case this Thursday 9 PM. The winner is announced by him, in the open, and the prize is real. What the prize is: we say when the verdict drops.",
+  rules: [
+    "Take a pen and real paper first. Map every name, date, time and number on one sheet. Every solver who cracks this works on paper.",
+    "This case is genuinely hard. It is built to survive a week, not a commute.",
+    "Every document is evidence, and every time-stamp is a witness. Some times matter more than dates.",
+    "No AI, no internet sleuthing. There is nothing to look up, only things to reason about.",
+    "There is no single right answer. There are defended answers and lazy ones.",
+    "The map near the end is one true path through the month, not the only one."
+  ],
+  wa: "",
+  closeDay: 4, closeHour: 21, closeMin: 0,
+
+  docs: [
+    {
+      tab: "01 · THE FILE",
+      title: "Case 002 · Loom & Lark Apparel Pvt Ltd",
+      kind: "cover",
+      html: "" +
+        '<p class="cf-lead">Company: <b>Loom & Lark Apparel Pvt Ltd</b>, Surat. Handloom kurtas and sarees, sold online. Forty thousand customers, a waiting list for every festive drop, and dead in its third year.</p>' +
+        '<p class="cf-lead">Official cause of death, as printed in every summary since: <b>"a warehouse fire destroyed the festive inventory; the young brand never recovered."</b></p>' +
+        '<p class="cf-lead">This file exists because fires do not usually start in three places at once. Two crore rupees of festive stock supposedly turned to ash in one night. Five people were close enough to the warehouse to smell the smoke. One of them is lying about where they were. Two are lying about money.</p>' +
+        '<table class="cf-table"><tr><th>THE CAST</th><th></th></tr>' +
+        '<tr><td>Naina Rao</td><td>Founder. The face of the brand. Signed everything, read slowly.</td></tr>' +
+        '<tr><td>Dev Malhotra</td><td>Co-founder. Ran operations, the warehouse and the courier contracts.</td></tr>' +
+        '<tr><td>Farah Qureshi</td><td>Angel investor. ₹60 lakh in. Wanted an exit by Diwali, said so in writing.</td></tr>' +
+        '<tr><td>Rhea Kapoor</td><td>Influencer partner. Her code LARKRHEA drove a fifth of all sales.</td></tr>' +
+        '<tr><td>Salim Ansari</td><td>Warehouse manager. Eleven years with the family business before the brand existed.</td></tr></table>' +
+        '<p class="cf-note">Read the call first. It is the only time anyone in this file speaks freely, and that is exactly why it misleads.</p>'
+    },
+    {
+      tab: "02 · THE CALL",
+      title: "Intercepted investor call: 19 days before the fire",
+      kind: "call",
+      audio: true,
+      html:
+        '<p class="cf-note">Transcript of the monthly investor catch-up. Naina Rao, Dev Malhotra, Farah Qureshi. Recorded by Farah Qureshi\'s assistant "for minutes".</p>' +
+        '<div class="cf-call">' +
+        '<p><b>Farah Qureshi:</b> Let me say it plainly. I need an exit by Diwali. Either someone buys my stake, or the company buys it back. Those are the options.</p>' +
+        '<p><b>Naina Rao:</b> Farah Qureshi, the festive drop is our biggest ever. Forty-one lakh in pre-orders. Judge us after the season, not before it.</p>' +
+        '<p><b>Dev Malhotra:</b> And the stock is already in the warehouse. Every kurta, every saree, photographed and racked. This Diwali we finally make real money.</p>' +
+        '<p><b>Farah Qureshi:</b> Then why did our own auditor ask me, off the record, why returns are higher than dispatches on two of your best kurtas?</p>' +
+        '<p><b>Dev Malhotra:</b> (laughs) Because auditors cannot read a courier sheet. Returns lag, dispatches lead. It evens out.</p>' +
+        '<p><b>Naina Rao:</b> One more thing. Dev Malhotra got the insurance renewed this month. Better cover, he says. If anything ever happens to that warehouse, we are protected. That was his idea, and it was a good one.</p>' +
+        '<p><b>Dev Malhotra:</b> Routine. Every serious brand insures its festive stock properly.</p>' +
+        '</div>'
+    },
+    {
+      tab: "03 · THE SALES SHEET",
+      title: "Festive pre-order sheet, printed 6 days before the fire",
+      kind: "sheet",
+      html:
+        '<table class="cf-table"><tr><th>SKU</th><th>PRE-ORDERS</th><th>UNITS IN WAREHOUSE</th></tr>' +
+        '<tr><td>Kurta K-101 (indigo)</td><td>6,240</td><td>6,240</td></tr>' +
+        '<tr><td>Kurta K-114 (marigold)</td><td>4,980</td><td>4,980</td></tr>' +
+        '<tr><td>saree S-207 (jamdani)</td><td>2,310</td><td>2,310</td></tr>' +
+        '<tr><td>saree S-219 (chanderi)</td><td>1,860</td><td>1,860</td></tr>' +
+        '<tr><td><b>TOTAL VALUE AT COST</b></td><td colspan="2"><b>₹2.02 crore</b></td></tr></table>' +
+        '<p class="cf-note">Signed at the bottom by two people: <b>D. Malhotra</b> (stock verified) and <b>S. Ansari</b> (racked and photographed). The claim filed after the fire uses these exact numbers. Remember that both men signed them.</p>'
+    },
+    {
+      tab: "04 · THE GROUP CHAT",
+      title: "WhatsApp group 'L&L Core', the night of the fire",
+      kind: "chat",
+      html:
+        '<div class="cf-call">' +
+        '<p><b>23:41 · Salim Ansari:</b> Sir there is smoke near rack 9. I am calling the fire number now.</p>' +
+        '<p><b>23:42 · Dev Malhotra:</b> Do NOT call yet. I am 10 minutes away. Could be the generator again.</p>' +
+        '<p><b>23:44 · Salim Ansari:</b> Sir it is spreading. I can see flame from the gate.</p>' +
+        '<p><b>23:47 · Dev Malhotra:</b> Open the side shutter and move the bike out. I will handle the call.</p>' +
+        '<p><b>23:52 · Salim Ansari:</b> Called fire brigade myself sir. They are coming.</p>' +
+        '<p><b>00:19 · Naina Rao:</b> I just saw the news alert. Dev Malhotra why is my phone telling me before you do.</p>' +
+        '<p><b>00:20 · Dev Malhotra:</b> I was driving. It is bad. It is all bad.</p>' +
+        '</div>' +
+        '<p class="cf-note">The fire brigade\'s log (document 06) records the first call at 23:52. Eleven minutes of smoke came first. Ask who needed eleven minutes, and for what.</p>'
+    },
+    {
+      tab: "05 · THE POLICY",
+      title: "Insurance amendment, signed 11 days before the fire",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">Amendment to policy no. LL/IND/4471, Loom & Lark Apparel Pvt Ltd.</p>' +
+        '<table class="cf-table"><tr><th>FIELD</th><th>BEFORE</th><th>AFTER</th></tr>' +
+        '<tr><td>Stock cover</td><td>₹1 crore</td><td><b>₹2 crore</b></td></tr>' +
+        '<tr><td>Fire &amp; allied perils</td><td>Standard</td><td>Standard</td></tr>' +
+        '<tr><td>Premium paid</td><td>—</td><td>₹1.9 lakh (annual)</td></tr></table>' +
+        '<p>Authorised signatory: <b>N. Rao</b>. Proposal form filled and submitted by: <b>D. Malhotra</b>.</p>' +
+        '<p class="cf-note">The insured value, ₹2 crore, now matches the sales sheet in document 03 to the last rupee. Before this amendment, the claim would have paid half of what the fire supposedly ate.</p>'
+    },
+    {
+      tab: "06 · THE FIRE OFFICER",
+      title: "Preliminary note, Fire Officer R. Iyer, district station",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">Extract, preliminary assessment (final forensic report awaited):</p>' +
+        '<p>"Fire originated at <b>three distinct points</b>: rack 9 (indigo kurtas), rack 14 (sarees), and the packing bay. Independent ignition at separated points is <b>inconsistent with an electrical accident</b>. Traces consistent with a common accelerant at all three points. The side shutter was found <b>unlocked and raised approximately 30 cm</b>. No signs of forced entry. First call received 23:52 hrs from the site manager\'s mobile."</p>' +
+        '<p class="cf-note">Three starting points. No forced entry. A shutter opened from inside, just enough. The officer is careful. You do not have to be.</p>'
+    },
+    {
+      tab: "07 · THE RETURNS LEDGER",
+      title: "Courier returns ledger, 90 days before the fire (extract)",
+      kind: "sheet",
+      html:
+        '<table class="cf-table"><tr><th>SKU</th><th>DISPATCHED</th><th>RETURNED</th></tr>' +
+        '<tr><td>Kurta K-101 (indigo)</td><td>9,120</td><td><b>11,470</b></td></tr>' +
+        '<tr><td>Kurta K-114 (marigold)</td><td>7,540</td><td><b>9,205</b></td></tr>' +
+        '<tr><td>saree S-207 (jamdani)</td><td>3,980</td><td>3,610</td></tr>' +
+        '<tr><td>saree S-219 (chanderi)</td><td>2,870</td><td>2,540</td></tr></table>' +
+        '<p class="cf-note">On the two best-selling kurtas, <b>more parcels came back than were ever sent</b>. Every "return" generated an automatic refund to a customer account. Farah Qureshi\'s auditor noticed (document 02). Dev Malhotra called it a courier-sheet error, in a meeting, on record.</p>'
+    },
+    {
+      tab: "08 · THE INFLUENCER",
+      title: "Rhea Kapoor Kapoor partnership statement, festive quarter",
+      kind: "sheet",
+      html:
+        '<table class="cf-table"><tr><th>CODE</th><th>ORDERS</th><th>COMMISSION DUE</th></tr>' +
+        '<tr><td>LARKRHEA</td><td>8,412</td><td>₹6.7 lakh</td></tr></table>' +
+        '<p>Note from accounts, attached: "Rhea Kapoor\'s festive commission held pending dispute. Of 8,412 LARKRHEA orders, <b>3,190 show as returned</b> in the courier ledger. Rhea Kapoor\'s own dashboard, screenshot supplied by her manager, shows 611 returns for the same orders. Difference unexplained."</p>' +
+        '<p class="cf-note">Rhea Kapoor was owed ₹6.7 lakh and was paid a fraction of it. Her manager kept screenshots. People who are owed money keep screenshots.</p>'
+    },
+    {
+      tab: "09 · THE BANK ALERT",
+      title: "Bank SMS alert, forwarded to the auditor by mistake",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">"INR 4,85,000 credited to A/C XX-4471 (QuickReturn Logistics) from LOOM AND LARK APPAREL - REFUND BATCH 118. Balance alert service, 14 days before the fire."</p>' +
+        '<p>QuickReturn Logistics is the courier partner for customer returns. Its proprietor, per the MCA extract the auditor attached, is <b>M. Malhotra</b> — Dev Malhotra\'s brother. Refund batches to QuickReturn in the 90 days before the fire: <b>₹31.4 lakh</b>, against genuine returned stock received back at the warehouse (per gate register) valued at roughly <b>₹6 lakh</b>.</p>' +
+        '<p class="cf-note">A refund batch pays the courier when a customer sends a parcel back. If the parcel never existed, the refund is not a refund. It is a withdrawal with paperwork.</p>'
+    },
+    {
+      tab: "10 · THE LANDLORD",
+      title: "Notice from the warehouse landlord, 40 days before the fire",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">"To Loom & Lark Apparel Pvt Ltd. Rent for the godown premises, ₹1.6 lakh per month, is unpaid for <b>two consecutive months</b>. If dues are not cleared within 15 days we shall initiate eviction and adjust the security deposit."</p>' +
+        '<p>Signed, Shree Ganesh Estates. Received and stamped by the L&amp;L office. No reply on file.</p>' +
+        '<p class="cf-note">Forty days before the fire, in the middle of the "biggest festive season ever", the brand could not pay its warehouse rent. Hold this next to document 03\'s two crore of stock, and document 11.</p>'
+    },
+    {
+      tab: "11 · THE TAILOR'S LETTER",
+      title: "Letter from the head tailor, Surat unit, 25 days before the fire",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">"Madam Naina Rao, I write with folded hands. The unit\'s 34 tailors have not received wages for <b>six weeks</b>. The festive pieces were stitched, packed and sent to the warehouse on your word. The men ask only what I cannot answer: if the Diwali drop is sold out before it begins, where is the money for the hands that made it?"</p>' +
+        '<p>Signed, Masterji K. Ansari (no relation to Salim Ansari). Naina Rao\'s handwritten note in the margin: <b>"Ask Dev Malhotra — he said advances covered wages??"</b></p>' +
+        '<p class="cf-note">Pre-orders of ₹41 lakh (document 02). Wages unpaid. Rent unpaid. The money was arriving. It was simply not staying.</p>'
+    },
+    {
+      tab: "12 · THE CCTV LOG",
+      title: "CCTV maintenance log, warehouse (extract)",
+      kind: "sheet",
+      html:
+        '<table class="cf-table"><tr><th>DATE</th><th>ENTRY</th></tr>' +
+        '<tr><td>Day -12</td><td>Camera 4 (side shutter) reported offline. Ticket raised by S. Ansari.</td></tr>' +
+        '<tr><td>Day -11</td><td>Insurance amendment signed (see document 05).</td></tr>' +
+        '<tr><td>Day -3</td><td>Vendor visit: "Camera 4 serviced, awaiting part." Signed: vendor, countersigned <b>D. Malhotra</b>.</td></tr>' +
+        '<tr><td>Day 0 (fire night)</td><td>Cameras 1–3 record smoke from 23:38. Camera 4 (side shutter) records nothing.</td></tr>' +
+        '<tr><td>Day +2</td><td>Vendor confirms the "awaiting part" was a ₹400 cable, in stock all along.</td></tr></table>' +
+        '<p class="cf-note">The one camera that watched the shutter was blind for twelve days, spanning the insurance signature and the fire. Salim Ansari raised the ticket. Somebody else signed the service visit.</p>'
+    },
+    {
+      tab: "13 · Farah Qureshi'S EMAIL",
+      title: "Email from Farah Qureshi to Naina Rao, 30 days before the fire",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">"Naina Rao — I will not be in another Diwali deck. My ₹60 lakh exits by Diwali: buyback, secondary sale, or I sell to Kite &amp; Co at whatever they offer and you read about it in the papers. Do not call it a surprise when it happens. — Farah Qureshi"</p>' +
+        '<p class="cf-note">A buyback needs cash the company demonstrably did not have (documents 10, 11). A forced investor exit, in public, would have ended the brand by Diwali anyway — fire or no fire. Ask who in this file needed Diwali to arrive <i>before</i> Farah Qureshi\'s deadline did.</p>'
+    },
+    {
+      tab: "14 · THE NEWS",
+      title: "Business daily snippet, 2 days after the fire",
+      kind: "doc",
+      html:
+        '<p class="cf-lead">"FIRE GUTS LOOM &amp; LARK WAREHOUSE; FOUNDER VOWS COMEBACK. \'We lost everything except the brand,\' co-founder Dev Malhotra told reporters at the site, confirming the festive stock was \'fully insured at current value\'. Founder Naina Rao, who was in Jaipur on a buying trip, said the company would \'honour every pre-order or refund it\'. Industry watchers noted the young label\'s rapid rise on the back of influencer-led festive drops."</p>' +
+        '<p class="cf-note">"Fully insured at current value" — a value set eleven days earlier, matching a stock sheet (document 03) signed by the man giving the quote. And note where Naina Rao was: Jaipur, on record, three hundred kilometres from the shutter.</p>'
+    },
+    {
+      tab: "15 · THE MAP",
+      title: "One true path through the month (not the only one)",
+      kind: "map",
+      html:
+        '<p class="cf-lead">Lay the month out flat and it stops looking like bad luck:</p>' +
+        '<table class="cf-table"><tr><th>WHEN</th><th>WHAT THE FILE SHOWS</th></tr>' +
+        '<tr><td>Day -90 → -14</td><td>Returns outrun dispatches on two kurtas; ₹31.4 lakh in "refund batches" flows to the co-founder\'s brother\'s courier firm (docs 07, 09).</td></tr>' +
+        '<tr><td>Day -40, -25</td><td>Rent and wages go unpaid while ₹41 lakh of pre-orders is celebrated on calls (docs 10, 11, 02).</td></tr>' +
+        '<tr><td>Day -30</td><td>The investor demands her exit by Diwali, in writing (doc 13).</td></tr>' +
+        '<tr><td>Day -12 → -3</td><td>The shutter camera goes blind; the blindness is signed off, not repaired (doc 12).</td></tr>' +
+        '<tr><td>Day -11</td><td>Insurance cover doubles to exactly the value of the stock sheet (docs 05, 03).</td></tr>' +
+        '<tr><td>Day 0, 23:38–23:52</td><td>Smoke, an eleven-minute delay, a raised shutter, three ignition points (docs 04, 06).</td></tr>' +
+        '<tr><td>Day +2</td><td>"Fully insured at current value," the co-founder tells the papers (doc 14).</td></tr></table>' +
+        '<p class="cf-note">A dying brand, a fraud bleeding it, an investor at the door, and a warehouse whose insured value suddenly doubled. The fire did not kill Loom &amp; Lark. It was the funeral. Your verdict names who arranged it — and separates the thief from the arsonist, if they are not the same person.</p>'
+    }
+  ],
+
+  verdict: null,
+  question: {
+    head: "YOUR VERDICT · THREE QUESTIONS",
+    ask: "One: who set the fire in the warehouse that night, and why three separate starting points? Two: what actually killed Loom & Lark: the fire, the \u20B931.4 lakh that walked out as refunds, or the money that was already gone before anyone struck a match? Three: you hold the insurer's seat: do you pay the \u20B92 crore claim, investigate, or refuse? Defend all three in your own words. Handwritten is welcome, some verdicts deserve ink.",
+    accepted: "There is no single right answer. The Founder reads every verdict personally and grades the reasoning, not the guess."
+  },
+  prizeTeaser: "The prize is real, physical and worth having. No cash promises, no lottery talk. We announce it with the verdict and send it to the winner."
+};
+
+
+/* ============================================================
+   THE CASE MUSEUM (archive)
+   The weekly ritual, founder edition:
+   1. When a case closes, write what happened into its object:
+        verdict: "The full read of the case, in your words."
+        winner:  "Name of the reader who cracked it"
+        prize:   "What the prize was"
+   2. Move the whole object from window.TSB_CASEFILE into the
+      array below, and write the new week's case in its place.
+   Archived files stay playable forever at casefile.html?case=<id>
+   They keep their wall, lose the prize. The museum grows weekly.
+   ============================================================ */
+window.TSB_CASE_ARCHIVE = [
+{
   id: "case-001-novachai",
   no: "001",
   title: "Who Killed NovaChai?",
@@ -290,18 +512,5 @@ window.TSB_CASEFILE = {
 
   verdict: null,   /* sealed. The Founder flips this in next week's build: winner, the full read of the case, and the real prize. */
   prizeTeaser: "The prize is real, physical and worth having. No cash promises, no lottery talk. We announce it with the verdict and send it to the winner."
-};
-
-/* ============================================================
-   THE CASE MUSEUM (archive)
-   The weekly ritual, founder edition:
-   1. When a case closes, write what happened into its object:
-        verdict: "The full read of the case, in your words."
-        winner:  "Name of the reader who cracked it"
-        prize:   "What the prize was"
-   2. Move the whole object from window.TSB_CASEFILE into the
-      array below, and write the new week's case in its place.
-   Archived files stay playable forever at casefile.html?case=<id>
-   They keep their wall, lose the prize. The museum grows weekly.
-   ============================================================ */
-window.TSB_CASE_ARCHIVE = [];
+}
+];
