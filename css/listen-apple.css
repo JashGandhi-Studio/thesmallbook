@@ -256,3 +256,16 @@ html.dark .ln-hold__in--start .ln-hold__kick { color: #FFC800 !important; }
 
 /* v421: shelf filter chips get a full tap height */
 .pc-search__chips button, .pc-cats button { min-height: 38px; }
+
+/* v430: search that answers from several shelves at once. Recent words
+   sit quietly under the box; while the directory thinks, the results
+   card breathes with skeleton rows instead of a line of grey text. */
+.ln-recent { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+.ln-recent__lab { font: 800 10px 'Space Grotesk', sans-serif; letter-spacing: 1.2px; color: var(--sub, #7a7263); }
+.ln-recent button { min-height: 34px; padding: 6px 14px; border-radius: 999px; border: var(--bw, 1.5px) solid var(--edge, #16130F);
+  background: var(--paper, #FFFDF8); color: var(--ink, #16130F); font: 700 12px 'Space Grotesk', sans-serif; cursor: pointer; }
+.ln-skel i { display: block; height: 62px; border-radius: 16px; margin: 8px 0;
+  background: linear-gradient(100deg, rgba(127,117,92,.13) 40%, rgba(127,117,92,.27) 50%, rgba(127,117,92,.13) 60%);
+  background-size: 200% 100%; animation: lnShimmer 1.15s linear infinite; }
+@keyframes lnShimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+@media (prefers-reduced-motion: reduce) { .ln-skel i { animation: none; } }

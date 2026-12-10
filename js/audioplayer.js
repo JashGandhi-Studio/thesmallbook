@@ -66,6 +66,30 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
+  /* v430 · THE PLAYER NOW LIVES ON EVERY PAGE, INCLUDING THE STATIC
+     ONES (books/, authors/, learn/, topics/, graveyard/, ask/). Those
+     pages sit one folder down, so every asset this file fetches lazily
+     must be addressed from the player's own script tag, never from the
+     page: "js/tts-engine.js" asked from /authors/ is a 404, and a 404
+     narrator is why a listening session used to die at the first page
+     change out of the app. ROOT is "" in the app, "../" one level down. */
+  var SELF_TAG = null;
+  try { SELF_TAG = document.querySelector('script[src*="audioplayer.js"]'); } catch (eS) {}
+  var ROOT = "";
+  var SELF_V = "";
+  if (SELF_TAG) {
+    var selfSrc = SELF_TAG.getAttribute("src") || "";
+    var selfAt = selfSrc.indexOf("audioplayer.js");
+    if (selfAt > 0) ROOT = selfSrc.slice(0, selfAt).replace(/js\/?$/, "");
+    var vm = selfSrc.match(/[?&]v=([^&]+)/);
+    if (vm) SELF_V = vm[1];
+  }
+  function rootUrl(p) { return ROOT + p; }
+  /* catalogue covers are stored root-relative ("assets/covers/x.jpg");
+     from a static page one level down they need the same prefix or the
+     dock shows a broken tile */
+  function artUrl(a) { return (a && a.indexOf("assets/") === 0) ? ROOT + a : (a || ""); }
+
   var T = null;              /* TTS engine */
   var AU = null;             /* HTMLAudio (audio engine) */
   var q = null;              /* active queue */
@@ -109,7 +133,7 @@
       parts.push({ text: "This is where this Original stops for now. The full book, every lesson, is a one-time payment of " + LOCK.bookPrice + " rupees. No subscription, nothing to cancel.", pause: 300, gate: true });
     }
     return {
-      type: "book", bookId: b.id, key: "book:" + b.id, art: b.cover || ("assets/covers/" + b.id + ".jpg"),
+      type: "book", bookId: b.id, key: "book:" + b.id, art: b.cover ? artUrl(b.cover) : rootUrl("assets/covers/" + b.id + ".jpg"),
       title: b.title, sub: b.author + " · " + b.lessons.length + " lessons, spoken",
       parts: parts, items: items, from: fromLesson || 0
     };
@@ -843,7 +867,7 @@
         else heroImg.addEventListener("load", upgrade, { once: true });
       } else {
         var s3 = document.createElement("script");
-        s3.src = "js/book3d.js?v=" + (window.TSB_BUILD || "397") + "";
+        s3.src = rootUrl("js/book3d.js") + "?v=" + (window.TSB_BUILD || SELF_V || "397");
         s3.onload = upgrade;
         document.head.appendChild(s3);
       }
@@ -1103,7 +1127,7 @@
     if (ensureEngine._busy) { (ensureEngine._q = ensureEngine._q || []).push(cb); return; }
     ensureEngine._busy = true; ensureEngine._q = [cb];
     var sc = document.createElement("script");
-    sc.src = "js/tts-engine.js?v=" + ((document.querySelector('script[src*="audioplayer.js?v="]') || {}).src || "v=0").split("v=").pop();
+    sc.src = rootUrl("js/tts-engine.js") + (SELF_V ? "?v=" + SELF_V : "");
     sc.onload = function () {
       T = window.TSB_TTS || window.TTS_ENGINE || null;
       ensureEngine._busy = false;
@@ -1484,15 +1508,40 @@
      the media session when the screen locks. While the reader is listening,
      check every few seconds and quietly restart whatever the system stopped,
      so a narrated book keeps going in a pocket as far as the platform allows. */
+  /* v430: while sound is playing, hold a screen WakeLock when the
+     platform grants one - a narrated book should not die because the
+     screen slept mid-chapter. It is requested only during playback
+     (a user gesture started it) and released the moment playback
+     stops or the tab hides; the lockscreen audio path (podcasts,
+     audiobooks) already survives via MediaSession. */
+  var wakeLock = null;
+  function wakeLockSync() {
+    try {
+      if (!("wakeLock" in navigator)) return;
+      if (q && playing() && !document.hidden) {
+        if (!wakeLock) {
+          navigator.wakeLock.request("screen").then(function (wl) {
+            wakeLock = wl;
+            try { wl.addEventListener("release", function () { wakeLock = null; }); } catch (eR) {}
+          }).catch(function () {});
+        }
+      } else if (wakeLock) {
+        var wl2 = wakeLock; wakeLock = null;
+        wl2.release().catch(function () {});
+      }
+    } catch (e) {}
+  }
   function keepAliveSupervise() {
     if (keepAliveWatch) return;
     keepAliveWatch = setInterval(function () {
       try {
+        wakeLockSync();
         if (!q || !playing()) return;
         if (keepAliveEl && keepAliveEl.paused) { var p = keepAliveEl.play(); if (p && p.catch) p.catch(function () {}); }
         if ("mediaSession" in navigator && navigator.mediaSession.playbackState !== "playing") navigator.mediaSession.playbackState = "playing";
       } catch (e) {}
     }, 4000);
+    try { document.addEventListener("visibilitychange", wakeLockSync); } catch (eV) {}
   }
   function keepAliveOn() {
     try {
@@ -1591,7 +1640,7 @@
         finish(ok ? "Kept this book and its voice on the phone."
                   : "Kept the book. Your phone's own voice will read it offline.");
       };
-      import("./tts-piper.mjs?v=427").then(function (m) {
+      import("./tts-piper.mjs?v=430").then(function (m) {
         if (!m || !m.download || !m.status) { vmDone(false); return; }
         m.status().then(function (all) {
           var here = (all || []).filter(function (x) { return x.lang === "en" && x.stored && x.tier === "basic"; })[0];
@@ -1650,7 +1699,7 @@
     if ((!T || !T.playParts) && !queue._lazy) {
       queue._lazy = 1;
       var sc = document.createElement("script");
-      sc.src = "js/tts-engine.js?v=" + ((document.querySelector('script[src*="audioplayer.js?v="]') || {}).src || "v=0").split("v=").pop();
+      sc.src = rootUrl("js/tts-engine.js") + (SELF_V ? "?v=" + SELF_V : "");
       sc.onload = function () { startTTS(queue); };
       sc.onerror = function () { toast("This browser cannot speak yet."); };
       document.head.appendChild(sc);
@@ -2002,7 +2051,7 @@
     var left = 2;
     function done() { if (--left > 0) return; var w = BUNDLE_WAIT; BUNDLE_WAIT = []; w.forEach(function (f) { try { f(); } catch (e) {} }); }
     var v = window.TSB_BUILD || "";
-    ["data/podcast-episodes.js", "data/audiobook-files.js"].forEach(function (src) {
+    [rootUrl("data/podcast-episodes.js"), rootUrl("data/audiobook-files.js")].forEach(function (src) {
       var el = document.createElement("script");
       el.src = src + (v ? "?v=" + v : "");
       el.onload = done; el.onerror = done;
@@ -2048,123 +2097,165 @@
       cb(out, title || "", !!stale, art || "");
     });
   }
+  /* v430 · ONE READER, FOUR DOORS.
+     A podcast feed used to have two ways in (the host itself, then one
+     JSON mirror, then one raw mirror), and every show paid the full
+     price of the doors that never work for it: Spreaker always failed
+     direct, slow hosts always burned nine seconds per door. Now:
+       door 0  the feed itself (hosts that allow browsers)
+       door 1  the rss2json mirror (answers in JSON)
+       door 2  the allorigins raw mirror (answers in XML)
+       door 3  the Wayback Machine's latest snapshot of the feed -
+               an independent archive, so even a dead host or a dead
+               mirror still leaves last week's episodes playable
+     Whichever door answered is remembered for that feed and tried
+     first next time; the bundled episodes and the 6-hour cache still
+     beat every door, and the last good fetch still rescues a total
+     outage. One parser reads whatever XML arrives, one normaliser
+     dedupes by audio address and by title, and episode durations
+     ride along into the row label. */
+  function epWhen(dstr, dur) {
+    var dd = "";
+    try { var d = new Date(dstr); if (!isNaN(d)) dd = d.toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) {}
+    var du = "";
+    if (dur) {
+      var secs = 0;
+      if (/^\d+$/.test(String(dur).trim())) secs = +dur;
+      else { var pp = String(dur).split(":").map(Number); if (pp.length && pp.every(function (x) { return !isNaN(x); })) secs = pp.reduce(function (a, b) { return a * 60 + b; }, 0); }
+      if (secs > 0) du = secs >= 3600 ? Math.floor(secs / 3600) + "h " + Math.round((secs % 3600) / 60) + "m" : Math.max(1, Math.round(secs / 60)) + " min";
+    }
+    return [dd, du].filter(Boolean).join(" · ") || "episode";
+  }
+  function cleanItems(out) {
+    var seenSrc = {}, seenT = {}, clean = [];
+    (out || []).forEach(function (e2) {
+      if (!e2 || !/^https:/.test(e2.src || "")) return;
+      if (seenSrc[e2.src]) return;
+      var k = String(e2.label || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (k && seenT[k]) return;
+      seenSrc[e2.src] = true; if (k) seenT[k] = true;
+      clean.push(e2);
+    });
+    return clean.slice(0, 40);
+  }
+  function parseFeedXml(xml) {
+    var empty = { items: [], showTitle: "", art: "" };
+    if (!xml || typeof xml !== "string") return empty;
+    var doc = null;
+    try { doc = new DOMParser().parseFromString(xml, "text/xml"); } catch (eP) {}
+    var out = [], showTitle = "", artEl = "";
+    if (doc && doc.querySelector("channel, feed")) {
+      var ch = doc.querySelector("channel") || doc.documentElement;
+      try { var t0 = ch.querySelector(":scope > title"); if (t0) showTitle = String(t0.textContent || "").replace(/\s+/g, " ").trim(); } catch (eT) {}
+      try {
+        var imgs = doc.getElementsByTagName("itunes:image");
+        if (imgs && imgs.length) artEl = imgs[0].getAttribute("href") || "";
+        if (!artEl) { var im = ch.querySelector("image > url"); if (im) artEl = String(im.textContent || "").trim(); }
+      } catch (eArt) {}
+      doc.querySelectorAll("item, entry").forEach(function (it) {
+        if (out.length >= 60) return;
+        var src = "";
+        var en = it.querySelector("enclosure");
+        if (en) src = en.getAttribute("url") || "";
+        if (!/^https:/.test(src)) {
+          var lk = it.querySelector('link[rel="enclosure"], link[type^="audio"]');
+          if (lk) src = lk.getAttribute("href") || "";
+        }
+        if (!/^https:/.test(src)) return;
+        var t = it.querySelector("title") ? String(it.querySelector("title").textContent || "").replace(/\s+/g, " ").trim() : "Episode";
+        var d = "";
+        var pd = it.querySelector("pubDate, published, updated");
+        if (pd) d = pd.textContent || "";
+        var dur = "";
+        try { var du = it.getElementsByTagName("itunes:duration")[0]; if (du) dur = du.textContent || ""; } catch (eD) {}
+        var ea = ""; try { var eim = it.getElementsByTagName("itunes:image")[0]; ea = eim ? (eim.getAttribute("href") || "") : ""; } catch (eA) {}
+        out.push({ label: t || "Episode", sub: epWhen(d, dur), src: src, art: /^https:/.test(ea) ? ea : "" });
+      });
+    }
+    /* some browsers refuse a feed's XML outright (undeclared namespace
+       prefixes that Chrome shrugs at). If the polite parse found
+       nothing, scan the raw text the same way every reader does -
+       the episodes are in there, whatever the mime says. */
+    if (!out.length) {
+      var re = /<item[\s\S]*?<\/item>/gi, m2;
+      while ((m2 = re.exec(xml)) && out.length < 60) {
+        var block = m2[0];
+        var s2 = (block.match(/<enclosure[^>]*url=["']([^"']+)["']/i) || [])[1] || "";
+        if (!/^https:/.test(s2)) s2 = (block.match(/<link[^>]*href=["']([^"']+\.mp3[^"']*)["']/i) || [])[1] || "";
+        if (!/^https:/.test(s2)) continue;
+        var t2 = (block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "Episode";
+        var d3 = (block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "";
+        var dur2 = (block.match(/<itunes:duration>([\s\S]*?)<\/itunes:duration>/i) || [])[1] || "";
+        var el2 = document.createElement("textarea"); el2.innerHTML = t2;
+        var ea2 = (block.match(/<itunes:image[^>]*href=["']([^"']+)["']/i) || [])[1] || "";
+        out.push({ label: el2.value.replace(/\s+/g, " ").trim() || "Episode", sub: epWhen(d3, dur2), src: s2, art: /^https:/.test(ea2) ? ea2 : "" });
+      }
+    }
+    return { items: cleanItems(out), showTitle: showTitle, art: /^https:/.test(artEl) ? artEl : "" };
+  }
   function fetchFeedReady(url, cb) {
     var bundle = bundledEpisodes(url);
     if (bundle && bundle.items.length) { cb(bundle.items, bundle.name, false, ""); return; }
     var ck = FEEDCACHE + feedKey(url);
     var goodKey = "tsb_feed_good_" + feedKey(url);
+    var routeKey = "tsb_feed_route_" + feedKey(url);
     var cached = jget(ck, null);
     var lastGood = jget(goodKey, null);
     if (cached && Date.now() - cached.at < 6 * 36e5 && cached.items.length) { cb(cached.items, cached.showTitle, false, cached.art); return; }
-    function viaMirror() {
+    var noDirect = /(?:spreaker|substack)\.com/i.test(url);   /* v422: hosts that refuse browser CORS skip door 0 */
+    function doorDirect(done) {
+      fetchWithDeadline(url, 9000).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function (xml) { var p = parseFeedXml(xml); if (p.items.length) done(p); else done(null); })
+        .catch(function () { done(null); });
+    }
+    function doorRss2json(done) {
       fetchWithDeadline("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url), 9000)
         .then(function (r) { return r.json(); }).then(function (d) {
-          if (!d || d.status !== "ok" || !d.items || !d.items.length) throw new Error("mirror empty");
+          if (!d || d.status !== "ok" || !d.items || !d.items.length) { done(null); return; }
           var out = [];
           d.items.forEach(function (it) {
-            if (out.length >= 40) return;
             var src = (it.enclosure && it.enclosure.link) || "";
             if (!/^https:/.test(src)) return;
-            var dd = ""; try { dd = new Date(it.pubDate).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e0) {}
-            out.push({ label: it.title || "Episode", sub: dd || "episode", src: src, art: /^https:/.test(it.thumbnail || "") ? it.thumbnail : "" });
+            out.push({ label: it.title || "Episode", sub: epWhen(it.pubDate, it.enclosure && it.enclosure.duration), src: src, art: /^https:/.test(it.thumbnail || "") ? it.thumbnail : "" });
           });
-          if (!out.length) throw new Error("mirror has no audio");
-          var res = { at: Date.now(), items: out, showTitle: (d.feed && d.feed.title) || "", art: (d.feed && d.feed.image) || "" };
-          jset(ck, res); jset(goodKey, res);
-          cb(out, res.showTitle, false, res.art);
-        }).catch(function () {
-          /* v391: one mirror is one point of failure. If rss2json cannot read
-             the feed, try a second reader before telling the room there is
-             nothing to play. */
-          fetchWithDeadline("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), 9000)
-            .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
-            .then(function (xml) {
-              var doc = new DOMParser().parseFromString(xml, "text/xml");
-              var out = [];
-              doc.querySelectorAll("item").forEach(function (it) {
-                if (out.length >= 40) return;
-                var en = it.querySelector("enclosure");
-                var src = en ? (en.getAttribute("url") || "") : "";
-                if (!/^https:/.test(src)) return;
-                var t = it.querySelector("title") ? it.querySelector("title").textContent : "Episode";
-                var d = it.querySelector("pubDate") ? it.querySelector("pubDate").textContent : "";
-                var dd = ""; try { dd = new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e1) {}
-                out.push({ label: t, sub: dd || "episode", src: src, art: "" });
-              });
-              if (!out.length) throw new Error("second mirror empty");
-              var res = { at: Date.now(), items: out, showTitle: "", art: "" };
-              jset(ck, res); jset(goodKey, res);
-              cb(out, "", false, "");
-            })
-            .catch(function () {
-              if (lastGood && lastGood.items && lastGood.items.length) { cb(lastGood.items, lastGood.showTitle, true, lastGood.art); return; }
-              cb([], "", false, "");
-            });
-        });
+          out = cleanItems(out);
+          if (!out.length) { done(null); return; }
+          done({ items: out, showTitle: (d.feed && d.feed.title) || "", art: (d.feed && d.feed.image) || "" });
+        }).catch(function () { done(null); });
     }
-    /* v422: hosts that are known to refuse browser CORS (Spreaker and
-       Substack) go straight to the mirrors. Trying them directly first
-       never worked, took seconds, and filled the console with failures
-       before the same mirror fallback rescued the show anyway. */
-    if (/(?:spreaker|substack)\.com/i.test(url)) { viaMirror(); return; }
-    fetchWithDeadline(url, 9000).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); }).then(function (xml) {
-      var doc = new DOMParser().parseFromString(xml, "text/xml");
-      var ch = doc.querySelector("channel") || doc.documentElement;
-      var showTitle = ch && ch.querySelector(":scope > title") ? ch.querySelector(":scope > title").textContent : "";
-      var artEl = "";
-      try {
-        var imgs = doc.getElementsByTagName("itunes:image");
-        if (imgs && imgs.length) artEl = imgs[0].getAttribute("href") || "";
-        if (!artEl) { var im = ch.querySelector("image > url"); if (im) artEl = im.textContent || ""; }
-      } catch (eArt) {}
-      var out = [];
-      doc.querySelectorAll("item").forEach(function (it) {
-        if (out.length >= 40) return;
-        var en = it.querySelector("enclosure");
-        if (!en) return;
-        var src = en.getAttribute("url") || "";
-        if (!/^https:/.test(src)) return;
-        var t = it.querySelector("title") ? it.querySelector("title").textContent : "Episode";
-        var d = it.querySelector("pubDate") ? it.querySelector("pubDate").textContent : "";
-        var dd = ""; try { dd = new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) {}
-        var ea = ""; try { var eim = it.getElementsByTagName("itunes:image")[0]; ea = eim ? (eim.getAttribute("href") || "") : ""; } catch (eA) {}
-        out.push({ label: t, sub: dd || "episode", src: src, art: /^https:/.test(ea) ? ea : "" });
-      });
-      /* v322: some browsers refuse a feed's XML outright (undeclared
-         namespace prefixes that Chrome shrugs at). If the polite parse
-         found nothing, scan the raw text the same way every reader does -
-         the episodes are in there, whatever the mime says. */
-      if (!out.length) {
-        var re = /<item[\s\S]*?<\/item>/gi, m2;
-        while ((m2 = re.exec(xml)) && out.length < 40) {
-          var block = m2[0];
-          var s2 = (block.match(/<enclosure[^>]*url=["']([^"']+)["']/i) || [])[1] || "";
-          if (!/^https:/.test(s2)) {
-            s2 = (block.match(/<link[^>]*href=["']([^"']+\.mp3[^"']*)["']/i) || [])[1] || "";
-          }
-          if (!/^https:/.test(s2)) continue;
-          var t2 = (block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "Episode";
-          var d3 = (block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "";
-          var dd2 = ""; try { dd2 = new Date(d3).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e2) {}
-          var el2 = document.createElement("textarea"); el2.innerHTML = t2;   /* decode &amp; words */
-          var ea2 = (block.match(/<itunes:image[^>]*href=["']([^"']+)["']/i) || [])[1] || "";
-          out.push({ label: el2.value.replace(/\s+/g, " ").trim() || "Episode", sub: dd2 || "episode", src: s2, art: /^https:/.test(ea2) ? ea2 : "" });
-        }
+    function doorAllorigins(done) {
+      fetchWithDeadline("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), 9000)
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function (xml) { var p = parseFeedXml(xml); done(p.items.length ? p : null); })
+        .catch(function () { done(null); });
+    }
+    function doorWayback(done) {
+      fetchWithDeadline("https://web.archive.org/web/2id_/" + url, 12000)
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function (xml) { var p = parseFeedXml(xml); done(p.items.length ? p : null); })
+        .catch(function () { done(null); });
+    }
+    var DOORS = [doorDirect, doorRss2json, doorAllorigins, doorWayback];
+    var remembered = jget(routeKey, -1);
+    var order = [];
+    if (remembered >= 0 && remembered < DOORS.length && !(remembered === 0 && noDirect)) order.push(remembered);
+    for (var di = 0; di < DOORS.length; di++) { if (order.indexOf(di) < 0 && !(di === 0 && noDirect)) order.push(di); }
+    (function tryDoor(i) {
+      if (i >= order.length) {
+        if (lastGood && lastGood.items && lastGood.items.length) { cb(lastGood.items, lastGood.showTitle, true, lastGood.art); return; }
+        cb([], "", false, "");
+        return;
       }
-      /* feeds occasionally repeat an entry; the queue never should */
-      var seenT = {}, clean = [];
-      out.forEach(function (e2) {
-        var k = e2.label.toLowerCase().replace(/\s+/g, " ");
-        if (seenT[k]) return;
-        seenT[k] = true; clean.push(e2);
+      DOORS[order[i]](function (p) {
+        if (p && p.items.length) {
+          var res = { at: Date.now(), items: p.items, showTitle: p.showTitle || "", art: p.art || "" };
+          jset(ck, res); jset(goodKey, res); jset(routeKey, order[i]);
+          cb(p.items, res.showTitle, false, res.art);
+          return;
+        }
+        tryDoor(i + 1);
       });
-      out = clean;
-      if (out.length) {
-        var res = { at: Date.now(), items: out, showTitle: showTitle, art: artEl };
-        jset(ck, res); jset(goodKey, res);
-        cb(out, showTitle, false, artEl);
-      } else { viaMirror(); }
-    }).catch(function () { viaMirror(); });
+    })(0);
   }
 
   /* ── the show browser: one show, its episodes, play any of them here ── */
@@ -2491,7 +2582,7 @@
         ch: pos ? pos.ch : 0,
         seek: pos ? pos.t : 0,
         credit: "Read by volunteers for LibriVox (public domain), streamed from Archive.org. TheSmallBook hosts nothing; we just point at the public shelves.",
-        art: window.TSB_ABART ? TSB_ABART(bookId, rec, b) : ((b && b.cover) ? b.cover : ("assets/covers/" + (b.id || bookId) + ".jpg"))
+        art: window.TSB_ABART ? TSB_ABART(bookId, rec, b) : ((b && b.cover) ? artUrl(b.cover) : rootUrl("assets/covers/" + (b.id || bookId) + ".jpg"))
       }));
     });
   }
@@ -2532,7 +2623,22 @@
         qc.autoResume = autoB;                     /* v426: it was playing - try to keep it playing */
         startTTS(qc);
       };
-      if (window.TSB_LESSONS && TSB_LESSONS.ensure) TSB_LESSONS.ensure(bidB, goB); else goB();
+      var withCatalogue = function () {
+        if (window.TSB_LESSONS && TSB_LESSONS.ensure) TSB_LESSONS.ensure(bidB, goB); else goB();
+      };
+      /* v430: a static page (an author, topic, learn or grave page) has
+         not loaded the catalogue, so a spoken book had nothing to
+         rebuild from and the session died at the page edge. When - and
+         only when - a session exists to restore, fetch the catalogue
+         here, then continue exactly as the app pages do. */
+      if (window.BOOKS && window.BOOKS.length) withCatalogue();
+      else {
+        var ds = document.createElement("script");
+        ds.src = rootUrl("js/data.js") + (SELF_V ? "?v=" + SELF_V : "");
+        ds.onload = withCatalogue;
+        ds.onerror = function () { try { goB(); } catch (eE) {} };
+        (document.head || document.documentElement).appendChild(ds);
+      }
       return;
     }
     if (l.type !== "audio") return;
@@ -2570,7 +2676,7 @@
           seek: pos.t || 0,
           autoplay: auto,
           credit: "Read by volunteers for LibriVox (public domain), streamed from Archive.org.",
-          art: (b && b.cover) ? b.cover : ("assets/covers/" + (b.id || bid) + ".jpg")
+          art: (b && b.cover) ? artUrl(b.cover) : rootUrl("assets/covers/" + (b.id || bid) + ".jpg")
         }));
         if (sleepHold) toast("😴 Restored where the sleep timer paused it - tap play.");
       });

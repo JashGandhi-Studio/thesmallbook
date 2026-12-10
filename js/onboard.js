@@ -296,9 +296,10 @@
           return '<button type="button" class="' + (draft.style === m[0] ? "on" : "") + '" data-style="' + m[0] + '" role="radio" aria-checked="' + (draft.style === m[0]) + '">' + m[1] + "</button>";
         }).join("") + "</div>" +
         '<div class="fo-foot"><button class="fo-btn" type="button" data-next' + (draft.mind.length ? "" : " data-dim") + ">Next</button>" +
+          '<button class="fo-tiny" type="button" data-skip>Skip for now</button>' +
           '<p class="fo-footnote">' + (draft.mind.length
             ? "Your shelf is built on the next step, not guessed at here."
-            : "Pick at least one to go on.") + "</p></div></section>";
+            : "Pick up to three - or skip, and we will mix a shelf for you.") + "</p></div></section>";
     }
     if (i === 2) {
       var DS = 280, R = 112, ticks = "";
@@ -319,7 +320,8 @@
         '<div class="fo-when">' + WHEN.map(function (w) {
           return '<button type="button" class="fo-pill' + (draft.when === w[0] ? " on" : "") + '" data-when="' + w[0] + '">' + w[1] + "</button>";
         }).join("") + "</div>" +
-        '<div class="fo-foot"><button class="fo-btn" type="button" data-next>Build my shelf</button></div></section>';
+        '<div class="fo-foot"><button class="fo-btn" type="button" data-next>Build my shelf</button>' +
+        '<button class="fo-tiny" type="button" data-skip>Skip for now</button></div></section>';
     }
     if (i === 3) {
       /* v349 · the one screen that explains the machine, in plain words.
@@ -534,6 +536,7 @@
     wrap.addEventListener("click", function (e) {
       var t;
       if ((t = e.target.closest("[data-next]"))) { next(); return; }
+      if ((t = e.target.closest("[data-skip]"))) { if (busy) return; if (step === 1) go(2, "fwd"); else if (step === 2) { draft.picks = buildShelf(); go(3, "fwd"); } return; }
       if ((t = e.target.closest("[data-back]"))) { if (!busy && step > 0) go(step - 1, "back"); return; }
       if ((t = e.target.closest("[data-restart]"))) { updating = false; wrap.classList.remove("fo--upd"); go(0, "fwd"); return; }
       if ((t = e.target.closest("[data-kids]"))) { e.preventDefault(); draft.name = (wrap.querySelector("#foName") || {}).value || draft.name; save(); try { localStorage.setItem("tsb_kids_mode", "1"); } catch (x) {} location.href = "kids.html"; return; }

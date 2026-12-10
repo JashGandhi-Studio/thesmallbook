@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=427" as="style"><link rel="preload" href="css/deepdive.css?v=427" as="style"><link rel="preload" href="css/film.css?v=427" as="style"><link rel="preload" href="css/film2.css?v=427" as="style"><link rel="preload" href="css/desktop-v336.css?v=427" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=430" as="style"><link rel="preload" href="css/deepdive.css?v=430" as="style"><link rel="preload" href="css/film.css?v=430" as="style"><link rel="preload" href="css/film2.css?v=430" as="style"><link rel="preload" href="css/desktop-v336.css?v=430" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
@@ -58,22 +58,22 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=427">
-  <link rel="stylesheet" href="css/deepdive.css?v=427">
+  <link rel="stylesheet" href="css/style.css?v=430">
+  <link rel="stylesheet" href="css/deepdive.css?v=430">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="css/film.css?v=427">
-  <link rel="stylesheet" href="css/film2.css?v=427">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=427">
-  <link rel="stylesheet" href="css/listen-apple.css?v=427">
+  <link rel="stylesheet" href="css/film.css?v=430">
+  <link rel="stylesheet" href="css/film2.css?v=430">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=430">
+  <link rel="stylesheet" href="css/listen-apple.css?v=430">
   <script>try{var _l=JSON.parse(localStorage.getItem("tsb_lang")||"\"en\"");if(_l&&_l!=="en")document.documentElement.classList.add("f-txw")}catch(e){}</script>
   <link rel="canonical" href="https://thesmallbook.in/audio.html">
   <meta name="twitter:card" content="summary_large_image">
-<script src="js/tsb-store.js?v=427"></script>
-  <script src="js/telemetry.js?v=427"></script>
-  <script src="js/inapp-select.js?v=427" defer></script>
-<script src="js/motion-344.js?v=427" defer></script>
-<link rel="stylesheet" href="css/splash.css?v=427">
+<script src="js/tsb-store.js?v=430"></script>
+  <script src="js/telemetry.js?v=430"></script>
+  <script src="js/inapp-select.js?v=430" defer></script>
+<script src="js/motion-344.js?v=430" defer></script>
+<link rel="stylesheet" href="css/splash.css?v=430">
 <script>/* v350: the opening screen is for readers who already set the app up, once per open. Decided before the first paint so nobody sees it flash. */try{var isEntry=/(^|\/)(index\.html)?$/.test(location.pathname);if(!isEntry||sessionStorage.getItem("tsb_splash")){document.documentElement.className+=" tsb-nosplash";}else{sessionStorage.setItem("tsb_splash","1");}}catch(e){document.documentElement.className+=" tsb-nosplash";}</script>
 
   <link rel="alternate" hreflang="en" href="https://thesmallbook.in/audio.html">
@@ -91,7 +91,7 @@ setTimeout(ready,20000);
 </head>
 <body class="ddpage">
 <div id="tsbSplash" aria-hidden="true"><div class="sp-stage"><div class="sp-mark"><span class="sp-leaf sp-l"><svg viewBox="0 0 32 64" aria-hidden="true"><path d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z" fill="var(--mk-a,#16130F)"/></svg></span><span class="sp-leaf sp-r"><svg viewBox="32 0 32 64" aria-hidden="true"><path d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z" fill="var(--mk-b,#FFC800)"/></svg></span><span class="sp-spine"></span></div></div><div class="sp-word">The<i>Small</i>Book</div><div class="sp-bar"><i></i></div></div>
-<script src="js/splash.js?v=427" defer></script>
+<script src="js/splash.js?v=430" defer></script>
   <nav class="nav">
     <a class="logo" href="index.html">
       <span class="logo__mark"><svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg></span>
@@ -155,6 +155,7 @@ setTimeout(ready,20000);
         <button data-abfilter="classics">Classics</button>
         <button data-abfilter="hi">Hindi</button>
       </div>
+      <div class="ln-recent" id="abRecent" style="display:none" aria-label="Recent searches"></div>
     </div>
 
     <!-- YOUR SHELF COMES BEFORE THE CATALOGUE -->
@@ -214,16 +215,16 @@ setTimeout(ready,20000);
     <div class="credits">&#10022; MADE BY JASH GANDHI &#10022;</div>
     <p class="tiny"><a href="about.html" style="color:inherit;">ABOUT</a>&nbsp;&nbsp;<strong><a href="gold.html" style="color:inherit;">TSB GOLD</a></strong>&nbsp;&nbsp;MUMBAI, INDIA&nbsp;&nbsp;<strong>AUDIOBOOKS ARCHIVE</strong></p>
   </footer>
-  <script src="js/bootguard.js?v=427"></script>
-  <script src="js/prefs.js?v=427"></script>
-  <script src="js/config.js?v=427"></script><script src="js/avatar.js?v=427"></script><script src="js/daylight.js?v=427"></script>
-  <script src="js/data.js?v=427"></script>
-  <script src="js/deepdive-data.js?v=427"></script>
-  <script src="data/audiobook-files.js?v=427"></script>
-<script src="data/podcast-eps-388.js?v=427"></script>
-<script src="js/podcast-data.js?v=427"></script>
-  <script src="js/ab-discovery.js?v=427"></script>
-  <script src="js/show-discovery.js?v=427"></script>
+  <script src="js/bootguard.js?v=430"></script>
+  <script src="js/prefs.js?v=430"></script>
+  <script src="js/config.js?v=430"></script><script src="js/avatar.js?v=430"></script><script src="js/daylight.js?v=430"></script>
+  <script src="js/data.js?v=430"></script>
+  <script src="js/deepdive-data.js?v=430"></script>
+  <script src="data/audiobook-files.js?v=430"></script>
+<script src="data/podcast-eps-388.js?v=430"></script>
+<script src="js/podcast-data.js?v=430"></script>
+  <script src="js/ab-discovery.js?v=430"></script>
+  <script src="js/show-discovery.js?v=430"></script>
   <script>
   (function () {
     "use strict";
@@ -410,15 +411,16 @@ setTimeout(ready,20000);
     paint();
   })();
   </script>
-  <script src="js/bar.js?v=427" defer></script>
-  <script src="js/soft-motion.js?v=427" defer></script>
-  <script src="js/gate.js?v=427" defer></script>
-  <script src="js/guide.js?v=427"></script>
-  <script src="js/audioplayer.js?v=427"></script>
-  <script src="js/timeline.js?v=427" defer></script>
-  <script src="js/taste.js?v=427"></script>
-  <script src="js/audioroom.js?v=427"></script>
-  <script src="js/listen-feed.js?v=427"></script>
+  <script src="js/bar.js?v=430" defer></script>
+  <script src="js/soft-motion.js?v=430" defer></script>
+  <script src="js/gate.js?v=430" defer></script>
+  <script src="js/guide.js?v=430"></script>
+  <script src="js/audioplayer.js?v=430"></script>
+  <script src="js/listen-meter.js?v=430" defer></script>
+  <script src="js/timeline.js?v=430" defer></script>
+  <script src="js/taste.js?v=430"></script>
+  <script src="js/audioroom.js?v=430"></script>
+  <script src="js/listen-feed.js?v=430"></script>
   <script>
     /* v319: while you browse, the first three chosen shows quietly load their
        episode lists - tapping PLAY starts the sound, not a wait */
@@ -554,7 +556,7 @@ setTimeout(ready,20000);
       abIds.forEach(function (bid) {
         var rec = AB[bid] || {};
         var b = B.filter(function (x) { return x.id === bid; })[0] || {};
-        var coverUrl = (b && b.cover) ? b.cover : ("assets/covers/" + bid + ".jpg?v=427");
+        var coverUrl = (b && b.cover) ? b.cover : ("assets/covers/" + bid + ".jpg?v=430");
         items.push({
           type: "ab",
           id: bid,
@@ -651,6 +653,77 @@ setTimeout(ready,20000);
       return null;
     }
 
+    /* v430: one wiring for every show card the search paints, whichever
+       shelf the card came from - the device shelf, the directory, it
+       makes no difference to the tap. */
+    function bindLiveShowCards(scope) {
+      if (!scope) return;
+      scope.querySelectorAll("[data-liveplay-feed]").forEach(function (b2) {
+        b2.addEventListener("click", function () {
+          var sh = liveShowById(b2.getAttribute("data-liveplay-feed"));
+          if (sh && window.TSB_AUDIO) TSB_AUDIO.playFeed(sh, undefined, null, { open: true });
+        });
+      });
+      scope.querySelectorAll("[data-livebrowse]").forEach(function (b2) {
+        b2.addEventListener("click", function () {
+          var sh = liveShowById(b2.getAttribute("data-livebrowse"));
+          if (sh && window.TSB_AUDIO && TSB_AUDIO.showBrowser) TSB_AUDIO.showBrowser(sh);
+        });
+      });
+      scope.querySelectorAll("[data-livesave]").forEach(function (b2) {
+        b2.addEventListener("click", function () {
+          var sid = b2.getAttribute("data-livesave");
+          var sh = liveShowById(sid);
+          if (sh && window.TSB_SHOWMORE) { TSB_SHOWMORE.adopt(sh); TSB_SHOWMORE.learn(sh, 1); }
+          if (window.TSB_LISTEN_FEED && sh) TSB_LISTEN_FEED.noteSave(sh.name, sh.host, "podcast");
+          if (window.TSB && TSB.bookmarks) TSB.bookmarks.toggle("show:" + sid);
+          if (window.paintMyShelf) window.paintMyShelf();
+          b2.classList.toggle("on");
+          b2.textContent = b2.classList.contains("on") ? "Saved" : "Save";
+        });
+      });
+    }
+    function liveShowCard(sh, mine) {
+      var on = mine.indexOf(sh.id) >= 0;
+      return '<div class="pc-show pc-show--found" style="margin-bottom:10px;">' +
+        '<img class="pc-search__art" src="' + esc(sh.art || "") + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="pc-show__tx"><span class="pc-show__tag">' + esc(sh.tag || "PODCAST") + '</span>' +
+        '<b>' + esc(sh.name) + '</b><i>with ' + esc(sh.host || "its host") + '</i>' +
+        '<p>' + esc(String(sh.why || "").slice(0, 160)) + '</p>' +
+        '<span class="pc-show__acts"><button class="pc-play" data-liveplay-feed="' + esc(sh.id) + '">\u25b6 PLAY LATEST</button>' +
+        '<button class="pc-browse" data-livebrowse="' + esc(sh.id) + '">\u2630 EPISODES</button>' +
+        '<button class="pc-show__save' + (on ? " on" : "") + '" data-livesave="' + esc(sh.id) + '" aria-label="Save this show to your shelf">' + (on ? "Saved" : "Save") + '</button>' +
+        '</span></div></div>';
+    }
+
+    /* v430: the last five things you looked for, one tap back. Only a
+       settled query is kept - the half-typed ones never make the list. */
+    var RECENTKEY = "tsb_search_recent_v430", recentTimer = null;
+    function recentList() { try { var v = JSON.parse(localStorage.getItem(RECENTKEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+    function noteRecent(q) {
+      q = String(q || "").trim().toLowerCase();
+      if (q.length < 3) return;
+      clearTimeout(recentTimer);
+      recentTimer = setTimeout(function () {
+        var si = document.getElementById("abSearchIn");
+        if (!si || si.value.trim().toLowerCase() !== q) return;
+        var list = recentList().filter(function (x) { return x !== q; });
+        list.unshift(q);
+        try { localStorage.setItem(RECENTKEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
+        paintRecent();
+      }, 900);
+    }
+    function paintRecent() {
+      var box = document.getElementById("abRecent"); if (!box) return;
+      var si = document.getElementById("abSearchIn");
+      var list = recentList();
+      if (!list.length || (si && si.value.trim())) { box.style.display = "none"; box.innerHTML = ""; return; }
+      box.style.display = "";
+      box.innerHTML = '<span class="ln-recent__lab">RECENT</span>' + list.map(function (x) {
+        return '<button type="button" data-recent="' + esc(x) + '">' + esc(x) + "</button>";
+      }).join("");
+    }
+
     /* v409: one search for the whole room. The top bar used to know
        only audiobooks, so searching a podcast host up here answered
        with LibriVox. Now the same box asks the podcast directory too,
@@ -662,6 +735,7 @@ setTimeout(ready,20000);
       if (!q) {
         out.style.display = "none";
         out.innerHTML = "";
+        paintRecent();   /* v430: an emptied box offers your last searches back */
         return;
       }
       out.style.display = "block";
@@ -696,7 +770,9 @@ setTimeout(ready,20000);
         });
         html += '</div>';
       }
-      html += '<div id="abLiveShows" style="margin-top:12px;"><div class="pc-search__empty" style="padding:4px 2px;">Searching the podcast directory\u2026</div></div></div>';
+      html += '<div id="abLiveShelf" style="margin-top:12px;"></div>' +
+        '<div id="abLiveShows" style="margin-top:12px;"><div class="ln-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="pc-search__empty" style="padding:2px;">Searching the podcast directory\u2026</div></div>' +
+        '<div id="abLiveLibri" style="margin-top:12px;"></div></div>';
       out.innerHTML = html;
       out.setAttribute("data-liveq", q);
 
@@ -707,6 +783,65 @@ setTimeout(ready,20000);
         });
       });
 
+      noteRecent(q);
+      paintRecent();
+
+      /* v430: the shelf answers first. Shows already known on this
+         device - curated, discovered, saved - match on name, host and
+         their own words, and paint before any network is asked. */
+      try {
+        var shelfBox = document.getElementById("abLiveShelf");
+        var pool = ((window.TSB_PODCASTS && TSB_PODCASTS.shows) || []).concat(window.TSB_SHOWS_EXTRA || []);
+        var qw = q.split(/\s+/).filter(function (w) { return w.length > 2; });
+        var shelfHits = qw.length ? pool.filter(function (sh) {
+          var hay = [sh.name, sh.host, sh.why, sh.cat, sh.tag].filter(Boolean).join(" ").toLowerCase();
+          return qw.every(function (w) { return hay.indexOf(w) !== -1; });
+        }).slice(0, 3) : [];
+        if (shelfBox && shelfHits.length) {
+          var mine0 = (window.TSB && TSB.bookmarks) ? TSB.bookmarks.list().filter(function (x) { return x.indexOf("show:") === 0; }).map(function (x) { return x.slice(5); }) : [];
+          shelfBox.innerHTML = '<div style="font:800 11px var(--font-head);letter-spacing:1px;color:var(--ink);margin:4px 0 10px;">ALREADY ON THE SHELF</div>' +
+            shelfHits.map(function (sh) { return liveShowCard(sh, mine0); }).join("");
+          bindLiveShowCards(shelfBox);
+        }
+      } catch (eS) {}
+
+      /* v430: LibriVox answers too. Recordings nobody has shelved yet
+         still play in the same player, straight from Archive.org -
+         the third source this one box now asks. */
+      try {
+        var aq = "(mediatype:audio) AND (" + q.split(/\s+/).filter(Boolean).map(function (w) {
+          w = w.replace(/[^\w-]/g, ""); return "title:(" + w + ") OR creator:(" + w + ")";
+        }).join(" OR ") + ")";
+        fetch("https://archive.org/advancedsearch.php?q=" + encodeURIComponent(aq) +
+          "&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&rows=4&output=json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            if (out.getAttribute("data-liveq") !== q) return;
+            var box = document.getElementById("abLiveLibri"); if (!box) return;
+            var docs = ((j && j.response && j.response.docs) || []).filter(function (d) { return d && d.identifier && d.title; });
+            if (!docs.length) { box.innerHTML = ""; return; }
+            box.innerHTML = '<div style="font:800 11px var(--font-head);letter-spacing:1px;color:var(--ink);margin:4px 0 10px;">MORE FROM LIBRIVOX</div>' +
+              docs.map(function (d) {
+                var creator = Array.isArray(d.creator) ? d.creator[0] : (d.creator || "LibriVox");
+                return '<div class="pc-show pc-show--found" style="margin-bottom:10px;">' +
+                  '<img class="pc-search__art" src="https://archive.org/services/img/' + encodeURIComponent(d.identifier) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+                  '<div class="pc-show__tx"><span class="pc-show__tag">LIBRIVOX AUDIOBOOK</span>' +
+                  '<b>' + esc(d.title) + '</b><i>read by ' + esc(creator) + '</i>' +
+                  '<span class="pc-show__acts"><button class="pc-play" data-libri="' + esc(d.identifier) + '" data-libri-t="' + esc(d.title) + '" data-libri-a="' + esc(creator) + '">\u25b6 PLAY</button></span></div></div>';
+              }).join("");
+            box.querySelectorAll("[data-libri]").forEach(function (b3) {
+              b3.addEventListener("click", function () {
+                var id = b3.getAttribute("data-libri");
+                try {
+                  window.TSB_AUDIOBOOKS = window.TSB_AUDIOBOOKS || {};
+                  window.TSB_AUDIOBOOKS[id] = { id: id, title: b3.getAttribute("data-libri-t") || "Audiobook", author: b3.getAttribute("data-libri-a") || "" };
+                } catch (e3) {}
+                if (window.TSB_AUDIO && TSB_AUDIO.playAudiobook) TSB_AUDIO.playAudiobook(id, { open: true });
+              });
+            });
+          }).catch(function () { var box2 = document.getElementById("abLiveLibri"); if (box2) box2.innerHTML = ""; });
+      } catch (eA) {}
+
       if (window.TSB_SHOWMORE && TSB_SHOWMORE.search) {
         TSB_SHOWMORE.search(q, function (shows) {
           if (out.getAttribute("data-liveq") !== q) return;   /* a newer search owns the box */
@@ -715,40 +850,8 @@ setTimeout(ready,20000);
           var mine = (window.TSB && TSB.bookmarks) ? TSB.bookmarks.list().filter(function (x) { return x.indexOf("show:") === 0; }).map(function (x) { return x.slice(5); }) : [];
           if (!shows || !shows.length) { box.innerHTML = '<div class="pc-search__empty" style="padding:4px 2px;">No shows with a playable feed came back for that. Try the show search below with a broader word.</div>'; return; }
           box.innerHTML = '<div style="font:800 11px var(--font-head);letter-spacing:1px;color:var(--ink);margin:4px 0 10px;">SHOWS MATCHING \u201c' + esc(q).toUpperCase() + '\u201d</div>' +
-            shows.slice(0, 5).map(function (sh) {
-              var on = mine.indexOf(sh.id) >= 0;
-              return '<div class="pc-show pc-show--found" style="margin-bottom:10px;">' +
-                '<img class="pc-search__art" src="' + esc(sh.art || "") + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-                '<div class="pc-show__tx"><span class="pc-show__tag">' + esc(sh.tag || "PODCAST") + '</span>' +
-                '<b>' + esc(sh.name) + '</b><i>with ' + esc(sh.host || "its host") + '</i>' +
-                '<p>' + esc(String(sh.why || "").slice(0, 160)) + '</p>' +
-                '<span class="pc-show__acts"><button class="pc-play" data-liveplay-feed="' + esc(sh.id) + '">\u25b6 PLAY LATEST</button>' +
-                '<button class="pc-browse" data-livebrowse="' + esc(sh.id) + '">\u2630 EPISODES</button>' +
-                '<button class="pc-show__save' + (on ? " on" : "") + '" data-livesave="' + esc(sh.id) + '" aria-label="Save this show to your shelf">' + (on ? "Saved" : "Save") + '</button>' +
-                '</span></div></div>';
-            }).join("");
-          box.querySelectorAll("[data-liveplay-feed]").forEach(function (b2) {
-            b2.addEventListener("click", function () {
-              var sh = liveShowById(b2.getAttribute("data-liveplay-feed"));
-              if (sh && window.TSB_AUDIO) TSB_AUDIO.playFeed(sh, undefined, null, { open: true });
-            });
-          });
-          box.querySelectorAll("[data-livebrowse]").forEach(function (b2) {
-            b2.addEventListener("click", function () {
-              var sh = liveShowById(b2.getAttribute("data-livebrowse"));
-              if (sh && window.TSB_AUDIO && TSB_AUDIO.showBrowser) TSB_AUDIO.showBrowser(sh);
-            });
-          });
-          box.querySelectorAll("[data-livesave]").forEach(function (b2) {
-            b2.addEventListener("click", function () {
-              var sid = b2.getAttribute("data-livesave");
-              var sh = liveShowById(sid);
-              if (sh && window.TSB_SHOWMORE) { TSB_SHOWMORE.adopt(sh); TSB_SHOWMORE.learn(sh, 1); }
-              if (window.TSB_LISTEN_FEED && sh) TSB_LISTEN_FEED.noteSave(sh.name, sh.host, "podcast");
-              if (window.TSB && TSB.bookmarks) TSB.bookmarks.toggle("show:" + sid);
-              if (window.paintMyShelf) window.paintMyShelf();
-            });
-          });
+            shows.slice(0, 5).map(function (sh) { return liveShowCard(sh, mine); }).join("");
+          bindLiveShowCards(box);
         });
       }
     }
@@ -924,6 +1027,14 @@ setTimeout(ready,20000);
         liveAudioSearch("");
       });
     }
+    var rBox = document.getElementById("abRecent");
+    if (rBox) {
+      rBox.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-recent]"); if (!b) return;
+        if (sIn) { sIn.value = b.getAttribute("data-recent"); paintShelf(); liveAudioSearch(sIn.value); sIn.focus(); }
+      });
+    }
+    paintRecent();
     /* a touch on PLAY starts the fetch before the tap even lands */
     w.addEventListener("pointerdown", function (e) {
       var ab = e.target && e.target.closest && e.target.closest("[data-ab]");
@@ -993,12 +1104,12 @@ setTimeout(ready,20000);
       window.addEventListener("load", function () { hydrate(); });
     })();
   </script>
-  <script src="js/stt.js?v=427"></script>
-  <script src="js/film.js?v=427" defer></script>
-  <script src="js/film2.js?v=427" defer></script>
-<script src="js/mark.js?v=427" defer></script>
-<script src="js/pip-mind.js?v=427" defer></script>
-<script src="js/pip-ui.js?v=427" defer></script>
-<script src="js/visit.js?v=427" defer></script>
+  <script src="js/stt.js?v=430"></script>
+  <script src="js/film.js?v=430" defer></script>
+  <script src="js/film2.js?v=430" defer></script>
+<script src="js/mark.js?v=430" defer></script>
+<script src="js/pip-mind.js?v=430" defer></script>
+<script src="js/pip-ui.js?v=430" defer></script>
+<script src="js/visit.js?v=430" defer></script>
 </body>
 </html>

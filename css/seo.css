@@ -236,3 +236,16 @@ body:has(> main.seopage) button:focus-visible {
 @media (min-width: 1600px) {
   .seopage { max-width: 1240px; }
 }
+
+/* Build 428: instant search on the static index shelves */
+.seosearch{position:sticky;top:10px;z-index:6;background:var(--paper,#fffdf5);border:1.5px solid var(--ink,#16130e);border-radius:16px;padding:10px 12px;box-shadow:0 6px 0 rgba(22,19,14,.9);margin:14px 0}
+.seosearch input{width:100%;box-sizing:border-box;font:600 16px 'Space Grotesk',sans-serif;padding:12px 14px;border:1.5px solid var(--ink,#16130e);border-radius:12px;background:#fff;color:var(--ink,#16130e)}
+.seosearch__count{font:700 12px 'Space Grotesk',sans-serif;margin:8px 2px 0;min-height:14px}
+.seosearch__none{font:600 13px 'Space Grotesk',sans-serif;margin:6px 2px 0}
+.seo413-list li{content-visibility:auto;contain-intrinsic-size:auto 72px}
+
+/* v430: questions people ask - the search-shaped block on every shelf */
+.tsb-faq{margin:26px 0 8px}
+.tsb-faq__q{border:1.5px solid var(--ink,#16130e);border-radius:16px;padding:14px 16px;margin:10px 0;background:var(--paper,#fffdf5)}
+.tsb-faq__q h3{font:800 16px 'Space Grotesk',sans-serif;margin:0 0 6px;color:var(--ink,#16130e)}
+.tsb-faq__q p{font:500 14.5px/1.65 'Space Grotesk',sans-serif;margin:0;color:var(--ink,#16130e);opacity:.92}

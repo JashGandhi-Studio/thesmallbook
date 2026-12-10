@@ -60,14 +60,25 @@
     return { device: device, band: band, base: base, delivery: band.add, total: base + band.add, couponOk: !!couponOk };
   }
 
+  /* v430: two kits, one checkout. Kit One is the NovaChai file; Kit
+     Two's case is never named - not in the bill, not in the message. */
+  var KITS = {
+    one: { label: "Kit One · Who Killed NovaChai?", short: "KIT ONE" },
+    two: { label: "Kit Two · the sealed case", short: "KIT TWO" }
+  };
+  function chosenKit() { return KITS[chosen("kit")] ? chosen("kit") : "one"; }
+
   var couponOkNow = false;
   function paintTotals() {
     var t = totals(couponOkNow);
+    var kit = KITS[chosenKit()];
+    t.kit = chosenKit();
     var lines = "";
-    lines += "<div><span>Case File Kit · Case 002 — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
+    lines += "<div><span>Case File Kit · " + esc(kit.label) + " — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition, PDF included" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
     lines += "<div><span>Delivery · " + esc(t.band.label) + "</span><b>" + (t.delivery ? inr(t.delivery) : "FREE") + "</b></div>";
     $("kitLines").innerHTML = lines;
     $("kitTotal").textContent = inr(t.total);
+    var tag = $("kitTotalTag"); if (tag) tag.textContent = "TOTAL · " + kit.short;
     return t;
   }
 
@@ -123,20 +134,32 @@
 
   function waText(order, kind) {
     var lines = [
-      (kind === "cancel" ? "❌ CANCEL my Kit order" : "📦 NEW KIT ORDER") + " · TheSmallBook",
+      (kind === "cancel" ? "❌ CANCEL my Kit order" : kind === "help" ? "🛠 HELP with my Kit order (please fix, don't cancel)" : "📦 NEW KIT ORDER") + " · TheSmallBook",
       "Order ID: " + order.id,
       "Name: " + order.name,
       "Phone: " + order.phone,
       "Address: " + order.address + " — " + order.pincode,
+      "Kit: " + ((KITS[order.kit] || KITS.one).label) + " (PDF tonight, box in 5-10 days)",
       "Edition: " + (order.device === "iphone" ? "iPhone" : "Android") + " · Delivery: " + order.band.label,
-      "Kit: " + inr(order.base) + (order.couponOk ? " (₹99 referral first-order price)" : "") + " · Delivery fee: " + inr(order.delivery) + " · TOTAL: " + inr(order.total),
+      "Price: " + inr(order.base) + (order.couponOk ? " (₹99 referral first-order price)" : "") + " · Delivery fee: " + inr(order.delivery) + " · TOTAL: " + inr(order.total),
       "Payment: " + order.payment + (order.payment === "UPI" ? " (paying within the 5-minute window)" : " (cash on delivery)"),
+      ...(order.utr ? ["UTR: " + order.utr + " (match this in the UPI statement)"] : []),
       "Ordered: " + new Date(order.ts).toLocaleString("en-IN")
     ];
     return lines.join("\n");
   }
   function waLink(order, kind) {
     return "https://wa.me/" + (CFG.OPERATOR_WHATSAPP || "") + "?text=" + encodeURIComponent(waText(order, kind));
+  }
+
+  function supabaseUtr(order) {
+    var C = window.TSB_CONFIG || {};
+    if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY || !order.utr) return Promise.resolve(false);
+    return fetch(C.SUPABASE_URL + "/rest/v1/kit_orders?order_id=eq." + encodeURIComponent(order.id), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "apikey": C.SUPABASE_ANON_KEY, "Authorization": "Bearer " + C.SUPABASE_ANON_KEY, "Prefer": "return=minimal" },
+      body: JSON.stringify({ utr: order.utr })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
 
   var upiTimer = null;
@@ -162,7 +185,7 @@
     var eta1 = fmtD(order.ts + 5 * 864e5), eta2 = fmtD(order.ts + 10 * 864e5);
     var h = "";
     h += '<section class="kit-card"><h2>' + (order.status === "cancelled" ? "❌ Order cancelled" : "✅ Order placed — this is your bill") + "</h2>";
-    h += '<div class="kit-bill"><h3>🧾 TheSmallBook · Case File Kit · Case 002: Who Killed Loom &amp; Lark?</h3>';
+    h += '<div class="kit-bill"><h3>🧾 TheSmallBook · Case File Kit · ' + esc((KITS[order.kit] || KITS.one).label) + "</h3>";
     h += '<div class="row"><span>Order ID</span><b>' + esc(order.id) + "</b></div>";
     h += '<div class="row"><span>Ordered</span><b>' + esc(new Date(order.ts).toLocaleString("en-IN")) + "</b></div>";
     h += '<div class="row"><span>Buyer</span><b>' + esc(order.name) + " · " + esc(order.phone) + "</b></div>";
@@ -170,23 +193,33 @@
     h += '<div class="row"><span>Case File Kit (' + (order.device === "iphone" ? "iPhone" : "Android") + " edition)" + (order.couponOk ? " · referral first-order price" : "") + "</span><b>" + inr(order.base) + "</b></div>";
     h += '<div class="row"><span>Delivery · ' + esc(order.band.label) + "</span><b>" + (order.delivery ? inr(order.delivery) : "FREE") + "</b></div>";
     h += '<div class="row" style="border-top:2px dashed var(--ink);margin-top:6px;padding-top:6px"><span><b>Total (' + esc(order.payment) + ")</b></span><b>" + inr(order.total) + "</b></div>";
-    h += '<p class="kit-note">📦 Delivery between <b>' + eta1 + "</b> and <b>" + eta2 + "</b> (5–10 days). Keep this order ID — it is your bill and your tracking reference.</p>";
+    h += '<p class="kit-note">📄 The full PDF reaches your WhatsApp <b>tonight</b>. 📦 The printed box arrives between <b>' + eta1 + "</b> and <b>" + eta2 + "</b> (5–10 days). Keep this order ID — it is your bill and your tracking reference.</p>";
     if (order.status !== "cancelled") {
       h += '<p class="kit-note" id="kitSyncNote">' + (order.serverSynced
         ? "✓ Received in our order book."
         : "Saved on this device. Tap the WhatsApp button below so we receive it instantly.") + "</p>";
     }
     if (order.payment === "UPI" && order.status !== "cancelled") {
-      var upi = "upi://pay?pa=" + encodeURIComponent(CFG.UPI_ID || "") + "&pn=" + encodeURIComponent(CFG.PAYEE_NAME || "TheSmallBook") + "&am=" + order.total + "&cu=INR&tn=" + encodeURIComponent(order.id);
+      var upi = "upi://pay?pa=" + encodeURIComponent(CFG.UPI_ID || "") + "&pn=" + encodeURIComponent(CFG.PAYEE_NAME || "TheSmallBook") + "&am=" + order.total + "&cu=INR&tn=" + encodeURIComponent(order.id) + "&tr=" + encodeURIComponent(order.id.replace(/[^A-Za-z0-9]/g, ""));
       h += '<div class="kit-noprint"><a class="kit-cta" style="display:block;text-align:center;text-decoration:none" href="' + upi + '">📱 PAY ' + inr(order.total) + " BY UPI →</a>";
       h += '<p class="kit-note" id="kitUpiClock"></p>';
-      h += '<p class="kit-note">UPI ID: <b>' + esc(CFG.UPI_ID || "") + "</b> · Amount: <b>" + inr(order.total) + "</b> · Note: <b>" + esc(order.id) + "</b></p></div>";
+      h += '<p class="kit-note">UPI ID: <b>' + esc(CFG.UPI_ID || "") + "</b> · Amount: <b>" + inr(order.total) + "</b> · Note: <b>" + esc(order.id) + "</b></p>";
+      if (order.utr) {
+        h += '<p class="kit-note">✅ <b>UTR saved: …' + esc(String(order.utr).slice(-4)) + '</b> — we match it against our UPI statement and confirm on WhatsApp. Nothing more to do.</p>';
+      } else {
+        h += '<div class="kit-utr"><label for="kitUtr"><b>Paid? Save your UTR and skip the screenshot.</b></label>'
+          + '<p class="kit-note">Open your UPI app → this payment → <b>UTR / UPI Ref No.</b> (12 digits). We match it to your order automatically - no screenshot needed.</p>'
+          + '<div style="display:flex;gap:8px;margin-top:6px"><input id="kitUtr" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12-digit UTR" style="flex:1;min-width:0">'
+          + '<button class="kit-cta" id="kitUtrSave" style="white-space:nowrap">SAVE UTR</button></div>'
+          + '<p class="kit-note" id="kitUtrErr" role="alert"></p></div>';
+      }
+      h += "</div>";
     }
     h += '<div class="kit-noprint" style="margin-top:10px">';
     if (order.status !== "cancelled") {
       h += '<a class="kit-cta" style="display:block;text-align:center;text-decoration:none;background:#1faa55" target="_blank" rel="noopener" href="' + waLink(order) + '">💬 SEND THIS ORDER TO US ON WHATSAPP →</a>';
       h += '<button class="kit-ghost" onclick="window.print()">🖨 Print / save this bill</button>';
-      if (canCancel) h += '<button class="kit-ghost" id="kitCancelBtn">Cancel this order (within 24 hours)</button>';
+      if (canCancel) h += '<button class="kit-ghost" id="kitCancelBtn">Something wrong with this order?</button><div id="kitCancelPanel"></div>';
       else h += '<p class="kit-note">The 24-hour cancellation window for this order has closed. For anything else, WhatsApp us with your order ID.</p>';
     } else {
       h += '<p class="kit-note">This order is cancelled and will not be delivered. If you paid by UPI, WhatsApp us with this order ID for your refund.</p>';
@@ -203,14 +236,40 @@
     var latest = a[a.length - 1];
     mine.innerHTML = billHTML(latest);
     if (latest.payment === "UPI" && latest.status !== "cancelled") startUpiCountdown(latest);
+    var ub = $("kitUtrSave");
+    if (ub) ub.addEventListener("click", function () {
+      var inp = $("kitUtr"), err = $("kitUtrErr");
+      var v = (inp.value || "").replace(/\D/g, "");
+      if (!/^\d{12}$/.test(v)) { err.textContent = "That doesn't look like a UTR yet - it is exactly 12 digits, in your UPI app under this payment's details."; inp.focus(); return; }
+      var arr = loadOrders();
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) { arr[i].utr = v; arr[i].utrTs = Date.now(); }
+      saveOrders(arr);
+      var saved = null; for (var j = 0; j < arr.length; j++) if (arr[j].id === latest.id) saved = arr[j];
+      if (saved) supabaseUtr(saved);
+      if (window.TSB && TSB.toast) TSB.toast("UTR saved. We will match it and confirm your payment on WhatsApp.");
+      paintMine();
+    });
     var cb = $("kitCancelBtn");
     if (cb) cb.addEventListener("click", function () {
-      if (!window.confirm("Cancel order " + latest.id + "? This cannot be undone.")) return;
-      var arr = loadOrders();
-      for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) arr[i].status = "cancelled";
-      saveOrders(arr);
-      if (window.TSB && TSB.toast) TSB.toast("Order cancelled. If you paid by UPI, WhatsApp us for the refund.");
-      paintMine(); syncFormLock();
+      /* v429: no bare cancel button. Most "cancels" are a wrong address
+         or a changed phone - fixable in one message, keeping the order.
+         The honest exit stays, one honest step further in. */
+      var panel = $("kitCancelPanel");
+      if (!panel || panel.innerHTML) return;
+      cb.style.display = "none";
+      panel.innerHTML = '<div style="border:1.5px solid var(--line,#ECE5D6);border-radius:16px;padding:14px;margin-top:8px;text-align:left">'
+        + '<p class="kit-note" style="margin:0 0 8px"><b>Before you cancel -</b> your box is packed with your name on the case board, and most problems are a wrong address, a wrong phone, or a delivery date. WhatsApp us and we fix it on this same order; nothing to re-order.</p>'
+        + '<a class="kit-cta" style="display:block;text-align:center;text-decoration:none;background:#1faa55" target="_blank" rel="noopener" href="' + waLink(latest, "help") + '">💬 FIX IT ON WHATSAPP</a>'
+        + '<button class="kit-ghost" id="kitCancelSure" style="margin-top:8px">I still want to cancel this order</button></div>';
+      var sure = $("kitCancelSure");
+      if (sure) sure.addEventListener("click", function () {
+        if (!window.confirm("Cancel order " + latest.id + "? This cannot be undone.")) return;
+        var arr = loadOrders();
+        for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) arr[i].status = "cancelled";
+        saveOrders(arr);
+        if (window.TSB && TSB.toast) TSB.toast("Order cancelled. If you paid by UPI, WhatsApp us for the refund.");
+        paintMine(); syncFormLock();
+      });
     });
   }
 
@@ -231,6 +290,10 @@
 
   function init() {
     var form = $("kitForm"); if (!form) return;
+    /* kit.html carries bootguard but not the app boot (prefs.js) that
+       vouches for it - vouch here, or the 9s watchdog mistakes this
+       healthy page for a stuck one and reloads mid-order */
+    window.TSB_BOOT_OK = true;
     paintTotals(); paintMine(); syncFormLock();
     form.addEventListener("change", function () { paintTotals(); });
     var coupon = $("kCoupon");
@@ -265,7 +328,7 @@
         var orders = loadOrders();
         var order = {
           id: newOrderId(orders), ts: Date.now(), name: name, phone: phone, address: addr,
-          pincode: pin, device: t.device, band: { id: t.band.id, label: t.band.label },
+          pincode: pin, kit: t.kit || "one", device: t.device, band: { id: t.band.id, label: t.band.label },
           base: t.base, delivery: t.delivery, total: t.total, couponOk: t.couponOk,
           payment: chosen("payment") || "COD", status: "placed", serverSynced: false
         };
@@ -284,6 +347,62 @@
     });
   }
 
+  /* v430: the staged showcase. The box starts sealed (and opens itself
+     once when it scrolls into view, so nobody misses the moment);
+     opening it reveals the two kits. Opening a kit slides its detail
+     panel in and pre-selects that kit in the order form below; buying
+     scrolls to the form with the kit already chosen. */
+  function kitShowcase() {
+    var sc = document.getElementById("kbScene"), btn = document.getElementById("kbToggle");
+    if (!sc || !btn) return;
+    var cap = document.getElementById("ksCap");
+    function setOpen(open) {
+      sc.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "📦 SEAL THE BOX AGAIN" : "📦 OPEN THE BOX";
+      if (cap) cap.textContent = open
+        ? "Two kits. One you may know. One you may not - until it is at your door."
+        : "The box is sealed. What happened in either case stays sealed with it - open the box.";
+    }
+    btn.addEventListener("click", function () { setOpen(!sc.classList.contains("open")); });
+    function pickKit(which, scroll) {
+      var one = document.getElementById("ksDetailOne"), two = document.getElementById("ksDetailTwo");
+      if (one) one.hidden = which !== "one";
+      if (two) two.hidden = which !== "two";
+      var radio = document.querySelector('input[name="kit"][value="' + which + '"]');
+      if (radio && !radio.checked) { radio.checked = true; try { radio.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} }
+      paintTotals();
+      var el = which === "one" ? one : two;
+      if (scroll && el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+    document.querySelectorAll("[data-open-kit]").forEach(function (b) {
+      b.addEventListener("click", function () { pickKit(b.getAttribute("data-open-kit"), true); });
+    });
+    document.querySelectorAll("[data-buy-kit]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pickKit(b.getAttribute("data-buy-kit"), false);
+        var card = document.getElementById("kitOrderCard");
+        if (card) card.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    document.querySelectorAll("[data-back-kits]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var one = document.getElementById("ksDetailOne"), two = document.getElementById("ksDetailTwo");
+        if (one) one.hidden = true;
+        if (two) two.hidden = true;
+        sc.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+    try {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { setOpen(true); io.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(sc);
+    } catch (e) {}
+  }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kitShowcase);
+  else kitShowcase();
 })();

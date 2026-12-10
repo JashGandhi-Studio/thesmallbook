@@ -953,8 +953,7 @@ const BOOKS = [
         "summary": "Dabasir, an escaped slave drowning in debts, proves a man's soul can be rebuilt along with his purse. His formula, recorded on clay tablets: 20% of income goes to creditors (divided fairly among all), 70% funds living costs, and 10% is still saved - because paying debts while keeping nothing breaks the spirit. Face every creditor honestly, show them the plan, and let discipline do the rest. 'Where the determination is, the way can be found.'",
         "example": "The tablets frame it as an experiment verified: a modern (1920s) professor's colleague, buried in debts, actually followed Dabasir's 70/20/10 plan from the translated tablets - and wrote back debt-free, with savings, promoted, and with his wife's respect restored. Fiction validated by practice.",
         "action": "In debt? Apply 70/20/10 today: list every creditor, divide 20% of income among them proportionally, live on 70%, save 10% regardless. Then show each creditor the written plan."
-      }
-    ,
+      },
       {
         "title": "Every Saved Coin Is a Soldier",
         "chapter": "The Richest Man in Babylon (Arkad's first cure)",
@@ -1683,8 +1682,7 @@ const BOOKS = [
         "summary": "Shallow work is a weed: unmanaged, it fills every hour. Countermeasures: schedule every minute of your workday in blocks (revise freely when the day changes - the point is deciding on purpose, not rigidity); quantify the depth of each task ('how many months would it take a fresh graduate to do this?' - low number = shallow = minimize); get your shallow-work budget approved by your boss (most agree to 30-50%, which is itself a revelation); finish by 5:30 via fixed-schedule productivity - the hard deadline forces ruthless triage; and make yourself harder to reach: sender filters, non-comprehensive email answers, and the courage to not reply at all.",
         "example": "Newport's fixed-schedule proof: he refuses work after 5:30 pm and on weekends, yet out-published most peers while writing trade books - because the constraint forced him to decline committees, batch shallow tasks, and protect mornings like a fortress. The 37signals thought experiment cuts the same way: when the company trialed 4-day weeks, output barely moved - the missing day came almost entirely out of shallow work nobody missed.",
         "action": "Tomorrow: block-schedule the whole day in 30-60 minute chunks before it starts. Label each block deep/shallow. At week's end, compute your shallow percentage - then set a hard budget for next week."
-      }
-    ,
+      },
       {
         "title": "The Craftsman Mindset Beats the Passion Mindset",
         "chapter": "Chapter 1: Deep Work Is Valuable (and the craftsman turn)",
@@ -1789,8 +1787,7 @@ const BOOKS = [
         "summary": "A woodcutter saws for days, blade dulling, production falling - too busy sawing to sharpen the saw. Habit 7 is scheduled renewal in four dimensions: Physical (exercise, nutrition, rest), Mental (reading, writing, planning), Social/Emotional (service, empathy, meaningful connection), and Spiritual (values clarification, meditation, nature - whatever renews your core). This is the ultimate Q2 activity: it makes every other habit possible, preserves your greatest asset (you), and drives the upward spiral of learn-commit-do. Neglect any dimension and all four eventually pay; renew daily and capacity compounds for decades.",
         "example": "Covey's math: one hour a day of renewal - the 'daily private victory' - seems unaffordable to the busy, yet its absence guarantees the dulling of everything else: the executive too busy for exercise who buys the heart attack; the manager too busy for reading who becomes obsolete; the parent too busy for connection whose relationships quietly starve. Every crisis in Q1 traces to renewal skipped in Q2.",
         "action": "Design your daily hour: 30 min physical, 15 mental, 15 spiritual - plus deliberate emotional deposits inside existing interactions. Schedule it like a client meeting for 30 days."
-      }
-    ,
+      },
       {
         "title": "The Emotional Bank Account",
         "chapter": "Paradigms of Interdependence",
@@ -2196,8 +2193,7 @@ const BOOKS = [
         "summary": "The closing operating system: read what you love until you love to read (foundations over trends - a great book's first hundred pages beat a hundred summaries of hype); value your time at an aspirational hourly rate and ruthlessly refuse anything below it (outsource, decline, automate); and treat health as the first wealth - a fit body and calm mind are the foundation trade no salary justifies losing. Retirement, redefined: not stopping work, but the state where you stop sacrificing today for an imaginary tomorrow - reached by needing less, earning passively, or loving your work so much the distinction dissolves. The whole game: a calm mind, a fit body, a house full of love. These things cannot be bought - they must be earned.",
         "example": "Naval's hourly-rate discipline predates his wealth: even young and broke, he set an absurd personal rate ($5,000/hour in today's telling) and lived by it - skipping errands, returns, and arguments that 'paid' less. People laughed; the habit trained him to treat time as the only real currency years before markets agreed. His reading rule is equally unfashionable: dozens of books open simultaneously, zero guilt about abandoning bad ones - 'the number of books completed is a vanity metric.'",
         "action": "Set your aspirational hourly rate (uncomfortably high). For one week, run every task through it - delegate, drop, or automate what fails. And replace 30 minutes of feeds with 30 pages of foundations daily."
-      }
-    ,
+      },
       {
         "title": "Escape Competition Through Authenticity",
         "chapter": "Part I: Wealth (Build)",
@@ -2295,8 +2291,7 @@ const BOOKS = [
         "summary": "Stoicism's social core, easy to miss under the self-mastery: humans are made for each other - 'what injures the hive injures the bee' - and a life curated for private tranquility while shirking contribution is a Stoic failure. Marcus' standards: do good without keeping score (like the vine producing grapes, seeking no applause for it); when wronged, correct or endure without contamination ('the best revenge is to be unlike him who performed the injury'); and skip the philosophy seminar - 'waste no more time arguing what a good man should be; BE one.' Character is verdict-by-action: your value equals the value of what you pursue, demonstrated daily, unadvertised.",
         "example": "During the plague and treasury crisis, Marcus sold the imperial palace furnishings - his own possessions - to fund relief rather than raise taxes on a suffering population. No surviving decree brags about it. The gesture matches his journal's private standard exactly: the vine produces grapes and asks nothing - 'a man who has done a good act does not call out for others to come and see, but goes on to another act, as a vine goes on to produce again the grapes in season.'",
         "action": "Do one significant good this week that cannot be discovered - no mention, no post, no hint. Notice how the anonymity changes (and purifies) the motivation."
-      }
-    ,
+      },
       {
         "title": "The View From Above",
         "chapter": "Books 7 and 9 (recurring exercise)",
@@ -2413,7 +2408,7 @@ const BOOKS = [
     "year": 2021,
     "category": "Business & Startups",
     "cover": "assets/covers/100m-offers.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "How to make offers so good people feel stupid saying no - the Grand Slam Offer playbook.",
     "oneLiner": "Don't compete on price. Build an offer so valuable and so de-risked that comparison becomes impossible.",
     "bigIdea": "Most businesses are commodities: comparable products in comparable markets, forced into price wars. Hormozi's escape is the Grand Slam Offer - a combination of promise, value stack, guarantee, scarcity, and naming so differentiated it creates a category of one. The value equation drives everything: Value = (Dream Outcome × Perceived Likelihood of Achievement) ÷ (Time Delay × Effort and Sacrifice). Raise the top, crush the bottom, charge premium prices - because price is what makes clients commit, businesses invest in delivery, and results actually happen. Sell to starving crowds, stack bonuses, reverse risk, and never be a commodity again.",
@@ -2464,6 +2459,27 @@ const BOOKS = [
         "summary": "People want what they can't have and act only on deadlines. Scarcity limits QUANTITY (only 5 client slots monthly - honest, since your delivery capacity IS limited); urgency limits TIME (cohort starts Monday; price rises Friday; bonus expires at midnight). Both must be REAL - fake countdown timers train your market to ignore you. Bonuses beat discounts: never drop price; add named value instead (discounting teaches buyers to wait; bonusing teaches them to hurry). Finally, naming: the M-A-G-I-C formula - Magnetic reason why, Avatar called out, Goal stated, Interval defined, Container word ('The 6-Week Executive Shred Challenge' beats 'personal training packages' forever). Rename and relaunch the same offer seasonally, and it performs like new.",
         "example": "The economics of why bonuses beat discounts, per Hormozi: cutting a $500 price by $100 costs you $100 of pure margin and cheapens the brand; adding a $200-value template bundle that costs you $5 to deliver raises perceived value by $200 at 2.5% of the cost. Airlines mastered this decades ago - status, lounges, and boarding order instead of fare cuts. His gym relaunches proved the naming half: identical program, renamed quarterly ('Summer Shred' → 'Holiday Burn'), each 'new' offer reviving dead lists.",
         "action": "Install one honest scarcity (real capacity limit) and one honest urgency (real start date) this month. Kill your next planned discount; replace it with two named, cheap-to-deliver, high-value bonuses. Rename your core offer with M-A-G-I-C."
+      },
+      {
+        "title": "Price Is a Story: Charge Premium on Purpose",
+        "chapter": "Section III: Pricing",
+        "summary": "Hormozi argues price is not arithmetic, it is positioning. When two offers solve the same problem, the expensive one is believed more, used more and finished more - free and cheap things get ignored at exactly the rate they were discounted. His gym turnaround began the day he stopped apologising for price and started charging enough to fund the result he promised. Premium pricing also buys the margin to over-deliver: better onboarding, faster support, real guarantees. The rule: raise the price until the value story, not the discount, has to do the selling - then make the story true.",
+        "example": "A coach selling a ₹999 course watches completion collapse; the same material at ₹9,999 with a cohort, feedback and a guarantee finishes at ten times the rate - the price itself became the commitment device. Hormozi saw the same pattern across the gyms he advised: the most expensive program in town had the happiest clients, because they showed up.",
+        "action": "Raise one price by 30% this week and add the delivery quality that justifies it - one personal touch, one guarantee, one faster reply. Watch who complains (rarely buyers) and who finally takes it seriously."
+      },
+      {
+        "title": "Bonuses That Break Objections One by One",
+        "chapter": "Section V: Enhancing the Offer",
+        "summary": "A bonus is not decoration; it is an objection answered in advance. Hormozi's method: list every reason a prospect says no - no time, no skill, no support, fear of failing - then build one bonus per objection and price each bonus separately so the stack's value visibly dwarfs the fee. Bonuses beat discounts because a discount shrinks trust while a bonus grows the pile of value. Delivered well, the prospect stops asking 'is it worth it?' and starts asking 'how do I start?'",
+        "example": "Selling a fitness program, the objections are predictable: 'I can't cook' (meal plans), 'I travel' (hotel workouts), 'I fall off track' (weekly check-ins). Each becomes a named, separately priced bonus. The core program never changes - but the stack now answers every no before it is spoken, and the total value reads five times the price.",
+        "action": "Write your buyers' five commonest objections. Build one small bonus per objection, name it after the objection it kills, and give it its own honest price tag in the stack."
+      },
+      {
+        "title": "The Offer Audit: Score Yourself Before the Market Does",
+        "chapter": "Section IV: The Value Equation, applied",
+        "summary": "Hormozi turns the value equation into a worksheet: rate your offer 1-10 on dream outcome, perceived likelihood of achievement, time delay and effort required. Most offers fail on likelihood and effort, not on the dream. The audit tells you exactly which lever to fix - add proof to raise likelihood, shorten the path to cut delay, remove steps to cut effort - instead of blindly adding features. Run it quarterly; the market runs it on you daily, silently, at the moment of comparison.",
+        "example": "A language app scored itself: dream 8, likelihood 3 (no proof it works), delay 6 (a year to fluency), effort 5. Instead of more lessons, it added graduate interviews (likelihood), a 90-day conversation milestone (delay) and 10-minute days (effort). Sales rose without touching the core product - the audit had found the real leaks.",
+        "action": "Score your main offer on the four levers today. Fix the lowest score first with one change this week - proof, a faster first win, or one step deleted."
       }
     ],
     "actionPlan": [
@@ -2611,8 +2627,7 @@ const BOOKS = [
         "summary": "Sinek's explanation of how ideas spread: adoption follows a bell curve - innovators (2.5%), early adopters (13.5%), then the early majority (34%), and so on. The critical threshold is the first 15-18%: once the innovators and early adopters are on board, the majority follows almost automatically, and the idea reaches 'critical mass'. The practical consequence: you don't need to convince everyone - you need to find the people who believe what you believe and let them carry the message. Mass-market appeals (trying to convince the majority directly) fail; belief-based appeals (finding your believers first) succeed because they trigger the diffusion law naturally.",
         "example": "Sinek uses Martin Luther King Jr.'s movement: he didn't try to convince the majority - he gave voice to the believers, and the 'I Have a Dream' speech reached critical mass because the message resonated with the people who already shared the why, not because it converted sceptics in one speech.",
         "action": "Stop trying to persuade the sceptics this week. List the 5 people most likely to already share your belief - and focus your message entirely on them. Let diffusion do the rest."
-      }
-    ,
+      },
       {
         "title": "Manipulations Work - Until They Don't",
         "chapter": "Part 2: An Alternative Perspective (manipulations)",
@@ -2703,8 +2718,7 @@ const BOOKS = [
         "summary": "Ries's answer to 'how do we know we're making progress?': innovation accounting - a framework for measuring learning, not just output. Instead of vanity metrics (website visits, features shipped), startups should track actionable metrics tied to the hypothesis being tested: did customer behaviour change? did the funnel improve? The cycle is build → measure → learn, and the 'learning' is the unit of progress. If you didn't learn something that changes your next step, the iteration was wasted. This converts the startup's greatest uncertainty - 'is anyone going to want this?' - into a disciplined, measurable process rather than a leap of faith.",
         "example": "Ries describes how his own startup IMVU used innovation accounting to test hypotheses in days instead of months: every iteration had a specific prediction, a metric, and a go/no-go decision - so the company was learning even when individual features failed.",
         "action": "Before your next build or experiment, write: the hypothesis, the metric that would confirm or refute it, and the decision you'll make either way. Run the experiment, then decide by the metric - not by opinion."
-      }
-    ,
+      },
       {
         "title": "Leap-of-Faith Assumptions - Name the Two That Can Kill You",
         "chapter": "Part One: Start (Vision)",
@@ -2795,8 +2809,7 @@ const BOOKS = [
         "summary": "You are two selves with different interests: the experiencing self (living each moment) and the remembering self (keeping score and making decisions). Memory follows the peak-end rule - an episode is scored by its most intense moment and its ending, with DURATION almost completely neglected. The remembering self is a tyrant: it chooses future experiences based on distorted summaries, sacrificing hours of actual experience for a better story (the cold-hand experiment: people choose to REPEAT a longer painful trial because it ended slightly better). Life application: the focusing illusion - 'nothing is as important as you think it is while you're thinking about it' - inflates whatever's in view (income, climate, a purchase) far beyond its real effect on experienced wellbeing.",
         "example": "The colonoscopy study (pre-sedation era): Patient A, 8 minutes ending at peak pain; Patient B, 24 minutes - same peaks - but ending in mild discomfort. B endured strictly more total pain yet remembered the procedure as LESS bad and was more willing to return. The ending rewrote the file. Kahneman's vacation question makes it personal: would you take your dream trip if all photos and memories were erased at the end? The squirm that question causes reveals how much we live for the remembering self's archive.",
         "action": "Engineer endings: close workdays, trips, and difficult conversations deliberately well - the ending disproportionately becomes the memory. And test big desires against the focusing illusion: 'How much will this actually occupy my Tuesdays a year from now?'"
-      }
-    ,
+      },
       {
         "title": "Anchoring - The First Number Owns the Room",
         "chapter": "Part II: Heuristics and Biases",
@@ -2901,8 +2914,7 @@ const BOOKS = [
         "summary": "Tolle describes the pain body - the accumulated emotional residue from past suffering that gets activated by triggers and feeds on negative thinking, complaint and drama. The moment you observe it as an object rather than being possessed by it, it begins to dissolve. Awareness is the fire that burns the fuel of old pain.",
         "example": "A driver cut off on the road feels rage rising without any deliberate thought - that surge is the pain body seizing the controls. In that instant, noticing 'this is the pain body, not me' creates a gap of stillness in which the reaction loses its momentum, and the anger quietly loses its grip.",
         "action": "For one week, catch yourself before complaining: pause, breathe, and label the surge 'old pain' rather than acting on it."
-      }
-    ,
+      },
       {
         "title": "You Are Not Your Mind",
         "chapter": "Chapter 1: You Are Not Your Mind",
@@ -3000,8 +3012,7 @@ const BOOKS = [
         "summary": "Frankl distinguishes between unavoidable suffering and the attitude taken toward it. Suffering itself has no meaning; it is the human response - choosing dignity, humor, love or service within the suffering - that creates meaning. The prisoner who found meaning in comforting others, in small acts of kindness, survived spiritually where the despairing collapsed. Meaning is not found by avoiding pain but by refusing to let pain define you.",
         "example": "Frankl observed two prisoners in identical conditions: one gave up and died within days, the other survived because he found a task - a manuscript to finish, a family to return to. The camp could not take the second man's chosen attitude, and that attitude was his last freedom.",
         "action": "Identify one area of unavoidable struggle in your life and write the attitude you choose to bring to it - then act on that choice today."
-      }
-    ,
+      },
       {
         "title": "The Delusion of Reprieve",
         "chapter": "Part I: The Psychology of the Camp Inmate (phases)",
@@ -3099,8 +3110,7 @@ const BOOKS = [
         "summary": "History's most neglected question: did all this power make us happier? Harari's audit is uncomfortable: happiness tracks expectations more than conditions (mass media manufactures global comparison, so a medieval peasant satisfied with clean bread may beat a modern professional dissatisfied beside billionaires); biology caps mood via a hedonic thermostat (lottery winners and accident victims converge back to baseline); and family/community - the strongest happiness predictors - are precisely what modern states and markets dissolved while liberating individuals. Meanwhile the species' 'success' (more humans, more power) was paid for by individuals (peasants, factory workers) and, most brutally, by the billions of industrially farmed animals Harari calls history's greatest crime. Power ≠ wellbeing; the equation was never checked.",
         "example": "The dual audit: measured in DNA copies and energy harnessed, the Agricultural and Industrial Revolutions were triumphs. Measured in the lived experience of a 12-hour-shift millworker versus a forager's varied day, or a caged sow versus a wild boar, the graph inverts. Harari's summary sentence has become famous: 'The average person may well be less happy today than in 1800' - not certainly true, but the fact that we don't know, after 500 years of progress-worship, is his indictment.",
         "action": "Run the personal version: list your five biggest 'upgrades' of the decade and honestly score each on delivered wellbeing (not status, not convenience - felt life quality). Reinvest in whatever scored highest; that's YOUR data overriding the myth of more."
-      }
-    ,
+      },
       {
         "title": "Writing and Numbers - The Bureaucrat's Superpower",
         "chapter": "Part 3: The Unification of Humankind",
@@ -3154,7 +3164,7 @@ const BOOKS = [
     "year": 2016,
     "category": "Power & Strategy",
     "cover": "assets/covers/never-split.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "The FBI's lead hostage negotiator teaches you to negotiate as if your life depended on it - because his did.",
     "oneLiner": "Negotiation isn't logic or compromise - it's emotional intelligence weaponized: tactical empathy, calibrated questions, and 'No.'",
     "bigIdea": "Voss spent 24 years negotiating with kidnappers, bank robbers, and terrorists - where 'splitting the difference' means someone dies. His system overturns business-school orthodoxy: people decide emotionally and justify rationally, so the negotiator's job is emotion management, not argument. The toolkit: tactical empathy (label their feelings until they feel understood), mirroring (repeat their last words), the late-night FM DJ voice, getting to 'No' (safer than a fake 'Yes'), the magic phrase 'That's right,' calibrated 'How/What' questions that make THEM solve your problem, and the Ackerman system for hard bargaining. Compromise is lazy; 'win-win' is often a wolf's disguise. Aim for the counterpart to feel in control while you steer.",
@@ -3205,6 +3215,27 @@ const BOOKS = [
         "summary": "Voss's preemptive strike in negotiation: before the other side can voice their doubt, objection or accusation - say it yourself, out loud, with your own spin. This defuses the issue's power: what's been acknowledged can't be used against you. The technique works because it creates trust (you're honest about the problem) and removes the other side's favourite weapon. Voss's rule: list every terrible thing your counterpart could say about you or the deal, and address them upfront, one by one, calmly. The 'accusation audit' turns the negotiation from a battle of gotchas into a problem-solving conversation - and the party that names the elephant controls the room.",
         "example": "Voss recounts entering a negotiation where the other side was convinced he would fire everyone and gut the company - so he opened by saying it himself: 'You probably think I'm here to gut this place. I'm not.' The accusation lost its teeth, and the conversation shifted to substance immediately.",
         "action": "Before your next difficult conversation, write the 3 harshest things the other side might think or say about you. Open the conversation by naming one of them yourself, honestly."
+      },
+      {
+        "title": "Mirroring: The Three-Word Superpower",
+        "chapter": "Chapter 3: Don't Feel Their Pain, Label It (companion)",
+        "summary": "A mirror is the simplest tool in the book: repeat the last one to three words your counterpart said, then stay silent. It triggers the instinct to elaborate, bond and correct - people explain themselves to themselves, out loud, to you. Voss used mirrors on hostage negotiators' phone calls and boardroom deals alike because the mechanism is human, not cultural: being echoed feels like being understood, and it buys information no direct question can reach. The technique is almost embarrassingly small; the discipline is in the silence after it.",
+        "example": "A vendor says 'the timeline is just impossible with this budget.' Mirror: 'Impossible with this budget?' The vendor, invited to expand, reveals the real constraint - not money but a subcontractor's calendar - and suddenly the negotiation has a solvable problem instead of a wall.",
+        "action": "In your next disagreement, mirror three times before you argue once. Repeat their key words, pause, and write down what new information the silence produces."
+      },
+      {
+        "title": "The Late-Night DJ Voice: Tone Does the Heavy Lifting",
+        "chapter": "Chapter 2: Be a Mirror (voice)",
+        "summary": "Voss teaches that most negotiation is won by tone, not content: the slow, calm, downward-inflecting 'late-night FM DJ voice' signals authority without threat and lowers the other side's defences. The upward, questioning voice invites resistance; the playful voice works only once rapport exists. In crisis calls, this voice told armed men, without a single argument, that the situation was already understood and under control. Words make up a fraction of what is heard; the voice carrying them decides whether they land as pressure or as safety.",
+        "example": "A manager delivering a deadline change in a bright, rushed voice gets pushback about fairness. The same words, slowed down and dropped at the ends of sentences, get 'okay, that's right' - the team heard confidence instead of anxiety, and mirrored it back as cooperation.",
+        "action": "Before a hard conversation, record yourself saying your key line fast, then slow and downward. Use the second version. Notice how rarely the words needed to change."
+      },
+      {
+        "title": "Ackerman Bargaining: 65, 85, 95, 100",
+        "chapter": "Chapter 9: Bargain Hard (system)",
+        "summary": "When numbers finally come out, Voss replaces haggling with the Ackerman system: set your target, open at 65% of it, plan raises to 85, 95 and 100 percent in shrinking steps, and deliver the final number oddly precise - ₹47,350, not ₹47,000. Shrinking increments signal you are scraping the barrel, empathy lines before each raise keep it human, and a precise final figure feels researched rather than invented. The system removes the panic-improvisation that makes negotiators give away the last, largest concessions for free.",
+        "example": "Buying equipment quoted at ₹1,00,000 with a target of ₹70,000: open ₹45,500, then ₹59,500, ₹66,500, and close at ₹69,730 with 'that is genuinely everything the budget holds.' Each raise got smaller, the last number looked counted to the rupee - and it was accepted without a counter.",
+        "action": "Before your next price talk, write your four Ackerman numbers and one empathy line per raise. Stick to the script when your heart starts negotiating against you."
       }
     ],
     "actionPlan": [
@@ -3294,7 +3325,7 @@ const BOOKS = [
     "year": 2012,
     "category": "Self-Improvement",
     "cover": "assets/covers/power-of-habit.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "Why we do what we do in life and business - the science of the habit loop and the golden rule of change.",
     "oneLiner": "You can't extinguish a bad habit - you can only change it: keep the cue and reward, swap the routine.",
     "bigIdea": "Duhigg, a Pulitzer-winning NYT reporter, tours the science of habit at three scales. Individuals: 40%+ of daily actions are habits, not decisions - loops of cue → routine → reward carved into the basal ganglia, driven by craving. The Golden Rule of change: keep the old cue and reward, replace only the routine (it's how AA, the NFL's best coaches, and successful dieters actually work). Organizations: companies run on institutional habits; 'keystone habits' (like worker safety at Alcoa) start chain reactions that transform everything. Societies: movements launch from the strong ties of friendship and the weak ties of community pressure. Habits aren't destiny - but they never truly disappear; they wait. Belief is the ingredient that makes change stick through crises.",
@@ -3340,11 +3371,32 @@ const BOOKS = [
         "action": "At work: map one dysfunctional truce ('we don't question X department') and raise it while any current mini-crisis keeps things fluid. Personally: you're most reprogrammable during disruptions - moving, new job, new baby - so schedule your next habit overhaul to coincide with one."
       },
       {
-        "title": "The Golden Rule of Habit Change: Keep the Cue, Change the Routine",
-        "chapter": "Part 2: The Anatomy",
-        "summary": "Duhigg's most actionable finding: you rarely eliminate a habit - you replace it. The 'golden rule' is that habits are loops of cue → routine → reward, and the cue and reward are almost always worth keeping; only the routine needs to change. The smoker who identifies the cue (stress) and the reward (a break, calm) can swap the cigarette for a walk or deep breaths - the loop still fires, but the behaviour transforms. The failure mode is trying to kill the loop entirely: willpower alone can't beat a cue your brain still wants. The skill is diagnosis: isolate the true cue and reward, then engineer the replacement routine.",
-        "example": "Duhigg describes Alcoholics Anonymous as the world's largest habit-change lab: it keeps the cue (craving) and the reward (relief, community) but replaces the routine (drinking) with meetings and the 12 steps. The loop survives; the behaviour changes.",
-        "action": "Pick one habit you want to change. Write its cue, routine and reward - then design one replacement routine that keeps the cue and reward, and try it this week."
+        "title": "Craving Is the Engine: How Desire Gets Manufactured",
+        "chapter": "Chapter 3: The Golden Rule of Habit Change (deepened)",
+        "summary": "Duhigg's deepest insight is that habits run on craving, not reward: the brain begins wanting the reward at the cue, and that anticipation powers the loop. Febreze nearly failed because it removed odours - a reward nobody craved - and was saved when marketers added a scented finish that made rooms feel complete, giving the brain something to anticipate. Once craving exists, willpower is barely needed; the cue alone starts the machinery. Every durable habit product, from toothpaste's tingle to a game's daily streak, is really a craving that was designed, then attached to a cue.",
+        "example": "Pepsodent conquered America not by cleaning teeth better but by adding a tingling flavour users could feel - within a decade, half the country craved the tingle and interpreted its absence as dirty teeth. The cleaning was real; the craving was the business.",
+        "action": "Pick one habit you want. Engineer its craving: add a small, immediate, sensory finish you will look forward to - a flavour, a sound, a visible streak - and place the cue where you cannot miss it."
+      },
+      {
+        "title": "Belief and Community: Why AA Works When Willpower Fails",
+        "chapter": "Chapter 3/8: Belief as a habit component",
+        "summary": "Alcoholics Anonymous succeeds, Duhigg argues, not by erasing the craving but by replacing the routine inside a community that supplies belief - the conviction, borrowed from the group until it becomes your own, that change is possible. Studies of habit change keep finding the same ingredient: people who change with others, and who come to believe the new loop is who they are, keep it; isolated willpower usually doesn't. The practical translation is unglamorous: if you want a habit to survive stress, attach it to people who make the behaviour feel normal.",
+        "example": "Smokers who quit inside support groups relapse at far lower rates than solo quitters using identical methods; the group's meetings become the new routine answering the old cue of stress, and its stories supply belief on the days the quitter has none.",
+        "action": "Attach your target habit to one community this week - a running group, a study circle, a public log. Borrow their belief on schedule, especially before you feel you need it."
+      },
+      {
+        "title": "Cue Architecture: Design the Room, Skip the Willpower",
+        "chapter": "Chapter 1/6: Environment design",
+        "summary": "If cues trigger habits automatically, the cheapest habit change is moving the cues. Duhigg's organisational chapters show behaviour following whatever the environment makes obvious: hospitals cut errors by redesigning checklists and layouts, not by exhorting care. At home the same physics applies - the guitar in the corner gets played, the phone on the pillow gets scrolled. Cue architecture means auditing a room the way a designer would: what does this space make effortless, and what does it make invisible? Change those two things and behaviour follows without a fight.",
+        "example": "One writer moved the router's plug to a timer and the novel draft to the kitchen table each night. Morning scrolling died of distance; writing grew from the mere sight of the pages beside breakfast. No discipline was added - two cues were swapped.",
+        "action": "Tonight, move one cue for a habit you want into plain sight, and one cue for a habit you hate into a drawer in another room. Let geography do the work for a week."
+      },
+      {
+        "title": "Relapse Protocols: Plan the Bad Day in Advance",
+        "chapter": "Chapter 3: When habits break",
+        "summary": "Habits rarely die on good days; they die on travel days, deadline days and grief days, when the old cue fires and the new routine is unavailable. Duhigg's research on implementation intentions shows the fix is a pre-written if-then: 'If the meeting runs late, then I walk the hotel corridor for ten minutes.' The plan must be made in calm, because in the moment the brain will choose the oldest loop it owns. A relapse protocol treats the bad day as a scheduled event with its own smaller routine, not as a moral failure.",
+        "example": "A runner who kept losing streaks on work trips wrote one line in his phone: 'Trip = shoes by the door, 15 minutes, any pace, before email.' The streak survived a year of travel - not because trips got easier, but because the decision had been made in advance.",
+        "action": "Write two if-then lines for your most fragile habit: one for travel, one for stress. Keep them where the cue will fire. Shrink the routine, never skip the cue."
       }
     ],
     "actionPlan": [
@@ -3364,7 +3416,7 @@ const BOOKS = [
     "year": 1959,
     "category": "Self-Improvement",
     "cover": "assets/covers/thinking-big.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "The 1959 classic: success is determined not by the size of your brain but by the size of your thinking.",
     "oneLiner": "Believe it can be done. The size of your success is set by the size of your belief - and excusitis is the failure disease.",
     "bigIdea": "Schwartz, a Georgia State professor who studied thousands of executives, found the gap between the successful and the mediocre wasn't intelligence, education, or luck - it was the scale of their thinking. Belief triggers the mind to find ways; disbelief triggers it to find excuses. The book is a field manual: cure 'excusitis' (the failure disease in its health, intelligence, age, and luck strains), build confidence through action (action cures fear), think and dream creatively, make your attitudes your allies, turn defeat into victory, and use goals to grow. Written in 1959, it remains the most practical 'mindset' book ever - every principle paired with a how-to-do-it drill.",
@@ -3415,6 +3467,27 @@ const BOOKS = [
         "summary": "Schwartz's practical mechanism for big thinking: the questions you ask yourself determine the size of the world you live in. 'How do I survive this month?' produces survival answers; 'How do I build something that outlasts me?' produces entirely different ones. The technique is deliberate question-engineering: ask 'why not me?', 'what would I attempt if I knew I couldn't fail?', 'how would a leader think about this?'. Each question expands the frame your brain works within. Big thinking is not a mood - it is a habit of asking bigger questions until the answers start matching the size of the questions.",
         "example": "Schwartz contrasts two salespeople in the same territory: one asks 'how many calls can I make today?' and the other asks 'how can I become the dominant account in this region?' - the second question reshapes the entire approach, because the size of the question sets the size of the strategy.",
         "action": "Write three 'big questions' for your life or work right now - questions a bigger version of you would be asking. Put them where you'll see them daily, and answer one honestly each week."
+      },
+      {
+        "title": "Manage the Environment First: Go Where Growth Lives",
+        "chapter": "Chapter 8: Manage Your Environment",
+        "summary": "Schwartz teaches that minds, like plants, take the shape of their environment: the conversations you overhear, the standards you see met, the ambitions treated as normal around you. He advises going first class in your associations - seek people who think big not to imitate their wealth but to borrow their normal. The opposite is the poison he calls 'the pull of the mediocre middle': environments that mock ambition will tax yours daily until you either leave or shrink to fit.",
+        "example": "A young accountant moved his lunch from the complaints table to the two seniors who discussed clients' growth; within a year his questions, fees and confidence had quietly changed altitude - nothing in his talent had changed, only his weather.",
+        "action": "Audit your five commonest conversations this week. Add one growth-minded room - a group, a class, a mentor's orbit - and subtract one that only complains."
+      },
+      {
+        "title": "Think Right Toward People: The Likability Dividend",
+        "chapter": "Chapter 10: Get the Action Habit (people)",
+        "summary": "Big thinkers, Schwartz observes, are easy to like because they take people seriously: they remember names, ask questions, and make others feel important - not as technique but as a worldview that people are opportunities, not obstacles. The dividend compounds: doors open earlier, information arrives sooner, and help appears before it is requested. His test of thinking size is social: small thinkers gossip and diminish; big thinkers discuss ideas and build others up, and the room can feel the difference within minutes.",
+        "example": "A shop owner who learned every regular's name and one fact about their life watched referrals quietly double across two years. No marketing changed - only the size of the attention he paid, which customers repaid as loyalty.",
+        "action": "In your next three conversations, ask one more question than you answer, and use the person's name twice. Notice what people start telling you."
+      },
+      {
+        "title": "Stretch One Decision a Day: The Practice of Thinking Big",
+        "chapter": "Chapter 12: How to Think Big",
+        "summary": "Schwartz closes with practice, not theory: thinking big is a daily rep. Ask 'how can this be bigger, better, more useful?' of one ordinary decision - the proposal, the lesson plan, the family budget - and refuse the first small answer. He suggests adding a zero mentally, extending the timeline, and imagining the excellent version before negotiating down. Like a muscle, the bigness of your default question grows with use, until thinking big stops being an event and becomes simply how decisions get made.",
+        "example": "A teacher asked the stretch question of a routine worksheet and turned it into a class exhibition parents attended; the extra hour of ambition changed how students saw the subject - and how the school saw her - for the rest of the year.",
+        "action": "Take today's most ordinary decision and write the 'ten times better' version in three lines. Ship one element of it this week."
       }
     ],
     "actionPlan": [
@@ -3434,7 +3507,7 @@ const BOOKS = [
     "year": 1998,
     "category": "Self-Improvement",
     "cover": "assets/covers/who-moved-cheese.jpg",
-    "readTime": "8 min",
+    "readTime": "10 min",
     "tagline": "An amazing way to deal with change - the tiny parable that sold 30 million copies.",
     "oneLiner": "The cheese keeps moving. The question is whether you sniff the air and run - or sit in the empty station demanding it back.",
     "bigIdea": "Two mice (Sniff and Scurry) and two little-people (Hem and Haw) live in a maze, hunting cheese - a metaphor for whatever you chase: the job, the relationship, the market, the identity. When Cheese Station C empties, the mice - simple creatures - immediately move on; the little-people, over-thinking and entitled, stay and starve on analysis and outrage. Haw's eventual journey through fear into the maze, and the lessons he writes on the walls, form the whole curriculum: change happens; anticipate it; monitor it; adapt quickly; move WITH the cheese; enjoy the change; be ready to move again. The parable's power is its mirror: everyone knows instantly which character they are - and in which part of life.",
@@ -3480,11 +3553,25 @@ const BOOKS = [
         "action": "Write your Hem-argument honestly: for the area of life where you're most stuck, list the reasons you're staying - then label each one: FACT or FEAR-dressed-as-fact? Then run the 'new cheese test': is there an option you've rejected mainly because it's not the OLD thing? Taste it this week - a conversation, a trial, an application. Hem's cure was always one bite away."
       },
       {
-        "title": "Smell the Cheese Often So You Know When It's Getting Old",
-        "chapter": "The Story",
-        "summary": "The mice in the story sniffed the cheese every morning, so they noticed the moment it began to stale and were already moving toward the next source before the cheese vanished. Staying alert to small signals of change is cheaper than being ambushed by big ones. Complacency is a slow poison that hides until the cheese is gone.",
-        "example": "A sales team that watches weekly numbers catches a declining trend in two months; one that reviews annually discovers the collapse after a year. The mice's daily sniff is the difference between a planned pivot and a desperate scramble when the supply simply disappears.",
-        "action": "Pick one early-warning metric in your work or life and check it weekly - before the cheese runs out, not after."
+        "title": "The Handwriting on the Wall: Write Your Own Story",
+        "chapter": "The Handwriting on the Wall",
+        "summary": "Haw survives by writing the story of his change on the maze wall for Hem to find - Johnson's summary of the whole method: anticipate change, monitor it, adapt quickly, change, enjoy it, and be ready to change again. Haw's act matters as much as the list: he leaves his learning where his future self and his frightened friend can read it in the dark moments. Every durable change system ends the same way - the lesson externalised, visible, and reread at exactly the moment fear argues for the old cheese.",
+        "example": "A shopkeeper facing a dying market kept Haw's list taped to his till, translated into his own lines: 'check stock weekly, try one new product a month, don't fall in love with a supplier.' Visitors thought it was decoration; it was his strategy, written where his fear lived.",
+        "action": "Write your own six-line handwriting on the wall - your change rules, in your words - and put it where you will see it on the day you least want to change."
+      },
+      {
+        "title": "Laugh at Yourself: Haw's Turning Point",
+        "chapter": "Haw's journey",
+        "summary": "Haw's breakthrough is not information - he has suspected the cheese was dying for weeks. It is the moment he laughs at his own fear and asks what he would do if he weren't afraid. Johnson treats self-directed laughter as the hinge of the whole fable: the person who can smile at their own stuckness has already separated identity from habit, and movement becomes possible. Hem cannot laugh, so every fact becomes an insult; Haw can, so every fact becomes directions. The maze doesn't change. The mouse's relationship to it does.",
+        "example": "A veteran teacher, terrified of the new digital classroom, began by admitting to her class 'I am Haw with a laptop.' The laughter - hers first - turned humiliation into a shared project; students taught her tools, she taught them thinking, and the fear lost its authority.",
+        "action": "Name one stale-cheese situation in your life and say, out loud, 'what would I do if I weren't afraid?' Write the first answer down before fear edits it."
+      },
+      {
+        "title": "New Cheese, New Rules: Reinvent Before the Old Runs Out",
+        "chapter": "Beyond the maze",
+        "summary": "The fable's quietest lesson is timing: the best day to look for new cheese is while the old cheese still feeds you. Sniff and Scurry never starve because exploration is their routine, not their emergency. Johnson's corporate readers built this into off-sites and R&D; the personal version is a standing appointment with your own future - one hour a month testing a new skill, market or route while things are comfortable. Reinvention scheduled in abundance feels like curiosity; postponed to scarcity, it feels like panic.",
+        "example": "A printer whose order book was full spent Fridays learning packaging design for e-commerce brands. When print orders thinned two years later, the 'side project' was already a second business - he had moved while his cheese was still on the shelf.",
+        "action": "Book one hour this month, while things are fine, to explore a new-cheese direction. Protect it like revenue - because eventually it will be."
       }
     ],
     "actionPlan": [
@@ -3504,7 +3591,7 @@ const BOOKS = [
     "year": 2010,
     "category": "Business & Startups",
     "cover": "assets/covers/rework.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "Change the way you work forever - the anti-corporate, anti-hustle, anti-plan manifesto from the 37signals founders.",
     "oneLiner": "Plans are guesses, meetings are toxic, workaholism is stupid, and you need less than you think. Just start making something.",
     "bigIdea": "Fried and Hansson built Basecamp (37signals) into a famously profitable software company with a tiny remote team, no venture capital, no five-year plans, and no 60-hour weeks - then wrote down every rule they broke. Rework's chapters are two-page punches: planning is guessing; learn from your successes, not your failures; embrace constraints because less is a good thing; build half a product, not a half-assed product; launch now; meetings and interruptions are where workdays go to die; out-teach your competition instead of outspending them; and stay small on purpose - scale is a choice, not a destiny. It's the manual for building calm, profitable things in a culture addicted to hustle theater.",
@@ -3555,6 +3642,27 @@ const BOOKS = [
         "summary": "Fried and Hansson argue that constant meetings, instant messages and open offices destroy the long, uninterrupted stretches where real thinking happens. They protect 'maker time' fiercely and design work around quiet blocks. If your calendar is a series of interruptions, your output will be a series of fragments.",
         "example": "When 37signals banned most real-time communication and pushed async writing, they found deeper decisions and fewer misunderstandings - people actually read and thought before replying. The company's best products came from uninterrupted builders, not from faster chat.",
         "action": "Block two protected hours of no-interruption time daily, and batch all messages/meetings outside those blocks."
+      },
+      {
+        "title": "Hire the Writer: Writing Is the Universal Skill",
+        "chapter": "Hiring",
+        "summary": "Fried and Heinemeier Hansson hire for writing above almost everything: clear writing is clear thinking, and in a remote, asynchronous company the person who writes well makes everyone around them faster. A great writer's cover letter beats a decorated résumé because the work itself - explaining, deciding, selling, soothing - arrives as text. Their test is simple: ignore credentials, read the letter, and ask whether this person's sentences would save or cost the team time every single day for years.",
+        "example": "Basecamp famously chose support staff and programmers partly on writing samples; the result was a company where decisions lived in clear memos instead of meetings, letting a tiny team serve millions of customers without a management layer to translate confusion.",
+        "action": "In your next hire, collaboration or application, judge the writing sample first and the credentials second. Then improve the asset yourself: write one clear page about something you know this week."
+      },
+      {
+        "title": "ASAP Is Poison: Kill False Urgency",
+        "chapter": "Damage control / Culture",
+        "summary": "Every 'ASAP' declares an emergency, and a company where everything is urgent has no priorities at all - only anxiety with deadlines. Fried and Heinemeier Hansson argue the word creates fake pressure that burns people out on work that could calmly wait its turn, while training everyone to ignore real urgency when it arrives. Their fix is linguistic discipline: state the actual date and the actual consequence, or drop the demand for speed. Calm is not slowness; it is what allows fast work on the few things that deserve it.",
+        "example": "A studio replaced 'ASAP' with required-by dates and reasons. Requests didn't slow down - they sorted themselves: half the 'urgent' work quietly accepted next-week slots once nobody was rewarded for shouting, and the genuinely urgent tenth got everyone's instant attention.",
+        "action": "Ban 'ASAP' from your messages for a week. Replace it with a date and a consequence ('by Friday, or the client demo has no data'). Count how many urgencies evaporate."
+      },
+      {
+        "title": "Decisions Are Temporary: Make the Call, Move On",
+        "chapter": "Progress",
+        "summary": "Most business decisions, Rework argues, are far less permanent than the agony spent on them: prices change, features get cut, hires can be corrected. Treating every call as reversible removes the fear that stalls small teams, and momentum itself generates the information that analysis cannot. The authors reserve deep caution for the rare one-way doors and pour speed into everything else. 'What if we're wrong?' gets its honest answer: then we will know, cheaply, instead of guessing expensively for another month.",
+        "example": "Basecamp shipped pricing experiments competitors would have debated for quarters, because a wrong price could be changed next month while a perfect-but-late one earned nothing forever. The data from real customers replaced the meeting-room speculation within weeks.",
+        "action": "List three decisions you have been circling. Label each reversible or not. Decide the reversible ones today, in writing, with a review date - and move."
       }
     ],
     "actionPlan": [
@@ -3574,7 +3682,7 @@ const BOOKS = [
     "year": 2010,
     "category": "Self-Improvement",
     "cover": "assets/covers/compound-effect.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "Jumpstart your income, your life, your success - small, smart choices + consistency + time = radical difference.",
     "oneLiner": "The magic penny beats the $3 million check. Tiny daily choices, compounded, decide everything - and you're always compounding something.",
     "bigIdea": "Hardy - longtime publisher of SUCCESS magazine with a front-row seat to thousands of achievers - strips success to one formula: small, smart choices, consistently applied over time. The Compound Effect is always working, for you or against you: the daily muffin, the nightly hour of TV, the skipped workout all compound as surely as the invested dollar. The system: take radical responsibility and track your choices (awareness precedes change), harness habits by engineering your triggers, build unstoppable momentum ('Big Mo') through routine and rhythm, audit your influences (input, associations, environment), and then hit accelerators - doing the extra rep AFTER your limit, when multipliers are highest. No magic, no overnight anything: boring consistency IS the secret everyone keeps searching past.",
@@ -3625,6 +3733,27 @@ const BOOKS = [
         "summary": "Hardy extends his compounding framework to people: relationships compound exactly like money - small daily deposits of attention, kindness and help grow into networks of trust that pay interest for decades, while neglect compounds into isolation. The strategy is boring and powerful: nurture a few relationships consistently rather than collecting hundreds of acquaintances. The daily deposit can be tiny - a check-in message, a genuine compliment, remembering a detail - but the compound effect rewards regularity over size. The people in your corner are the ultimate asset: they compound not just emotionally but practically, through opportunities, referrals and support when life dips.",
         "example": "Hardy describes how a single monthly call to each of a handful of key contacts - fifteen minutes, no agenda, genuine interest - transformed his business through referrals and openings that no advertising budget could have bought. The deposits were small; the balance grew enormous.",
         "action": "Pick 5 key people in your life. Schedule one small, genuine contact with each this month - a message, a call, a note - with no agenda other than connection. Repeat monthly and watch the balance."
+      },
+      {
+        "title": "Environment Beats Motivation: Design the Default",
+        "chapter": "Chapter 4: Momentum (environment)",
+        "summary": "Hardy is blunt about why motivation fails: it fluctuates daily, while your surroundings vote on your behaviour every hour. The compound effect accelerates when the default choice - the food in the fridge, the app on the home screen, the people at lunch - is the right choice, because then consistency costs no willpower. He treats environment design as leverage: one afternoon spent rearranging defaults pays compound interest for years, the exact opposite of daily motivational speeches whose effect decays by evening.",
+        "example": "A sales rep moved prospecting to the first calendar block, phone in a drawer, call list printed the night before. Nothing about his motivation changed, but the environment stopped offering easier options at 9 AM - and his activity compounded into his best year.",
+        "action": "Rearrange one default today: the visible snack, the first phone screen, the chair you work in, the person you eat with. Make the good choice the lazy choice."
+      },
+      {
+        "title": "Momentum Killers: The Three Silent Leaks",
+        "chapter": "Chapter 4: Momentum (threats)",
+        "summary": "Big Mo is easier to lose than to build, and Hardy names its assassins: inconsistency disguised as rest ('one day off' that becomes four), negative influences re-entering through small doors, and operating from your comfort zone once early success arrives. None of them feel like quitting - each feels reasonable in isolation. That is the compound effect's dark symmetry: the same invisible arithmetic that builds fortunes from small deposits builds stagnation from small leaks, and both are invisible until the curve bends.",
+        "example": "A student's revision streak survived exams but died in the holidays: two 'deserved' days off, friends' group chats back on the phone, and easier topics replacing hard ones. September required rebuilding from zero - the leaks had compounded quietly for six weeks.",
+        "action": "Audit your last two weeks for the three leaks: a broken rhythm, a returning influence, an easier setting. Patch the smallest one today, before it prices itself into your year."
+      },
+      {
+        "title": "Choose Your Hard: Discipline Now or Regret Later",
+        "chapter": "Chapter 6: Acceleration",
+        "summary": "Hardy's closing arithmetic: the pain of discipline weighs grams, the pain of regret weighs tonnes - and both are guaranteed; you only choose which to pay. The compound effect guarantees that today's avoided discomfort returns with interest, while today's endured discomfort returns as freedom with interest. He urges readers to stop asking 'how do I avoid the hard part?' and start asking 'which hard buys me the life I actually described wanting?' The question converts willpower problems into accounting problems, which are far easier to solve honestly.",
+        "example": "Two colleagues faced the same certification: one paid ninety evenings of study, the other paid a decade of being passed over and explaining why. Both found it hard. Only one of them got to stop paying.",
+        "action": "Name one avoided discomfort in your life. Write what it costs per year, honestly, then schedule its smallest payable instalment this week."
       }
     ],
     "actionPlan": [
@@ -3644,7 +3773,7 @@ const BOOKS = [
     "year": 2018,
     "category": "Productivity",
     "cover": "assets/covers/5am-club.jpg",
-    "readTime": "8 min",
+    "readTime": "10 min",
     "tagline": "Own your morning, elevate your life - the 20/20/20 formula that turns 5 AM into a competitive advantage.",
     "oneLiner": "Win the first hour and you win the day: 20 minutes of sweat, 20 of reflection, 20 of growth - before the world wakes up.",
     "bigIdea": "Told as a fable - a burned-out entrepreneur and a frustrated artist mentored by an eccentric billionaire - Sharma's system weaponizes the day's first hour: at 5 AM, willpower is fresh, distractions are zero, and the brain's quieter state is primed for deep programming. The core protocol is the 20/20/20 formula: Move (intense exercise to flush cortisol and spike focus chemistry), Reflect (journaling, meditation, planning in silence), Grow (study - because the best earners are the best learners). Around it: the Four Interior Empires (Mindset, Heartset, Healthset, Soulset - success needs all four, not just positive thinking), the Twin Cycles of Elite Performance (world-class results demand deep REST, not just deep work), and the 66-day habit-installation arc through destruction, installation, and integration. Own your morning; the day, then the life, follows.",
@@ -3690,11 +3819,25 @@ const BOOKS = [
         "action": "Commit to the full 66 days on a visible tracker labeled with the three phases - so you EXPECT the day-15 misery and the day-35 wobble instead of quitting inside them. Recruit one partner for daily two-word check-ins ('done' / 'missed'), and pre-commit tonight: alarm across the room, clothes laid out."
       },
       {
-        "title": "The 20/20/20 Formula Sets Your Day's Trajectory",
-        "chapter": "The Morning Routine",
-        "summary": "Sharma prescribes the first hour after waking split into three twenty-minute blocks: move (sweat), reflect (journal or meditate), and grow (read or study). This sequence primes the brain with energy, clarity and new input before the world starts demanding attention. How you start determines how you finish.",
-        "example": "A founder who sweats for twenty minutes, writes three pages of journaling and reads fifteen pages before checking his phone walks into the day with calm focus, while the colleague who wakes to notifications starts already reacting. The morning order is the difference between leading the day and being led by it.",
-        "action": "Tomorrow, before touching your phone: 20 minutes of movement, 20 of journaling, 20 of reading. Repeat for five days and compare your focus."
+        "title": "The Evening Half: Sleep Is a Performance Ritual",
+        "chapter": "Chapter 13/15: Recovery",
+        "summary": "Sharma's system quietly depends on the night before: the 5 AM club fails on 4 hours of sleep, so the book pairs the dawn ritual with an evening one - last hour without screens, work talk closed, the next morning's intention set. Deep sleep is when the brain consolidates learning and clears the fatigue that masquerades as low willpower. His twin-cycle model treats rest as training, not reward: elite performance is built from oscillation, and the member who guards bedtime outperforms the one who merely guards the alarm.",
+        "example": "A founder kept failing the 5 AM alarm until she fixed 9:45 PM instead: phone charging outside the bedroom, notebook for tomorrow's one priority, lights low. The morning she had chased for a year arrived on its own within a week.",
+        "action": "Set a 'last hour' ritual tonight: screens off, tomorrow's top task written, bed at a fixed time. Judge the 5 AM club by its evening, not its alarm."
+      },
+      {
+        "title": "90/90/1: One Priority for Ninety Days",
+        "chapter": "Chapter 12: The 90/90/1 Rule",
+        "summary": "For focus Sharma offers arithmetic: for the next 90 days, spend the first 90 minutes of work on your single most valuable opportunity - the 90/90/1 rule. Its power is refusal: ninety days is long enough for compounding to show and short enough to sprint, and one priority means the merely good projects finally stop taxing the great one. Most people do not lack time; they dilute it across fifteen open fronts and call the dilution balance. This rule is the club's answer to dilution.",
+        "example": "A researcher gave her first 90 minutes to one stalled paper for a quarter - no email, no meetings, phone in another room. Submitted in week eleven, it became the publication her next role was hired on; three side projects waited, unharmed, in line.",
+        "action": "Choose your one 90/90/1 project and block the first 90 minutes tomorrow. Tell one person the rule so the block has a witness."
+      },
+      {
+        "title": "The 60-Minute Student: Journaling and Review",
+        "chapter": "Chapter 14: Lifelong learning rituals",
+        "summary": "Inside Sharma's dawn hour sits a reflective practice: journaling to empty the mind's loops onto paper, review the week's promises, and rehearse the day before it happens. The journal is not a diary of feelings but a control panel - gratitude to set the emotional baseline, intentions to aim the day, and a nightly score that makes tomorrow's adjustment obvious. Paired with daily reading, it turns experience into tuition instead of mere mileage: twenty years of experience becomes twenty years of lessons, not one year repeated twenty times.",
+        "example": "A sales manager's two-line nightly journal - 'what worked / what I avoid tomorrow' - surfaced within a month that his best calls followed written preparation. The ritual took four minutes; the insight repriced his whole routine.",
+        "action": "Start a two-line journal tonight: one line of gratitude, one line naming tomorrow's single win. Review it every Sunday for ten minutes."
       }
     ],
     "actionPlan": [
@@ -3714,7 +3857,7 @@ const BOOKS = [
     "year": 1997,
     "category": "Self-Improvement",
     "cover": "assets/covers/monk-ferrari.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "A fable about fulfilling your dreams and reaching your destiny - the seven virtues of enlightened living.",
     "oneLiner": "A star lawyer collapses in court, sells everything, and returns from the Himalayas with seven virtues that rebuild a life from the inside.",
     "bigIdea": "Julian Mantle - millionaire litigator, Ferrari owner, heart-attack survivor - sells it all, treks to the Himalayas, and finds the Sages of Sivana, returning transformed to teach his old colleague John over one long night. The teaching is a memorable fable-within-the-fable: a garden (the mind - guard what enters it), a lighthouse (purpose - goals give life direction), a sumo wrestler (kaizen - constant self-improvement), a pink wire cable (discipline - small acts of will braided into unbreakable strength), a gold stopwatch (time - life's non-renewable currency), fragrant roses (service - the hand that gives roses keeps their scent), and a path of diamonds (live NOW - the journey is the destination). Seven images, seven virtues - a complete operating system delivered as a story you can't forget.",
@@ -3765,6 +3908,27 @@ const BOOKS = [
         "summary": "The fable's monk teaches that nobody ever achieved lasting excellence without daily discipline - the unglamorous repetition of fundamentals. Sharma contrasts the excitement of starting with the quiet power of continuing. Inspiration gets you to the starting line; discipline carries you past the finish.",
         "example": "The successful doctor in the story had no exotic secret - he followed the same morning ritual for decades, rain or shine. His colleagues with equal talent but sporadic effort wondered at his luck; the monk's answer was simple: luck is what discipline looks like from the outside.",
         "action": "Choose one daily non-negotiable ritual (exercise, reading, meditation) and keep it for 30 days without exceptions."
+      },
+      {
+        "title": "The Seven Timeless Virtues: The Fable in One Page",
+        "chapter": "Chapter 7: The Sivana virtues",
+        "summary": "Julian Mantle's transformation is taught as a fable whose symbols map to seven virtues: master your mind (the garden), follow your purpose (the lighthouse), practice kaizen (the sumo wrestler), live with discipline (the pink wire cable), respect time (the gold stopwatch), serve others (the roses) and embrace the present (the diamond path). Sharma's point in compressing them: a philosophy you cannot recall under stress is decoration. The seven images work as a pocket checklist - when life wobbles, one of the seven is almost always the neglected one.",
+        "example": "A nurse kept the seven symbols as a phone note; in a brutal month she diagnosed herself honestly - garden fine, purpose fine, time and rest in ruins - and fixed the stopwatch first: one protected hour daily. The checklist turned overwhelm into a named, fixable absence.",
+        "action": "Memorise the seven symbols tonight and score yourself 1-5 on each. Work only on the lowest score for the next two weeks."
+      },
+      {
+        "title": "The Ritual of Radiant Living: Body Before Mind",
+        "chapter": "Chapter 10: Rituals of the Sivana",
+        "summary": "Among the Sivana rituals Sharma insists the body is not separate from the philosophy: vigorous daily exercise, conscious breathing and simple, live food are treated as spiritual disciplines because a neglected body taxes every thought. Julian's glow, the monks argue, is physiology before it is wisdom - blood, breath and sleep deciding the quality of meditation. Modern readers can skip the mysticism and keep the mechanism: twenty minutes of movement that raises the heart, and the mind that follows is measurably more patient, brave and clear.",
+        "example": "A desk-bound analyst adopted only this ritual - a brisk 20-minute walk before work, breathing slowly, no phone. Within weeks her afternoon temper and 4 PM slump both faded; the 'mental' benefits she had been chasing with apps arrived through her legs.",
+        "action": "Add 20 minutes of daily movement before your hardest task for one week. Track mood and focus at day 1 and day 7, and let the data argue."
+      },
+      {
+        "title": "Deathbed Mentality: Live Today as the Last Day",
+        "chapter": "Chapter 12: The final ritual",
+        "summary": "The monks' sharpest practice is mortality used as a focusing tool: live each day as if it were your last - not recklessly, but truthfully, asking what you would forgive, finish and say if no tomorrow were guaranteed. Sharma argues most procrastination is an accounting error: we schedule our real life into a future that keeps not arriving. The deathbed test reprices the day instantly - petty grievances shrink, the important call gets made, and presence stops being a theory. It is the fable's answer to 'someday'.",
+        "example": "A man who ran the test each morning for a month finally made three moves he had postponed for years: apologised to his brother, started the weekend class, and stopped checking work mail at dinner. Nothing about his calendar changed except its honesty.",
+        "action": "Tomorrow morning ask: 'If today were my last, what would I make sure happens?' Do the smallest version of that thing before noon."
       }
     ],
     "actionPlan": [
@@ -3784,7 +3948,7 @@ const BOOKS = [
     "year": 2007,
     "category": "Productivity",
     "cover": "assets/covers/4-hour-workweek.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "Escape 9-5, live anywhere, and join the New Rich - the DEAL framework that started the lifestyle-design movement.",
     "oneLiner": "Retirement is a broken 40-year bet. Redistribute the mini-retirements throughout life: Define, Eliminate, Automate, Liberate.",
     "bigIdea": "Ferriss's heresy: the deferred-life plan (grind decades, retire at 65) is a losing trade - and 'wealth' is mismeasured. The New Rich optimize for the real currencies: time and mobility, using the DEAL system. DEFINE: replace vague dreams with costed 'dreamlines' and conquer fear by defining it precisely. ELIMINATE: apply 80/20 and Parkinson's Law to amputate the 90% of work that produces nothing - including most email, meetings, and information consumption. AUTOMATE: build a 'muse' - a low-maintenance income stream - and outsource ruthlessly. LIBERATE: escape the office (remote first, then fully mobile) and take mini-retirements now, while the knees still work. Less is not laziness; the goal is being productive, not busy.",
@@ -3835,6 +3999,27 @@ const BOOKS = [
         "summary": "Ferriss applies the Pareto principle to everything: 20% of your clients create 80% of your revenue; 20% of your activities create 80% of your results; 20% of your relationships create 80% of your joy. The audit is ruthless: list everything you spend time on, rank by impact, and identify the low-impact 80% - then systematically eliminate, automate or delegate it. The goal is to concentrate your life on the few activities that genuinely produce results, and to stop pretending that 'busy' equals 'productive'. Most people could cut half their commitments with near-zero loss - the audit reveals which half.",
         "example": "Ferriss describes how one analysis showed him that two clients generated most of his income while eight consumed most of his time - he fired the eight and his income barely moved while his hours collapsed. The Pareto cut wasn't a risk; it was the discovery of where his life was leaking.",
         "action": "Run the 80/20 audit this week: list your top 10 time expenditures in work and life. Circle the two that produce most results - then choose one low-impact item to eliminate or automate this month."
+      },
+      {
+        "title": "The Low-Information Diet: Fast From the News",
+        "chapter": "Elimination",
+        "summary": "Ferriss prescribes a one-week media fast that most readers never stop: no news, no feeds, no 'staying informed' that changes nothing you will do. His claim is practical, not political - almost all information consumed is time-filling anxiety, and anything truly important reaches you through people within a day, phrased as a question you can answer in a sentence. The hours and calm recovered are the raw material of the entire 4-hour system: elimination is impossible while the world's emergencies keep renting your attention.",
+        "example": "An analyst replaced morning news with a single question to colleagues - 'anything I must know?' - and recovered forty minutes a day plus the strange calm of discovering that a year of headlines had contained perhaps three items requiring her action.",
+        "action": "Run a 7-day low-information diet: no news or feeds; ask one person daily 'anything I must know?' Note your anxiety on day 1 and day 7 - and what you actually missed."
+      },
+      {
+        "title": "Interrupting Interruption: Office Hours for Your Life",
+        "chapter": "Elimination/Automation",
+        "summary": "Beyond batching, Ferriss attacks the root: being interruptible. His tools are office hours (two fixed windows when anyone may reach you), the two-touch rule for email, and making your unavailability boringly predictable so people solve small problems themselves. Each interruption prevented is twenty-plus minutes of refocusing saved, and the people around you upgrade their own competence in your absence. The goal is not rudeness; it is teaching the world a reliable rhythm so your deep hours stop being public property.",
+        "example": "A founder set 11 AM and 4 PM as the only message windows and told the team plainly. Within two weeks, 'urgent' pings collapsed - most questions had answered themselves by 11 - and her mornings produced the strategy work the company had been starving for.",
+        "action": "Publish two daily windows when you answer messages, and silence the rest. Tell people once, clearly, and let predictability train them."
+      },
+      {
+        "title": "Dreamlining: Put a Price Tag on the Dream Life",
+        "chapter": "Definition",
+        "summary": "Ferriss replaces retirement planning with dreamlining: define what you would do with no financial limits, then cost it monthly - and discover most dream lives cost far less than feared once experiences replace possessions. The exercise converts a vague someday into a target monthly income with line items: the house in the hills becomes a rental month, the dream car becomes a weekend lease. Whatever survives honest costing becomes this year's project instead of next decade's apology, and the gap between current income and target is usually embarrassingly bridgeable.",
+        "example": "A designer's dreamline - three months a year in the mountains, a good camera, weekly music lessons - costed ₹38,000 a month beyond salary, not the crore she had imagined. One freelance client covered it; the 'impossible life' started fourteen months later.",
+        "action": "Dreamline your own life tonight: list doing/being/having for 6 and 12 months, cost each per month, and circle the one whose price most surprises you."
       }
     ],
     "actionPlan": [
@@ -3854,7 +4039,7 @@ const BOOKS = [
     "year": 2011,
     "category": "Money & Finance",
     "cover": "assets/covers/millionaire-fastlane.jpg",
-    "readTime": "8 min",
+    "readTime": "11 min",
     "tagline": "Crack the code to wealth and live rich for a lifetime - why 'get rich slow' is a trap and the Fastlane is a math change.",
     "oneLiner": "The Slowlane trades your life for compound interest you'll enjoy at 70. The Fastlane builds systems whose math has no ceiling.",
     "bigIdea": "DeMarco - who built and sold a limo-booking web company, retiring in his 30s - divides financial life into three roadmaps. The SIDEWALK: living for today, no plan, wealth defined by stuff - destination poverty regardless of income. The SLOWLANE: the culturally approved plan (job, save 10%, index funds, retire rich at 65) - a 50-year trade of your five prime decades for freedom at the end, with a wealth equation capped by hours and raises. The FASTLANE: producer, not consumer - build a business system that separates income from time, obeying the Five Commandments (Need, Entry, Control, Scale, Time), then let explosive income plus asset value (selling the system at a multiple) compress 40 years of wealth into 5. Wealth is the formula, not the fantasy: it's a process, never an event.",
@@ -3905,6 +4090,27 @@ const BOOKS = [
         "summary": "DeMarco argues that trading time for money is the slow lane because it caps income at hours available. The fast lane requires leverage: products, systems or media that serve thousands while you sleep. The question is not how hard you work but how many people your work reaches without you.",
         "example": "A consultant billing ₹5,000 an hour earns a fixed ceiling, while the same expertise packaged as a course sold to 10,000 people at ₹500 multiplies the value without multiplying the hours. The consultant's income stops when she stops; the product keeps selling at 3 AM.",
         "action": "Identify one skill you sell hourly and sketch how it could be packaged once to serve many - even a small first version."
+      },
+      {
+        "title": "The Wealth Equation: Profit × Scale Is the Whole Game",
+        "chapter": "The Fastlane Wealth Equation",
+        "summary": "DeMarco reduces wealth to one line: Wealth = Net Profit × Units Sold. The Slowlane tries to raise the first term by saving salary crumbs; the Fastlane engineers the second term - units - toward thousands or millions through scale and leverage. Every business decision then has a test: does this raise profit per unit, raise units, or neither? Products, content and systems raise units while you sleep; trading hours cannot. The equation is why a modest product sold ten thousand times beats a brilliant service sold forty times.",
+        "example": "A ₹499 guide sold by one freelancer to 30 clients a year is a job; the same guide as a recorded course selling 400 copies a month at the same price is an asset. The work was written once - the equation changed only in its second term.",
+        "action": "Write your current wealth equation with real numbers. Circle the term you have been ignoring, and take one step this week that could multiply units rather than hours."
+      },
+      {
+        "title": "Own the Asset, Not the Job: Brand Beats Business-Operating",
+        "chapter": "Commandment of Control / Branding",
+        "summary": "DeMarco warns against building equity inside someone else's system - a franchise of attention on a platform you do not control, a clientele owned by an employer's brand. Fastlane wealth compounds in assets you own: a brand, a list, a product, code. Operators rent their income monthly; owners watch an asset appreciate and can sell it. The practical divide shows up in daily choices: building your channel or theirs, your customer relationship or a marketplace's, your name or your job title.",
+        "example": "Two creators earn alike this year; one rents reach from a platform's algorithm, the other moves followers to her own email list and products. When the algorithm shifts, only one still has a business - the difference was never talent, only ownership.",
+        "action": "List where your income actually lives: whose platform, whose list, whose brand? Move one relationship this month onto ground you own."
+      },
+      {
+        "title": "The Exit Is the Real Payday: Build Something Sellable",
+        "chapter": "Fastlane Supercharger: exits",
+        "summary": "Salary thinking celebrates monthly income; Fastlane thinking celebrates the exit - the single event where years of equity convert to wealth at a multiple of annual profit. DeMarco built his company to be acquired, and the sale, not the salary, changed his life. Building to sell changes decisions early: clean books, systems that run without you, a brand separable from your face. Even if you never sell, a sellable business is simply a healthy one; the exit option is the scoreboard that keeps you honest.",
+        "example": "A small software tool earning its founder a good living became worth seven figures only when she documented processes, removed herself from support, and proved churn numbers - the same business, made sellable, multiplied in value without selling a single extra unit.",
+        "action": "Ask of your work: 'Could this run 30 days without me, and prove it?' Fix the first gap you find - you are either building equity or renting exhaustion."
       }
     ],
     "actionPlan": [
@@ -3924,7 +4130,7 @@ const BOOKS = [
     "year": 2014,
     "category": "Business & Startups",
     "cover": "assets/covers/hooked.jpg",
-    "readTime": "8 min",
+    "readTime": "10 min",
     "tagline": "How to build habit-forming products - the four-step Hook Model behind the apps you can't stop opening.",
     "oneLiner": "Trigger → Action → Variable Reward → Investment. Run the loop enough times and your product becomes the user's automatic answer to an itch.",
     "bigIdea": "Why do some products command daily, unprompted use while better-funded rivals are forgotten? Eyal's answer is the Hook Model - a four-phase loop that converts occasional users into habituated ones: an external trigger starts the cycle; a dead-simple action is performed in anticipation of reward; the reward arrives VARIABLY (slot-machine psychology - the unpredictability is the addiction); and the user then INVESTS something (data, content, followers, effort) that loads the next trigger and makes the product better with use. Cycled enough, internal triggers take over: the product becomes the automatic response to an emotion - boredom opens Instagram, loneliness opens WhatsApp, uncertainty opens Google. It's a manual for builders - with a morality test included - and armor for users who'd rather not be the slot machine's patron.",
@@ -3970,11 +4176,25 @@ const BOOKS = [
         "action": "Builders: after your reward, design one small ask that improves the user's next cycle (a follow, a save, a preference) - then take the matrix test honestly: would you use it, and does it improve lives? Users: tally what you've 'invested' in each sticky app (years of photos, streaks, followers) and ask which investments serve you - and which merely guard the exit."
       },
       {
-        "title": "The Investment Phase: Getting Users to Put Something In",
-        "chapter": "Part 2: The Habit Loop",
-        "summary": "The fourth and most underrated phase of Eyal's hook model: investment - when the user puts something of themselves into the product (data, content, followers, reputation), making the next cycle more likely. The investment is what turns a triggered habit into a lock-in: the more someone has invested, the harder it is to leave. It also makes the product better with each use (the uploaded photos, the written posts, the curated profile), which is why the investment phase fuels the trigger of the next loop. The lesson for products and careers alike: the best retention isn't the reward - it's the user's own accumulated contribution. What have you asked people to invest?",
-        "example": "Eyal shows how Pinterest and Instagram grow stickier because users' boards and feeds ARE their investment - leaving means abandoning the collection they built. The product didn't need to hold them; their own investment did.",
-        "action": "If you build a product (or a community, or a personal brand): design one small 'investment moment' - something users contribute that makes the experience better for them the more they add."
+        "title": "The Hook Audit: Score Any Product in Ten Minutes",
+        "chapter": "The Hook Model, applied",
+        "summary": "Eyal's model becomes a diagnostic: for any product, ask four questions - what internal trigger does it answer, what is the simplest action, what reward varies, what investment loads the next trigger? Weak retention is usually one broken quadrant: great rewards behind a tedious action, or easy actions answering no real itch. Teams that audit quadrant by quadrant stop redesigning at random and fix the actual leak. Run the audit on your own product, then run it on the app that hooks you - the second run teaches faster.",
+        "example": "A study app found its leak in ten minutes: the trigger (exam anxiety) was real, but the first action demanded a 40-minute session, and no investment existed - notes vanished between visits. Shortening session one and saving a visible streak doubled week-two retention without new content.",
+        "action": "Audit your most-used app with the four questions, then audit something you make or sell. Write down its weakest quadrant - that is your next fix."
+      },
+      {
+        "title": "Rewards of the Tribe, the Hunt and the Self",
+        "chapter": "Chapter 4: Variable Rewards",
+        "summary": "Eyal sorts variable rewards into three kinds: the tribe (social acceptance - likes, replies, status), the hunt (resources - deals, information, the next scroll), and the self (mastery, completion, the cleared inbox). Products that stack all three become unusually sticky, because whichever mood the user arrives in, some reward is hunting them back. The audit question for builders: which of the three does your product pay, and which can you honestly add without turning the experience into a casino?",
+        "example": "A fitness app paying only self-rewards (personal records) plateaued; adding tribe rewards (squad leaderboards) and hunt rewards (unlockable routes) lifted daily use sharply - the same workouts, now paying in three currencies of motivation.",
+        "action": "For a product you use daily, label its rewards tribe, hunt or self. Notice which currency you personally chase - it predicts what will hook you next."
+      },
+      {
+        "title": "Internal Trigger Mapping: Five Whys to the Itch",
+        "chapter": "Chapter 1/5: Finding the trigger",
+        "summary": "Before building triggers, Eyal insists on finding the user's itch with five whys: why open the app? to check messages. Why? to feel connected. Why does that matter now? because the afternoon feels lonely. The surface behaviour hides an emotional driver - boredom, anxiety, loneliness, uncertainty - and products that answer the emotion win the habit. His own example: people do not crave a camera app; they crave relieving the anxiety of losing a moment. Design for the fifth why, not the first.",
+        "example": "A notes app kept adding features for 'productivity' while churn stayed brutal; five-whys interviews revealed the itch was fear of forgetting at 11 PM. A one-tap bedside capture, not more features, became the feature that finally retained users.",
+        "action": "Take one habit of yours and ask why five times, honestly. Write the emotion at the bottom. That word is the trigger every competing product is really selling to."
       }
     ],
     "actionPlan": [
@@ -6425,8 +6645,7 @@ const BOOKS = [
         "summary": "Kalam's life after ISRO was a mission to ignite young minds - he believed India's real power was not its missiles but its students, and that a leader's final duty is to pass the flame. His message to youth: dream, but dream with discipline; aim high, but build character to match. His famous formula: 'If you want to shine like the sun, first burn like the sun.' The leader who ignites others multiplies their own contribution beyond their lifetime. Teaching, mentoring and inspiring the next generation is not a retirement activity - it is the highest form of leadership.",
         "example": "As President, Kalam spent more time in classrooms than in ceremonial halls, asking students 'what is your dream?' and treating their answers with total seriousness. Thousands of young Indians pursued careers in science because one man took their dreams seriously.",
         "action": "Mentor someone this month - a junior, a student, a friend - and ask them about their dream, then give them one concrete step toward it."
-      }
-    ,
+      },
       {
         "title": "The Agni Crucible and the Price of a Missile",
         "chapter": "Part 3: Propitiation (Agni years)",
@@ -53829,8 +54048,7 @@ const BOOKS = [
         "summary": "The deepest mispricing was of people: players discarded for bodies, ages, accents, attitudes - whose actual production was intact. Lewis generalises through Beane himself, a failed 'can't-miss' prospect whose playing career collapsed under the same scouting certainty he later dismantled. Judging humans by pattern-matching to past stars wastes most of the talent pool.",
         "example": "Beane's own story bookends the book: the scouts' dream who could not hit, turned executive who won by refusing to evaluate as he had been evaluated.",
         "action": "Look at your last three rejected candidates or ideas. Re-score them blind, with names and backgrounds removed, purely on evidence of output."
-      }
-    ,
+      },
       {
         "title": "Ask What Is Actually Being Priced",
         "chapter": "Chapters 4-5 (field of ignorance / the Jeremy Brown trade)",
@@ -54044,8 +54262,9 @@ const BOOKS = [
     "bigIdea": "Scott Pape, an Australian financial counsellor, built the bestselling money book in his country's history on radical simplicity. His system: set up bank accounts with specific jobs (daily expenses, splurge, savings for goals, and a 'Mojo' safety account), hold a monthly 'Barefoot Date Night' to run the numbers with your partner, demolish debts smallest-to-largest for momentum, save a deposit with the First Home Super Saver logic, invest in ultra-low-cost index funds, and build toward retiring on your terms. Written in the voice of a mate at the pub, it hides serious behavioural design: automate everything, make the right thing the easy thing, and review rarely. Millions of households run some version of the buckets.",
     "quotes": [
       "The first step to financial freedom is to take control of your money - not the other way around.",
-      "You don't need to be a genius to be wealthy. You need a plan that works on your worst day, not your best."
-    , "Date nights are cheaper than divorce lawyers."],
+      "You don't need to be a genius to be wealthy. You need a plan that works on your worst day, not your best.",
+      "Date nights are cheaper than divorce lawyers."
+    ],
     "lessons": [
       {
         "title": "Give Every Account One Job",
@@ -55621,8 +55840,7 @@ const BOOKS = [
         "summary": "The book closes where it began: the size of the cosmos is not an excuse for nihilism but the reason meaning must be homemade and therefore precious. Carl Sagan argues that a scientifically literate public is a civilisational survival trait, and that teachers of wonder perform public service. The final invitation is personal: look up, learn the constellations' true distances, and let the knowledge change the temperature of your ordinary worries.",
         "example": "He describes his own Brooklyn childhood question - what are the stars? - answered first with 'they are lights in the sky', until a library card delivered the universe; the whole series exists to give millions of readers the second answer.",
         "action": "Spend one clear night this month outside a city glow, phone off, and locate the Milky Way's band. Teach whoever is with you the calendar story while you both look at it."
-      }
-    ,
+      },
       {
         "title": "Kepler - Wrong Beautifully, Then Righter",
         "chapter": "Chapter 3: The Harmony of Worlds",
@@ -55734,8 +55952,7 @@ const BOOKS = [
         "summary": "Rachel Carson wrote much of Silent Spring while ill with the cancer that would kill her two years after publication, testifying before Congress bald from treatment. The industry campaign against her - hysterical, unqualified, a woman - collapsed against her citations. The EPA was founded in 1970; DDT was banned in the US in 1972; eagles came back. The case stands as the template for evidence-based dissent: be so documented that attacking you advertises your references.",
         "example": "Her publishers printed the scientific endorsements prominently and pre-armed booksellers with her (impeccable) credentials, so the smear campaign itself taught the public that a marine biologist with three bestsellers might know her subject.",
         "action": "If you must oppose something powerful, copy her armour: primary sources, named data, professional endorsements gathered before launch, and a calm sentence for every insult."
-      }
-    ,
+      },
       {
         "title": "And No Birds Sing",
         "chapter": "Chapter 8: And No Birds Sing",
@@ -56092,8 +56309,7 @@ const BOOKS = [
         "summary": "Doris Kearns Goodwin insistence is that Lincoln was not born with this repertoire; he assembled it from failure - lost elections, a bankrupt store, depression she calls his 'melancholy' - and deliberate study of rivals' strengths. The qualities she lists (empathy, timing, credit-sharing, anger management, resilience) are practices, visible in letters and diaries, which is why the book became a management text despite being about a war. Genius here is good habits sustained where worse ones would have been easier.",
         "example": "She contrasts the young rivals' polish (Harvard, governorships, fortunes) with Lincoln's single term in Congress and prairie law practice, then shows the diary record: he watched the polished men closely, borrowed their virtues, and declined their vanities.",
         "action": "Choose the one Lincoln practice your diary (or calendar) most lacks - unsigned letters, credit downward, a rival included - and rehearse it deliberately for the next ninety days."
-      }
-    ,
+      },
       {
         "title": "Benjamin Seward Came to Manage a President",
         "chapter": "Chapters 6-9 (forming the cabinet)",
@@ -56205,8 +56421,7 @@ const BOOKS = [
         "summary": "Mandela closes by refusing sainthood in advance: he describes himself as an ordinary man who learned from mistakes, whose deepest regret is time stolen from family, and whose freedom he calls incomplete while others remain unfree. The book's final discipline is temporal: liberation took a lifetime measured in decades of prison visiting queues and censored letters; expect your own deepest objectives to bill you similarly, and budget hope accordingly - in years, with company, and with rest for the walkers.",
         "example": "His famous line about walking further frames the epilogue: after climbing one hill, he wrote, a man finds there are many more hills to climb, and rests only briefly, because the walk, not the summit, is the life.",
         "action": "Convert your largest goal into hill-language: name the current hill, the view it will actually give, and the resting place you will allow yourself there. Then re-lace your boots in writing."
-      }
-    ,
+      },
       {
         "title": "Food Tins Full of Syllabi",
         "chapter": "Part Eight: Robben Island - Beginning to Hope",
@@ -56738,8 +56953,7 @@ const BOOKS = [
         "summary": "Rick Rubin ends on detachment: a work is finished not when it is perfect but when its phase is complete, and holding it hostage to an imaginary final polish starves whatever wants to come next. Release returns the work to the world, where it becomes the audience's object and the maker's teacher. His whole philosophy compresses here: attention in, judgment late, ego out, ship it, begin again - the creative act as a way of being rather than a series of masterpieces.",
         "example": "He describes artists who could not release records for years, tinkering in private, and the lightness when a deadline finally freed them; the next album, in case after case, arrived faster and better from the maker who had let the last one go.",
         "action": "Set a release date for your current work before you feel ready, tell one person, and let the date be the editor. Note what your hands do in the final 48 hours; that is your real standard."
-      }
-    ,
+      },
       {
         "title": "Change the Channel - Variety Is a Method",
         "chapter": "On breaking patterns (in spirit of his practice chapters)",

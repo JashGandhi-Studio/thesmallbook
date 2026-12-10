@@ -259,7 +259,7 @@
     if (ensureGraves427.q) { ensureGraves427.q.push(cb); return; }
     ensureGraves427.q = [cb];
     const sc = document.createElement("script");
-    sc.src = "js/grave-index.js?v=427";
+    sc.src = "js/grave-index.js?v=430";
     sc.onload = () => { const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     sc.onerror = () => { window.TSB_GRAVE_INDEX = []; const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     document.head.appendChild(sc);
@@ -269,13 +269,19 @@
     const idx = window.TSB_GRAVE_INDEX;
     if (!idx || !v) return [];
     const q = String(v).toLowerCase();
-    const words = q.split(/\s+/).filter(Boolean);
+    /* v428: search the grave's id too (mallya-kingfisher is "Kingfisher
+       Airlines" to every reader), and let a plural query meet a singular
+       page word ("airlines" -> "airline"). Name/title hits rank first. */
+    const words = q.split(/\s+/).filter(Boolean).map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
     if (!words.length) return [];
     const hits = idx.filter((g) => {
-      const hay = (g[1] + " " + g[2] + " " + g[3]).toLowerCase();
+      const hay = (g[0].replace(/-/g, " ") + " " + g[1] + " " + g[2] + " " + g[3]).toLowerCase();
       return words.every((w) => hay.includes(w));
     });
-    hits.sort((a, b) => a[1].toLowerCase().indexOf(words[0]) - b[1].toLowerCase().indexOf(words[0]));
+    hits.sort((a, b) => {
+      const face = (g) => words.every((w) => (g[1] + " " + g[2]).toLowerCase().includes(w)) ? 0 : 1;
+      return face(a) - face(b) || a[1].toLowerCase().indexOf(words[0]) - b[1].toLowerCase().indexOf(words[0]);
+    });
     return hits.slice(0, 6);
   }
 
