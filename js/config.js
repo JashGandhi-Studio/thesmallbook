@@ -367,7 +367,9 @@ window.TSB_CONFIG = {
      in the buyer's WhatsApp hand-off below; OPERATOR_WHATSAPP is where
      the new-order message is addressed. */
   KIT: {
-    PRICE: { android: 129, iphone: 159 },
+    /* v431: priced per kit - Kit One 129/159, Kit Two 199/229
+       (founder's call: the sealed case costs more, sight unseen) */
+    PRICE: { one: { android: 129, iphone: 159 }, two: { android: 199, iphone: 229 } },
     DISTANCE: [
       { id: "near", label: "Within 5 km", add: 0 },
       { id: "mid", label: "5 to 10 km", add: 30 },

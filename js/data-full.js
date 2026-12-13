@@ -57244,6 +57244,426 @@ const BOOKS = [
     ],
     "caveat": "Alison Gopnik writes as a scientist and an advocate; behaviour-genetics researchers would stress that within-family technique effects are small partly because genes and peers carry real weight, which supports her humility but complicates her gardening agency too - soil is not everything either. Her middle-class Berkeley vantage also underplays scarcity: some gardens lack water entirely, and structure there is survival, not neurosis. Use the metaphor to lower anxiety and raise inclusion, not to abandon guidance where a child genuinely needs more of it.",
     "graveLink": "toysrus-amazon"
+  },
+  {
+    "id": "when-things-fall-apart",
+    "title": "When Things Fall Apart",
+    "author": "Pema Chödrön",
+    "year": 1996,
+    "category": "Life & Meaning",
+    "cover": "assets/covers/when-things-fall-apart.jpg",
+    "readTime": "11 min",
+    "tagline": "Heart advice for difficult times: stop running from the groundlessness, and let it teach you.",
+    "oneLiner": "When everything falls apart, the instinct is to escape. Pema Chödrön's counsel: stay. The falling-apart is not the end of the story - it is the doorway.",
+    "bigIdea": "Pema Chödrön, an American Buddhist nun teaching from the Tibetan tradition, wrote this book for the moments when the usual fixes stop working: the diagnosis, the ending, the collapse of the story you were living. Her counterintuitive claim is that suffering is mostly not the event itself but our frantic effort to find solid ground - a permanent self, a guaranteed outcome, a version of life that won't change. Peace comes from the opposite move: relaxing into groundlessness, befriending fear instead of fleeing it, and treating pain as a teacher with precise information. The practices she offers - staying present, tonglen (breathing in pain, breathing out relief), working with rather than against emotion - are not consolation. They are a training in not abandoning yourself at the exact moment you most want to.",
+    "quotes": [
+      "Fear is a natural reaction to moving closer to the truth.",
+      "Nothing ever goes away until it has taught us what we need to know.",
+      "The most fundamental aggression to ourselves, the most fundamental harm we can do to ourselves, is to remain ignorant by not having the courage to look at ourselves honestly and gently."
+    ],
+    "lessons": [
+      {
+        "title": "Intimacy with Fear: Move Closer, Not Away",
+        "chapter": "Chapter 1: Intimacy with Fear",
+        "summary": "Fear, Pema Chödrön teaches, is not a sign that something has gone wrong; it is the sensation of approaching the truth - the moment the familiar story cracks and something real shows through. Our training runs the other way: numb it, scroll past it, fix it, flee it. She proposes treating fear as a doorway instead of a wall: when it arrives, get curious about its actual physical texture - the tight chest, the shallow breath - rather than the movie playing on top of it. Fear examined closely keeps dissolving into sensation and energy. Fear obeyed blindly runs your whole life from the back seat.",
+        "example": "A surgeon waiting for her own biopsy results noticed she had reorganised her entire week around not thinking about it - extra shifts, extra wine, extra news. Sitting with the fear for ten deliberate minutes a day did not change the result. It changed who was waiting for it: someone present, not someone in hiding.",
+        "action": "Once today, when fear or dread spikes, pause for sixty seconds and describe only body sensations - location, temperature, movement. No story, no 'because'. Watch how much of 'fear' is just sensation wearing a costume."
+      },
+      {
+        "title": "Groundlessness: The Ground Was Never There",
+        "chapter": "Chapters 2-3: When Things Fall Apart; This Very Moment Is the Perfect Teacher",
+        "summary": "The deepest distress in a crisis is often not the loss itself but the loss of the feeling that life was solid and predictable. Pema Chödrön's teaching is that the solid ground was always a story we told; things were always impermanent, unfinished, in motion. This sounds bleak until you sit with it: if groundlessness is the actual nature of things, then relaxing into it ends a war you could never win. 'This very moment is the perfect teacher' because whatever is happening now - not the improved version, this one - is precisely what you need to learn from.",
+        "example": "After his company folded, a founder kept saying 'once things stabilise I'll start living again.' Two years of waiting for a stable that never came taught him the book's lesson the hard way: his daughter's childhood was happening during the 'unstable' years, and that was the life, not the waiting room.",
+        "action": "Complete the sentence: 'When ___ happens, then I will finally ___ .' Whatever fills the first blank is your imaginary ground. Take one small action from the second blank today, ground or no ground."
+      },
+      {
+        "title": "Shenpa: The Hook That Pulls You Under",
+        "chapter": "Chapter 7: Curiosity and Not Getting Addicted (Shenpa)",
+        "summary": "Pema Chödrön gives the pre-thought itch a name: shenpa, the charge that arrives before the reaction - the tightening when criticised, the lean toward the phone, the heat before the harsh reply. Shenpa is the hook; everything after is just being dragged. The practice is not to suppress it (suppression is another war) but to catch it in the first three seconds and stay: feel the charge, breathe, let it pass through without feeding it the usual behaviour. Each time you do, the hook loses a little of its barbed edge. This is how patterns that feel like personality turn out to be weather.",
+        "example": "A manager noticed her shenpa arrived as a specific jaw-tightness in meetings when her work was questioned - and that her sarcastic replies, the ones she always regretted, came exactly four seconds later. Naming 'shenpa' in that gap gave her the first real choice she'd had in that room in years.",
+        "action": "Identify your earliest physical tell - jaw, shoulders, stomach - and for one day treat it as a doorbell: when it rings, take three slow breaths before any reply, message or click."
+      },
+      {
+        "title": "Tonglen: Breathe In the Pain, Breathe Out Relief",
+        "chapter": "Chapter 11: Tonglen",
+        "summary": "Tonglen reverses every instinct of self-protection. Instead of pushing pain away, you breathe it in - your own, then others' - and breathe out relief, space, kindness. Pema Chödrön is precise that this is not masochism or positive thinking: by voluntarily touching suffering, you dissolve the barrier between 'my pain' and 'the world's pain', and discover both are survivable and shared. The parent by a hospital bed, the whole ward of parents, everyone who has ever waited - breathing with them turns isolation, the sharpest part of grief, into companionship. It also works on a Tuesday, in traffic.",
+        "example": "A nurse began practising tonglen on night shifts: breathing in the fear of the patient in bed four, breathing out the calm she wished for him - then widening it to every night nurse in every hospital doing the same wait. She reported no miracle except the one that mattered: the loneliness left the room.",
+        "action": "For two minutes: breathe in while picturing one specific pain of yours, breathe out imagining relief for everyone carrying that same pain tonight. Notice what happens to the word 'alone'."
+      },
+      {
+        "title": "The Six Kinds of Loneliness: Making Friends with Yourself",
+        "chapter": "Chapter 9: Six Kinds of Loneliness",
+        "summary": "There is a loneliness that no company cures, because it is not about missing people - it is about being unable to sit with yourself without entertainment, reassurance or distraction. Pema Chödrön describes the middle seat of loneliness: not grasping for company, not pushing the feeling away, just staying, 'cool loneliness', until you discover the person you have been avoiding is bearable, even kind. Most addictions and bad relationships are partly this: rent paid to not be alone with one's own mind. The chapter's quiet promise is that loneliness befriends you back the moment you stop treating it as an emergency.",
+        "example": "Newly divorced, a teacher filled every evening - classes, calls, noise - until a friend asked what she was afraid would happen in a quiet flat. She tried one deliberately quiet hour. It itched terribly, then settled into something she later called 'the first evening that was mine'.",
+        "action": "Schedule twenty unaccompanied, device-free minutes today - a walk, a chair, a cup of tea. Do not improve the time. Just keep yourself company and see who shows up."
+      },
+      {
+        "title": "Not Causing Harm: The Beginning of Not Causing Harm",
+        "chapter": "Chapters 5-6: It Isn't What It Seems; The Beginning of Not Causing Harm",
+        "summary": "When we hurt, we spread it: the sharp email, the slammed door, the story retold to recruit allies. Pema Chödrön's first instruction is modest and entire: do not cause harm - starting with not acting out the pain while it is hot. This is not saintliness; it is hygiene. Aggression feels like discharge but works like distribution. She pairs it with honesty about our strategies: we blame, numb, gossip and control largely to not feel what is underneath. Seeing the strategy without self-attack is the beginning of freedom, because a pattern seen clearly has already lost its automaticity.",
+        "example": "A father who had received frightening medical news caught himself snapping at his son over spilled water - and saw, mid-sentence, that the anger had an address and it wasn't the boy. He apologised, named the real fear at dinner, and the household's whole temperature changed.",
+        "action": "Before sending the message you are drafting in anger or fear, wait one hour. Then re-read it and ask: is this information, or is this pain looking for somewhere to live?"
+      },
+      {
+        "title": "Hopelessness and Death: Giving Up Hope That Things Will Be Other Than They Are",
+        "chapter": "Chapter 7 (and the teaching on hopelessness)",
+        "summary": "The book's most quoted provocation: abandon hope. Pema Chödrön does not mean despair; she means dropping the constant, exhausting negotiation that the present moment should be different from what it is. Hope and fear, she says, are two sides of one coin - both are refusal of now. The alternative is not giving up on life but giving up on the fantasy version: this diagnosis, this ending, this ordinary Tuesday, taken as the actual material of a life. Paradoxically, people often find more energy here than hope ever gave them, because none of it is being spent arguing with reality.",
+        "example": "A couple spent two years and their savings trying to restore their marriage to its 'before' - before the betrayal, before the distance. Therapy only began working when both could say: that marriage is over; is there a new one worth building from here? The grief was real. So was the relief.",
+        "action": "Finish the sentence: 'I keep hoping that ___ will go back to how it was.' Say it aloud once. Then ask the harder, kinder question: 'Given that it won't, what is one true thing I can do from here?'"
+      },
+      {
+        "title": "The Path Is the Goal: No Happy Ending Required",
+        "chapter": "Chapter 22: The Path Is the Goal",
+        "summary": "The book closes against the idea of arrival. There is no final healed state where you stop being triggered, afraid or sad; there is a way of walking that changes your relationship to all three. 'The path is the goal' means the practice is not a tunnel toward a better life later - the staying, the breathing, the not-harming are the life, happening now. For people in the middle of a collapse this reframe is merciful: you do not have to wait to be fixed before your days count. The falling-apart season, met this way, is not an interruption of the path. It is the path, at its most honest.",
+        "example": "A violinist who lost a finger joint to injury spent a year treating practice as rehab toward her 'real' return. The day she began treating the new technique as her actual playing - this hand, this sound, now - colleagues said the music came back before the finger did.",
+        "action": "Take one activity you have been treating as recovery-toward-your-real-life (rest, grief, retraining, waiting) and do it today as if it were the real thing, because it is. Give it your full quality of attention."
+      }
+    ],
+    "actionPlan": [
+      "When fear spikes, describe body sensations only for sixty seconds - no story allowed.",
+      "Find your imaginary ground ('when X, then I will...') and take one action from the 'then' today.",
+      "Learn your shenpa tell and practise the three-breath gap before replies.",
+      "Practise two minutes of tonglen: breathe in a shared pain, breathe out relief for everyone carrying it.",
+      "Spend twenty device-free minutes alone, without improving the time in any way."
+    ],
+    "caveat": "This is a book of Buddhist teaching, and it does not pretend otherwise; readers allergic to spiritual language will have to translate. It is also not a substitute for medical or psychological care in a real crisis - its counsel to 'stay' applies to the emotions of difficulty, not to dangerous situations, abuse or illness, which call for help and action, not meditation.",
+    "graveLink": "polaroid-instant"
+  },
+  {
+    "id": "rising-strong",
+    "title": "Rising Strong",
+    "author": "Brené Brown",
+    "year": 2015,
+    "category": "Psychology & People",
+    "cover": "assets/covers/rising-strong.jpg",
+    "readTime": "11 min",
+    "tagline": "The physics of getting back up: reckoning, rumbling and revolution after a fall.",
+    "oneLiner": "If you are brave enough often enough, you will fall. Rising Strong is the manual for the getting up - which is where the real story is written.",
+    "bigIdea": "Brené Brown, studying people who recover from failure, heartbreak and loss with their hearts intact, found a shared three-part process. The Reckoning: noticing you are emotionally hooked and getting curious about the story driving the feeling. The Rumble: turning toward that story - the confabulation your brain wrote in the first seconds ('I am a failure', 'they never respected me') - and testing it against fact, boundary and need. The Revolution: writing a truer ending and letting it change how you live. Her physics is blunt: the rising is not a bounce but a practice, mid-fall, in the arena - and the story we tell about the fall becomes the ceiling of the recovery.",
+    "quotes": [
+      "The middle is messy, but it's also where the magic happens.",
+      "Vulnerability is not winning or losing; it's having the courage to show up and be seen when we have no control over the outcome.",
+      "People who wade into discomfort and vulnerability and tell the truth about their stories are the real badasses in this world."
+    ],
+    "lessons": [
+      {
+        "title": "The Physics of Falling: If You Are Brave, You Will Fall",
+        "chapter": "Introduction: The Physics of Vulnerability",
+        "summary": "Brown opens by retiring the idea that resilient people avoid the fall. Her research subjects fell constantly - failed launches, ended marriages, public mistakes - because they kept entering arenas where falling was possible. The difference was never the falling; it was that they had a practice for the ground. This reframes every comeback question: not 'how do I stop failing?' but 'what is my process for the hour after?' People who rise strong treat the fall as a stage with work in it, not a verdict with a period at the end.",
+        "example": "A chef whose restaurant closed in its first year noticed her peers split into two groups: those who quietly took salaried jobs and never cooked publicly again, and those who ran pop-ups within months. Same fall, same talent - one group had made a ritual of the next small arena.",
+        "action": "Write your last fall in one factual paragraph - dates, events, no adjectives about you. Keep it. This is the arena floor you will work from, and it is smaller than the story built on it."
+      },
+      {
+        "title": "The Reckoning: Get Curious About the Feeling",
+        "chapter": "Chapter 3-4: The Reckoning",
+        "summary": "The first move in rising is noticing that you are emotionally hooked at all - the tightness, the urge to replay, the sudden certainty about what others meant. Most of us skip this step and go straight to armour: numbing, blaming, performing. Brown's reckoning is embarrassingly simple: acknowledge 'I am hooked', and swap judgment for curiosity - 'I wonder why that email landed like a slap.' Curiosity is not softness; it is reconnaissance. You cannot rumble with a story you have not first admitted you are in, and the admission alone measurably lowers the charge.",
+        "example": "A team lead found herself composing a resignation letter nightly after her skip-level's terse 'noted' on her report. The reckoning question - what exactly am I feeling? - surfaced fear about an upcoming reorganisation, not the email. She addressed the real thing in the next 1:1 instead of resigning at a punctuation mark.",
+        "action": "Next time you notice the replay-loop starting, write 'I am hooked, and I am feeling ___' in your notes app. Naming the hook buys the ten seconds in which choice lives."
+      },
+      {
+        "title": "The Rumble: Interrogate the First Story",
+        "chapter": "Chapters 5-7: The Rumble",
+        "summary": "The brain, handed incomplete and painful information, writes a fast first draft - Brown's 'SFD' - that is heavy on villainy and destiny: they never valued me, I always ruin this, it is over. The Rumble is the disciplined second draft: What do I actually know? What am I inventing? What boundary was crossed, what need went unmet, what is the most generous true interpretation? Rumbling is uncomfortable because the first story, however painful, is flattering to our certainty. The truer story usually asks something of us - a conversation, an apology, a change - which is precisely why it is the one that frees.",
+        "example": "After not being invited to a strategy offsite, a director's first story was exile; the rumble produced facts: two invitees were covering her region's review, her own review was separately scheduled. She asked directly, got the mundane truth, and saved herself a month of quiet, poisonous exile.",
+        "action": "Write your current hardest story in the form 'The story I am making up is...'. Then list three things you know for certain and three you have invented. Work only with the first list for a day."
+      },
+      {
+        "title": "Offloading Hurt: Chandeliering, Bouncing and Numbing",
+        "chapter": "Chapter 6: Living BIG / Offloading Hurt",
+        "summary": "Unprocessed pain does not evaporate; it relocates. Brown catalogues the offloading styles: chandeliering (calm, then an explosion wildly out of proportion), bouncing (deflecting with humour or speed), numbing (food, work, feeds), stockpiling (smiling while the pressure silently builds toward collapse). Naming your style is the reckoning applied to behaviour. The alternative she offers is not endless processing but honest physics: hurt acknowledged at its actual size, at the time it occurs, rarely grows into the kind that has to move house into your body or your relationships.",
+        "example": "A warehouse supervisor was famous for never raising his voice - until a legendary quarterly blow-up over a mislabelled crate. The crate was real; the volume was six months of stockpiled disrespect he had never once named at its true size.",
+        "action": "Identify your default: explode, deflect, numb or stockpile. Write the sentence your style prevents you from saying - then find one safe place to say a small version of it this week."
+      },
+      {
+        "title": "Boundaries, Integrity and Generosity (Living BIG)",
+        "chapter": "Chapter 6: Living BIG",
+        "summary": "Brown's operational triad: Boundaries (what is okay and not okay), Integrity (choosing courage over comfort in practice), Generosity (assuming others are doing their best until facts say otherwise). The engine of the triad is a discovery from her research: the most generous, compassionate people she interviewed had the firmest boundaries - because generosity without boundaries curdles into resentment, and the story 'they are the worst' is usually born where a 'no' should have been. Living BIG turns the rumble outward: perhaps the villain of my story was a person missing information, sleep, or a boundary I never drew.",
+        "example": "A consultant stopped writing a client off as 'impossible' after asking what made the behaviour sensible from his chair - a board deadline she had never been told about. She set a boundary on response hours and assumed best intent on everything else; the 'impossible' client renewed.",
+        "action": "For the person starring as villain in your current story: write the most generous true explanation of their behaviour that fits the known facts. Then check whether a boundary, not a verdict, is what you actually need."
+      },
+      {
+        "title": "Expectations, Disappointment and the Stealth Contract",
+        "chapter": "Chapter 7: The Rumble with Expectations",
+        "summary": "Many falls are not failures of effort but of unspoken expectation: the promotion assumed, the help expected, the holiday imagined in detail and then graded against reality. Brown calls these stealth expectations - real enough to disappoint us, never spoken enough to be agreed. Disappointment, she teaches, is the gap between expectation and reality multiplied by how much we cared; and unexamined, it curdles into the story that people let us down on purpose. The rumble here is paperwork: which expectations did I actually communicate, and which did I simply rehearse privately and enforce publicly?",
+        "example": "A newlywed returned from a honeymoon quietly furious: her husband had not planned a single surprise. He had, in fact, planned rest - believing exhaustion was the shared enemy. Neither was wrong; the contract had only ever existed in one head, where it had been silently signed by both.",
+        "action": "Take your freshest disappointment and sort it: what did I expect, what did I actually say out loud, what did they agree to? Then say the expectation plainly once, and watch disappointment shrink to communication size."
+      },
+      {
+        "title": "Regret, Failure and the Fear of Trying Again",
+        "chapter": "Chapter 8: The Rumble with Failure",
+        "summary": "Brown separates two regrets in her interviews: the sharp regret of having tried and fallen, which fades, and the chronic regret of the untaken chance, which doesn't. Failure hurts proportional to meaning - it hurts because you cared - and the pain is not evidence the caring was a mistake. The rumble with failure therefore asks a sorting question: was this a failure of outcome (the world), of effort (mine to own), or of fit (information, not indictment)? Each has a different next step, and only one of them is about your worth. People who rise treat their falls as classified data, not as identity.",
+        "example": "A mountaineer turned back 200 metres from a famous summit, a 'failure' that sponsors dropped her for. Her log classified it cleanly: outcome (weather window, nobody's fault), effort (full), fit (wrong season for her style). She returned in the right season - and the turning-back is the story she now teaches first.",
+        "action": "Classify your recent fall on paper into outcome / effort / fit, honestly. Then write the next step attached to that class only - different classes, different medicines."
+      },
+      {
+        "title": "The Revolution: Write the Ending, Then Live It",
+        "chapter": "Chapters 10-11: The Revolution",
+        "summary": "Rising strong ends not with insight but with authorship: taking the facts from the reckoning and the corrections from the rumble and writing a braver, truer ending - then letting it change behaviour. Brown is clear this is a practice, not an epiphany: people in her research who rose integrated the new story into calendars, conversations and boundaries until it held weight. The revolution is usually quiet - a kept boundary, a repaired relationship, a second attempt redesigned. But its direction is unmistakable: the fall stops being the thing that happened to you and becomes the material you are demonstrably building from.",
+        "example": "After his startup failed publicly, a founder began ending investor meetings by telling the fall himself - facts first, lessons second - before anyone could discover it like gossip. He found the story, owned aloud, had become diligence-grade: proof of a man who classified failure instead of hiding it.",
+        "action": "Write your ending in three sentences: 'I fell when ___. The truest thing it taught me is ___. So now I ___.' Then attach one calendar-visible action to the third sentence this week."
+      }
+    ],
+    "actionPlan": [
+      "Write the fall as one factual paragraph - dates and events, no adjectives about you.",
+      "Catch the hook: 'I am hooked, and I am feeling ___' before you react, deflect or numb.",
+      "Rumble with the first story: three known facts, three inventions, most generous true reading.",
+      "Classify the fall - outcome, effort or fit - and take only that class's next step.",
+      "Write the three-sentence ending and attach one calendar-visible action to it this week."
+    ],
+    "caveat": "Brown's framework asks you to interrogate the stories you tell about yourself - which is powerful precisely where those stories are distortions. It is not an instruction to make generous interpretations of people who are actually harming you; she is explicit that generosity has limits and boundaries come first. Rising Strong also assumes falls of the everyday kind - it does not treat trauma, and readers carrying that should rise with professional company, not a book alone.",
+    "graveLink": "best-quote"
+  },
+  {
+    "id": "option-b",
+    "title": "Option B",
+    "author": "Sheryl Sandberg and Adam Grant",
+    "year": 2017,
+    "category": "Life & Meaning",
+    "cover": "assets/covers/option-b.jpg",
+    "readTime": "11 min",
+    "tagline": "Facing adversity, building resilience and finding joy after life knocks the first plan flat.",
+    "oneLiner": "When Option A disappears, you do not wait to want it back less. You build Option B - and resilience is built, not born.",
+    "bigIdea": "Sheryl Sandberg wrote this with psychologist Adam Grant after the sudden death of her husband Dave, when a friend, consoling her about a father-child event Dave would miss, said: 'Option A is not available. So let's just kick the hell out of Option B.' The book that grew from that sentence is a practical manual of resilience: how grief actually works (it is not five tidy stages), the three traps that slow recovery - personalisation (it is all my fault), pervasiveness (this ruins everything), permanence (it will always feel like this) - and the evidence-based counters for each. Around the personal story sits research and other lives: kids in poverty, soldiers, the ill, the fired - people who did not bounce back, because nobody bounces. They built forward, into a different and still meaningful shape.",
+    "quotes": [
+      "Option A is not available. So let's just kick the hell out of Option B.",
+      "Resilience is not a fixed trait. It's built through how we process negative events.",
+      "We plant the seeds of resilience in how we process negative events."
+    ],
+    "lessons": [
+      {
+        "title": "Option A Is Not Available: The Sentence That Starts Recovery",
+        "chapter": "Introduction: Breathing Again",
+        "summary": "In the rawest weeks after Dave's death, Sandberg dreaded a father-child activity her son would attend without his father. Psychologist Phil enumerated the options, and she said she wanted Dave. His reply became the book's engine: 'Option A is not available. So let's just kick the hell out of Option B.' The sentence works because it does two things at once - it refuses to argue with reality, and it redirects all available energy into the life that actually remains. Most stuck grief, and most stuck failure, is quietly spent campaigning for Option A.",
+        "example": "A widowed shopkeeper kept her husband's chair behind the counter for a year, 'until things are normal'. The day she moved it - not threw, moved, to the storeroom with his tools - she started rearranging the shop around the business that existed. Sales followed the floor plan.",
+        "action": "Name your unavailable Option A in one sentence, out loud or on paper. Then write the first line of the Option B plan - not the whole plan, just its next visible step."
+      },
+      {
+        "title": "The Three Ps: Personalisation, Pervasiveness, Permanence",
+        "chapter": "Chapter 2: Kicking the Hell Out of Option B (The Three Ps)",
+        "summary": "Grant gives Sandberg Martin Seligman's three traps that decide how fast people recover. Personalisation: believing we are wholly at fault ('I should have made him see a doctor'). Pervasiveness: believing the disaster stains every domain ('I cannot do anything right'). Permanence: believing the worst feelings are permanent ('I will never laugh again'). Recovery accelerates as each P is disputed with evidence - other causes existed, other domains still stand, and feelings, including the brutal ones, have a documented habit of changing. The traps feel like humility or realism. They are neither; they are forecasting errors.",
+        "example": "After his startup failed, a founder ran all three Ps daily: his fault entirely, proof he was bad at business generally, evidence he'd never build again. A mentor made him write the other causes (market timing, a partner's exit, one bad lease), list domains untouched (health, marriage, skill), and note that month three already hurt less than month one. The audit did not cheer him up. It unblocked him.",
+        "action": "Take your worst current story and sort its sentences into P, P and P. For each, write one factual counter-sentence. Keep the page; grief and failure both love a rigged forecast."
+      },
+      {
+        "title": "Grief Is Not Five Stages: It Comes in Waves",
+        "chapter": "Chapter 1: Breathing Again",
+        "summary": "The book respectfully retires the staircase model of grief. Real grief, in Sandberg's account and the research she cites, arrives in waves that ambush - a song in a shop, a form asking 'marital status' - and the waves do not queue in order or announce their last visit. This matters because people in orderly-stage thinking keep grading themselves: 'I should be at acceptance by now.' Wave thinking permits the truth: a good Tuesday and a floor-crying Wednesday are not progress and relapse. They are weather over the same sea, and the sea itself is slowly calming even when today's wave is high.",
+        "example": "Six months after losing his mother, a teacher panicked at breaking down in a parent meeting: 'I thought I was past this.' His counsellor reframed it in one line - you are not back at the start; you are meeting the grief at a new place in your life. The breakdowns came further apart after that, partly because he stopped adding shame to them.",
+        "action": "If you are grieving, drop the stage audit for a week. Instead, note waves: when one hits, write two lines - what triggered it, how long the peak lasted. Most people discover the data is kinder than the fear."
+      },
+      {
+        "title": "Self-Compassion: Talk to Yourself Like a Friend in the Same Trouble",
+        "chapter": "Chapter 3: The Elephant, the Room and the Voicemail",
+        "summary": "Sandberg noticed she would never speak to a grieving friend the way she spoke to herself - her inner commentary was an auditor's, theirs a friend's. The research of Kristin Neff, woven through the book, shows self-compassion outperforming self-esteem in recovery precisely because it does not require the facts to be flattering. Its three moves: self-kindness over judgment, common humanity over isolation ('others have stood exactly here'), and mindfulness over melodrama - feeling the feeling at its real size. Self-compassion is not letting yourself off. It is changing who is holding the hook.",
+        "example": "After forgetting her daughter's recital in a brutal work month, a lawyer's first voice said 'this is who you are now'. She tried the friend test: what would she tell her sister? 'That a drowning woman missed one evening, and her daughter needs a present mother tomorrow more than a punished one tonight.' She apologised, planned differently, and skipped the three-day penance that used to follow.",
+        "action": "Take your current harshest self-sentence and rewrite it as you would say it to your closest friend in the identical situation. Speak the rewrite aloud once. That voice is available for the next wave too."
+      },
+      {
+        "title": "Taking Back Joy: Giving Yourself Permission",
+        "chapter": "Chapter 5: Taking Back Joy",
+        "summary": "A strange guilt arrives with the first laugh after loss: how could I, so soon, with them gone? Sandberg describes smiling at a joke and then feeling she had betrayed Dave - until the research reframed it: joy is not the opposite of grief or a verdict on the loss; the two coexist in every recovering life she studied. People who rebuild do not wait to feel ready to enjoy things; they practise small pleasures deliberately - music, friends, a meal that is an event - and let the guilt be weather too. Permission, she found, often has to be issued in writing, to oneself, in advance.",
+        "example": "A retired colonel who lost his wife began a ritual his grandchildren called 'Grandpa's reports': one good thing a day, texted to the family chat, no disclaimers. He said the first month felt like forgery. By the fourth, the chat had become the family's morning paper - and his grief, he insisted, had not shrunk. His life had grown around it.",
+        "action": "Schedule one unapologetic pleasure in the next 48 hours - small, real, calendar-entered. When the guilt or the 'too soon' arrives, answer it with the book's line: joy is not a betrayal; it is a building material."
+      },
+      {
+        "title": "Counting What's Still There: The Counterweights Practice",
+        "chapter": "Chapter 6 (and the resilience research throughout)",
+        "summary": "Sandberg recounts being gently challenged, on one of the savage days, to name three things that had gone well that day and her part in them. It felt almost obscene; it worked anyway. The book is careful here: this is not gratitude-washing a catastrophe. It is counterweighting a brain that, in grief and failure, keeps perfect books on losses and no books at all on what remains standing. Deliberately counting contributions - I made my kids laugh; my sister called; I handled the insurance call - rebuilds the specific thing trauma destroys: evidence of your own agency inside the new life.",
+        "example": "After the accident that ended his driving career, a trucker began ending days with three lines in a notebook, most of them tiny: fixed the tap, grandson visited, cooked without help. Read back at month six, the notebook had become his proof-of-life document - the thing he showed the depression when it claimed nothing had moved.",
+        "action": "Tonight and for six nights: three things that went okay, however small, and one word each on your part in them. You are not decorating the loss. You are rebuilding the agency file."
+      },
+      {
+        "title": "Failing Forward at Work: Resilience Is a Team Sport",
+        "chapter": "Chapter 7: Failing Forward at Work",
+        "summary": "When Sandberg returned to Facebook, she found the elephant had followed her to the office: colleagues avoided Dave, avoided her, or performed a careful cheerfulness that isolated more than silence. The book's workplace chapters argue that resilient teams, like resilient people, are built on candour about failure - post-mortems without blame theatre, leaders who narrate their own setbacks, and the simple, feared sentence: 'I don't know how you are, so I am asking.' Organisations that cannot discuss failure make individuals carry it privately, and private carrying is where the three Ps breed.",
+        "example": "After a product launch failed expensively, one firm's VP opened the review meeting with her own two wrong calls, timestamped, before inviting anyone else's. The room produced the real list in twenty minutes - the first honest post-mortem, staff said later, in the company's history.",
+        "action": "If you lead anything - a team, a family, a class - narrate one of your own setbacks this week with its lesson attached, before asking anyone else to. Candour, like silence, is contagious."
+      },
+      {
+        "title": "Raising Resilient Kids and Building a Resilient Life",
+        "chapter": "Chapters 9-10: Finding Strength in Difficult Times; Building Resilient Communities",
+        "summary": "The book closes by turning outward. Children, Sandberg and Grant argue, do not build resilience from lectures or from padded worlds; they build it from watching adults process hardship honestly - naming feelings, disputing the three Ps aloud, apologising, continuing - and from being given real contributions, not just comfort. The same holds for communities: resilience scales when people process together, from the bereaved parents' groups to towns after disasters. Her final position is modest and radical at once: you cannot choose Option A back into existence, and you do not have to build Option B alone.",
+        "example": "A school that lost a student stopped the annual pattern of one assembly and silence. Teachers were trained to keep talking in small doses all year, students given a memorial garden to actually build and tend. Attendance at voluntary counselling tripled - the building, counsellors said, had made grief discussable in daylight.",
+        "action": "Let one person watch you process something honestly this week - a child, a friend, a colleague. Say the feeling, the counter-evidence and the next step out loud. You are not burdening them; you are teaching the method."
+      }
+    ],
+    "actionPlan": [
+      "Name your unavailable Option A in one sentence - then write Option B's next visible step.",
+      "Dispute the three Ps on paper: one factual counter-sentence each for personalisation, pervasiveness and permanence.",
+      "Rewrite your harshest self-sentence as you would say it to your closest friend, and use that voice first.",
+      "Six nights of counterweights: three things that went okay, and your part in each.",
+      "Schedule one unapologetic small pleasure within 48 hours; joy is a building material."
+    ],
+    "caveat": "Sandberg writes from sudden widowhood with substantial wealth and support, and she says so herself; a reader whose loss came with financial free-fall should take the framework and forgive the logistics. The research framing also deserves its own respect: the three Ps dispute feelings with evidence - a powerful tool for distorted despair, and no tool at all for griefs that are simply true. Some things are not forecast errors. The book is honest about that line; readers should be too.",
+    "graveLink": "lehman-2008"
+  },
+  {
+    "id": "tiny-beautiful-things",
+    "title": "Tiny Beautiful Things",
+    "author": "Cheryl Strayed",
+    "year": 2012,
+    "category": "Love & Relationships",
+    "cover": "assets/covers/tiny-beautiful-things.jpg",
+    "readTime": "11 min",
+    "tagline": "Advice on love and life from Dear Sugar: the letters people write at 2 AM, answered like the truth is a form of tenderness.",
+    "oneLiner": "Most letters to Dear Sugar ask how to escape a hard thing. Sugar keeps answering: you go through it, honestly, and you become someone on the other side.",
+    "bigIdea": "Before Wild made her famous, Cheryl Strayed anonymously wrote Dear Sugar, an advice column unlike any other: instead of prescriptions, she answered letters about divorce, grief, jealousy, debt, dead children and impossible love with radical empathy built from her own wreckage - a dead mother, a divorced marriage, years of being lost. The method is the message: she discloses first, judges never, and treats the letter-writer's tangled feeling as data rather than shame. Again and again the advice converges on a few hard mercies: tell the truth (to yourself first), let go of the life you pictured, do the work that is yours to do, and trust that the person you are becoming can carry what the person you were could not.",
+    "quotes": [
+      "You don't have to be good at it. You just have to do it.",
+      "There is something about the winter wildness of the heart that reminds us we are not tame.",
+      "Most things will be okay eventually, but not everything will be. Sometimes you'll put up a good fight and lose."
+    ],
+    "lessons": [
+      {
+        "title": "Write Like a Motherf*cker: Do the Work That Is Yours",
+        "chapter": "From 'Write Like a Motherf*cker'",
+        "summary": "A young writer wrote to Sugar paralysed by envy and blockage, drunk on the question of whether she was really a writer. Strayed's answer became the column's most famous letter: stop asking whether you are talented, stop auditioning for the title - the work itself is the only door. Drawing on her own years of unpublished writing alongside waitressing and grief, she reframes discipline as an act of faith: you write like a motherf*cker not because success is promised but because the writing is the life, now, in the doing. Whatever your equivalent of the blank page is, the letter insists it will not be solved by verdicts about your identity - only by hours.",
+        "example": "A thirty-year-old illustrator kept a folder called 'real portfolio - someday' and a job she hated. Reading the letter, she stopped curating someday and set one rule: ninety minutes of drawing before work, portfolio be damned. The paid commissions, when they came eighteen months later, came out of those unglamorous mornings.",
+        "action": "Name the thing you keep asking 'am I really a ___?' about. Replace the identity question with a hours question: what does ninety honest minutes of it look like this week? Schedule three sessions."
+      },
+      {
+        "title": "The Truth That Lives There: Say the True Thing",
+        "chapter": "From 'The Truth That Lives There' and related letters",
+        "summary": "Letter after letter circles a secret its writer is organising a life around: the affair, the debt, the not-loving, the wanting-to-leave. Sugar's consistent counsel is not that confession fixes everything - she is clear it sometimes breaks things - but that a life built around concealing a central truth costs more than the truth. The true thing has to be said first to oneself, in plain words, without the softening clauses; most people discover that this private admission is the event they have actually been avoiding for years. Only then do the practical questions - tell whom, when, how - become answerable at their real size.",
+        "example": "A man wrote about staying in a marriage 'for the kids' while feeling nothing for a decade. His private admission - I am staying because I am afraid, not because it is right for anyone - did not end the marriage that week. It ended his story about it, which let real decisions (counselling, honesty, eventually a kinder separation) begin.",
+        "action": "Write your true thing in one unsweetened sentence, for your eyes only. Then answer: who else is currently paying for my not saying this, and what is the kindest truthful next step?"
+      },
+      {
+        "title": "Let Go of the Life You Pictured",
+        "chapter": "From 'The Baby Bird' and the grief letters",
+        "summary": "Many of Sugar's most devastating letters come from the gap between the imagined life and the delivered one: the child who died, the body that changed, the partner who never materialised, the career that belonged to a parallel self. Her answer never minimises the grief - she lost her own mother at twenty-two and writes from inside that arithmetic - but she distinguishes mourning the pictured life from moving into the actual one. The pictured life must be grieved like a death, fully, because only finished grief stops billing the present. What remains, she promises from evidence, is not a consolation prize. It is a life - with its own unscripted astonishments.",
+        "example": "A woman who had planned her whole self around motherhood wrote after final, failed fertility treatment. Sugar's reply - grieve her, the mother-you; then meet the woman who is here - became her practice over two years: a mentoring vocation and a marriage that, she later wrote, 'stopped being a waiting room'.",
+        "action": "Write down the pictured life you are still measuring against, in loving detail. Then write one inventory: what does the actual life contain that the pictured one never would have? Both pages deserve your honesty."
+      },
+      {
+        "title": "Jealousy and Envy: The Unlived Life Knocking",
+        "chapter": "From the envy letters",
+        "summary": "Writers confess envy so corrosive it frightens them - of friends' books, babies, houses, ease. Sugar treats envy as intelligence rather than sin: it is a precise instrument showing you what you believe your life is missing, and its pain is proportional to how unlived that part of you is. The friend with the book deal does not hurt because she has a book; she hurts because you have not written yours. Read this way, envy stops being a verdict on your character and becomes a work order. The feeling also wilts fastest not through gratitude lists but through feeding the starved thing itself an honest hour.",
+        "example": "A baker who wept over a schoolfriend's café opening realised, mid-jealousy, that she had not baked for joy in three years - only for orders. She reinstated one experimental bake a week. The friend's café still succeeded; it had simply stopped being an accusation.",
+        "action": "Take your sharpest current envy and translate it: 'I am envious because I have not given myself ___.' Then give yourself the smallest real unit of that thing within 48 hours."
+      },
+      {
+        "title": "How to Leave: Endings Done Honestly",
+        "chapter": "From the leaving/left letters",
+        "summary": "Sugar receives every geometry of ending: should I leave, they left, I left wrong. Her doctrine holds two truths together - you are allowed to leave a life that is wrong for you, and you are not allowed to leave it dishonestly: no vanishing, no pre-written villains, no using the children, the lease or the affair as the exit because you fear the conversation. She is equally blunt with the left: the other person's leaving is information about fit, not a referendum on your worth, and the story 'I was not enough' is a first draft, not a fact. Endings, done truthfully, are the fastest education she knows.",
+        "example": "A letter-writer wanted permission to ghost a kind fiancé she did not love. Sugar denied the ghost and prescribed the sentence: 'You deserve someone who is certain, and I am not.' She wrote back a year later: the conversation took eleven minutes and gave both of them their lives back.",
+        "action": "If you are rehearsing an exit (of a job, a relationship, a city), write the honest sentence - the one without villains - and say it to a trusted person aloud. Hear how survivable the true version sounds."
+      },
+      {
+        "title": "Forgiveness: For Them, For You, For the Record",
+        "chapter": "From the forgiveness letters",
+        "summary": "People write asking how to forgive: cheating partners, cruel parents, themselves. Sugar refuses the greeting-card version - forgiveness is not excusing, reconciling or forgetting, and sometimes the correct answer is distance forever. What she offers instead is mechanics: forgiveness as the moment you stop organising your present around the injury, whether or not the injurer ever participates. For self-forgiveness she is even more practical: make the amends that exist, change the behaviour that caused it, and then serve the sentence of being a person who did a bad thing and now does differently - that, not self-flagellation, is the apology your life accepts.",
+        "example": "A son who had not spoken to his father in nine years wrote asking whether forgiveness required the phone call. Sugar's test - do you want the call, or do you want to stop carrying him into every room? - produced neither reunion nor bitterness: he wrote one unsent letter, and reported sleeping through the night for the first time in years.",
+        "action": "Separate the two jobs on paper: (1) what do I need to stop carrying? (2) what contact, if any, do I actually want? Most people discover they have been refusing job 1 because they feared job 2."
+      },
+      {
+        "title": "Money, Debt and the Shame Economy",
+        "chapter": "From the money letters",
+        "summary": "Sugar's money letters share a texture: the arithmetic is rarely the worst part - the shame is. Debtors write as moral failures; the underpaid write as though needing money cheapens the art. Her answers combine radical practicality (the numbers must be faced in daylight, written down, paid in order) with a refusal of the shame frame: you are not your balance, and concealment is the interest rate shame charges. She also insists on the dignity of wanting things - security, beauty, rest - against the romantic poverty some letter-writers perform. Wanting a solvent life is not a betrayal of your depth.",
+        "example": "A couple hiding mutual credit-card debt from each other - each protecting the other from worry - finally ran Sugar's play: one table, every statement, no commentary for the first hour. The debt took two years to clear. The marriage, they wrote, took about a week to noticeably improve.",
+        "action": "One table, one hour: every balance, minimum and rate on a single page, no judgment allowed during the writing. Then circle only the first payment action. Shame hates a spreadsheet."
+      },
+      {
+        "title": "Tiny Beautiful Things: Attention as a Practice of Hope",
+        "chapter": "From the closing letters",
+        "summary": "The column's title is its final doctrine. Sugar keeps returning her correspondents - and herself - to the small, real, present-tense goods that despair edits out: the exact light, the friend's voice, the body still capable of a walk. This is not toxic positivity; she never argues the hard thing is small. She argues your life is not only the hard thing, and that attention to the tiny beautiful things is a discipline that keeps the future imaginable during seasons when imagining is the first casualty. It is how a person carries both truths at once: much is lost, and this, here, is still here.",
+        "example": "A hospice nurse wrote that she survived the ward by a practice Sugar would have recognised: one noticed thing per shift, written in her phone - a patient's joke, rain on the ambulance windows, warm socks. 'It does not balance anything,' she wrote. 'It just keeps me in the same world as the people I am caring for.'",
+        "action": "Tonight, write three tiny beautiful things from today - specific, sensory, unimportant. Not gratitude homework; reconnaissance. You are checking whether the world is still transmitting. It is."
+      }
+    ],
+    "actionPlan": [
+      "Trade the identity question for an hours question: schedule three ninety-minute sessions of the real work.",
+      "Write your true thing in one unsweetened sentence, then take its kindest truthful next step.",
+      "Translate one sharp envy: 'I have not given myself ___' - then give yourself the smallest unit of it in 48 hours.",
+      "One table, one hour: put every number you are avoiding on a single page, commentary forbidden.",
+      "Close the day with three tiny beautiful things - specific, sensory, unimportant."
+    ],
+    "caveat": "This is a book of letters, not a system - its order is emotional, not curricular, and readers who want steps should mine it slowly rather than straight through. Strayed's authority is experiential: she answers from her own losses, and her bluntness (including the famous salutation of the writing letter) lands as love on most readers and as presumption on some. The letters about abuse and danger are also of their time; anyone inside those situations now should take Sugar's tenderness and a professional's number, both.",
+    "graveLink": "vine-shutdown"
+  },
+  {
+    "id": "burnout",
+    "title": "Burnout: The Secret to Unlocking the Stress Cycle",
+    "author": "Emily Nagoski and Emily Nagoski",
+    "year": 2019,
+    "category": "Health & Body",
+    "cover": "assets/covers/burnout.jpg",
+    "readTime": "11 min",
+    "tagline": "The science of completing the stress cycle - why rest isn't working, and what actually ends exhaustion.",
+    "oneLiner": "Burnout is not solved by reducing stress. It is solved by completing the stress cycle - giving the body the signal that the danger has passed.",
+    "bigIdea": "Emily Nagoski, a sex educator, and her twin Amelia, a conductor, wrote this after Amelia's own hospitalisation from burnout-level overwork. Their central distinction transforms the problem: stressors (the deadlines, the inbox, the difficult people) are not the same as stress (the physiological cycle those things trigger in the body). You can eliminate every stressor and still burn out, because the cycle itself never got completed - the body is still braced for a lion that left hours ago. The book teaches how to close the cycle deliberately (movement first of all, then breath, laughter, affection, tears), names the real villains (Human Giver Syndrome, the rigged game you cannot win), and reframes rest, meaning and 'madwoman' emotions as physiology rather than failure. Burnout, in their account, is not a personal defect. It is an unfinished biological sentence.",
+    "quotes": [
+      "The opposite of burnout is not rest. The opposite of burnout is completing the stress cycle.",
+      "Wellness is not a state of being, but a state of action.",
+      "You are not required to set yourself on fire to keep other people warm."
+    ],
+    "lessons": [
+      {
+        "title": "Stressors Are Not Stress: The Distinction That Changes Everything",
+        "chapter": "Chapter 1: Complete the Stress Cycle",
+        "summary": "The book's founding move is separating two things everyday language fuses. Stressors are what activate the response - the workload, the mortgage, the diagnosis. Stress is the response itself: adrenaline, cortisol, raised heart rate, blood diverted to muscles, digestion paused - an ancient system for surviving a lion. Modern trouble rarely ends with the physical discharge that tells the body 'survived, stand down'. So the stress outlives the stressor, sometimes by years. This is why vacations fail the burned-out: the stressor paused, but the cycle never closed. Two different problems now need two different tools - reduce stressors where you can, and complete the cycle regardless.",
+        "example": "A hospital administrator cut her hours, hired help and took a real holiday - and returned as exhausted as she left. The stressors had genuinely reduced; her body, braced since a brutal winter two years earlier, had never received the all-clear. What finally moved her was not less work but a daily discharge ritual after shifts (next lesson) that her calendar treated as non-negotiable as medication rounds.",
+        "action": "Write two columns: 'my stressors' and 'my stress'. Circle anything you have been treating with the wrong tool - resting to fix an unclosed cycle, or hustling to fix a body that needs discharge."
+      },
+      {
+        "title": "Complete the Cycle: Movement Is the First Language of Safety",
+        "chapter": "Chapter 1: Complete the Stress Cycle",
+        "summary": "The body does not take verbal reassurance well; it takes evidence. The most reliable cycle-completer, across the research the Nagoski sisters marshal, is physical movement - twenty to sixty minutes that raises then settles the heart: running, dancing, swimming, even shaking and tensing-and-releasing. Behind it queue deep breathing, positive social interaction, laughter, affection (the famous twenty-second hug, long enough for the chemistry to shift), crying, and creative expression. The point is not exercise-as-virtue. It is signalling: you are deliberately speaking the body's native language to tell it the lion is gone and the village is safe.",
+        "example": "Amelia Nagoski, hospitalised with stress-related illness while conducting and caregiving on empty, began with the humblest version: dancing in her kitchen to one song after coming home, before email, before news. She describes the first time she felt the day's tension actually drain mid-song as the moment the book's thesis stopped being theory.",
+        "action": "Pick your completer today - a brisk twenty-minute walk counts - and do it at the exact seam between work and evening, before the phone. Notice whether the evening feels physically different; that difference is the cycle closing."
+      },
+      {
+        "title": "Human Giver Syndrome: The Disease of Being 'Helpful'",
+        "chapter": "Chapter 3 (Part Two): The Real Enemy - Human Giver Syndrome",
+        "summary": "The book names a contagion it argues is assigned disproportionately to women but infects anyone socialised as the family's or team's emotional infrastructure: Human Giver Syndrome, the moral belief that your purpose is to give your time, attention, body and serenity to others, and that wanting anything back is selfish. Human Givers apologise for resting, feel guilt at unearned pleasure, and experience their own needs as character flaws. Burnout, in this frame, is often not overwork but over-obligation to an unwinnable moral code - you cannot complete a cycle while believing completion itself is a sin.",
+        "example": "A school principal, beloved and hospitalised twice, traced her crashes not to workload but to a sentence she could not say: 'That is not mine to carry.' Every unclaimed problem in the building migrated to her desk because everyone, including her, believed migration was her job description.",
+        "action": "Listen today for the giver's tell - apologising for a need ('sorry, can I just...'). Practise one clean, apology-free statement of a need. The discomfort you feel doing it is the syndrome, being disobeyed."
+      },
+      {
+        "title": "The Game Is Rigged: Name It Before It Names You",
+        "chapter": "Chapter 4: The Game Is Rigged, So Win It Anyway (Wax the Floors)",
+        "summary": "Some exhaustion is not a cycle problem or a giver problem but an accurate response to a rigged environment - workplaces structured so no amount of effort wins, standards that move, care work that is invisible because it is expected. The Nagoski sisters insist on naming this, because unnamed rigged games get internalised as personal failure ('everyone else copes'). Naming does not fix the game, but it changes the player's strategy: stop spending your health trying to satisfy a system designed to remain unsatisfied, and spend it instead on your exits, alliances and boundaries. Rage at a rigged game, they note, is not a symptom. It is data.",
+        "example": "A junior doctor kept volunteering for the rota gaps her hospital had left deliberately unfilled for years - her exhaustion quietly subsidising a staffing decision. Naming it ('my burnout is their budget strategy') did not fill the rota; it stopped her donating the subsidy and started a collective conversation instead.",
+        "action": "Ask of your biggest exhaustion: 'If this system were designed to burn people out, what would it look like?' If the answer resembles your Tuesday, one boundary or one ally conversation is worth more than another resilience podcast."
+      },
+      {
+        "title": "The Madwoman in the Attic: Feelings Are Not the Enemy",
+        "chapter": "Chapter 5: The Madwoman in the Attic",
+        "summary": "Using the gothic image of the woman locked in the attic, the book addresses the feelings we are taught to imprison - rage, grief, need, the wish to quit - because they are unseemly in a Human Giver. Locked feelings do not die; they bang on the floorboards as insomnia, snapping, numbness, illness. The alternative is neither venting on others nor obeying the feeling's first draft of action: it is letting the madwoman out into one safe room - voice, page, therapist, friend - and listening to her as a witness with information. Feelings, in their phrase, are tunnels: you do not decorate them or live in them. You go through, and there is light if you keep moving.",
+        "example": "A caregiver who believed anger at her demented father made her monstrous began writing him unsent letters at midnight - rage, guilt, love in their real proportions. The anger did not vanish; it moved out of her body and her blood pressure chart, she reports, read like a different woman's by spring.",
+        "action": "Give your most locked feeling ten minutes of typed, unedited, unsent expression tonight. Close the document when the timer ends. Tunnels are walked through, not furnished."
+      },
+      {
+        "title": "Active Rest: Sleep Is a Cycle Too",
+        "chapter": "Chapter 6: Active Rest (Sleep) and the Planning Fallacy",
+        "summary": "Sleep, the book argues, is not passive recovery you earn but active biological maintenance - memory consolidation, metabolic clearing, emotional recalibration - and it is usually the first casualty of the giver schedule and the last thing defended. They pair this with the 'planning fallacy' of exhaustion: the burned-out brain keeps scheduling for the person it wishes it were. Their counter is almost embarrassingly operational: plan for forty percent less, protect sleep like medication, and treat the friend who cancels kindly as your role model for your own calendar. Rest is not the reward for finished work. It is the condition under which work - and a self - remains possible.",
+        "example": "A founder who guarded her sleep 'like a startup metric' - phone outside the bedroom, a shutdown ritual, the same hour even in launch weeks - noticed her cofounder treating 3 AM heroics as leadership. Within a year his decisions at hour sixteen were costing more than his hours were earning, and the board conversation was not about effort.",
+        "action": "Tonight, set the alarm for the morning backwards: choose the wake time, subtract eight hours, and let that set a phone-off time. Defend one week of it before judging - sleep debt is not repaid in a night."
+      },
+      {
+        "title": "Meaning Is Not Found in the Fire: Connection Completes What Achievement Cannot",
+        "chapter": "Chapter 7: What Makes It Meaningful / Joyful Connections",
+        "summary": "The burned-out often chase meaning through more output: if the work mattered more, the exhaustion would feel noble. The research the book reviews points elsewhere - toward what they call joyful connection and a 'something larger' that is chosen and relational: people, craft, faith, cause, held in company. Meaning that depends on metrics evaporates on schedule; meaning held in relationships refills. This is also their answer to loneliness inside crowded lives: the cure is not more people but being genuinely known by a few - the specific experience of another nervous system settling yours, which is, not coincidentally, also how stress cycles close.",
+        "example": "Two paramedics on the same brutal rota diverged over a year: one isolated to 'recover', the other kept a standing Thursday dinner with two colleagues where the rule was honesty for the first ten minutes, jokes after. Same shifts. Her sick days halved; his doubled - a small, uncontrolled experiment the whole station quietly observed.",
+        "action": "This week, upgrade one interaction from logistics to actual contact: ten unhurried minutes with one person who settles your nervous system. Put it in the calendar with the same seriousness as a deadline, because biologically it is one."
+      },
+      {
+        "title": "You Are the Newest Person You Know: Growing Down Into the Self",
+        "chapter": "Chapter 8: Growing Survivor's Garden (final chapter)",
+        "summary": "The closing movement returns the burned-out reader to an almost forgotten authority: your own signals. Between Human Giver Syndrome, rigged games and years of overriding the body's messages, most exhausted people have lost interoception - they cannot feel hunger, tiredness or 'enough' until collapse delivers the message in bulk. The final practice is therefore retraining: treating yourself, in their image, like a garden you tend rather than a machine you drive - noticing seasons, feeding before famine, and letting some fields lie fallow without filing it as failure. The opposite of burnout, the book lands, is not a productivity system. It is a person back in possession of their own readings.",
+        "example": "A nurse with twenty years of override learned the practice from the book's smallest exercise: rating hunger, tension and tiredness 1-10 three times a day, in her notes app, no action required. The acting came by itself - she began eating before the crash, leaving before the snap. 'I did not get a new job,' she says. 'I got the dashboard back.'",
+        "action": "Three times today, rate hunger, tension and tiredness 1-10, no fixing allowed. After a week of readings, your patterns will introduce themselves - and one kind adjustment usually suggests itself."
+      }
+    ],
+    "actionPlan": [
+      "Separate the columns: name your stressors and your stress, and stop treating each with the other's tool.",
+      "Complete the cycle daily: twenty minutes of movement at the seam between work and evening, before the phone.",
+      "Say one need today without apologising for it; note what the discomfort actually is.",
+      "Rate hunger, tension and tiredness three times a day for a week; let one kind adjustment suggest itself.",
+      "Defend sleep like medication: fixed phone-off time, eight hours counted backwards from waking."
+    ],
+    "caveat": "The book is written primarily to women, in direct conversation with the expectations placed on them; readers outside that address will find the physiology universal and some chapters to translate. Its structural argument also cuts both ways: naming rigged games is liberating, and it can become a permission slip to stop examining the parts of exhaustion that are genuinely ours. The Nagoski sisters keep both in view - the reader should too.",
+    "graveLink": "segway-hype"
   }
 ];
 if (typeof window !== "undefined") window.BOOKS = BOOKS;

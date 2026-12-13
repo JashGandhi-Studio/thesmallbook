@@ -166,10 +166,33 @@
     'Small lessons compound into big shifts.'
   ];
 
+  /* v431: the quote is per person, not per planet - seeded by
+     you + today, drawn from the library's own 2,100 book quotes,
+     weighted toward the shelves you actually spend time on */
   function getDailyQuote() {
-    var daySeed = getDaySeed();
-    var idx = hashString(daySeed) % QUOTES.length;
-    return QUOTES[idx];
+    var pool = QUOTES.slice();
+    try {
+      var books = window.BOOKS || [];
+      var cats = (window.TSB_TASTE431 && TSB_TASTE431.topCats) ? TSB_TASTE431.topCats(3) : [];
+      var mine = [];
+      books.forEach(function (b) {
+        var qs = b.quotes || [];
+        if (!qs.length) return;
+        if (cats.indexOf(b.category) !== -1) qs.forEach(function (q) { mine.push(q); });
+        qs.forEach(function (q) { pool.push(q); });
+      });
+      if (mine.length > 12) pool = mine.concat(QUOTES);
+    } catch (e) {}
+    var key = "guest";
+    try {
+      if (window.TSB_TASTE431) key = TSB_TASTE431.userKey();
+      else {
+        var s2 = JSON.parse(localStorage.getItem("tsb_auth_session") || "null");
+        key = (s2 && s2.user && (s2.user.id || s2.user.email)) || localStorage.getItem("tsb_device_id") || "guest";
+      }
+    } catch (e) {}
+    var idx = hashString(getDaySeed() + "|" + key + "|quote") % pool.length;
+    return pool[idx];
   }
 
   function formatDate() {

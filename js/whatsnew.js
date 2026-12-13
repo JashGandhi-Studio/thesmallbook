@@ -9,6 +9,20 @@
   var BUILD = String(window.TSB_BUILD || "430");
   var KEY = "tsb_whatsnew_seen";
   var NEWS = {
+    "431": {
+      title: "What's new in Build 431",
+      points: [
+        ["❓", "Ask the Library, everywhere", "A big Ask button now sits on the home page, on every book, and in Learn. Ask answers from all 705 books, the 362 unspoken rules, the 51 principles, 5,395 lessons and 598 graves - and its suggested questions are picked for you, fresh every day."],
+        ["🌍", "The library in 23 languages", "Book summaries now exist in Hindi, Bengali, Tamil, Telugu, Marathi, Urdu and 17 more languages. Tap one and the book opens right here, in that language."],
+        ["🎧", "Listening: 3 books a week, free", "Free listening is now simple: 3 books or shows every week, counted only when a new title actually starts. One more is on us if you ask. Gold (₹99) lifts the limit completely."],
+        ["🧠", "A shelf that learns your taste", "The app now remembers what you read, search and listen to - on this device, and in your account when you sign in - so your daily quote, suggestions and shelf fit you. It is never sold, and there are no third-party trackers."],
+        ["🚪", "Found us on Google? The first book is on us", "Land on a book from search and read it fully, free. Wander further and we will ask you to sign in - free, a minute, nothing hidden."],
+        ["⚡", "Faster, and it answers instantly", "The old loading screen is gone for good. Post a story or a comment and it appears the moment you tap - the library catches up behind it."],
+        ["🌧️", "Books for the season you're in", "Heartbroken? Burnt out? Starting over after a failure? A new shelf picks the right books for the weather you're in, and five new shelves joined the library - including When Things Fall Apart, Option B and Burnout."],
+        ["📚", "Every page is now a real read", "Book and shelf pages grew into full articles: the psychology under the book, the rule of life it teaches, and doors to keep reading - not just a summary and a list."],
+        ["📦", "The kits, up close", "Kit One and Kit Two now show themselves as real cases you can open - tap a pack and it bursts open. Order a physical case file of printed documents, delivered to your door (COD available)."]
+      ]
+    },
     "430": {
       title: "What's new in Build 430",
       points: [
@@ -23,7 +37,7 @@
     "429": {
       title: "What's new in Build 429",
       points: [
-        ["🎧", "Listening got a fair meter", "Sign in once and listen free for 10 minutes a week - counted only while sound is actually playing - plus a free 5-minute weekly top-up. Gold (₹99) removes the meter. Reading stays free forever."],
+        ["🎧", "Listening got a fair meter", "Sign in once and listen free for 10 minutes a week - counted only while sound is actually playing - plus a free 5-minute weekly top-up. Gold (₹99) removes the meter. Reading stays free."],
         ["⚖️", "Learn the principles", "51 ideas that run through the library - the Purple Cow, the 80/20 rule, Loss Aversion, the Habit Loop - each explained simply and linked to the books that teach it. Find them under Learn."],
         ["📦", "The Kit box, in 3D", "The Case 002 box now hovers on the Kit page and opens to show exactly what ships. Something wrong with an order? We fix it on WhatsApp first; cancelling stays one honest step away."],
         ["🧭", "Onboarding, unstuck", "The topic step no longer buries choices on smaller phones, and every question can be skipped - your shelf gets mixed for you."],

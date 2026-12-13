@@ -11916,3 +11916,18 @@ html.dark :focus-visible { outline-color: #FFC800; }
 .gv-chip b { font-size: 13.5px; }
 .gv-chip span { font-size: 11.5px; opacity: .72; line-height: 1.35; }
 .search-hit-grave .search-hit-gemoji { font-size: 19px; width: 40px; text-align: center; flex: none; }
+
+/* v431: the DM composer belongs to the bottom of the screen, not to
+   the end of a short message list. The thread becomes a full-height
+   flex column: messages take the space and scroll inside it, the
+   composer is pinned under them whether there are two bubbles or
+   two hundred, keyboard open or not. */
+.dmpage .cm-wrap {
+  display: flex; flex-direction: column;
+  min-height: calc(100dvh - 60px);
+  padding-bottom: calc(var(--bar-total, 0px) + 10px);
+  box-sizing: border-box;
+}
+.dmpage .dm-thread { flex: 1 1 auto; min-height: 0; }
+.dmpage .dm-msgs { flex: 1 1 auto; min-height: 0; max-height: none; }
+.dmpage .dm-send { position: sticky; bottom: calc(var(--bar-total, 84px) + 8px); margin-top: 10px; flex: none; }

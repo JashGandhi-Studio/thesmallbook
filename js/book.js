@@ -877,9 +877,11 @@
      ============================================================ */
   let VOICES = [];
   function refreshVoices() { VOICES = speechSynthesis ? speechSynthesis.getVoices() : []; }
-  if ("speechSynthesis" in window) {
+  if (window.speechSynthesis) {
     refreshVoices();
-    speechSynthesis.onvoiceschanged = refreshVoices;
+    /* some WebViews expose the property but no usable object - a
+       failed assignment here must never kill the rest of the page */
+    try { speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
   }
 
   /* Android/Chrome often return an EMPTY voice list at first - poll until ready */
@@ -1009,7 +1011,10 @@
     speechQueue = [];
     currentUtterance = null;
     if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
-    speechSynthesis.cancel();
+    /* a browser with no speech engine has nothing to cancel - and
+       throwing here would kill the tap that called us (the podcast
+       button stops speech first, then plays) */
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
     if (speakingBtn) {
       speakingBtn.classList.remove("speaking");
       speakingBtn.textContent = "🔊 LISTEN";

@@ -13,7 +13,7 @@
 (function () {
   "use strict";
   var CFG = (window.TSB_CONFIG && window.TSB_CONFIG.KIT) || {};
-  var PRICES = CFG.PRICE || { android: 129, iphone: 159 };
+  var PRICES = CFG.PRICE || { one: { android: 129, iphone: 159 }, two: { android: 199, iphone: 229 } };
   var BANDS = CFG.DISTANCE || [
     { id: "near", label: "Within 5 km", add: 0 },
     { id: "mid", label: "5 to 10 km", add: 30 },
@@ -56,7 +56,10 @@
   function totals(couponOk) {
     var device = chosen("device") || "android";
     var band = bandOf(chosen("band") || "near");
-    var base = couponOk ? FIRST : (PRICES[device] || 129);
+    /* v431: the price belongs to the kit now - Kit One 129/159,
+       Kit Two 199/229; the referral first-order price is still 99 */
+    var kitPrices = PRICES[chosenKit()] || PRICES.one || {};
+    var base = couponOk ? FIRST : (kitPrices[device] || 129);
     return { device: device, band: band, base: base, delivery: band.add, total: base + band.add, couponOk: !!couponOk };
   }
 
@@ -76,6 +79,10 @@
     var lines = "";
     lines += "<div><span>Case File Kit · " + esc(kit.label) + " — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition, PDF included" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
     lines += "<div><span>Delivery · " + esc(t.band.label) + "</span><b>" + (t.delivery ? inr(t.delivery) : "FREE") + "</b></div>";
+    var kp = PRICES[chosenKit()] || PRICES.one || {};
+    var dA = $("kDevA"), dI = $("kDevI");
+    if (dA) dA.textContent = "🤖 Android · " + inr(kp.android || 129);
+    if (dI) dI.textContent = "🍎 iPhone · " + inr(kp.iphone || 159);
     $("kitLines").innerHTML = lines;
     $("kitTotal").textContent = inr(t.total);
     var tag = $("kitTotalTag"); if (tag) tag.textContent = "TOTAL · " + kit.short;
@@ -369,6 +376,11 @@
       var one = document.getElementById("ksDetailOne"), two = document.getElementById("ksDetailTwo");
       if (one) one.hidden = which !== "one";
       if (two) two.hidden = which !== "two";
+      /* v431: the chosen 3D pack flips its flap and the case
+         documents fan out of it, up on the stage */
+      document.querySelectorAll(".k3-pack").forEach(function (p) {
+        p.classList.toggle("burst", p.getAttribute("data-open-kit") === which);
+      });
       var radio = document.querySelector('input[name="kit"][value="' + which + '"]');
       if (radio && !radio.checked) { radio.checked = true; try { radio.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} }
       paintTotals();
@@ -390,7 +402,13 @@
         var one = document.getElementById("ksDetailOne"), two = document.getElementById("ksDetailTwo");
         if (one) one.hidden = true;
         if (two) two.hidden = true;
+        document.querySelectorAll(".k3-pack").forEach(function (p) { p.classList.remove("burst"); });
         sc.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+    document.querySelectorAll(".k3-pack").forEach(function (p) {
+      p.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickKit(p.getAttribute("data-open-kit"), true); }
       });
     });
     try {

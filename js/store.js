@@ -270,7 +270,7 @@
         '<div class="st-modal__grab"></div>' +
         '<div class="st-nudge">' + logoHTML(o) +
           "<h2>" + esc(o.brand) + " is behind the shelf</h2>" +
-          "<p>" + esc(o.value) + " - unlock all " + DATA.offers.length + "+ perks two ways: publish " + (a && a.signed ? left + " more " + (left === 1 ? "story" : "stories") : INSIDER_POSTS + " stories") + " in the Community to unlock free forever, OR unlock immediately with TSB Gold (₹99/mo or ₹999/yr).</p>" +
+          "<p>" + esc(o.value) + " - unlock all " + DATA.offers.length + "+ perks two ways: publish " + (a && a.signed ? left + " more " + (left === 1 ? "story" : "stories") : INSIDER_POSTS + " stories") + " in the Community to unlock them for good, OR unlock immediately with TSB Gold (₹99/mo or ₹999/yr).</p>" +
           '<div class="st-nudge__btns"><a href="gold.html">💛 UNLOCK WITH GOLD</a><a href="write.html">✍️ WRITE A STORY</a></div>' +
           '<button class="st-dead" id="stX" type="button" style="background:none;border:0;cursor:pointer;width:100%;margin-top:14px">Not now</button>' +
         "</div>" +

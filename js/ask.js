@@ -650,7 +650,29 @@
     var pc = personalChips();
     pc.forEach(function (c) { chips.push(c); });
     QUICK.slice(0, pc.length ? 2 : 4).forEach(function (c) { chips.push(c); });
-    return chips;
+    /* v431: today's picks - seeded per reader, so your suggestions
+       are not everyone's suggestions, and they change tomorrow */
+    dailyChips431().forEach(function (c) { chips.push(c); });
+    return chips.slice(0, 8);
+  }
+
+  function dailyChips431() {
+    try {
+      var pool = [];
+      (window.TSB_ASK_DATA || []).forEach(function (d) { pool.push({ label: "❓ " + d.q, q: d.q }); });
+      if (RULES431) RULES431.slice(0, 60).forEach(function (r) {
+        pool.push({ label: "📐 What is " + r.n + "?", q: "What is " + r.n + "?" });
+      });
+      pool.push({ label: "💸 How does Gold work?", q: "How does Gold work and what does it cost?" });
+      pool.push({ label: "🕵️ What's in the Kit?", q: "What do I get in the Case File Kit?" });
+      pool.push({ label: "📚 Atomic Habits summary in Hindi", q: "Atomic Habits summary in Hindi" });
+      pool.push({ label: "📐 What is the Zeigarnik effect?", q: "What is the Zeigarnik effect?" });
+      var T = window.TSB_TASTE431;
+      if (T && T.pickDaily) return T.pickDaily(pool, 3, "askchips");
+      var day = new Date().toISOString().slice(0, 10), h = 0;
+      for (var i = 0; i < day.length; i++) h = (h * 31 + day.charCodeAt(i)) >>> 0;
+      return [pool[h % pool.length], pool[(h + 7) % pool.length], pool[(h + 13) % pool.length]];
+    } catch (e) { return []; }
   }
 
   /* pick library questions whose books sit on the reader's chosen shelves */
@@ -1289,7 +1311,124 @@
     });
   }
 
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-set-lang]") : null;
+    if (a) { try { localStorage.setItem("tsb_lang", JSON.stringify(a.getAttribute("data-set-lang"))); } catch (_) {} }
+  });
+
+  /* ================= v431 · THE INTENT LAYER =================
+     Three new kinds of answer, all from the library's own data:
+     (1) the 362 rules + 51 principles in Learn, (2) the honest
+     money answer (how this library earns), (3) a book summary in
+     any of 23 languages. Anything else falls through to the
+     classic search below, unchanged. */
+  var RULES431 = null, rulesLoading = null;
+  function ensureRules431() {
+    if (RULES431) return Promise.resolve(RULES431);
+    if (rulesLoading) return rulesLoading;
+    rulesLoading = new Promise(function (res) {
+      var sc = document.createElement("script");
+      sc.src = "js/rules-index.js?v=431";
+      sc.onload = function () { RULES431 = window.TSB_RULES431 || []; res(RULES431); };
+      sc.onerror = function () { RULES431 = []; res(RULES431); };
+      document.head.appendChild(sc);
+    });
+    return rulesLoading;
+  }
+  function matchRule431(q, rules) {
+    var toks = words(q);
+    if (!toks.length) return null;
+    var best = null, bestScore = 0;
+    rules.forEach(function (r) {
+      var name = words(r.n);
+      var score = 0, nameHit = 0;
+      name.forEach(function (w) { if (toks.indexOf(w) !== -1) { score += 3; nameHit++; } });
+      if (!nameHit && name.length) {
+        var hay = (r.w + " " + r.c).toLowerCase();
+        toks.forEach(function (w) { if (w.length > 3 && hay.indexOf(w) !== -1) score += 1; });
+      }
+      if (score > bestScore) { bestScore = score; best = r; }
+    });
+    return bestScore >= 3 ? best : null;
+  }
+  function ruleCard431(r, q) {
+    var books = [];
+    try { books = searchLessons(r.n, 3); } catch (e) {}
+    var srcs = books.map(function (x) {
+      return srcCard(x.book.id, x.lesson.title, (x.lesson.summary || "").slice(0, 110) + "…");
+    }).join("");
+    return answerBlock(r.t === "principle" ? t("THE PRINCIPLE") : t("THE RULE"), r.w, "\u201C" + q + "\u201D") +
+      (r.c ? '<div class="aq-move aq-move--one"><div><b>' + esc(t("THE COUNTER-MOVE")) + "</b><span>" + esc(r.c) + "</span></div></div>" : nextMove(null)) +
+      '<div class="aq-srcs"><a class="aq-src" href="learn/' + r.s + '.html"><span class="aq-src__go">' + esc(t("FULL PAGE")) + ' →</span><b>' + esc(r.n) + "</b><span>" + esc(t("What it is, where it shows up, and the books that teach it.")) + "</span></a></div>" +
+      (srcs ? sourceHead(books.length, t("FROM THE LIBRARY")) + '<div class="aq-srcs">' + srcs + "</div>" : "") +
+      '<div class="aq-foot">✦ ' + esc(t("from the Learn shelf - 362 rules and 51 principles")) + " ✦</div>";
+  }
+  function moneyCard431(q) {
+    var C = window.TSB_CONFIG || {};
+    var price = (C.KIT && C.KIT.PRICE) || {};
+    var one = price.one || { android: 129, iphone: 159 }, two = price.two || { android: 199, iphone: 229 };
+    var txt = "Plainly, because you asked: reading everything here is free. The library earns two ways. Gold (₹99 for 30 days) removes the listening limit - free listening is 3 books or shows a week, counted when a title actually starts. And the Case File Kit is a printed mystery box: Kit One ₹" + one.android + "/₹" + one.iphone + ", Kit Two ₹" + two.android + "/₹" + two.iphone + ", with the full PDF on WhatsApp the same night. You pay by UPI and paste the 12-digit reference; our server matches it. No ads, and your reading data is never sold.";
+    return answerBlock(t("HOW IT WORKS"), txt, "\u201C" + q + "\u201D") +
+      nextMove("Start free: your first 3 listens this week are on us.") +
+      '<div class="aq-srcs">' +
+      '<a class="aq-src" href="gold.html"><span class="aq-src__go">GOLD →</span><b>Gold · ₹99 / 30 days</b><span>Unlimited listening, every voice, every device.</span></a>' +
+      '<a class="aq-src" href="kit.html"><span class="aq-src__go">THE KIT →</span><b>Case File Kit · from ₹' + one.android + '</b><span>Two sealed investigations. The PDF lands tonight; the box follows by post.</span></a></div>' +
+      '<div class="aq-foot">✦ ' + esc(t("no ads, nothing sold, nothing hidden")) + " ✦</div>";
+  }
+  var LANG431 = { hindi: "hi", bengali: "bn", bangla: "bn", tamil: "ta", telugu: "te", marathi: "mr", urdu: "ur", malayalam: "ml", kannada: "kn", punjabi: "pa", spanish: "es", portuguese: "pt", french: "fr", german: "de", italian: "it", russian: "ru", arabic: "ar", turkish: "tr", indonesian: "id", vietnamese: "vi", thai: "th", japanese: "ja", korean: "ko", chinese: "zh" };
+  function langCard431(q) {
+    var m = String(q).toLowerCase().match(/(.+?)\s+(?:summary|book|kitab|pustak)?\s*(?:in|mein|me)\s+(hindi|bengali|bangla|tamil|telugu|marathi|urdu|malayalam|kannada|punjabi|spanish|portuguese|french|german|italian|russian|arabic|turkish|indonesian|vietnamese|thai|japanese|korean|chinese)\b/);
+    if (!m) return null;
+    var code = LANG431[m[2]];
+    var lname = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+    var toks = words(m[1].replace(/^(the|a|summary of|summarize|book)\s+/g, ""));
+    var best = null;
+    (window.BOOKS || []).forEach(function (b) {
+      var tt = b.title.toLowerCase();
+      var hit = toks.filter(function (w) { return tt.indexOf(w) !== -1; }).length;
+      if (toks.length && hit === toks.length && (!best || b.title.length < best.title.length)) best = b;
+    });
+    if (!best) {
+      return answerBlock(t("IN YOUR LANGUAGE"), "The library keeps summaries in 23 languages. Open the " + lname + " shelf and pick your book - the full breakdown then opens in the app, in " + lname + ".", "\u201C" + q + "\u201D") +
+        '<div class="aq-srcs"><a class="aq-src" href="lang/' + code + '/index.html"><span class="aq-src__go">' + esc(lname.toUpperCase()) + ' →</span><b>Book summaries in ' + esc(lname) + "</b><span>700 books, translated from the library's own words.</span></a></div>";
+    }
+    return answerBlock(t("IN YOUR LANGUAGE"), best.title + " by " + best.author + " - the summary exists in " + lname + ", translated from this library's own words: " + (best.oneLiner || best.tagline || ""), "\u201C" + q + "\u201D") +
+      '<div class="aq-srcs">' +
+      '<a class="aq-src" href="lang/' + code + "/books/" + best.id + '.html"><span class="aq-src__go">' + esc(lname.toUpperCase()) + ' →</span><b>' + esc(best.title) + " in " + esc(lname) + "</b><span>The summary and every lesson title, in " + esc(lname) + ".</span></a>" +
+      '<a class="aq-src" href="book.html?id=' + best.id + '" data-set-lang="' + code + '"><span class="aq-src__go">OPEN APP →</span><b>Read it in the app, in ' + esc(lname) + "</b><span>The interactive breakdown, set to " + esc(lname) + ".</span></a></div>" +
+      '<div class="aq-foot">✦ ' + esc(t("the app speaks 26 languages - this is one of them")) + " ✦</div>";
+  }
+  function answerIntent431(q) {
+    var ql = String(q).toLowerCase();
+    if (/(gold|price|cost|\u20B9|\brs\b|pay|paid|subscription|monet|earn|make money|kit.*(cost|price)|how.*charge)/.test(ql) &&
+        /(gold|kit|price|cost|pay|earn|money|monet|charge|subscription|worth)/.test(ql)) {
+      return Promise.resolve(moneyCard431(q));
+    }
+    var lc = langCard431(q);
+    if (lc) return Promise.resolve(lc);
+    return ensureRules431().then(function (rules) {
+      var r = matchRule431(q, rules);
+      return r ? ruleCard431(r, q) : null;
+    });
+  }
+
   function answer(q) {
+    /* v431: remember the question (taste), then let the intent
+       layer try - a rule, the money answer, a language page -
+       before the classic library search takes over */
+    try { if (window.TSB_TASTE431) TSB_TASTE431.note("ask", String(q).slice(0, 80)); } catch (e) {}
+    var stopT = thinking();
+    answerIntent431(q).then(function (html) {
+      stopT();
+      if (html) renderBotAnswer(q, html);
+      else answerCore(q);
+    }).catch(function () {
+      try { stopT(); } catch (e) {}
+      answerCore(q);
+    });
+  }
+
+  function answerCore(q) {
     var lang = getLang();
     var topic = findTopic(q);
     var stopT = thinking();
@@ -1575,6 +1714,9 @@
       }
     });
     renderChips();
+    /* v431: warm the rules index so today's chips can offer a rule
+       within the first second, not the first question */
+    ensureRules431().then(function () { renderChips(); }).catch(function () {});
     var hist = loadHist();
     if (hist.length >= 2) {
       hist.forEach(function (m) {

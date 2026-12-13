@@ -1640,7 +1640,7 @@
         finish(ok ? "Kept this book and its voice on the phone."
                   : "Kept the book. Your phone's own voice will read it offline.");
       };
-      import("./tts-piper.mjs?v=430").then(function (m) {
+      import("./tts-piper.mjs?v=431").then(function (m) {
         if (!m || !m.download || !m.status) { vmDone(false); return; }
         m.status().then(function (all) {
           var here = (all || []).filter(function (x) { return x.lang === "en" && x.stored && x.tier === "basic"; })[0];

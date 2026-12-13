@@ -1,28 +1,30 @@
 /* ============================================================
-   THESMALLBOOK · LISTEN METER (listen-meter.js) · v429
+   THESMALLBOOK · LISTEN METER (listen-meter.js) · v431
    The deal, in plain words:
-   • Reading is free forever. Listening asks you to sign in, so
-     your minutes belong to your account, not to one phone.
-   • A signed-in reader gets 10 free minutes of listening every
-     week, plus one 5-minute extension they can claim when the
-     10 run out (15 minutes a week, total, resets Monday).
-   • The meter counts ONLY seconds when sound is actually
-     playing. Pressing play and walking away from a paused
-     player costs nothing; a player left open costs nothing.
-   • Gold (₹99 for 30 days) listens without a meter, on every
+   • Reading is free. Listening asks you to sign in, so your
+     listens belong to your account, not to one phone.
+   • A signed-in reader gets 3 free listens every week, plus
+     one more they can claim on us (4 a week, resets Monday).
+     A "listen" is a title: it counts when a new book or show
+     actually starts playing. Re-listening to the same title
+     is free all week; press play and walk away from a paused
+     player and nothing is counted.
+   • Gold (₹99 for 30 days) listens without a limit, on every
      device. Checkout is goldpay.js - UPI with the 12-digit
      reference (UTR) claim, verified on the server.
-   The meter is a fairness gate, not a vault: it lives on the
-   device (per account key). Gold itself stays server-verified
-   exactly as before; nothing here can mint Gold.
+   Locking, honestly: the ledger is keyed to the account,
+   signed so casual edits read as tampering (a tampered
+   ledger counts as spent), and mirrored into the account's
+   Supabase metadata whenever the network allows - clearing
+   this phone's storage no longer resets the week. Gold
+   itself stays server-verified; nothing here can mint Gold.
    ============================================================ */
 (function () {
   "use strict";
   if (window.TSB_METER) return;
 
-  var BASE_SEC = 600;        /* 10 free minutes a week */
-  var EXT_SEC = 300;         /* one claimable 5-minute extension */
-  var KEY = "tsb_listen_meter_v429";
+  var FREE_TITLES = 3;       /* 3 free listens (titles) a week */
+  var KEY = "tsb_listen_meter_v431";
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -85,18 +87,91 @@
     var wk = 1 + Math.round((t - first) / (7 * 864e5));
     return t.getUTCFullYear() + "-W" + (wk < 10 ? "0" : "") + wk;
   }
+  function fnv(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+  function sigOf(L) {
+    return fnv(uid() + "|" + L.w + "|" + Object.keys(L.titles).sort().join(",") + "|" + (L.ext ? 1 : 0) + "|tsb431");
+  }
   function ledger() {
-    var k = KEY + "::" + uid();
     var w = weekId();
-    var L = lsGet(k, null);
-    if (!L || L.w !== w) { L = { w: w, used: 0, ext: false }; lsSet(k, L); }
+    var L = lsGet(KEY + "::" + uid(), null);
+    if (!L || L.w !== w || !L.titles || typeof L.titles !== "object") {
+      L = { w: w, titles: {}, ext: false };
+      L.sig = sigOf(L); lsSet(KEY + "::" + uid(), L);
+      return L;
+    }
+    if (L.sig !== sigOf(L)) L.tampered = true;   /* edited by hand: counts as spent */
     return L;
   }
-  function allowance(L) { return BASE_SEC + (L.ext ? EXT_SEC : 0); }
-  function remaining() {
+  function saveLedger(L) {
+    delete L.tampered;
+    L.sig = sigOf(L);
+    lsSet(KEY + "::" + uid(), L);
+    pushRemote(L);
+  }
+  function capOf(L) { return FREE_TITLES + (L.ext ? 1 : 0); }
+  function usedOf(L) { return L.tampered ? capOf(L) : Object.keys(L.titles).length; }
+  function remainingTitles() {
     if (goldState === "gold") return Infinity;
     var L = ledger();
-    return Math.max(0, allowance(L) - L.used);
+    return Math.max(0, capOf(L) - usedOf(L));
+  }
+  function titleKey(st) {
+    if (!st) return null;
+    return st.key || (st.type ? st.type + ":" + (st.bookId || st.title || "") : null);
+  }
+
+  /* -------- the account mirror (Supabase user metadata) --------
+     Best-effort and offline-safe: pushes are debounced, pulls
+     merge restrictively (union of spent titles), and a failure
+     anywhere simply leaves the on-device ledger in charge. */
+  function sbBase() {
+    var C = window.TSB_CONFIG || {};
+    return C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? { u: C.SUPABASE_URL, k: C.SUPABASE_ANON_KEY } : null;
+  }
+  function sbToken() {
+    var s = lsGet("tsb_auth_session", null);
+    return s && s.access_token ? s.access_token : null;
+  }
+  var pushT = null;
+  function pushRemote(L) {
+    var b = sbBase(), t = sbToken();
+    if (!b || !t) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(function () {
+      try {
+        fetch(b.u + "/auth/v1/user", {
+          method: "PUT",
+          headers: { apikey: b.k, Authorization: "Bearer " + t, "Content-Type": "application/json" },
+          body: JSON.stringify({ data: { tsb_meter431: { w: L.w, titles: L.titles, ext: !!L.ext } } })
+        }).catch(function () {});
+      } catch (e) {}
+    }, 700);
+  }
+  var pulled = false;
+  function pullRemote() {
+    var b = sbBase(), t = sbToken();
+    if (!b || !t || pulled) return;
+    pulled = true;
+    try {
+      fetch(b.u + "/auth/v1/user", { headers: { apikey: b.k, Authorization: "Bearer " + t } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var m = j && j.user_metadata && j.user_metadata.tsb_meter431;
+          if (!m || !m.titles) return;
+          var L = ledger();
+          if (m.w !== L.w) return;
+          var changed = false;
+          Object.keys(m.titles).forEach(function (k2) {
+            if (!(k2 in L.titles)) { L.titles[k2] = m.titles[k2]; changed = true; }
+          });
+          if (m.ext && !L.ext) { L.ext = true; changed = true; }
+          if (changed || L.tampered) saveLedger(L);
+        }).catch(function () {});
+    } catch (e) {}
   }
 
   /* ---------------- the wall sheet ---------------- */
@@ -136,7 +211,6 @@
       setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3600);
     } catch (e) {}
   }
-  function mins(sec) { return Math.max(0, Math.ceil(sec / 60)); }
   function rootHref(file) {
     var s = document.querySelector('script[src*="js/audioplayer.js"]');
     if (!s) return file;
@@ -147,25 +221,25 @@
     if (sheet) return;
     css();
     var L = ledger();
-    var left = remaining();
     sheet = document.createElement("div");
     sheet.className = "lm";
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-modal", "true");
-    var kit = '<a class="lm-kit" href="' + esc(rootHref("kit.html")) + '"><i aria-hidden="true">🕵️</i><span><b>Prefer clues on paper?</b><span>The Case 002 Kit - the full case in an envelope at your door, ₹129.</span></span></a>';
+    var kit = '<a class="lm-kit" href="' + esc(rootHref("kit.html")) + '"><i aria-hidden="true">🕵️</i><span><b>Prefer clues on paper?</b><span>The Case File Kits - two sealed investigations at your door, from ₹129. The PDF lands the same night.</span></span></a>';
     var html = '<button type="button" class="lm-x" data-lm="close" aria-label="Close">✕</button>';
     if (kind === "signin") {
       html += '<p class="lm__k">Listen</p><h2 class="lm__h">Sign in to press play</h2>' +
-        '<p class="lm__p">Reading every book here stays free, signed in or not. Listening asks for a sign-in so your free minutes - and Gold, if you ever take it - belong to <b>you</b>, on every phone you use.</p>' +
+        '<p class="lm__p">Reading every book here is free, signed in or not. Listening asks for a sign-in so your 3 free listens a week - and Gold, if you ever take it - belong to <b>you</b>, on every phone you use. Signing in is free and takes a minute; no card, nothing hidden.</p>' +
         '<div class="lm__stack"><button type="button" class="lm__b" data-lm="signin">Sign in - it takes a minute</button>' +
         '<button type="button" class="lm__b lm__b--ghost" data-lm="close">Keep reading instead</button></div>' + kit;
     } else {
-      var pct = Math.min(100, Math.round((L.used / Math.max(1, allowance(L))) * 100));
-      html += '<p class="lm__k">Your free listening</p><h2 class="lm__h">' + (left > 0 ? "That is this week's free listening done" : "That is this week's free listening done") + '</h2>' +
-        '<p class="lm__p">You get 10 free minutes of listening a week, counted only while sound is actually playing. Gold removes the meter entirely - every book, every voice, every device.</p>' +
-        '<div class="lm__meter"><div class="lm__bar"><i style="width:' + pct + '%"></i></div><div class="lm__lab"><span>' + mins(L.used) + ' of ' + mins(allowance(L)) + ' min used</span><span>Resets Monday</span></div></div>' +
+      var cap = capOf(L), used = usedOf(L);
+      var pct = Math.min(100, Math.round((used / Math.max(1, cap)) * 100));
+      html += '<p class="lm__k">Your free listening</p><h2 class="lm__h">That\'s your ' + cap + ' free listens for this week</h2>' +
+        '<p class="lm__p">Every week you can listen to 3 books or shows free. A listen counts when a new title actually starts playing - re-listening to the same one is free all week. Gold removes the limit entirely - every book, every voice, every device.</p>' +
+        '<div class="lm__meter"><div class="lm__bar"><i style="width:' + pct + '%"></i></div><div class="lm__lab"><span>' + used + ' of ' + cap + ' listens used</span><span>Resets Monday</span></div></div>' +
         '<div class="lm__stack"><button type="button" class="lm__b" data-lm="gold">Go Gold - ₹99 for 30 days</button>' +
-        (L.ext ? "" : '<button type="button" class="lm__b lm__b--ghost" data-lm="ext">Give me 5 more minutes (free)</button>') +
+        (L.ext ? "" : '<button type="button" class="lm__b lm__b--ghost" data-lm="ext">One more listen, on us (free)</button>') +
         '<button type="button" class="lm__b lm__b--ghost" data-lm="close">Keep reading instead</button></div>' +
         '<p class="lm__p" style="font-size:12.5px">Pay by UPI on the next screen and paste the 12-digit reference - Gold switches on by itself once it matches. No card, nothing renews.</p>' + kit;
     }
@@ -188,33 +262,67 @@
       } else if (act === "ext") {
         claimExtension();
         closeWall();
-        toast("Five more minutes, on us. They are yours until Monday.");
+        toast("One more listen, on us. It is yours until Monday.");
       }
     });
   }
   function claimExtension() {
-    var k = KEY + "::" + uid();
     var L = ledger();
-    if (!L.ext) { L.ext = true; lsSet(k, L); }
-    return remaining();
+    if (!L.ext) { L.ext = true; saveLedger(L); }
+    return remainingTitles();
   }
 
   /* ---------------- the gate ---------------- */
-  function gate() {
+  /* v431 hardening: the gate judges the title you are ABOUT to
+     play, never the one still parked in the player. Judging the
+     parked title let a spent week start one more book "as a
+     resume" and get caught a second later - a leak and a jolt.
+     Now the fourth new title is stopped before it makes a sound. */
+  function targetKeyFor(name, args) {
+    try {
+      if (name === "playBook" && args[0]) return "book:" + args[0];
+      if (name === "playAudiobook" && args[0]) return "ab:" + args[0];
+      if (name === "playDoc" && args[0]) return String(args[0]);
+      if (name === "playFeed" && args[0]) return "pod:" + (args[0].id || args[0].title || "");
+      /* playOriginal takes an episode INDEX but keys by episode
+         id - not derivable here, so it falls back to the state
+         check and the tick. Books and shows are exact. */
+    } catch (e) {}
+    return null;
+  }
+  function gate(targetKey) {
     /* returns true when playback may start */
     if (!signedIn()) { showWall("signin"); return false; }
     if (goldState === "gold") return true;
-    if (goldState === "unknown") {
-      /* do not punish a Gold member for a slow check: give Gold
-         a moment, then decide. Playback callers treat a delayed
-         answer as "try again" - the dock tap just works on the
-         second press if the answer was still travelling. */
-      resolveGold();
-      if (goldState === "gold") return true;
-      if (goldState === "unknown") return true;   /* benefit of the doubt, once */
+    var key = targetKey || null;
+    if (!key) {
+      var st = null;
+      try { st = window.TSB_AUDIO && TSB_AUDIO.state(); } catch (e) {}
+      key = titleKey(st);
     }
-    if (remaining() <= 0) { showWall("pay"); return false; }
+    var L = ledger();
+    if (remainingTitles() <= 0 && !(key && L.titles[key])) {
+      /* the week is spent and this title is new here. Never a free
+         pass - not even while Gold is still being checked. If the
+         check is merely slow, the wrapper below retries the tap
+         the moment Gold lands; if it settles on "free", the wall. */
+      if (goldState === "unknown") { resolveGold(); return false; }
+      showWall("pay");
+      return false;
+    }
+    if (goldState === "unknown") { resolveGold(); return true; }  /* week not spent: benefit of the doubt; the tick counts once Gold resolves */
     return true;
+  }
+  /* when a tap was held only because Gold was still checking, watch
+     for the answer and honour the tap if it lands on Gold */
+  function retryWhenGold(orig, self, args) {
+    var tries = 0;
+    var iv = setInterval(function () {
+      resolveGold();
+      if (goldState === "gold") { clearInterval(iv); try { orig.apply(self, args); } catch (e) {} }
+      else if (goldState === "free") { clearInterval(iv); showWall("pay"); }
+      else if (++tries > 24) { clearInterval(iv); showWall("pay"); }
+    }, 150);
   }
 
   /* ---------------- wrap the player ---------------- */
@@ -227,8 +335,9 @@
       var orig = A[name];
       if (typeof orig !== "function") return;
       A[name] = function () {
-        if (!gate()) return;
-        return orig.apply(A, arguments);
+        if (gate(targetKeyFor(name, arguments))) return orig.apply(A, arguments);
+        if (goldState === "unknown" && signedIn()) retryWhenGold(orig, A, arguments);
+        return;
       };
     });
     var origToggle = A.toggle;
@@ -237,8 +346,9 @@
         var st = null;
         try { st = A.state(); } catch (e) {}
         if (st && st.playing) return origToggle.apply(A, arguments);   /* pausing is always allowed */
-        if (!gate()) return;
-        return origToggle.apply(A, arguments);
+        if (gate()) return origToggle.apply(A, arguments);
+        if (goldState === "unknown" && signedIn()) retryWhenGold(origToggle, A, arguments);
+        return;
       };
     }
     /* buttons inside the player that call the engine directly are
@@ -246,8 +356,7 @@
        the gate is paused within a second and the wall explains. */
   }
 
-  /* ---------------- the tick: count only real sound ---------------- */
-  var warned = false;
+  /* ------------- the tick: count a title when it sounds ------------- */
   function tick() {
     var A = window.TSB_AUDIO;
     if (!A) return;
@@ -260,20 +369,23 @@
       return;
     }
     if (goldState !== "free") return;   /* gold or still checking: never count */
-    var k = KEY + "::" + uid();
+    var key = titleKey(st);
+    if (!key) return;
     var L = ledger();
-    L.used += 1;
-    lsSet(k, L);
-    var left = allowance(L) - L.used;
-    if (left === 60 && !warned) { warned = true; toast("One minute of free listening left this week. Gold removes the meter - ₹99 for 30 days."); }
-    if (left <= 0) {
+    if (L.titles[key]) return;                       /* same title: free all week */
+    if (usedOf(L) >= capOf(L)) {
       try { A.toggle(); } catch (e) {}
       showWall("pay");
+      return;
     }
+    L.titles[key] = Date.now();
+    saveLedger(L);
+    if (capOf(L) - usedOf(L) === 1) toast("One free listen left this week. Gold removes the limit - ₹99 for 30 days.");
   }
 
   function boot() {
     resolveGold();
+    pullRemote();
     var tries = 0;
     var iv = setInterval(function () {
       wrapPlayer();
@@ -281,7 +393,7 @@
     }, 250);
     setInterval(tick, 1000);
     setInterval(resolveGold, 60000);
-    try { window.addEventListener("tsb:auth", function () { resolveGold(); }); } catch (e) {}
+    try { window.addEventListener("tsb:auth", function () { pulled = false; pullRemote(); resolveGold(); }); } catch (e) {}
     try { window.addEventListener("tsb:gold-on", function () { goldState = "gold"; }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
@@ -291,9 +403,13 @@
     signedIn: signedIn,
     isGold: function () { return goldState === "gold"; },
     goldState: function () { return goldState; },
-    remaining: remaining,
-    used: function () { return ledger().used; },
-    allowance: function () { return allowance(ledger()); },
+    remainingTitles: remainingTitles,
+    titlesUsed: function () { return usedOf(ledger()); },
+    cap: function () { return capOf(ledger()); },
+    /* title-based since 431; kept names answer in titles now */
+    remaining: remainingTitles,
+    used: function () { return usedOf(ledger()); },
+    allowance: function () { return capOf(ledger()); },
     claimExtension: claimExtension,
     gate: gate,
     showWall: showWall,

@@ -1020,7 +1020,7 @@
       [AIC.crown, "Gold", "Deep dives, natural voices and the extras, \u20b999 a month.", "gold.html"]
     ];
     var steps = [["Read the whole book", "Cover to cover, with a pencil. No summaries of summaries."], ["Find the few ideas", "The handful of lessons the book is really about, in plain words."], ["Show it working", "One example from the book and one from life here, so it sticks."], ["Give you one thing to do", "Every lesson ends with a small action you can try today."]];
-    var promises = [["Open to read", "Every book and every lesson. Gold only adds extras on top."], ["No ads, no trackers", "Your reading habits stay yours. Nothing is sold."], ["Your data, your device", "Shelf, streak and notes live on your phone. Sign in only to sync."], ["Respect the authors", "Original lessons that send you to the full book, not replace it."]];
+    var promises = [["Open to read", "Every book and every lesson. Gold only adds extras on top."], ["No ads, nothing sold", "The app remembers your reading on this device to fit you."], ["Your data, your device", "Shelf, streak and notes live on your phone. Sign in only to sync."], ["Respect the authors", "Original lessons that send you to the full book, not replace it."]];
     function person(img, initial, nm2, role, place, links) {
       return '<div class="fab-person"><span class="fab-av">' + (img ? '<img src="' + img + '" alt="" onerror="this.remove()">' : "") + "<b>" + initial + "</b></span>" +
         '<div class="fab-pm"><b>' + nm2 + "</b><span>" + role + "</span><small>" + place + "</small>" + (links ? '<div class="fab-links">' + links + "</div>" : "") + "</div></div>";

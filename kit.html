@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=430" as="style"><link rel="preload" href="css/film.css?v=430" as="style"><link rel="preload" href="css/film2.css?v=430" as="style"><link rel="preload" href="css/desktop-v336.css?v=430" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=431" as="style"><link rel="preload" href="css/film.css?v=431" as="style"><link rel="preload" href="css/film2.css?v=431" as="style"><link rel="preload" href="css/desktop-v336.css?v=431" as="style">
 <!--/tsb-pre-->
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -40,10 +40,10 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-<link rel="stylesheet" href="css/style.css?v=430">
-<link rel="stylesheet" href="css/film.css?v=430">
-<link rel="stylesheet" href="css/film2.css?v=430">
-<link rel="stylesheet" href="css/desktop-v336.css?v=430">
+<link rel="stylesheet" href="css/style.css?v=431">
+<link rel="stylesheet" href="css/film.css?v=431">
+<link rel="stylesheet" href="css/film2.css?v=431">
+<link rel="stylesheet" href="css/desktop-v336.css?v=431">
 <style>
   :root{--kp-paper:#FBF7EE;--kp-ink:#16130F;--kp-yellow:#FFC800;--kp-card:#FFFDF8;--kp-line:#E7DFD0;--kp-muted:#6E6658}
   body{background:var(--kp-paper);color:var(--kp-ink)}
@@ -95,7 +95,7 @@ setTimeout(ready,20000);
   .kit-bill{border:1.5px dashed #B9AE97;border-radius:16px;padding:16px;background:var(--kp-paper);font:500 13.5px/1.6 'Space Grotesk',sans-serif}
   .kit-bill h3{margin:.1em 0 .4em;font-size:15px}
   .kit-bill .row{display:flex;justify-content:space-between;gap:12px}
-  .kit-buybar{position:fixed;left:0;right:0;bottom:var(--bar-total,0px);z-index:60;background:rgba(22,19,15,.97);color:#F4ECDD;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-shadow:0 -12px 32px rgba(22,19,15,.35);backdrop-filter:blur(8px)}
+  .kit-buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(22,19,15,.97);color:#F4ECDD;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-shadow:0 -12px 32px rgba(22,19,15,.35);backdrop-filter:blur(8px)}
   .kit-buybar .t{flex:1;min-width:0}
   .kit-buybar .t small{display:block;font:700 9.5px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:rgba(244,236,221,.55)}
   .kit-buybar .t b{font:800 19px 'Space Grotesk',sans-serif;color:var(--kp-yellow)}
@@ -113,27 +113,60 @@ setTimeout(ready,20000);
   }
 </style>
 <style id="kb-css">
-/* v430 · the sealed showcase. Nothing about either case is shown up
-   front: one sealed box, tap, two kits rise out - Kit One opens the
-   NovaChai file, Kit Two stays sealed - then the kit you chose opens
-   properly and the buying happens. */
-.kb-scene{margin-top:22px;text-align:center;perspective:950px}
-.kb-float{animation:kbFloat 6s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes kbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.kb-box{position:relative;width:230px;height:150px;margin:150px auto 6px;transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(-17deg)}
-.kb-face{position:absolute;background:#221C14;border:1.5px solid #3A2F1E;color:#F4ECDD;box-sizing:border-box}
-.kb-front{inset:0;transform:translateZ(55px);border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px;background:linear-gradient(160deg,#2A2115,#171209)}
-.kb-front b,.kb-lid b{font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.22em;color:#FFC800}
-.kb-front span,.kb-lid span{font:600 20px/1.15 Newsreader,Georgia,serif}
-.kb-front i{font:600 8.5px 'Space Grotesk',sans-serif;letter-spacing:.18em;color:rgba(244,236,221,.55);font-style:normal}
-.kb-back{inset:0;transform:translateZ(-55px) rotateY(180deg);border-radius:6px}
-.kb-right{top:0;right:-55px;width:110px;height:150px;transform:rotateY(90deg);background:#1B150D}
-.kb-left{top:0;left:-55px;width:110px;height:150px;transform:rotateY(-90deg);background:#1B150D}
-.kb-lid{position:absolute;left:0;top:-110px;width:230px;height:110px;transform-origin:50% 100%;transform:rotateX(90deg);background:linear-gradient(200deg,#2E2417,#1B150C);border:1.5px solid #3A2F1E;border-radius:6px 6px 0 0;color:#F4ECDD;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transition:transform .9s cubic-bezier(.16,1,.3,1);backface-visibility:hidden;text-align:center;padding:8px}
-.kb-scene.open .kb-lid{transform:rotateX(90deg) rotateX(-125deg) translateZ(2px)}
-.kb-tape2{position:absolute;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);background:#FFC800;color:#16130F;font:800 8.5px 'Space Grotesk',sans-serif;letter-spacing:.16em;padding:4px 10px;border-radius:6px;z-index:3}
-.kb-toggle{margin-top:14px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#FFC800;color:#16130F;font:800 14px 'Space Grotesk',sans-serif;cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
-.kb-cap{margin:10px auto 2px;max-width:320px;font:500 12px/1.5 'Space Grotesk',sans-serif;color:rgba(244,236,221,.66)}
+/* v431 · the box, rebuilt as a real cuboid. A shipping box with a
+   hinged lid stands on the stage; the lid swings back, the two kit
+   packs rise out of the dark inside, and picking a pack flips its
+   own flap while the case documents fan out of it. Below the stage
+   the same two packs sit as plain cards, and each kit's detail
+   panel previews its file - pages, cast, delivery - before the
+   order form. Previewing is all this page does with a case. */
+.kb-scene{margin-top:20px;text-align:center}
+.k3-stage{perspective:1100px;padding:172px 0 8px;overflow:visible}
+.k3-shadow{width:250px;height:34px;margin:0 auto;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 68%);transform:translateY(196px) scaleX(1.05);transition:transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.kb-scene.open .k3-shadow{transform:translateY(196px) scaleX(1.18)}
+.k3-box{position:relative;width:min(280px,78vw);height:172px;margin:-34px auto 0;transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(-17deg);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.kb-scene.open .k3-box{transform:rotateX(-7deg) rotateY(-9deg)}
+.k3-face{position:absolute;box-sizing:border-box;border:1.5px solid #3A2F1E;color:#F4ECDD;background:linear-gradient(160deg,#2A2115,#171209)}
+.k3-front{inset:0;transform:translateZ(70px);border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px;text-align:center}
+.k3-front b,.k3-lid-in b{font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.22em;color:#FFC800}
+.k3-front span,.k3-lid-in span{font:600 20px/1.15 Newsreader,Georgia,serif}
+.k3-front i{font:600 8.5px 'Space Grotesk',sans-serif;letter-spacing:.18em;color:rgba(244,236,221,.55);font-style:normal}
+.k3-right{top:0;left:50%;width:140px;height:172px;margin-left:70px;transform:rotateY(90deg);background:#1B150D}
+.k3-back{inset:0;transform:translateZ(-70px) rotateY(180deg);background:#120D07}
+.k3-inback{position:absolute;left:6px;right:6px;top:4px;height:150px;transform:translateZ(-58px);background:radial-gradient(120% 100% at 50% 0%,#000 30%,#171008);border-radius:4px}
+.k3-lidwrap{position:absolute;left:0;top:0;width:100%;height:0;transform:translateZ(-70px);transform-style:preserve-3d}
+.k3-lid{width:100%;height:140px;transform-origin:50% 0;transform:rotateX(90deg);transition:transform 1s cubic-bezier(.16,1,.3,1);background:linear-gradient(200deg,#2E2417,#1B150C);border:1.5px solid #3A2F1E;border-radius:6px;color:#F4ECDD}
+.k3-lid-in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:8px;box-sizing:border-box}
+.kb-scene.open .k3-lid{transform:rotateX(-14deg)}
+.kb-tape2{position:absolute;left:50%;top:8px;transform:translateX(-50%) translateZ(72px) rotate(-2deg);transform-style:preserve-3d;background:#FFC800;color:#16130F;font:800 8.5px 'Space Grotesk',sans-serif;letter-spacing:.16em;padding:4px 10px;border-radius:6px;z-index:3;white-space:nowrap}
+/* the two packs, standing inside the box */
+.k3-pack{position:absolute;bottom:16px;width:118px;height:128px;border-radius:10px;cursor:pointer;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.16,1,.3,1),box-shadow .4s;box-shadow:0 10px 22px -10px rgba(0,0,0,.65)}
+.k3-pack:focus-visible{outline:3px solid #FFC800;outline-offset:3px}
+.k3-pack.p1{left:16px;background:#FFFDF8;color:#16130F;border:1.5px solid #16130F;transform:translateZ(6px) translateY(64px) rotate(-2deg)}
+.k3-pack.p2{right:16px;background:#211A10;color:#F4ECDD;border:1.5px solid #3A2F1E;transform:translateZ(6px) translateY(64px) rotate(2deg)}
+.kb-scene.open .k3-pack.p1{transform:translateZ(16px) translateY(-114px) rotate(-3deg)}
+.kb-scene.open .k3-pack.p2{transform:translateZ(16px) translateY(-114px) rotate(3deg)}
+.k3-pack .cov{width:100%;height:46px;object-fit:cover;border-radius:8px 8px 0 0;display:block}
+.k3-pack .bag{height:46px;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:repeating-linear-gradient(-45deg,rgba(255,200,0,.07) 0 9px,transparent 9px 18px)}
+.k3-pack .tag{font:800 7.5px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#8A6910;margin:6px 8px 1px}
+.k3-pack.p2 .tag{color:#FFC800}
+.k3-pack h4{font:600 13.5px/1.2 Newsreader,Georgia,serif;margin:1px 8px 2px}
+.k3-pack .cta{margin:4px 8px 0;font:800 9.5px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#16130F;background:#FFC800;border-radius:999px;padding:5px 8px;text-align:center}
+.k3-flap{position:absolute;left:-1.5px;right:-1.5px;top:-30px;height:30px;border-radius:9px 9px 0 0;transform-origin:50% 100%;transform:rotateX(0deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.p1 .k3-flap{background:#F3E9D2;border:1.5px solid #16130F;border-bottom:0}
+.p2 .k3-flap{background:#171008;border:1.5px solid #3A2F1E;border-bottom:0}
+.k3-pack.burst .k3-flap{transform:rotateX(-38deg)}
+.k3-docs{position:absolute;left:50%;top:-6px;width:0;height:0;transform-style:preserve-3d}
+.k3-docs i{position:absolute;left:-23px;top:0;width:46px;height:60px;background:#FFFDF8;border:1.5px solid #16130F;border-radius:5px;opacity:0;transform:translateY(16px) scale(.6);transition:all .65s cubic-bezier(.16,1,.3,1);box-shadow:3px 4px 0 rgba(22,19,15,.8)}
+.k3-docs i:before{content:"";position:absolute;left:6px;right:6px;top:9px;height:5px;border-radius:3px;background:#D8D0BC;box-shadow:0 9px 0 #D8D0BC,0 18px 0 #D8D0BC}
+.k3-pack.p2 .k3-docs i{background:#E9E2D2}
+.k3-pack.burst .k3-docs i{opacity:1}
+.k3-pack.burst .k3-docs i:nth-child(1){transform:translate(-46px,-66px) translateZ(34px) rotate(-14deg)}
+.k3-pack.burst .k3-docs i:nth-child(2){transform:translate(0,-88px) translateZ(40px) rotate(0deg);transition-delay:.07s}
+.k3-pack.burst .k3-docs i:nth-child(3){transform:translate(46px,-66px) translateZ(34px) rotate(14deg);transition-delay:.14s}
+.kb-toggle{margin-top:16px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#FFC800;color:#16130F;font:800 14px 'Space Grotesk',sans-serif;cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+.kb-toggle:active{transform:scale(.97)}
+.kb-cap{margin:10px auto 2px;max-width:330px;font:500 12px/1.5 'Space Grotesk',sans-serif;color:rgba(244,236,221,.66)}
 /* the two kits that rise out of the box */
 .ks-packs{display:none;gap:10px;margin-top:18px;text-align:left}
 .kb-scene.open .ks-packs{display:flex;animation:ksRise .7s cubic-bezier(.16,1,.3,1) both .35s}
@@ -152,6 +185,13 @@ setTimeout(ready,20000);
 .ks-seal{font:800 8.5px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#FFC800;border:1.5px solid #FFC800;border-radius:6px;padding:3px 8px;transform:rotate(-3deg)}
 /* an opened kit */
 .ks-detail{animation:ksRise .55s cubic-bezier(.16,1,.3,1) both}
+.ks-detail .ks-page{animation:ksFan .7s cubic-bezier(.16,1,.3,1) both}
+.ks-detail .ks-page:nth-child(2){animation-delay:.08s;transform:rotate(-1.2deg)}
+.ks-detail .ks-page:nth-child(3){animation-delay:.16s}
+.ks-detail .ks-page:nth-child(4){animation-delay:.24s;transform:rotate(1.2deg)}
+.ks-detail .ks-page:nth-child(5){animation-delay:.32s}
+@keyframes ksFan{from{opacity:0;transform:translateY(30px) rotate(3deg)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.k3-lid,.k3-pack,.k3-docs i{transition:none}.ks-detail .ks-page{animation:none}}
 .ks-pdf{display:flex;gap:9px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
 .ks-pdf::-webkit-scrollbar{display:none}
 .ks-page{flex:0 0 148px;height:196px;background:#FFFDF8;border:1.5px solid #16130F;border-radius:10px;padding:10px;position:relative;box-shadow:4px 5px 0 rgba(22,19,15,.85);overflow:hidden}
@@ -202,14 +242,31 @@ setTimeout(ready,20000);
            opens, two kits rise out, and only then does anything reveal
            itself - NovaChai in Kit One, nothing at all in Kit Two. -->
       <div class="kb-scene" id="kbScene">
-        <div class="kb-float">
-          <div class="kb-box" aria-hidden="true">
+        <div class="k3-stage">
+          <div class="k3-shadow" aria-hidden="true"></div>
+          <div class="k3-box" aria-hidden="false">
+            <div class="k3-face k3-back"></div>
+            <div class="k3-inback" aria-hidden="true"></div>
+            <div class="k3-pack p1" data-open-kit="one" role="button" tabindex="0" aria-label="Preview Kit One: Who Killed NovaChai?">
+              <span class="k3-flap" aria-hidden="true"></span>
+              <span class="k3-docs" aria-hidden="true"><i></i><i></i><i></i></span>
+              <img class="cov" src="assets/case/exhibit-bottle.jpg" alt="" loading="lazy">
+              <p class="tag">KIT ONE · CASE 001</p>
+              <h4>Who Killed NovaChai?</h4>
+              <p class="cta">TAP TO OPEN THE KIT →</p>
+            </div>
+            <div class="k3-pack p2" data-open-kit="two" role="button" tabindex="0" aria-label="Preview Kit Two: the sealed case">
+              <span class="k3-flap" aria-hidden="true"></span>
+              <span class="k3-docs" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="bag" aria-hidden="true"><span class="ks-redact"></span><span class="ks-redact b2"></span><span class="ks-seal">SEALED</span></div>
+              <p class="tag">KIT TWO · CASE 002</p>
+              <h4>&#9612;&#9612;&#9612;&#9612;&#9612;&#9612;&#9612;&#9612;</h4>
+              <p class="cta">TAP TO PEEK INSIDE →</p>
+            </div>
+            <div class="k3-face k3-right"></div>
+            <div class="k3-face k3-front"><b>THE CASE FILE KIT</b><span>TWO INVESTIGATIONS</span><i>THESMALLBOOK &#183; EVIDENCE ARCHIVE</i></div>
+            <div class="k3-lidwrap" aria-hidden="true"><div class="k3-lid"><div class="k3-lid-in"><b>THE CASE FILE KIT</b><span>Two cases inside</span></div></div></div>
             <span class="kb-tape2">SEALED &#183; DO NOT OPEN UNTIL YOURS</span>
-            <div class="kb-face kb-front"><b>THE CASE FILE KIT</b><span>TWO INVESTIGATIONS</span><i>THESMALLBOOK &#183; EVIDENCE ARCHIVE</i></div>
-            <div class="kb-face kb-right"></div>
-            <div class="kb-face kb-left"></div>
-            <div class="kb-face kb-back"></div>
-            <div class="kb-lid"><b>THE CASE FILE KIT</b><span>Two cases inside</span></div>
           </div>
         </div>
         <div class="ks-packs" id="ksPacks">
@@ -233,7 +290,7 @@ setTimeout(ready,20000);
       </div>
       <div class="kit-cta-row">
         <a class="go" href="#kitOrderCard">&#129534; ORDER A KIT</a>
-        <a class="ghost" href="casefile.html">&#9654; PLAY THE FREE CASE</a>
+        <a class="ghost" href="#kbScene">&#128064; PREVIEW THE KITS</a>
       </div>
     </section>
 
@@ -271,11 +328,9 @@ setTimeout(ready,20000);
       </div>
       <p class="kit-step-t">FROM THE CALL NOBODY KEPT</p>
       <div class="ks-call">
-        <p><b>ARJUN:</b> Gentleman, let me kill the elephant. Yes, there was a quality complaint. One batch, one warehouse, handled. NovaChai today is three weeks from breakeven.</p>
+        <p><b>ARJUN:</b> Gentleman, let me kill the elephant. Yes, there was a quality complaint. One batch, one warehouse, handled.</p>
         <p><b>FUND PARTNER:</b> Your burn says otherwise.</p>
-        <p><b>ANGEL 2:</b> Which second unit?</p>
-        <p><b>ARJUN:</b> <i>(pause, four seconds - the analyst logged it)</i> The&hellip; packaging annex. Forget the name, it&rsquo;s a shed.</p>
-        <p class="note">The full transcript - with the sheet that never came - is page 2 of the PDF and the audio exhibit in the box.</p>
+        <p class="note">Preview ends there - on purpose. The full transcript, with the sheet that never came, is page 2 of the PDF and the audio exhibit in the box.</p>
       </div>
       <div class="ks-deliv">
         <p class="kit-step-t" style="margin-top:2px">HOW IT REACHES YOU</p>
@@ -313,14 +368,14 @@ setTimeout(ready,20000);
           <li><b>5-10 days:</b> the box is at your door. Pay by UPI now, or cash when it arrives.</li>
         </ol>
       </div>
-      <button class="kit-cta" type="button" data-buy-kit="two" style="width:100%">GET KIT TWO &#183; FROM &#8377;129 &#8594;</button>
+      <button class="kit-cta" type="button" data-buy-kit="two" style="width:100%">GET KIT TWO &#183; FROM &#8377;199 &#8594;</button>
       <button class="kit-ghost" type="button" data-back-kits>&#8592; BACK TO BOTH KITS</button>
     </section>
 
     <section class="kit-card">
       <h2>&#128207; The honest rules</h2>
       <p class="kit-rules">
-        &#183; <b>Price:</b> &#8377;129 (Android edition) / &#8377;159 (iPhone edition) within 5 km, for either kit. Add &#8377;30 for 5-10 km, &#8377;60 beyond 10 km.<br>
+        &#183; <b>Price:</b> Kit One &#8377;129 (Android) / &#8377;159 (iPhone); Kit Two &#8377;199 / &#8377;229 - within 5 km. Add &#8377;30 for 5-10 km, &#8377;60 beyond 10 km.<br>
         &#183; <b>Every kit includes the PDF</b> - the full file on your WhatsApp the night you order. The printed box follows in 5-10 days.<br>
         &#183; <b>First order &#8377;99?</b> Only with a referral or coupon code we hand out outside the app - enter it below and the bill shows it.<br>
         &#183; <b>Payment:</b> Cash on Delivery, or UPI with a 5-minute payment window.<br>
@@ -335,8 +390,8 @@ setTimeout(ready,20000);
       <form class="kit-form" id="kitForm" autocomplete="on" novalidate>
         <p class="kit-step-t">STEP 0 · WHICH KIT?</p>
         <div class="kit-radios" id="kKit">
-          <label><input type="radio" name="kit" value="one" checked><span>&#128213; Kit One · NovaChai</span></label>
-          <label><input type="radio" name="kit" value="two"><span>&#128272; Kit Two · Sealed</span></label>
+          <label><input type="radio" name="kit" value="one" checked><span>&#128213; Kit One · NovaChai · from ₹129</span></label>
+          <label><input type="radio" name="kit" value="two"><span>&#128272; Kit Two · Sealed · from ₹199</span></label>
         </div>
         <p class="kit-note">Either kit: the full PDF lands on your WhatsApp tonight; the printed box follows in 5-10 days.</p>
         <p class="kit-step-t">STEP 1 · YOUR DETAILS</p>
@@ -351,8 +406,8 @@ setTimeout(ready,20000);
         <p class="kit-step-t">STEP 2 · EDITION &amp; DISTANCE</p>
         <label>Which edition?</label>
         <div class="kit-radios" id="kDevice">
-          <label><input type="radio" name="device" value="android" checked><span>🤖 Android · ₹129</span></label>
-          <label><input type="radio" name="device" value="iphone"><span>🍎 iPhone · ₹159</span></label>
+          <label><input type="radio" name="device" value="android" checked><span id="kDevA">🤖 Android · ₹129</span></label>
+          <label><input type="radio" name="device" value="iphone"><span id="kDevI">🍎 iPhone · ₹159</span></label>
         </div>
         <label>How far are we delivering?</label>
         <div class="kit-radios" id="kBand">
@@ -382,13 +437,13 @@ setTimeout(ready,20000);
     <p class="kit-note" style="text-align:center;margin-top:22px">© 2026 TheSmallBook · <a href="casefile.html">Case 002</a> · <a href="graveyard.html">Case Museum</a> · <a href="about.html">About</a></p>
   </main>
 
-  <script src="js/bootguard.js?v=430"></script>
-  <script src="js/config.js?v=430"></script>
-  <script src="js/kit-order.js?v=430"></script>
-  <script src="js/audioplayer.js?v=430" defer></script>
-  <script src="js/listen-meter.js?v=430" defer></script>
-  <script src="js/film.js?v=430" defer></script>
-  <script src="js/film2.js?v=430" defer></script>
-  <script src="js/visit.js?v=430" defer></script>
+  <script src="js/bootguard.js?v=431"></script>
+  <script src="js/config.js?v=431"></script>
+  <script src="js/kit-order.js?v=431"></script>
+  <script src="js/audioplayer.js?v=431" defer></script>
+  <script src="js/listen-meter.js?v=431" defer></script>
+  <script src="js/film.js?v=431" defer></script>
+  <script src="js/film2.js?v=431" defer></script>
+  <script src="js/visit.js?v=431" defer></script>
 </body>
 </html>

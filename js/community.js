@@ -147,6 +147,16 @@
     var u = me();
     if (!u) throw new Error("sign-in");
     var prof = await safeProfile();
+    /* v431: the card exists in your stories from this instant;
+       the POST below just turns it real */
+    var pendingLocal = outboxAdd({ _pending: true, post: {
+      author_id: u.id,
+      author_name: p.anon ? "A hidden reader" : ((prof && prof.name) || "Reader"),
+      author_avatar: p.anon ? "" : ((prof && prof.avatar_url) || ""),
+      title: p.title || "", subtitle: p.subtitle || "", cover_url: p.cover_url || "",
+      body: p.body || "", tags: p.tags || [], audio_url: p.audio_url || "", kind: p.kind || "text",
+      created_at: new Date().toISOString()
+    } });
     var mk = function (withFlag) {
       var body = {
         author_id: u.id,
@@ -162,8 +172,10 @@
     try { row = await api("posts?select=*", { method: "POST", body: mk(true) }); }
     catch (e) {
       /* older DB without the no_download column (SQL #12 pending): retry without it */
-      row = await api("posts?select=*", { method: "POST", body: mk(false) });
+      try { row = await api("posts?select=*", { method: "POST", body: mk(false) }); }
+      catch (e2) { outboxMarkFailed(pendingLocal); throw e2; }
     }
+    outboxDrop(pendingLocal);
     return (row && row[0]) || null;
   }
   async function deletePost(id) {
@@ -210,6 +222,27 @@
     return (await api("likes?post_id=in.(" + ids.join(",") + ")&select=*", {})) || [];
   }
 
+  /* ---------- optimistic outbox (v431) ----------
+     Your post appears the instant you tap Post, while the
+     server catches up in the background. If the server ever
+     says no, the card is quietly marked and the draft text
+     is handed back - never a blank "failed, try again". */
+  var OUTBOX_KEY = "tsb_outbox_v431";
+  function outboxAll() { try { return JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); } catch (e) { return []; } }
+  function outboxSave(list) { try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(list.slice(-12))); } catch (e) {} }
+  function outboxAdd(item) { var l = outboxAll(); item._local = "local-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); l.push(item); outboxSave(l); return item._local; }
+  function outboxDrop(localId) { outboxSave(outboxAll().filter(function (x) { return x._local !== localId; })); }
+  function outboxMarkFailed(localId) { var l = outboxAll(); l.forEach(function (x) { if (x._local === localId) x._failed = true; }); outboxSave(l); }
+  function isLocal(obj) { return obj && String(obj.id || "").indexOf("local-") === 0; }
+  /* merge: server rows + any still-unsent local cards */
+  function mergePending(rows, authorId) {
+    var pend = outboxAll().filter(function (x) { return x._pending && x.post.author_id === authorId; })
+      .map(function (x) { var c = Object.assign({}, x.post); c.id = x._local; c._pending = true; if (x._failed) c._failed = true; return c; });
+    var known = {};
+    (rows || []).forEach(function (r) { known[r.id] = 1; });
+    return pend.concat((rows || []).filter(function (r) { return !known[r.id] || true; }));
+  }
+
   /* ---------- comments ---------- */
   async function listComments(postId) {
     return (await api("comments?post_id=eq." + postId + "&select=*&order=created_at.asc", {})) || [];
@@ -218,8 +251,13 @@
     var u = me();
     if (!u) throw new Error("sign-in");
     var prof = await safeProfile();
-    var row = await api("comments?select=*", { method: "POST", body: { post_id: postId, author_id: u.id, author_name: (prof && prof.name) || ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "Reader"), body: body } });
-    return (row && row[0]) || null;
+    var cname = (prof && prof.name) || ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "Reader");
+    var cl = outboxAdd({ _pending: true, comment: { post_id: postId, author_id: u.id, author_name: cname, body: body, created_at: new Date().toISOString() } });
+    try {
+      var row = await api("comments?select=*", { method: "POST", body: { post_id: postId, author_id: u.id, author_name: cname, body: body } });
+      outboxDrop(cl);
+      return (row && row[0]) || null;
+    } catch (e) { outboxMarkFailed(cl); throw e; }
   }
 
   /* ---------- follows ---------- */
@@ -1991,6 +2029,7 @@
     typingReady: typingReady, typingPing: typingPing, typingOf: typingOf, typingClear: typingClear,
     syncProgress: syncProgress, syncInterests: syncInterests, icon: icon,
     listComments: listComments, addComment: addComment,
+    mergePending: mergePending, outboxAll: outboxAll, outboxDrop: outboxDrop,
     followInfo: followInfo, setFollow: setFollow, followingIds: followingIds, followerRows: followerRows,
     /* v250, presence, read receipts, follow requests */
     touchPresence: touchPresence, viewsSeen: viewsSeen, viewsSetSeen: viewsSetSeen,
