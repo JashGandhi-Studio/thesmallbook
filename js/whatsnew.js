@@ -112,10 +112,11 @@
   window.TSB_WHATSNEW_OPEN = function () { open(true); };
 
   function boot() {
-    if (!/index\.html$|\/$/.test(location.pathname) && location.pathname !== "") return;
-    if (!onboarded()) { mark(); return; }       /* first run: onboarding speaks */
-    if (!buildsToShow().length) return;
-    setTimeout(open, 1400);                      /* let Today settle first */
+    /* v432: never auto-open the update sheet again. Readers asked for zero
+       update popups, so the sheet is now opt-in only (About -> What's new,
+       or window.TSB_WHATSNEW_OPEN()). We still stamp the build so a stale
+       build number can never trigger it later. */
+    mark();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

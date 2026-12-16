@@ -344,13 +344,13 @@
       "#tsbShowSheet .tss-dot:nth-child(2){animation-delay:.15s}" +
       "#tsbShowSheet .tss-dot:nth-child(3){animation-delay:.3s}" +
       "@keyframes tssBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}" +
-      /* dock placement rides the bar, tucks when it hides (physics, untouched) */
+      /* dock placement rides the bar, tucks smoothly when the bar hides */
       "html.tsb-hasbar #tsbAp{bottom:calc(var(--bar-total) + 22px)}" +
-      "#tsbAp{transition:transform .32s cubic-bezier(.22,.9,.35,1);touch-action:pan-y}" +
-      /* v421: the dock NEVER hides itself. It used to tuck below the fold
-         with the scrolling bar (html.tsb-bar-hidden) and stay there until
-         the reader scrolled back up - readers read that as the player
-         vanishing mid-book, so the tuck is gone for good. */
+      "#tsbAp{transition:transform .34s cubic-bezier(.16,1,.3,1),bottom .34s cubic-bezier(.16,1,.3,1);touch-action:pan-y;will-change:transform}" +
+      /* v432: when the scrolling action bar tucks away, the player glides down
+         with it on a spring, and glides back up when the bar returns. It never
+         disappears - the dock simply follows the bar's physics. */
+      "html.tsb-hasbar.tsb-bar-hidden #tsbAp{transform:translate3d(0,calc(var(--bar-total) + 14px),0)}" +
       "@media (min-width:700px) and (max-width:1023px){#tsbAp.fp-dock{left:118px!important;right:14px!important;width:auto!important;margin:0!important}}" +
       "#tsbAp.fp-dock .ap-close{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#F4ECDD}" +
       ".ap-close{flex:0 0 auto;width:36px;height:36px;margin-left:2px;border-radius:50%;border:1px solid rgba(22,19,15,.14);background:rgba(22,19,15,.05);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}" +
@@ -2748,6 +2748,10 @@
     } catch (e) {}
   }
   setTimeout(bootRestore, 150);
+  /* v432: coming back from the back/forward cache, or landing on a page from
+     the action bar, always restores the dock: the session only ends on a
+     deliberate swipe away or the close button. */
+  window.addEventListener("pageshow", function (ev) { if (!q && (ev.persisted || jget(LASTKEY, null))) { try { bootRestore(); } catch (e) {} } });
 
   /* ================= boot a queue ================= */
 

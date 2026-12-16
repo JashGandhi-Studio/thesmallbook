@@ -50,7 +50,10 @@
     } catch (e) {}
     return false;
   }
-  var UPDATE = alreadySetUp() && (get("tsb_onboard_v", 0) || 0) < BUILD_NOW;
+  /* v432: the per-build "what is new" takeover is gone for good. It came back
+     again and again after every update and readers hated it. Existing readers
+     are stamped silently and go straight into the app. */
+  var UPDATE = false;
   /* the Open Leaf mark, inline so it is there before any image loads */
   var MARK = '<svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg>';
   function shouldShow() {
@@ -58,6 +61,12 @@
     if ((get("tsb_onboard_v", 0) || 0) >= BUILD_NOW) return false;
     if (/404\.html|login\.html|story\.html|chat\.html|settings\.html|kids\.html/.test(location.pathname)) return false;
     if (/[?&]code=/.test(location.search)) return false;
+    /* v432: the landing page comes first. On the home page a new visitor sees
+       what TheSmallBook is, scrolls, and enters the app themselves - onboarding
+       only starts after that click, never on top of the landing page. */
+    if (/(^|\/)index\.html$|^\/$/.test(location.pathname) && !/[?&]app=1/.test(location.search) && !/^#(library|shelf|app)/.test(location.hash)) {
+      try { if (sessionStorage.getItem("tsb_entered_app") !== "1") return false; } catch (eE) { return false; }
+    }
     /* v347: a reader who has already set up is never sent back through the
        four questions. They get one card: what changed in this build. It is
        shown once, then remembered. */

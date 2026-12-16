@@ -132,7 +132,8 @@
       body: JSON.stringify({
         order_id: order.id, buyer_name: order.name, phone: order.phone,
         address: order.address, pincode: order.pincode, device: order.device,
-        band: order.band.id, base_paise: order.base * 100, delivery_paise: order.delivery * 100,
+        band: order.band.id, kit: order.kit || "one",
+        base_paise: order.base * 100, delivery_paise: order.delivery * 100,
         total_paise: order.total * 100, coupon_used: !!order.couponOk,
         payment: order.payment, status: order.status
       })
@@ -141,7 +142,7 @@
 
   function waText(order, kind) {
     var lines = [
-      (kind === "cancel" ? "❌ CANCEL my Kit order" : kind === "help" ? "🛠 HELP with my Kit order (please fix, don't cancel)" : "📦 NEW KIT ORDER") + " · TheSmallBook",
+      (kind === "cancel" ? "❌ CANCEL my Kit order" : kind === "help" ? "🛠 HELP with my Kit order (please fix, don't cancel)" : kind === "paid" ? "✅ UPI PAID · PLEASE CONFIRM MY KIT ORDER" : "📦 NEW KIT ORDER") + " · TheSmallBook",
       "Order ID: " + order.id,
       "Name: " + order.name,
       "Phone: " + order.phone,
@@ -149,7 +150,7 @@
       "Kit: " + ((KITS[order.kit] || KITS.one).label) + " (PDF tonight, box in 5-10 days)",
       "Edition: " + (order.device === "iphone" ? "iPhone" : "Android") + " · Delivery: " + order.band.label,
       "Price: " + inr(order.base) + (order.couponOk ? " (₹99 referral first-order price)" : "") + " · Delivery fee: " + inr(order.delivery) + " · TOTAL: " + inr(order.total),
-      "Payment: " + order.payment + (order.payment === "UPI" ? " (paying within the 5-minute window)" : " (cash on delivery)"),
+      "Payment: " + order.payment + (order.payment === "UPI" ? (kind === "paid" ? " · PAID, please verify and send the PDF tonight" : " (paying within the 5-minute window)") : " (cash on delivery)"),
       ...(order.utr ? ["UTR: " + order.utr + " (match this in the UPI statement)"] : []),
       "Ordered: " + new Date(order.ts).toLocaleString("en-IN")
     ];
@@ -162,11 +163,14 @@
   function supabaseUtr(order) {
     var C = window.TSB_CONFIG || {};
     if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY || !order.utr) return Promise.resolve(false);
-    return fetch(C.SUPABASE_URL + "/rest/v1/kit_orders?order_id=eq." + encodeURIComponent(order.id), {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "apikey": C.SUPABASE_ANON_KEY, "Authorization": "Bearer " + C.SUPABASE_ANON_KEY, "Prefer": "return=minimal" },
-      body: JSON.stringify({ utr: order.utr })
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    return fetch(C.SUPABASE_URL + "/rest/v1/rpc/kit_save_utr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": C.SUPABASE_ANON_KEY, "Authorization": "Bearer " + C.SUPABASE_ANON_KEY },
+      body: JSON.stringify({ p_order_id: order.id, p_utr: order.utr })
+    }).then(function (r) {
+      if (!r.ok) return false;
+      return r.json().then(function (v) { return v === true || v === "true"; }).catch(function () { return false; });
+    }).catch(function () { return false; });
   }
 
   var upiTimer = null;
@@ -212,7 +216,7 @@
       h += '<p class="kit-note" id="kitUpiClock"></p>';
       h += '<p class="kit-note">UPI ID: <b>' + esc(CFG.UPI_ID || "") + "</b> · Amount: <b>" + inr(order.total) + "</b> · Note: <b>" + esc(order.id) + "</b></p>";
       if (order.utr) {
-        h += '<p class="kit-note">✅ <b>UTR saved: …' + esc(String(order.utr).slice(-4)) + '</b> — we match it against our UPI statement and confirm on WhatsApp. Nothing more to do.</p>';
+        h += '<p class="kit-note">✅ <b>UTR saved: …' + esc(String(order.utr).slice(-4)) + '</b> <span id="kitUtrSync">' + (order.utrSynced ? "· sent to our order book." : "· saved on this phone only — send it on WhatsApp.") + '</span> — now send the paid message on WhatsApp so we confirm your payment and deliver the PDF tonight.</p>';
       } else {
         h += '<div class="kit-utr"><label for="kitUtr"><b>Paid? Save your UTR and skip the screenshot.</b></label>'
           + '<p class="kit-note">Open your UPI app → this payment → <b>UTR / UPI Ref No.</b> (12 digits). We match it to your order automatically - no screenshot needed.</p>'
@@ -220,6 +224,10 @@
           + '<button class="kit-cta" id="kitUtrSave" style="white-space:nowrap">SAVE UTR</button></div>'
           + '<p class="kit-note" id="kitUtrErr" role="alert"></p></div>';
       }
+      h += '<div class="kit-noprint" style="margin-top:10px">'
+        + '<button class="kit-cta" id="kitPaidBtn" type="button" style="width:100%;background:#1faa55;color:#fff;box-shadow:0 10px 22px -10px rgba(31,170,85,.7)">✅ I\'VE PAID · SEND ON WHATSAPP →</button>'
+        + '<button class="kit-ghost" id="kitCopyUpi" type="button">📋 COPY UPI ID · ' + esc(CFG.UPI_ID || "") + '</button>'
+        + '<p class="kit-note" id="kitPaidNote" role="status"></p></div>';
       h += "</div>";
     }
     h += '<div class="kit-noprint" style="margin-top:10px">';
@@ -236,6 +244,22 @@
     return h;
   }
 
+  function saveOrderUtr(latest, v) {
+    var arr = loadOrders();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) { arr[i].utr = v; arr[i].utrTs = Date.now(); }
+    saveOrders(arr);
+    var saved = null; for (var j = 0; j < arr.length; j++) if (arr[j].id === latest.id) saved = arr[j];
+    if (saved) {
+      supabaseUtr(saved).then(function (ok) {
+        var a2 = loadOrders();
+        for (var k = 0; k < a2.length; k++) if (a2[k].id === saved.id) { a2[k].utrSynced = !!ok; }
+        saveOrders(a2);
+        var sync = $("kitUtrSync");
+        if (sync) sync.textContent = ok ? "· sent to our order book." : "· saved on this phone only — send it on WhatsApp.";
+      });
+    }
+    return saved;
+  }
   function paintMine() {
     var a = loadOrders();
     var mine = $("kitMine"); if (!mine) return;
@@ -248,13 +272,40 @@
       var inp = $("kitUtr"), err = $("kitUtrErr");
       var v = (inp.value || "").replace(/\D/g, "");
       if (!/^\d{12}$/.test(v)) { err.textContent = "That doesn't look like a UTR yet - it is exactly 12 digits, in your UPI app under this payment's details."; inp.focus(); return; }
-      var arr = loadOrders();
-      for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) { arr[i].utr = v; arr[i].utrTs = Date.now(); }
-      saveOrders(arr);
-      var saved = null; for (var j = 0; j < arr.length; j++) if (arr[j].id === latest.id) saved = arr[j];
-      if (saved) supabaseUtr(saved);
-      if (window.TSB && TSB.toast) TSB.toast("UTR saved. We will match it and confirm your payment on WhatsApp.");
+      saveOrderUtr(latest, v);
+      if (window.TSB && TSB.toast) TSB.toast("UTR saved on this phone. Now tap the green WhatsApp button so we confirm your payment.");
       paintMine();
+    });
+    var cu = $("kitCopyUpi");
+    if (cu) cu.addEventListener("click", function () {
+      var val = CFG.UPI_ID || "";
+      var done = function () { cu.textContent = "📋 COPIED · " + val; if (window.TSB && TSB.toast) TSB.toast("UPI ID copied."); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(done).catch(done);
+        else done();
+      } catch (e) { done(); }
+    });
+    var pb = $("kitPaidBtn");
+    if (pb) pb.addEventListener("click", function () {
+      var noteEl = $("kitPaidNote");
+      var cur = latest;
+      if (cur.payment === "UPI" && cur.status !== "cancelled") {
+        var inp = $("kitUtr"), err = $("kitUtrErr");
+        if (!cur.utr && inp) {
+          var v = (inp.value || "").replace(/\D/g, "");
+          if (!/^\d{12}$/.test(v)) {
+            if (err) err.textContent = "Add the 12-digit UTR from your UPI app first (this payment → UTR / Ref No.).";
+            inp.focus(); return;
+          }
+          cur = saveOrderUtr(cur, v) || cur;
+        }
+      }
+      /* opening WhatsApp inside the tap so the browser lets the new tab through */
+      var link = waLink(cur, cur.payment === "UPI" ? "paid" : "new");
+      try { window.open(link, "_blank", "noopener"); } catch (e) { window.location.href = link; }
+      if (noteEl) noteEl.textContent = cur.payment === "UPI"
+        ? "WhatsApp opened with your order ID, amount and UTR. Tap Send there — we confirm payment and send your PDF tonight."
+        : "WhatsApp opened with your order. Send it and we confirm on the same number.";
     });
     var cb = $("kitCancelBtn");
     if (cb) cb.addEventListener("click", function () {

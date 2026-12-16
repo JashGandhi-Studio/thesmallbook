@@ -472,78 +472,222 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
     return out;
   }
 
-  /* ---------- cookie (helps the widget pick up on load) ---------- */
-  function setGoogCookie(target) {
-    var expire = "; expires=Thu, 01 Jan 1970 00:00:00 UTC";
-    document.cookie = "googtrans=" + expire + "; path=/";
-    document.cookie = "googtrans=" + expire + "; path=/; domain=" + location.hostname;
-    document.cookie = "googtrans=" + expire + "; path=/; domain=." + location.hostname;
-    if (target) {
-      var v = "/en/" + target;
-      document.cookie = "googtrans=" + v + "; path=/";
-      document.cookie = "googtrans=" + v + "; path=/; domain=" + location.hostname;
-    }
-  }
+  /* ============================================================
+     v432 · REAL, QUIET TRANSLATION
+     ------------------------------------------------------------
+     What was wrong before:
+       • Google's page widget was slow and unreliable, so many pages
+         stayed in English even after a language was picked.
+       • Every page load started under the full-screen translation
+         veil, so the "translating" animation replayed on every
+         page a reader moved to.
 
-  /* ---------- widget loading ---------- */
-  var widgetRequested = false;
-  function loadGoogleWidget() {
-    if (widgetRequested) return;
-    widgetRequested = true;
-    var mount = document.getElementById("google_translate_element");
-    if (!mount) {
-      mount = document.createElement("div");
-      mount.id = "google_translate_element";
-      mount.setAttribute("style", "position:fixed; bottom:-9999px; left:-9999px; height:1px; overflow:hidden;");
-      document.body.appendChild(mount);
-    }
-    window.googleTranslateElementInit = function () {
+     How it works now:
+       • Text nodes are translated directly through Google's public
+         translate endpoint (same engine, no widget, no cookie).
+       • Results are cached per language on the device, so the
+         second visit is instant and offline-friendly.
+       • On page load there is NO veil and NO animation. The page
+         simply translates quietly in place.
+       • New content (cards, feed items, book pages) is picked up
+         by a light MutationObserver and translated as it appears.
+       • Switching between two real languages happens in place with
+         no reload. English restores the originals instantly.
+       • Hinglish and Gujlish still use the natural transliteration
+         engine above.
+     ============================================================ */
+  var TX_API = "https://translate.googleapis.com/translate_a/single";
+  var TX_STORE_PREFIX = "tsb_tx_v1_";
+  var TX_MAX_NODES = 900;
+  var SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|CANVAS)$/;
+  var SKIP_SEL = "script,style,noscript,textarea,input,select,option,code,pre,svg,canvas,[translate=\"no\"],#toast,#langModal,.langsheet,.f-txcard,#tsbSkel,#tsbAp .ap-t";
+
+  var txMode = "en";            /* active language code as the page sees it */
+  var txCache = {};             /* code -> { source: translated } */
+  var txSaveTimer = null;
+  var txOrig = new WeakMap();   /* text node -> original string */
+  var txDone = new WeakMap();   /* text node -> last written string */
+  var txTouched = [];
+  var txObserver = null;
+  var txScanTimer = null;
+  var txBatchBusy = false;
+  var txPendingScan = false;
+
+  function txLoad(code) {
+    if (txCache[code]) return txCache[code];
+    var m = {};
+    try { m = JSON.parse(localStorage.getItem(TX_STORE_PREFIX + code) || "{}") || {}; } catch (e) { m = {}; }
+    txCache[code] = m;
+    return m;
+  }
+  function txSave(code) {
+    if (txSaveTimer) return;
+    txSaveTimer = setTimeout(function () {
+      txSaveTimer = null;
       try {
-        new google.translate.TranslateElement({
-          pageLanguage: "en",
-          includedLanguages: GOOGLE_CODES,
-          autoDisplay: false
-        }, "google_translate_element");
+        var m = txCache[code] || {}, keys = Object.keys(m);
+        if (keys.length > 2500) {
+          var cut = keys.length - 2500;
+          for (var i = 0; i < cut; i++) delete m[keys[i]];
+        }
+        localStorage.setItem(TX_STORE_PREFIX + code, JSON.stringify(m));
       } catch (e) {}
-    };
-    var s = document.createElement("script");
-    s.id = "gt-script";
-    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    s.onerror = function () {
-      toast("Translation needs internet. Please check your connection");
-      try { window.dispatchEvent(new CustomEvent("tsb:tx-fail")); } catch (eF) {}
-    };
-    document.head.appendChild(s);
+    }, 1200);
+  }
+  function txOk(s) {
+    if (!s || s.length < 2) return false;
+    return /[A-Za-z]/.test(s) && !/^https?:\/\//.test(s) && !/^[\w.+-]+@[\w.-]+$/.test(s);
+  }
+  function txBatchFetch(sources, code) {
+    var sep = "\n";
+    var joined = sources.join(sep);
+    var url = TX_API + "?client=gtx&sl=en&tl=" + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(joined);
+    return fetch(url, { method: "GET", credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error("tx " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !Array.isArray(j[0])) return sources.map(function () { return null; });
+      var out = j[0].map(function (seg) { return (seg && seg[0]) ? String(seg[0]) : ""; }).join("");
+      var parts = out.split(sep);
+      if (parts.length !== sources.length) {
+        /* The engine sometimes reflows newlines. Translate one by one. */
+        return Promise.all(sources.map(function (src) {
+          var u2 = TX_API + "?client=gtx&sl=en&tl=" + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(src);
+          return fetch(u2, { method: "GET", credentials: "omit" }).then(function (r2) { return r2.ok ? r2.json() : null; })
+            .then(function (j2) {
+              if (!j2 || !Array.isArray(j2[0])) return null;
+              return j2[0].map(function (seg) { return (seg && seg[0]) ? String(seg[0]) : ""; }).join("");
+            }).catch(function () { return null; });
+        }));
+      }
+      return parts;
+    });
+  }
+  function txCollect() {
+    var out = [];
+    if (!document.body || typeof document.createTreeWalker !== "function") return out;
+    var walker = document.createTreeWalker(document.body, 4, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var v = n.nodeValue;
+      if (!v || !/\S/.test(v)) continue;
+      if (txDone.get(n) === v) continue;
+      var el = n.parentElement || n.parentNode;
+      if (!el || el.nodeType !== 1) continue;
+      if (SKIP_TAGS.test(el.tagName || "")) continue;
+      try { if (el.closest && el.closest(SKIP_SEL)) continue; } catch (e) { continue; }
+      var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
+      if (!m) continue;
+      var core = m[2];
+      if (!txOk(core)) continue;
+      out.push({ node: n, core: core });
+      if (out.length >= TX_MAX_NODES) break;
+    }
+    return out;
+  }
+  function txApply(item, text) {
+    if (!text) return;
+    var node = item.node;
+    if (!txOrig.has(node)) txOrig.set(node, node.nodeValue);
+    var raw = txOrig.get(node);
+    var lead = (/^\s*/.exec(raw) || [""])[0];
+    var trail = (/\s*$/.exec(raw) || [""])[0];
+    var next = lead + text + trail;
+    if (node.nodeValue !== next) node.nodeValue = next;
+    txDone.set(node, node.nodeValue);
+    if (txTouched.indexOf(node) < 0) txTouched.push(node);
+  }
+  function txRun(code) {
+    if (!code || code === "en") return Promise.resolve();
+    var items = txCollect().filter(function (it) {
+      /* always translate from the original English source of this node */
+      var o = txOrig.get(it.node);
+      if (o !== undefined) it.core = o.replace(/^\s+|\s+$/g, "");
+      return true;
+    });
+    if (!items.length) return Promise.resolve();
+    var cache = txLoad(code);
+    var missing = [], seen = {};
+    items.forEach(function (it) {
+      if (cache[it.core] !== undefined) { txApply(it, cache[it.core]); return; }
+      /* a node in a skip zone may have been touched; skip */
+      if (!seen[it.core]) { seen[it.core] = []; missing.push(it.core); }
+      seen[it.core].push(it);
+    });
+    if (!missing.length) return Promise.resolve();
+    txBatchBusy = true;
+    /* batches of 18 texts or ~1600 characters */
+    var batches = [], cur = [], chars = 0;
+    missing.forEach(function (s) {
+      if (cur.length && (cur.length >= 18 || chars + s.length > 1600)) { batches.push(cur); cur = []; chars = 0; }
+      cur.push(s); chars += s.length;
+    });
+    if (cur.length) batches.push(cur);
+    var chain = Promise.resolve();
+    batches.forEach(function (sources) {
+      chain = chain.then(function () {
+        return txBatchFetch(sources, code).then(function (results) {
+          sources.forEach(function (src, i) {
+            var tr = results && results[i];
+            if (!tr) return;
+            cache[src] = tr;
+            (seen[src] || []).forEach(function (it) { txApply(it, tr); });
+          });
+          txSave(code);
+        }).catch(function (err) {
+          try { window.dispatchEvent(new CustomEvent("tsb:tx-fail", { detail: { code: code } })); } catch (eF) {}
+          throw err;
+        });
+      });
+    });
+    return chain.then(function () { txBatchBusy = false; }, function () { txBatchBusy = false; });
+  }
+  function txScanSoon() {
+    if (txMode === "en") return;
+    if (txScanTimer) return;
+    txScanTimer = setTimeout(function () {
+      txScanTimer = null;
+      if (txMode === "en") return;
+      if (txBatchBusy) { txScanSoon(); return; }
+      txRun(txMode).catch(function () {});
+    }, 380);
+  }
+  function txWatch() {
+    if (txObserver || !document.body || typeof MutationObserver === "undefined") return;
+    try {
+      txObserver = new MutationObserver(function () { txScanSoon(); });
+      txObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+  }
+  function txRestore() {
+    if (txObserver) { try { txObserver.disconnect(); } catch (e) {} txObserver = null; }
+    if (txScanTimer) { clearTimeout(txScanTimer); txScanTimer = null; }
+    for (var i = 0; i < txTouched.length; i++) {
+      var n = txTouched[i], o = txOrig.get(n);
+      if (o !== undefined) { try { n.nodeValue = o; } catch (e2) {} }
+    }
+    txTouched = [];
+    txOrig = new WeakMap();
+    txDone = new WeakMap();
+    txMode = "en";
+  }
+  function txStart(code) {
+    var entry = findLang(code);
+    if (!entry || code === "en") return;
+    if (entry.special) {
+      txMode = "en";
+      startScanner(entry.code);
+      return;
+    }
+    stopScanner();
+    txMode = entry.code;
+    txWatch();
+    txRun(entry.code).catch(function () {
+      setTimeout(function () { if (txMode === entry.code) { txRun(entry.code).catch(function () {}); } }, 3000);
+    });
   }
 
-  /* ---------- THE FIX: drive the widget's selector directly ---------- */
-  function fireTranslate(target, attemptsLeft, onFail) {
-    var combo = document.querySelector("select.goog-te-combo");
-    if (combo && combo.options && combo.options.length > 1) {
-      try {
-        combo.value = target;
-        combo.dispatchEvent(new Event("change", { bubbles: true }));
-        setTimeout(function () {
-          if (!document.documentElement.classList.contains("translated-ltr") &&
-              !document.documentElement.classList.contains("translated-rtl") &&
-              !document.querySelector("font")) {
-            try {
-              combo.value = target;
-              combo.dispatchEvent(new Event("change", { bubbles: true }));
-            } catch (e) {}
-          }
-        }, 1500);
-        return;
-      } catch (e) {}
-    }
-    if (attemptsLeft > 0) {
-      setTimeout(function () { fireTranslate(target, attemptsLeft - 1, onFail); }, 400);
-    } else if (onFail) {
-      onFail();
-    }
-  }
-
-  /* ---------- live scanner (natural pipeline + API boost) ---------- */
+  /* ---------- live scanner for Hinglish / Gujlish (unchanged) ---------- */
   var scanTimer = null;
   var origText = new WeakMap();
   var fetchScheduled = false;
@@ -560,7 +704,7 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
     var range = mode === "hi-Latn" ? /[\u0900-\u097F]/ : /[\u0A80-\u0AFF]/;
     function scan() {
       try {
-        var improve = cacheDirty;      /* live API results arrived → refresh converted nodes */
+        var improve = cacheDirty;      /* live API results arrived, refresh converted nodes */
         cacheDirty = false;
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         var node;
@@ -570,7 +714,6 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
           var orig = origText.get(node);
           if (orig) {
             if (cur === orig) { node.nodeValue = naturalRoman(orig, mode); continue; }
-            /* already romanized - apply improved cache entries when they arrive */
             if (improve) {
               var fresh = naturalRoman(orig, mode);
               if (fresh !== cur) node.nodeValue = fresh;
@@ -589,49 +732,49 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
   function stopScanner() {
     if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
   }
+  function scannerActive() { return !!scanTimer; }
 
   /* ---------- apply language ---------- */
   function activate(code) {
     var entry = findLang(code);
     if (!entry || code === "en") return;
-    var target = entry.special ? entry.base : entry.code;
-    setGoogCookie(target);
-    loadGoogleWidget();
-    fireTranslate(target, 40, function () {
-      toast("Couldn't reach the translator. Check your internet and reload");
-      try { window.dispatchEvent(new CustomEvent("tsb:tx-fail")); } catch (eF) {}
-    });
-    if (entry.special) {
-      startScanner(entry.code);
+    txStart(code);
+  }
+
+  function labelButtons(code) {
+    var entry = findLang(code);
+    var mounts = document.querySelectorAll("[data-lang-btn]");
+    for (var m = 0; m < mounts.length; m++) {
+      mounts[m].innerHTML = LANG_ICON + (code !== "en" && entry ? ' <span class="langbtn__label">' + entry.name + "</span>" : "");
     }
-    setTimeout(function () { if (!window.TSB_TXVEIL) toast("Translating to " + entry.name + "..."); }, 300);
   }
 
   function selectLang(code) {
-    var prev = getLang(), pe = findLang(prev), ne = findLang(code);
-    /* v329: between real languages, switch in place behind the glass. No reload, no white flash. */
-    if (code !== "en" && ne && !ne.special && !(pe && pe.special) && window.TSB_TXVEIL) {
-      setLang(code);
-      window.TSB_TXVEIL(prev !== "en");
-      activate(code);
-      var mounts = document.querySelectorAll("[data-lang-btn]");
-      for (var m = 0; m < mounts.length; m++) mounts[m].innerHTML = LANG_ICON + ' <span class="langbtn__label">' + ne.name + "</span>";
-      /* v387: nothing told the rest of the app the language had changed, so the
-         reader's pill went on saying the language you just left. One event fixes
-         every pill, on every page. */
-      try { window.dispatchEvent(new CustomEvent("tsb:lang", { detail: { code: code, name: ne.name } })); } catch (e) {}
-      var rll = document.getElementById("rmLangLabel");
-      if (rll) rll.textContent = ne.name;
-      return;
-    }
+    var prev = getLang();
+    if (code === prev) return;
+    var pe = findLang(prev), ne = findLang(code);
     setLang(code);
+    try { window.dispatchEvent(new CustomEvent("tsb:lang", { detail: { code: code, name: ne ? ne.name : "English" } })); } catch (e) {}
+    labelButtons(code);
+    var rll = document.getElementById("rmLangLabel");
+    if (rll && ne) rll.textContent = ne.name;
+
+    /* Hinglish / Gujlish need a reload to rebuild clean text from English.
+       Real languages switch in place, quietly. */
     if (code === "en") {
-      setGoogCookie(null);
-      stopScanner();
-      location.reload();
+      if (scannerActive()) { location.reload(); return; }
+      txRestore();
       return;
     }
-    location.reload();
+    if ((ne && ne.special) || (pe && pe.special)) { location.reload(); return; }
+
+    /* between two real languages: translate the originals in place */
+    txDone = new WeakMap();
+    txMode = code;
+    txWatch();
+    txRun(code).catch(function () {
+      setTimeout(function () { if (txMode === code) txRun(code).catch(function () {}); }, 3000);
+    });
   }
 
   /* ---------- misc ---------- */
@@ -661,10 +804,7 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
   }
 
   /* ---------- picker: v324 · the sheet DROPS from the top ----------
-     The language pill lives at the top of every page, so the sheet comes
-     down from there, on a spring. Every language is written in its own
-     script, big enough to find at a glance. Swipe up, tap outside or press
-     Esc to put it away. Same id (#langModal) and same select path. */
+     Same id (#langModal), same select path. */
   function openLangModal() {
     var modal = document.getElementById("langModal");
     if (!modal) {
@@ -684,7 +824,6 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
         '<span class="lstile__name">' + l.name + (l.special ? ' <em>text mode</em>' : '') + '</span>' +
         '<span class="lstile__ck">' + CHECK + '</span></button>';
     }
-    var nb = (window.BOOKS && window.BOOKS.length) || 0;
     modal.innerHTML =
       '<div class="langsheet__scrim" data-close></div>' +
       '<div class="langsheet__card" role="dialog" aria-modal="true" aria-label="Choose your reading language" translate="no">' +
@@ -700,7 +839,7 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
           '<div class="langsheet__modes"><b>Hinglish and Gujlish</b> read the way you text: <span>"main yeh kaam kal shuru karunga"</span>, not machine roman.</div>' +
           '<div class="langsheet__sec">Global</div>' +
           '<div class="langsheet__grid">' + world.map(function (l) { return tile(l, false); }).join("") + '</div>' +
-          '<p class="langsheet__note">Natural transliteration plus the Google Translate engine. Needs internet the first time.</p>' +
+          '<p class="langsheet__note">Google Translate, cached on your device after the first visit.</p>' +
         '</div>' +
       '</div>';
     var card = modal.querySelector(".langsheet__card");
@@ -714,12 +853,10 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
     requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.add("open"); document.documentElement.classList.add("langsheet-open"); }); });
     var closers = modal.querySelectorAll("[data-close]");
     for (var c = 0; c < closers.length; c++) closers[c].addEventListener("click", close);
-    /* swipe the sheet back up */
     var y0 = null, dy = 0;
     card.addEventListener("touchstart", function (e) { var sc = modal.querySelector(".langsheet__scroll"); if (sc && sc.contains(e.target) && sc.scrollTop > 0) return; y0 = e.touches[0].clientY; dy = 0; card.style.transition = "none"; }, { passive: true });
     card.addEventListener("touchmove", function (e) { if (y0 === null) return; dy = Math.min(0, e.touches[0].clientY - y0); card.style.transform = "translate3d(0," + dy + "px,0)"; }, { passive: true });
     card.addEventListener("touchend", function () { if (y0 === null) return; card.style.transition = ""; card.style.transform = ""; if (dy < -70) close(); y0 = null; });
-    /* filter */
     var find = modal.querySelector(".langsheet__find input");
     find.addEventListener("input", function () {
       var q = find.value.trim().toLowerCase(); var ts = modal.querySelectorAll(".lstile");
@@ -733,7 +870,7 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
         for (var j = 0; j < all.length; j++) { all[j].classList.remove("is-on"); all[j].setAttribute("aria-pressed", "false"); }
         this.classList.add("is-on"); this.setAttribute("aria-pressed", "true");
         try { if (navigator.vibrate) navigator.vibrate(8); } catch (eV) {}
-        setTimeout(function () { close(); setTimeout(function () { selectLang(code); }, 260); }, 220);
+        setTimeout(function () { close(); setTimeout(function () { selectLang(code); }, 240); }, 200);
       });
     }
   }
@@ -741,13 +878,12 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var cur = getLang();
-    var entry = findLang(cur);
     var mounts = document.querySelectorAll("[data-lang-btn]");
     for (var m = 0; m < mounts.length; m++) {
-      mounts[m].innerHTML = LANG_ICON + (cur !== "en" && entry ? ' <span class="langbtn__label">' + entry.name + "</span>" : "");
       mounts[m].setAttribute("translate", "no");
       mounts[m].addEventListener("click", openLangModal);
     }
+    labelButtons(cur);
     if (cur !== "en") activate(cur);
   });
 
@@ -761,6 +897,6 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
     toHinglish: toHinglish,
     toGujlish: toGujlish,
     naturalRoman: naturalRoman,
-    _fire: fireTranslate
+    _fire: function () {}
   };
 })();

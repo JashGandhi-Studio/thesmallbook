@@ -23,7 +23,8 @@
   "use strict";
   if (window.TSB_METER) return;
 
-  var FREE_TITLES = 3;       /* 3 free listens (titles) a week */
+  var FREE_TITLES = 3;       /* kept for old callers: 3 free days of listening */
+  var TRIAL_DAYS = 3;        /* v432: free listening runs for 3 days, then Gold */
   var KEY = "tsb_listen_meter_v431";
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -93,16 +94,17 @@
     return ("0000000" + h.toString(16)).slice(-8);
   }
   function sigOf(L) {
-    return fnv(uid() + "|" + L.w + "|" + Object.keys(L.titles).sort().join(",") + "|" + (L.ext ? 1 : 0) + "|tsb431");
+    return fnv(uid() + "|" + L.w + "|" + Object.keys(L.titles).sort().join(",") + "|" + (L.ext ? 1 : 0) + "|t" + (L.t0 || 0) + "|tsb431");
   }
   function ledger() {
     var w = weekId();
     var L = lsGet(KEY + "::" + uid(), null);
-    if (!L || L.w !== w || !L.titles || typeof L.titles !== "object") {
-      L = { w: w, titles: {}, ext: false };
+    if (!L || !L.titles || typeof L.titles !== "object") {
+      L = { w: w, titles: {}, ext: false, t0: 0 };
       L.sig = sigOf(L); lsSet(KEY + "::" + uid(), L);
       return L;
     }
+    if (typeof L.t0 !== "number") L.t0 = 0;
     if (L.sig !== sigOf(L)) L.tampered = true;   /* edited by hand: counts as spent */
     return L;
   }
@@ -112,12 +114,25 @@
     lsSet(KEY + "::" + uid(), L);
     pushRemote(L);
   }
-  function capOf(L) { return FREE_TITLES + (L.ext ? 1 : 0); }
-  function usedOf(L) { return L.tampered ? capOf(L) : Object.keys(L.titles).length; }
+  /* v432: the free listen window is a simple 3-day trial that starts the
+     first time a signed-in reader actually presses play. During those 3 days
+     every book and show is open. After that Gold unlocks listening. */
+  function trialLeftMs(L) {
+    if (!L || !L.t0) return Infinity;
+    return Math.max(0, TRIAL_DAYS * 864e5 - (Date.now() - L.t0));
+  }
+  function trialActive(L) { return trialLeftMs(L) > 0; }
+  function trialDaysLeft(L) {
+    if (!L || !L.t0) return TRIAL_DAYS;
+    return Math.max(0, Math.ceil(trialLeftMs(L) / 864e5));
+  }
+  function capOf(L) { return FREE_TITLES; }
+  function usedOf(L) { return L.tampered ? FREE_TITLES : Object.keys(L.titles).length; }
   function remainingTitles() {
     if (goldState === "gold") return Infinity;
     var L = ledger();
-    return Math.max(0, capOf(L) - usedOf(L));
+    if (!L.t0) return Infinity;         /* trial not started yet */
+    return trialActive(L) ? Infinity : 0;
   }
   function titleKey(st) {
     if (!st) return null;
@@ -146,7 +161,7 @@
         fetch(b.u + "/auth/v1/user", {
           method: "PUT",
           headers: { apikey: b.k, Authorization: "Bearer " + t, "Content-Type": "application/json" },
-          body: JSON.stringify({ data: { tsb_meter431: { w: L.w, titles: L.titles, ext: !!L.ext } } })
+          body: JSON.stringify({ data: { tsb_meter431: { w: L.w, titles: L.titles, ext: !!L.ext, t0: L.t0 || 0 } } })
         }).catch(function () {});
       } catch (e) {}
     }, 700);
@@ -169,6 +184,8 @@
             if (!(k2 in L.titles)) { L.titles[k2] = m.titles[k2]; changed = true; }
           });
           if (m.ext && !L.ext) { L.ext = true; changed = true; }
+          if (m.t0 && !L.t0) { L.t0 = Number(m.t0) || 0; changed = true; }
+          else if (m.t0 && L.t0 && Number(m.t0) < L.t0) { L.t0 = Number(m.t0); changed = true; }
           if (changed || L.tampered) saveLedger(L);
         }).catch(function () {});
     } catch (e) {}
@@ -234,12 +251,12 @@
         '<button type="button" class="lm__b lm__b--ghost" data-lm="close">Keep reading instead</button></div>' + kit;
     } else {
       var cap = capOf(L), used = usedOf(L);
-      var pct = Math.min(100, Math.round((used / Math.max(1, cap)) * 100));
-      html += '<p class="lm__k">Your free listening</p><h2 class="lm__h">That\'s your ' + cap + ' free listens for this week</h2>' +
-        '<p class="lm__p">Every week you can listen to 3 books or shows free. A listen counts when a new title actually starts playing - re-listening to the same one is free all week. Gold removes the limit entirely - every book, every voice, every device.</p>' +
-        '<div class="lm__meter"><div class="lm__bar"><i style="width:' + pct + '%"></i></div><div class="lm__lab"><span>' + used + ' of ' + cap + ' listens used</span><span>Resets Monday</span></div></div>' +
+      var leftDays = trialDaysLeft(L), started = !!L.t0;
+      var pct = started ? Math.min(100, Math.round(((TRIAL_DAYS - leftDays) / TRIAL_DAYS) * 100)) : 0;
+      html += '<p class="lm__k">Your free listening</p><h2 class="lm__h">' + (started ? "Your 3 free days of listening are over" : "Start your 3 free days of listening") + '</h2>' +
+        '<p class="lm__p">Listening is free for 3 days from your first play - every audiobook, show and deep dive. After that, Gold (₹99 for 30 days) keeps listening open on every device. Reading stays free, always.</p>' +
+        '<div class="lm__meter"><div class="lm__bar"><i style="width:' + pct + '%"></i></div><div class="lm__lab"><span>' + (started ? "Free listening ended" : "3 free days on first play") + '</span><span>Then Gold</span></div></div>' +
         '<div class="lm__stack"><button type="button" class="lm__b" data-lm="gold">Go Gold - ₹99 for 30 days</button>' +
-        (L.ext ? "" : '<button type="button" class="lm__b lm__b--ghost" data-lm="ext">One more listen, on us (free)</button>') +
         '<button type="button" class="lm__b lm__b--ghost" data-lm="close">Keep reading instead</button></div>' +
         '<p class="lm__p" style="font-size:12.5px">Pay by UPI on the next screen and paste the 12-digit reference - Gold switches on by itself once it matches. No card, nothing renews.</p>' + kit;
     }
@@ -301,16 +318,13 @@
       key = titleKey(st);
     }
     var L = ledger();
-    if (remainingTitles() <= 0 && !(key && L.titles[key])) {
-      /* the week is spent and this title is new here. Never a free
-         pass - not even while Gold is still being checked. If the
-         check is merely slow, the wrapper below retries the tap
-         the moment Gold lands; if it settles on "free", the wall. */
+    if (remainingTitles() <= 0) {
+      /* the 3 free days are over and this reader is not Gold */
       if (goldState === "unknown") { resolveGold(); return false; }
       showWall("pay");
       return false;
     }
-    if (goldState === "unknown") { resolveGold(); return true; }  /* week not spent: benefit of the doubt; the tick counts once Gold resolves */
+    if (goldState === "unknown") { resolveGold(); return true; }  /* benefit of the doubt; the tick resolves Gold */
     return true;
   }
   /* when a tap was held only because Gold was still checking, watch
@@ -372,15 +386,24 @@
     var key = titleKey(st);
     if (!key) return;
     var L = ledger();
-    if (L.titles[key]) return;                       /* same title: free all week */
-    if (usedOf(L) >= capOf(L)) {
-      try { A.toggle(); } catch (e) {}
+    if (!L.t0) {
+      /* the 3-day trial starts the first time sound actually plays */
+      L.t0 = Date.now();
+      L.titles[key] = L.t0;
+      saveLedger(L);
+      toast("Your 3 free days of listening have started. Enjoy every book and show.");
+      return;
+    }
+    if (L.titles[key]) return;
+    L.titles[key] = Date.now();
+    saveLedger(L);
+    if (!trialActive(L)) {
+      try { A.toggle(); } catch (e2) {}
       showWall("pay");
       return;
     }
-    L.titles[key] = Date.now();
-    saveLedger(L);
-    if (capOf(L) - usedOf(L) === 1) toast("One free listen left this week. Gold removes the limit - ₹99 for 30 days.");
+    var left = trialDaysLeft(L);
+    if (left === 1) toast("Last day of free listening. Gold keeps it open after today - ₹99 for 30 days.");
   }
 
   function boot() {
@@ -404,6 +427,8 @@
     isGold: function () { return goldState === "gold"; },
     goldState: function () { return goldState; },
     remainingTitles: remainingTitles,
+    trialDaysLeft: function () { return trialDaysLeft(ledger()); },
+    trialActive: function () { return trialActive(ledger()); },
     titlesUsed: function () { return usedOf(ledger()); },
     cap: function () { return capOf(ledger()); },
     /* title-based since 431; kept names answer in titles now */

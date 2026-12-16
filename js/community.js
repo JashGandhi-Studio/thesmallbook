@@ -603,6 +603,10 @@
     });
     var dms = await safe(api("messages?receiver_id=eq." + u.id + "&select=*&order=created_at.desc&limit=30", {}));
     (dms || []).forEach(function (m) {
+      /* v432: a message hidden for me (or a cleared thread) is not a new
+         notification either, so clearing a chat never brings its bell back */
+      if ((m.hidden_for || []).indexOf(u.id) >= 0) return;
+      if (m.expires_at && Date.parse(m.expires_at) < Date.now()) return;
       /* v250: carry audio_url + read flag so the bell can say "voice message"
          and so opening a thread can mark exactly these notifications read */
       out.push({ type: "dm", who: m.sender_id, body: m.body, at: m.created_at, audio: !!m.audio_url, msg: m.id, id: m.id ? "dm:" + m.id : "" });
@@ -638,10 +642,10 @@
     return Object.keys(byUser).map(function (k) { return byUser[k]; })
       .sort(function (a, b) { return Date.parse(b.last.created_at) - Date.parse(a.last.created_at); });
   }
-  async function threadWith(uid) {
+  async function threadWith(uid, limit) {
     if (!api || !signedIn()) return [];
     var mu = me(); if (!mu) return [];
-    var rows = await api("messages?select=*&or=(and(sender_id.eq." + mu.id + ",receiver_id.eq." + uid + "),and(sender_id.eq." + uid + ",receiver_id.eq." + mu.id + "))&order=created_at.asc&limit=300", { method: "GET" });
+    var rows = await api("messages?select=*&or=(and(sender_id.eq." + mu.id + ",receiver_id.eq." + uid + "),and(sender_id.eq." + uid + ",receiver_id.eq." + mu.id + "))&order=created_at.asc&limit=" + (limit || 300), { method: "GET" });
     return (rows || []).filter(function (m) { return !(m.hidden_for || []).some(function (h) { return h === mu.id; }); });
   }
   async function sendDM(uid, body, bookId, opts) {

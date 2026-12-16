@@ -373,34 +373,12 @@
       var syncW = function () { if (!document.body.contains(sheet)) return; if (rng) paintWave(wave, Number(rng.value) / 1000); setTimeout(syncW, 400); };
       syncW();
     }
-    /* one row of pills: speed, sleep, chapters. The full lists stay below */
-    var pills = el("div", "fp-pills");
-    var spCur = speed();
-    pills.innerHTML = '<button type="button" class="fp-pill" data-fp-sp><b>' + spCur + "\u00d7</b> speed</button>" +
-      '<button type="button" class="fp-pill" data-fp-sl>' + IC.moon + "<span>Sleep</span></button>" +
-      '<button type="button" class="fp-pill" data-fp-ch>' + IC.list + "<span>" + (st.type === "audio" ? "Chapters" : "Lessons") + "</span></button>";
-    var ctl = card.querySelector(".ap-ctl");
-    if (ctl) ctl.parentNode.insertBefore(pills, ctl.nextSibling);
-    pills.addEventListener("click", function (e) {
-      var sp = e.target.closest("[data-fp-sp]"), sl = e.target.closest("[data-fp-sl]"), ch = e.target.closest("[data-fp-ch]");
-      if (sp) {
-        var chips = $$(".ap-sp", card); if (!chips.length) return;
-        var i = 0; chips.forEach(function (x, k) { if (x.classList.contains("on")) i = k; });
-        var nx = chips[(i + 1) % chips.length]; nx.click();
-        setTimeout(function () { sp.innerHTML = "<b>" + speed() + "\u00d7</b> speed"; sp.classList.toggle("is-on", speed() !== 1); }, 30);
-      }
-      if (sl) {
-        var pop = card.querySelector(".fp-slpop");
-        if (pop) { pop.remove(); return; }
-        pop = el("div", "fp-slpop");
-        $$(".ap-sl", card).forEach(function (x) { var bt = el("button", "fp-slpop__it", x.getAttribute("data-sl") === "0" ? "Off" : x.getAttribute("data-sl") + " minutes"); bt.type = "button"; bt.addEventListener("click", function () { x.click(); pop.remove(); sl.classList.toggle("is-on", x.getAttribute("data-sl") !== "0"); sl.querySelector("span").textContent = x.getAttribute("data-sl") === "0" ? "Sleep" : x.getAttribute("data-sl") + " min"; }); pop.appendChild(bt); });
-        pills.appendChild(pop);
-      }
-      if (ch) { var qq = card.querySelector(".ap-q"); if (qq) { var lab = qq.previousElementSibling || qq; lab.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); } }
-    });
+    /* v432: the duplicate speed / sleep pills row is gone. Speed and Sleep
+       already live in the one control strip above; two copies of each was
+       noise. The follow-along section goes straight under the waveform. */
     /* v331: the words themselves, and the book at a glance */
     var extra = followHtml(st, b);
-    if (extra) { var fx = el("div", "fp-x", extra); pills.parentNode.insertBefore(fx, pills.nextSibling); paintFollow(sheet, line.idx); }
+    if (extra) { var fx = el("div", "fp-x", extra); if (seek && seek.parentNode) seek.parentNode.insertBefore(fx, seek.nextSibling); else if (part && part.parentNode) part.parentNode.insertBefore(fx, part.nextSibling); else if (card) card.appendChild(fx); paintFollow(sheet, line.idx); }
     /* the long lists fold into one calm section */
     var labs = $$(".ap-lab", card);
     if (labs.length) {

@@ -17,8 +17,7 @@
     if (mem) return mem;
     try { mem = localStorage.getItem(KEY) || ""; } catch (e) { mem = ""; }
     return mem;
-  }
-  function write(u) {
+  }  function write(u) {
     mem = u || "";
     try { if (mem) localStorage.setItem(KEY, mem); else localStorage.removeItem(KEY); } catch (e) {}
     paint();
@@ -61,7 +60,10 @@
     var session = null;
     try { session = JSON.parse(localStorage.getItem("tsb_auth_session")); } catch (e) {}
     var md = (session && session.user && session.user.user_metadata) || {};
-    if (md.avatar_url && md.avatar_url !== read()) write(md.avatar_url);
+    /* v432: Google sessions carry the photo as "picture" as well as
+       "avatar_url". Accept both, and paint as soon as the file arrives. */
+    var fromSession = md.avatar_url || md.picture || "";
+    if (fromSession && fromSession !== read()) write(fromSession);
     if (!URL || !ANON || !session || !session.access_token || !session.user) return;
     pulled = true;
     fetch(URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id) + "&select=avatar_url", {
@@ -69,7 +71,7 @@
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
       var u = rows && rows[0] && rows[0].avatar_url;
       /* a photo removed in the cloud is removed here too */
-      if (u !== read()) write(u || (md.avatar_url || ""));
+      if (u !== read()) write(u || fromSession);
     }).catch(function () {});
   }
 
@@ -81,6 +83,8 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   window.addEventListener("focus", function () { sync(); paint(); });
+  window.addEventListener("tsb:auth", function () { pulled = false; sync(); paint(); });
+  window.addEventListener("tsb-avatar", function () { paint(); });
 
   window.TSB_AVA = {
     url: read,

@@ -461,17 +461,24 @@
     try { var v = localStorage.getItem(SOUND_KEY); return SOUND_NAMES[v] ? v : "ding"; } catch (e) { return "ding"; }
   }
   function soundSet(v) { try { localStorage.setItem(SOUND_KEY, SOUND_NAMES[v] ? v : "ding"); } catch (e) {} }
+  var _sndLast = 0;
   function soundPlay() {
     try {
       if (typeof Audio === "undefined") return;
       var pick = soundGet();
       if (pick === "off") return;
+      /* v432: one crisp sound per event, never a machine-gun burst when two
+         listeners fire together, plus a small haptic tap where supported. */
+      var t = Date.now();
+      if (t - _sndLast < 700) return;
+      _sndLast = t;
+      try { if (navigator.vibrate) navigator.vibrate(9); } catch (eV) {}
       var lib = window.TSB_SOUNDS || {};
       var src = lib[pick];
       if (!src) return;
       var a = _sndAudio[pick];
-      if (!a) { a = new Audio("data:audio/wav;base64," + src); _sndAudio[pick] = a; }
-      a.currentTime = 0;
+      if (!a) { a = new Audio("data:audio/wav;base64," + src); a.preload = "auto"; _sndAudio[pick] = a; }
+      try { a.pause(); a.currentTime = 0; } catch (eR) {}
       var pr = a.play();
       if (pr && pr.catch) pr.catch(function () {});
     } catch (e) {}

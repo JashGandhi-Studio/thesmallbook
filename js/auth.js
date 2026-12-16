@@ -114,6 +114,7 @@
   }
 
   async function ensureToken() {
+    if (!session) { try { var s0 = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); if (s0 && s0.user) session = s0; } catch (e0) {} }
     if (!session) return "";
     if (session.expires_at && now() >= session.expires_at - 90) {
       if (!(await refreshSession())) { signOut(); return ""; }
@@ -758,7 +759,28 @@
     try { window.dispatchEvent(new CustomEvent("tsb:auth")); } catch (e) {}
   }
 
-  function user() { return (session && session.user) || null; }
+  function user() {
+    if (session && session.user) return session.user;
+    /* v432: the in-memory session can lag behind the stored one (another tab
+       signed in, or the page booted before storage was read). Fall back to the
+       stored session so a signed-in reader is never told to "sign in" again. */
+    try {
+      var s0 = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+      if (s0 && s0.user) { session = s0; return s0.user; }
+    } catch (e0) {}
+    return null;
+  }
+  /* v432: keep the one device avatar in step with the account metadata, so
+     the profile picture shows on every page right after sign-in. */
+  function syncAvatarFromSession() {
+    try {
+      const u = user(); if (!u) return;
+      const md = u.user_metadata || {};
+      const av = md.avatar_url || md.picture || "";
+      if (av) { try { localStorage.setItem("tsb_avatar_url", av); } catch (eA) {} }
+      try { if (window.TSB_AVA && window.TSB_AVA.sync) window.TSB_AVA.sync(); } catch (eB) {}
+    } catch (e) {}
+  }
 
   /* ---------------- progress sync ---------------- */
   function authHeaders(extra) {
@@ -1162,7 +1184,14 @@
     if (!st || typeof st !== "object") return;
     lsSet(PROGRESS_KEY, st.progress || {}); lsSet(MARKS_KEY, st.bookmarks || []); rawSet("tsb_read_books", st.read_books || []); rawSet("tsb_plans", st.plans || {}); rawSet("tsb_days", st.days || []); rawSet("tsb_highlights_v1", st.highlights || {});
     if (st.streak) rawSet("tsb_streak", st.streak); if (st.birthday) rawSet("tsb_birthday", st.birthday); if (st.last_book) rawSet("tsb_last_book", st.last_book); if (st.journey && st.journey.tsb_pack) rawSet("tsb_pack", st.journey.tsb_pack);
-    Object.keys(st.journey || {}).forEach((k) => { if (STATE_KEYS.indexOf(k) >= 0 && st.journey[k] !== null && st.journey[k] !== undefined) rawSet(k, st.journey[k]); });
+    Object.keys(st.journey || {}).forEach((k) => {
+      if (STATE_KEYS.indexOf(k) < 0 || st.journey[k] === null || st.journey[k] === undefined) return;
+      /* v432: minutes must merge, never overwrite. A late cloud sync used to
+         replace today's live minutes with an older copy, so time tracking
+         looked broken. Take the larger value per day. */
+      if (k === "tsb_min_log") { rawSet(k, mergeMinLog(rawGet(k, {}) || {}, st.journey[k] || {})); return; }
+      rawSet(k, st.journey[k]);
+    });
     Object.keys(st.reader_positions || {}).forEach((id) => { const p = st.reader_positions[id] || {}; if (Number.isFinite(+p.page)) { try { localStorage.setItem("tsb_reader_pos_" + id, String(+p.page)); rawSet("tsb_reader_pos_updated_" + id, +(p.updated_at || Date.now())); } catch (e) {} } });
     if (st.listen) {
       if (Array.isArray(st.listen.saved_episodes)) rawSet("tsb_ep_saved", st.listen.saved_episodes);
@@ -1437,6 +1466,7 @@
        so nothing from the previous person on this device can merge
        upward into this account. */
     try { const u = user(); if (u && u.id) switchAccount(u.id); } catch (e) {}
+    try { syncAvatarFromSession(); } catch (eA) {}
     /* logged-in users are returning users, never re-ask the onboarding */
     try { localStorage.setItem("tsb_onboarded", JSON.stringify(true)); } catch (e) {}
     try { sessionStorage.removeItem("tsb_onboarded_pending"); } catch (e2) {}
@@ -1524,7 +1554,9 @@
       }
       if (user() && session.expires_at && now() >= session.expires_at - 90) await refreshSession();
       // A returning session must pull before the page paints its shelf.
-      if (user()) { syncProgress().then(() => syncReadingState()).catch(() => {}); }
+      if (user()) { try { syncAvatarFromSession(); } catch (eAv) {} syncProgress().then(() => syncReadingState()).catch(() => {}); }
+      /* v432: another tab signing in or out must wake this tab too */
+      try { window.addEventListener("storage", (ev) => { if (ev && ev.key === AUTH_KEY) { try { session = JSON.parse(ev.newValue || "null"); } catch (eS) { session = null; } try { window.dispatchEvent(new CustomEvent("tsb:auth")); } catch (eT) {} renderNav(); renderChip(); } }); } catch (eL) {}
       finishGate();
       renderNav();
       renderChip();
