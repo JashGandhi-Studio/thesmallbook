@@ -40,7 +40,7 @@
     }
     return null;
   }
-  var EXEMPT = /\/(login|legal|about|kit|gold|chat)\.html$/;
+  var EXEMPT = /\/(index|home|login|legal|about|kit|gold|chat|casefile|graveyard|store|you|settings|profile|dm|notifications|stories|story|review|notes|scan|random|deepdive|podcasts|kids|ask|quotes|write|audio|reader)\.html$/;
   function isExempt(pathname) { return EXEMPT.test(pathname); }
 
   var here = null;
@@ -72,9 +72,11 @@
       try { localStorage.setItem("tsb_entry431", JSON.stringify(entry)); } catch (e) {}
     }
   }
+  /* v432: the front door is for books only. The home app, the case files,
+     the graveyard and marketing pages are never gated. */
+  if (here === null || isExempt(location.pathname)) return;
   if (!entry) return;
   if (here && here === entry.book) return;          /* your free book */
-  if (isExempt(location.pathname)) return;
 
   var shown = false;
   function css() {
@@ -93,15 +95,20 @@
       "html.dark .dg__card{background:#1B1814;color:#F3EDE2}html.dark .dg__p{color:#ABA293}html.dark .dg__b--ghost{color:#F3EDE2;border-color:#3A332A}";
     document.head.appendChild(st);
   }
-  function rootHref(file) {
+  function assetRoot() {
     var s = document.querySelector('script[src*="js/deepgate.js"]');
-    if (!s) return file;
-    return s.getAttribute("src").replace(/js\/deepgate\.js.*$/, file);
+    var href = s ? s.getAttribute("src") : "";
+    try {
+      return new URL(href, location.href).pathname.replace(/js\/deepgate\.js.*$/, "");
+    } catch (e) {
+      return href.replace(/js\/deepgate\.js.*$/, "");
+    }
+  }
+  function rootHref(file) {
+    return assetRoot() + file;
   }
   function bookHref(slug) {
-    var s = document.querySelector('script[src*="js/deepgate.js"]');
-    var base = s ? s.getAttribute("src").replace(/js\/deepgate\.js.*$/, "") : "";
-    return base + "books/" + slug + ".html";
+    return assetRoot() + "books/" + slug + ".html";
   }
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -158,7 +165,8 @@
     if (isExempt(url.pathname)) return;
     var target = null;
     try { target = slugOf(url); } catch (_) {}
-    if (target && target === entry.book) return;
+    if (target === null) return;                     /* never gate non-book links */
+    if (target === entry.book) return;
     e.preventDefault();
     e.stopPropagation();
     showSheet();

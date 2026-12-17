@@ -78,7 +78,7 @@
     return '<button type="button" class="gy-chip" data-cat="' + k + '"><b style="background:' + CAT[k][1] + '"></b>' + CAT[k][0] + '</button>';
   }).join("");
   root.innerHTML =
-    '<header class="gy-top"><a class="gy-ib" href="index.html" data-gy-back aria-label="Back">' + IC.back + '</a><span class="gy-top__t">Graveyard</span><span class="gy-ib gy-ib--ghost"></span></header>' +
+    '<header class="gy-top"><a class="gy-ib" href="home.html" data-gy-back aria-label="Back">' + IC.back + '</a><span class="gy-top__t">Graveyard</span><span class="gy-ib gy-ib--ghost"></span></header>' +
     '<section class="gy-hero">' +
       '<p class="gy-kick">Learn from the ones who paid</p>' +
       '<h1 class="gy-h1">The graveyard</h1>' +

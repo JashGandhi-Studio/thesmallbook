@@ -106,7 +106,7 @@
     opts = opts || {};
     if (!list || !list.length) {
       return '<div class="sh3d sh3d--empty"><div><p>Nothing on the shelf yet.<br>Open a book and it lands here.</p>' +
-        '<a href="index.html">Find today&rsquo;s pick</a></div></div>';
+        '<a href="home.html">Find today&rsquo;s pick</a></div></div>';
     }
     var per = opts.per || 6;
     var rows = [], shown = list.slice(0, per * 2), hidden = list.length - shown.length;
@@ -117,7 +117,7 @@
     }
     return '<div class="sh3d" data-sh3d>' +
       '<div class="sh3d__wood"></div>' + rows.join("") +
-      (hidden > 0 ? '<a class="sh3d__more" href="index.html#library"><b>' + hidden + '</b> more on the shelf</a>' : '') +
+      (hidden > 0 ? '<a class="sh3d__more" href="home.html#library"><b>' + hidden + '</b> more on the shelf</a>' : '') +
     '</div>';
   }
 

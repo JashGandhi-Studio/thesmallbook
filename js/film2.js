@@ -14,7 +14,7 @@
   "use strict";
   if (window.TSB_FILM2) return;
   var root = document.documentElement;
-  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
+  var page = (location.pathname.split("/").pop() || "home.html").toLowerCase() || "home.html";
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
@@ -133,7 +133,7 @@
      2 · A DAILY WELCOME: what is new today, and where you left off
      ========================================================================== */
   function welcome() {
-    if (page !== "index.html" || !root.classList.contains("fv-today")) return;
+    if (page !== "home.html" || !root.classList.contains("fv-today")) return;
     if (!lsGet("tsb_onboarded", false)) return;
     if ((lsGet("tsb_onboard_v", 0) || 0) < 331) return;   /* v331: the update card comes first */
     if (/[?&](nowelcome|shot)=/.test(location.search)) return;
@@ -945,7 +945,7 @@
     ]));
     /* help */
     wrap.appendChild(group("Help", [
-      row(SIC.help, "How everything works", "One line per feature", null, { href: "index.html#guide" }),
+      row(SIC.help, "How everything works", "One line per feature", null, { href: "home.html#guide" }),
       row(SIC.play, "Replay the tour", null, null, { btn: true, click: function () { var b = $("#tsbWalkReplay"); if (b) b.click(); } }),
       row(SIC.law, "Legal and privacy", null, null, { href: "legal.html" }),
       row(SIC.info, "About TheSmallBook", null, null, { href: "about.html" })
@@ -990,7 +990,7 @@
     var oldBook = $("#faBook"), oldLog = $(".fa-log"), oldPlank = $(".fa-plank");
     var fab = el("div", "fab");
     var inside = [
-      [AIC.book, "The library", "Every book, cracked open into the few lessons that matter.", "index.html#library"],
+      [AIC.book, "The library", "Every book, cracked open into the few lessons that matter.", "home.html#library"],
       [AIC.ear, "Listen", "Every lesson read aloud" + (nab ? ", plus " + nab + " full audiobooks" : "") + ", even in Hindi.", "audio.html"],
       [AIC.globe, "Your language", "Read in " + langs + " languages, each in its own script.", "settings.html"],
       [AIC.chat, "Ask the books", "Ask a question, get an answer from the books, with the page it came from.", "chat.html"],

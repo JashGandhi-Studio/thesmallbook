@@ -24,7 +24,7 @@
     try { var u = window.TSB_AUTH && TSB_AUTH.user && TSB_AUTH.user(); return (u && u.id) || "guest"; } catch (e) { return "guest"; }
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
-  function path() { return (location.pathname.split("/").pop() || "index.html").toLowerCase(); }
+  function path() { return (location.pathname.split("/").pop() || "home.html").toLowerCase(); }
   function jget(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -45,7 +45,7 @@
        of a chapter and keeps the You shelf, but it no longer puts a line
        above the daily book on any device. */
     return;
-    if (path() !== "index.html" && path() !== "") return;
+    if (path() !== "home.html" && path() !== "") return;
     var line = P.say("today");
     if (!line) return;
     /* the Today film owns the visible column; #grid is a hidden legacy shelf,

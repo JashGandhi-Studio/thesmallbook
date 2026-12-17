@@ -1,8 +1,8 @@
 /* ============================================================
    THESMALLBOOK v326 · THE FILM, BUILT (film.js)
    Runtime for the redesign film, on the real app and real data:
-     · Today   (index.html)      one hero, mind pick, continue, rows
-     · Library (index.html#library) search, shelves, the grid
+     · Today   (home.html)      one hero, mind pick, continue, rows
+     · Library (home.html#library) search, shelves, the grid
      · You     (you.html)        reading year, ring, spines, highlights
      · About   (about.html)      opens like a book
      · Book    (book.html)       Read / Listen with honest durations
@@ -14,8 +14,8 @@
   if (window.TSB_FILM) return;
   var root = document.documentElement;
   root.classList.add("film");
-  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (page === "" || page === "/") page = "index.html";
+  var page = (location.pathname.split("/").pop() || "home.html").toLowerCase();
+  if (page === "" || page === "/") page = "home.html";
 
   /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -310,7 +310,7 @@
   }
 
   /* ============================================================
-     TODAY + LIBRARY (index.html)
+     TODAY + LIBRARY (home.html)
      ============================================================ */
   function graveDoor(kind) { return kind === "library" ? '<a class="f-libgrave" href="graveyard.html"><b>THE GRAVEYARD</b><span>518 real falls, turned into sharper decisions</span><i>→</i></a>' : '<a class="ft-tile ft-tile--grave" href="graveyard.html"><b>The Graveyard</b><span>Real falls. Useful lessons.</span></a>'; }
   function todayHtml() {
@@ -564,7 +564,7 @@
     var r = $("#nbOpenReader .nb-act-lbl"); if (r) r.textContent = "Read \u00b7 " + mins(b) + " min";
     var l = $("#heroPodcastBtn .podcastbtn__label"); if (l) l.textContent = "Listen \u00b7 " + Math.max(4, Math.round(mins(b) * 1.3)) + " min";
     root.classList.add("fv-book");
-    var sh = $('.nav__links a[href="index.html#library"]');
+    var sh = $('.nav__links a[href="home.html#library"]');
     if (sh) { sh.classList.add("fb-back"); sh.setAttribute("aria-label", "Back to the shelf"); sh.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Shelf</span>'; }
     var lh = document.querySelector(".section-head h2");
     if (/play=1/.test(location.search)) {
@@ -696,7 +696,7 @@
     var SHELF = (window.TSB_SHELF3D)
       ? TSB_SHELF3D.html(shelf, { per: 6 })
       : '<div class="fy-shelf"><div class="fy-spines">' + shelf.map(function (b, i) { var c = catCol(b.category); return '<a class="fy-spine" style="--i:' + i + ";height:" + (118 + (seed(b.id) % 34)) + "px;background:" + c[0] + ";color:" + c[1] + '" href="book.html?id=' + encodeURIComponent(b.id) + '"><span>' + esc(b.title) + "</span></a>"; }).join("") + '</div><div class="fy-plank"></div></div>';
-    h += '<div class="fy-sec"><h2>' + (fin.length ? "Finished" : "On your <i>shelf</i>") + "</h2>" + (shelf.length ? '<a href="index.html#library">Library</a>' : "") + "</div>" + SHELF;
+    h += '<div class="fy-sec"><h2>' + (fin.length ? "Finished" : "On your <i>shelf</i>") + "</h2>" + (shelf.length ? '<a href="home.html#library">Library</a>' : "") + "</div>" + SHELF;
     /* v353: reading journeys, built from what the reader actually reads */
     var JN = [];
     try { if (window.TSB_TASTE && TSB_TASTE.journeys) JN = TSB_TASTE.journeys(3); } catch (e) {}
@@ -1001,7 +1001,7 @@
   /* ---------- the old two-row header on secondary pages: one quiet row ---------- */
   function polishNav() {
     var nav = $("nav.nav"), links = nav && $(".nav__links", nav);
-    if (!links || $(".fb-more", links) || /fv-(book|gold|listen|lib|today)/.test(root.className) || page === "index.html") return;
+    if (!links || $(".fb-more", links) || /fv-(book|gold|listen|lib|today)/.test(root.className) || page === "home.html") return;
     var kids = [].slice.call(links.children).filter(function (el) { return /^(A|BUTTON)$/.test(el.tagName); });
     if (!kids.length) return;
     root.classList.add("fv-nav");
@@ -1045,13 +1045,13 @@
     function ic(k) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; }
     var TILES = [
       ["dive", "Deep dives", "Long reads behind the big books, all open.", "deepdive.html?id=dd-atomic-identity"],
-      ["pdf", "PDF cheat-sheets", "Unlimited, for every book. Open a book, tap Cheat-sheet.", "index.html#library"],
+      ["pdf", "PDF cheat-sheets", "Unlimited, for every book. Open a book, tap Cheat-sheet.", "home.html#library"],
       ["voice", "Natural voices", "Every book read aloud in a human-sounding voice.", "audio.html"],
       ["studio", "Studio Pro", "Quote cards with Pro filters and no watermark.", "write.html"],
       ["flame", "Streak freeze", "Miss one day a month, keep your streak.", "you.html"],
       ["store", "Case files", "Every startup autopsy in the store, unlocked.", "store.html"]
     ];
-    var head = '<a class="fg-x" href="index.html" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>' +
+    var head = '<a class="fg-x" href="home.html" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>' +
       '<div class="fg-wm">THE<span>SMALL</span>BOOK</div><h1 class="fg-h">Gold</h1>';
     function until() {
       try { var inf = TSB_GOLD.info ? TSB_GOLD.info() : null; if (inf && inf.expires) return inf.expires.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) {}
@@ -1120,7 +1120,7 @@
 
   function boot() {
     themeColor();
-    if (page === "index.html" && document.getElementById("grid")) initIndex();
+    if (page === "home.html" && document.getElementById("grid")) initIndex();
     else if (page === "book.html") { initBook(); polishBook(); }
     else if (page === "about.html") initAbout();
     else if (page === "you.html") initYou();

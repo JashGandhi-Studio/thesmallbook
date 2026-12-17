@@ -84,7 +84,7 @@
   function boot() {
     var m = location.search.match(/[?&]id=([a-z0-9-]+)/);
     var d = m ? byId(m[1]) : null;
-    if (!d) { $("ddPaper").innerHTML = '<div class="dd-head"><h1 class="dd-h1">Deep dive not found.</h1><p class="dd-hook"><a href="index.html">Back to the library</a></p></div>'; return; }
+    if (!d) { $("ddPaper").innerHTML = '<div class="dd-head"><h1 class="dd-h1">Deep dive not found.</h1><p class="dd-hook"><a href="home.html">Back to the library</a></p></div>'; return; }
     current = d;
     if (!d.sample && !isGold()) {
       /* v346 · A PAYING READER IS NEVER TOLD "BUY THIS".

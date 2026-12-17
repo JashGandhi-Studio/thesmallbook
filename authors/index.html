@@ -74,19 +74,19 @@
 </head>
 <body>
   <nav class="nav">
-    <a class="logo" href="../index.html">
+    <a class="logo" href="../home.html">
       <span class="logo__mark"><svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg></span>
       <span>The<span class="logo__small">Small</span>Book</span>
     </a>
     <div class="nav__links">
-      <a class="btn btn--yellow" href="../index.html#library">📚 LIBRARY</a>
+      <a class="btn btn--yellow" href="../home.html#library">📚 LIBRARY</a>
       <a class="btn btn--red" href="../graveyard.html">💀 GRAVEYARD</a>
     </div>
   </nav>
   <main class="seopage"><div class="hubwrap">
-    <header class="hubhead"><p class="hubcrumb"><a href="../index.html">Library</a> › Authors</p><h1>Read a writer, whole</h1><p>521 authors - every book they have here, in one place, free.</p></header>
+    <header class="hubhead"><p class="hubcrumb"><a href="../home.html">Library</a> › Authors</p><h1>Read a writer, whole</h1><p>521 authors - every book they have here, in one place, free.</p></header>
 <!-- tsb428-search -->
-<div class="seosearch"><input id="tsb428q" type="search" autocomplete="off" placeholder="Search 521 authors…" aria-label="Search 521 authors…"><p class="seosearch__count" id="tsb428c" role="status"></p><p class="seosearch__none" id="tsb428n" hidden>No matches on this page. Try the <a href="../index.html#library">full library search</a> — it also searches the Graveyard.</p></div>
+<div class="seosearch"><input id="tsb428q" type="search" autocomplete="off" placeholder="Search 521 authors…" aria-label="Search 521 authors…"><p class="seosearch__count" id="tsb428c" role="status"></p><p class="seosearch__none" id="tsb428n" hidden>No matches on this page. Try the <a href="../home.html#library">full library search</a> — it also searches the Graveyard.</p></div>
 <script>document.addEventListener('DOMContentLoaded',function(){var q=document.getElementById('tsb428q');if(!q)return;var items=[].slice.call(document.querySelectorAll('main li'));var secs=[].slice.call(document.querySelectorAll('main section.seoblock'));var cnt=document.getElementById('tsb428c');var none=document.getElementById('tsb428n');function norm(s){return (s||'').toLowerCase()}q.addEventListener('input',function(){var words=norm(q.value).split(/\s+/).filter(Boolean);var shown=0;items.forEach(function(li){var t=norm(li.textContent);var ok=words.every(function(w){return t.indexOf(w)>-1});li.style.display=ok?'':'none';if(ok)shown++});secs.forEach(function(s){if(!s.querySelector('li')){s.style.display=words.length?'none':'';return}var any=[].some.call(s.querySelectorAll('li'),function(li){return li.style.display!=='none'});s.style.display=any?'':'none'});cnt.textContent=words.length?(shown+' of 521 authors shown'):'';none.hidden=!(words.length&&!shown)});});</script>
 
 

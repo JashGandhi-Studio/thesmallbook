@@ -14,7 +14,7 @@
    3. THE GUIDE - a permanent plain-English sheet listing every
       function of the app with a real link that takes you
       there. Lives behind the ? chip on Home and inside All
-      Settings (index.html#guide).
+      Settings (home.html#guide).
    ============================================================ */
 (function () {
   "use strict";
@@ -28,12 +28,12 @@
   function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function jdel(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  function pageName() { var p = (location.pathname.split("/").pop() || "index.html").split("?")[0]; return p || "index.html"; }
+  function pageName() { var p = (location.pathname.split("/").pop() || "home.html").split("?")[0]; return p || "home.html"; }
 
   /* ---------- the guide sheet: every function, plainly ---------- */
   var ROWS = [
     { g: "READ", rows: [
-      { e: "", n: "The Library", d: "every book, 4,343 lessons, 26 languages. Open in one tap.", h: "index.html" },
+      { e: "", n: "The Library", d: "every book, 4,343 lessons, 26 languages. Open in one tap.", h: "home.html" },
       { e: "📷", n: "Scanner", d: "Holding a paper book? Scan its cover and its shelf opens here.", h: "scan.html" },
       { e: "🌊", n: "Deep Dives", d: "The one chapter of a book worth reading in full, with narration.", h: "deepdive.html" },
       { e: "🗒️", n: "Notebook", d: "Every highlight, note and saved line you keep, in one place.", h: "notes.html" }
@@ -197,11 +197,11 @@
      exactly where you were. A stop whose element is missing waits a
      while (sheets and docks mount late), then steps aside. */
   var WALK = [
-    { p: "index.html", sel: null, t: "Welcome to TheSmallBook", d: "A quiet library: books broken into 5-minute lessons, full audiobooks, real podcasts, a private notebook - and 400 stories of failure worth more than most success books. This walkthrough is hands-on. When you see YOUR TURN, the next move is yours: the tour only moves when you actually do the thing. Everything stays free, nothing breaks, and you can leave anytime with skip." },
-    { p: "index.html", sel: "#searchInput", t: "Your turn: search the library", d: "books in 26 languages, every one free. Titles, authors, moods - type 'focus' or 'money' or a name, the shelf rearranges itself around it.", tryit: "#searchInput", tryTxt: "Tap the search box" },
-    { p: "index.html", sel: ".scanbtn", t: "Scan a paper book", d: "Holding a real book? The scanner reads its cover and opens that book's whole shelf here: lessons, audio, everything it has. It works on any book, not just the famous ones." },
-    { p: "index.html", sel: ".gravebanner__box", t: "The Graveyard", d: "400 real failures autopsied - Enron, the Titan, Nokia, and cons nobody taught you about. Each grave reads the same way: HOW IT STARTED, THE FALL, THE LESSON. The people in it paid billions for these lessons; reading them is free. You will open one yourself in a minute." },
-    { p: "index.html", sel: ".tsb-bar__item--stories", t: "Your turn: explore stories & audio", d: "First, a trick: scroll down a little and the menu bar tucks itself away - scroll back up and it returns, so it never eats your screen. Bring it back, then tap Stories and let's go in together.", tryit: ".tsb-bar__item--stories", tryTxt: "Scroll a bit, then tap Stories" },
+    { p: "home.html", sel: null, t: "Welcome to TheSmallBook", d: "A quiet library: books broken into 5-minute lessons, full audiobooks, real podcasts, a private notebook - and 400 stories of failure worth more than most success books. This walkthrough is hands-on. When you see YOUR TURN, the next move is yours: the tour only moves when you actually do the thing. Everything stays free, nothing breaks, and you can leave anytime with skip." },
+    { p: "home.html", sel: "#searchInput", t: "Your turn: search the library", d: "books in 26 languages, every one free. Titles, authors, moods - type 'focus' or 'money' or a name, the shelf rearranges itself around it.", tryit: "#searchInput", tryTxt: "Tap the search box" },
+    { p: "home.html", sel: ".scanbtn", t: "Scan a paper book", d: "Holding a real book? The scanner reads its cover and opens that book's whole shelf here: lessons, audio, everything it has. It works on any book, not just the famous ones." },
+    { p: "home.html", sel: ".gravebanner__box", t: "The Graveyard", d: "400 real failures autopsied - Enron, the Titan, Nokia, and cons nobody taught you about. Each grave reads the same way: HOW IT STARTED, THE FALL, THE LESSON. The people in it paid billions for these lessons; reading them is free. You will open one yourself in a minute." },
+    { p: "home.html", sel: ".tsb-bar__item--stories", t: "Your turn: explore stories & audio", d: "First, a trick: scroll down a little and the menu bar tucks itself away - scroll back up and it returns, so it never eats your screen. Bring it back, then tap Stories and let's go in together.", tryit: ".tsb-bar__item--stories", tryTxt: "Scroll a bit, then tap Stories" },
     { p: "stories.html", sel: ".lt-head", t: "Listen Today", d: "Your daily audio front page, made for doing the other thing: the continue card resumes exactly where you paused, then today's picks - books spoken by the app, full audiobooks read by real narrators, podcasts from their own feeds. One tap, it plays." },
     { p: "stories.html", sel: "#writeBtn", t: "Or write your own", d: "Every reader can write here: lessons from your own life, published to the stories feed, read by other readers. No follower count needed to start - a good lesson travels on its own." },
     { p: "audio.html", sel: ".pc-hero", t: "The Audio Room", d: "40 full audiobooks and real podcasts, all playable right here. The small heart on any cover saves it to your shelf. Playback never dies when you move around the app - you are about to hear it for yourself." },
@@ -310,7 +310,7 @@
     try { document.documentElement.classList.remove("tsb-walking"); } catch (e2) {}
     if (!silent) {
       try { toast("🧭 Tutorial complete. The ? chip is always up top if you feel lost."); } catch (e) {}
-      if (pageName() !== "index.html") setTimeout(function () { location.href = "index.html"; }, 900);
+      if (pageName() !== "home.html") setTimeout(function () { location.href = "home.html"; }, 900);
     }
   }
 
@@ -552,7 +552,7 @@
     /* auto-start the FULL tutorial for brand-new readers, once, after
        onboarding has calmed down - home page only */
     if (!document.getElementById("tsbHelpChip") || !document.querySelector("#searchInput")) return;
-    if (pageName() !== "index.html") return;
+    if (pageName() !== "home.html") return;
     /* v322: the tutorial is on-demand or once per era. Brand-new readers get it
        only when requested via ? or Settings, never forced on open. */
     var seenBuild = jget(WALKDONE, null);

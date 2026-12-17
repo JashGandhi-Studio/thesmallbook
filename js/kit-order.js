@@ -53,9 +53,46 @@
     return el ? el.value : "";
   }
 
+  /* v432: device and distance are detected, not asked. The order fields
+     (device, band) stay the same, so the table, bill and WhatsApp keep working. */
+  var ORIGIN = CFG.ORIGIN || { lat: 19.076, lng: 72.8777 };
+  function detectDevice() {
+    var ua = navigator.userAgent || "";
+    var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    return /iPhone|iPad|iPod/i.test(ua) || touchMac ? "iphone" : "android";
+  }
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    var R = 6371, toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad, dLng = (lng2 - lng1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  var auto = { device: detectDevice(), band: bandOf("near"), km: null, geo: "pending" };
+
+  function detectLocation() {
+    if (!navigator.geolocation) { auto.geo = "none"; paintTotals(); return; }
+    var done = false;
+    function finish(state, band) {
+      if (done) return; done = true;
+      auto.geo = state;
+      if (band) auto.band = band;
+      paintTotals();
+    }
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var km = haversineKm(pos.coords.latitude, pos.coords.longitude, ORIGIN.lat, ORIGIN.lng);
+        auto.km = km;
+        finish("ok", km <= 5 ? bandOf("near") : km <= 10 ? bandOf("mid") : bandOf("far"));
+      }, function () { finish("denied"); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+    } catch (e) { finish("none"); }
+    setTimeout(function () { finish("timeout"); }, 9000);
+  }
+
   function totals(couponOk) {
-    var device = chosen("device") || "android";
-    var band = bandOf(chosen("band") || "near");
+    var device = auto.device;
+    var band = auto.band;
     /* v431: the price belongs to the kit now - Kit One 129/159,
        Kit Two 199/229; the referral first-order price is still 99 */
     var kitPrices = PRICES[chosenKit()] || PRICES.one || {};
@@ -63,11 +100,11 @@
     return { device: device, band: band, base: base, delivery: band.add, total: base + band.add, couponOk: !!couponOk };
   }
 
-  /* v430: two kits, one checkout. Kit One is the NovaChai file; Kit
-     Two's case is never named - not in the bill, not in the message. */
+  /* v430: two kits, one checkout. v432: Kit Two is named on the box,
+     Who Killed Loom & Lark? - the evidence inside stays sealed. */
   var KITS = {
     one: { label: "Kit One · Who Killed NovaChai?", short: "KIT ONE" },
-    two: { label: "Kit Two · the sealed case", short: "KIT TWO" }
+    two: { label: "Kit Two · Who Killed Loom & Lark?", short: "KIT TWO" }
   };
   function chosenKit() { return KITS[chosen("kit")] ? chosen("kit") : "one"; }
 
@@ -77,12 +114,20 @@
     var kit = KITS[chosenKit()];
     t.kit = chosenKit();
     var lines = "";
-    lines += "<div><span>Case File Kit · " + esc(kit.label) + " — " + (t.device === "iphone" ? "iPhone" : "Android") + " edition, PDF included" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
+    lines += "<div><span>Case File Kit · " + esc(kit.label) + " · " + (t.device === "iphone" ? "iPhone" : "Android") + " edition, PDF included" + (t.couponOk ? " (referral first-order price)" : "") + "</span><b>" + inr(t.base) + "</b></div>";
     lines += "<div><span>Delivery · " + esc(t.band.label) + "</span><b>" + (t.delivery ? inr(t.delivery) : "FREE") + "</b></div>";
     var kp = PRICES[chosenKit()] || PRICES.one || {};
-    var dA = $("kDevA"), dI = $("kDevI");
-    if (dA) dA.textContent = "🤖 Android · " + inr(kp.android || 129);
-    if (dI) dI.textContent = "🍎 iPhone · " + inr(kp.iphone || 159);
+    var devEl = $("kAutoDevice");
+    if (devEl) devEl.innerHTML = "Edition: <b>" + (t.device === "iphone" ? "iPhone" : "Android") + "</b> detected · " +
+      (t.couponOk ? inr(t.base) + " referral price" : inr(kp[t.device] || t.base));
+    var distEl = $("kAutoDist");
+    if (distEl) {
+      if (auto.geo === "ok") distEl.innerHTML = "Delivery: <b>" + esc(t.band.label) + "</b>" +
+        (auto.km != null ? " (about " + Math.max(1, Math.round(auto.km)) + " km)" : "") +
+        " · " + (t.delivery ? inr(t.delivery) : "FREE");
+      else if (auto.geo === "pending") distEl.innerHTML = "Delivery: detecting your distance…";
+      else distEl.innerHTML = "Delivery: <b>" + esc(t.band.label) + "</b> · " + (t.delivery ? inr(t.delivery) : "FREE") + " (location not shared)";
+    }
     $("kitLines").innerHTML = lines;
     $("kitTotal").textContent = inr(t.total);
     var tag = $("kitTotalTag"); if (tag) tag.textContent = "TOTAL · " + kit.short;
@@ -353,6 +398,7 @@
        healthy page for a stuck one and reloads mid-order */
     window.TSB_BOOT_OK = true;
     paintTotals(); paintMine(); syncFormLock();
+    detectLocation();
     form.addEventListener("change", function () { paintTotals(); });
     var coupon = $("kCoupon");
     coupon.addEventListener("input", function () {
@@ -419,7 +465,7 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "📦 SEAL THE BOX AGAIN" : "📦 OPEN THE BOX";
       if (cap) cap.textContent = open
-        ? "Two kits. One you may know. One you may not - until it is at your door."
+        ? "Two cases: Who Killed NovaChai? and Who Killed Loom & Lark? Open a kit to preview it."
         : "The box is sealed. What happened in either case stays sealed with it - open the box.";
     }
     btn.addEventListener("click", function () { setOpen(!sc.classList.contains("open")); });

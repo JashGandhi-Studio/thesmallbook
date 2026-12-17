@@ -10,20 +10,31 @@ Extract it over your local GitHub Desktop clone, review the changes, then commit
    Choose **Replace files in the destination**.
 3. Open GitHub Desktop. It lists the changed files.
 4. Write a commit message (example: `Build 432: rich editor, scanner, kit, landing, DM`), then click **Commit to main** → **Push origin**.
-5. Run `supabase/sql/RUN-THIS-v432-FIX.sql` **once** in Supabase → SQL Editor → New query → paste → Run.
-   It is safe to run again. It fixes reader posts / profiles read access and the Case File Kit order table.
+5. **No SQL step is needed.** The database fix for the Case File Kit is already applied on live. The old test order `TSBK-261216-W27JXE` does not block anything. If you want it gone, delete that one row in Supabase → Table Editor → `kit_orders` (optional).
+
+## Latest pass (17 Dec 2026): landing, smoothness, GPS, plan, one-time entry
+
+- **Landing shows once.** After the reader enters the app, signs in or opens any app page, `index.html` opens `home.html` instead. To look at the landing again, open `index.html?landing=1`. A new build number shows the landing once again (change the `"432"` value in the inline script in `index.html` and in `js/bootguard.js` on the next build).
+- **New landing features:** interactive 5-step action plan (tap steps, progress fills, saved on the device), live GPS delivery check on the Kit card (same Mumbai origin as `kit.html`), pointer spotlight, floating chips, hero parallax, scroll-spy nav, higher text contrast, official app logo everywhere.
+- **Loading screen:** the skeleton now carries the official TheSmallBook logo and wordmark on all 29 app pages, with clearer blocks in light and dark mode. A click from the library to a book shows one skeleton only, then the finished page.
+- **Translation stays automatic:** a chosen language is saved; every next page translates quietly with no “Translating” card, veil or toast. Verified with a cached Hindi test on `home.html` and `book.html`.
+- **New share image:** `assets/og-image.png` rebuilt at 1200×630 with real covers, the official logo, the headline and the 5-step plan card.
+- **Case files:** both case titles and real exhibit images load; no front-door overlay on case pages.
+- **Kit distance:** auto-detect re-checked on iPhone user agent + test location: iPhone · ₹159, Beyond 10 km · ₹60, total ₹219; Kit Two ₹229 + ₹60 = ₹289, bill and WhatsApp text named “Who Killed Loom & Lark?”.
+- Service worker cache is now `tsb-v432-r3`.
 
 ## What changed in Build 432
 
-### Landing page (`index.html`, `css/landing.css`, `js/landing.js`)
-- Landing shows first. The app sits below it.
-- Scroll progress line across the top.
-- Hero now invites people to explore first (`Explore the library ↓`), not jump straight in.
-- New **shelf section**: 9 real book covers plus 3 greyed-out failure dossiers that colour in on scroll.
-- New **Ask the Library** band.
-- New **final gate** at the end: “You have seen the shelf. Now open it and start reading.” with `Enter TheSmallBook free` and `Log in with Google`.
-- Mobile layout checked at 390 px width: no horizontal overflow.
-- No update / “what’s new” popup.
+### Landing page (`index.html`, `css/landing.css`, `js/landing.js`) — clean rewrite
+- `index.html` is now a **separate marketing landing page only**. The app is no longer under it.
+- Old app home moved to **`home.html`**. Every app link now points to `home.html`; the Home tab and logo inside the app stay in the app and never return to the landing page.
+- Old deep links (`index.html#library`, `index.html?q=...`) redirect to `home.html`.
+- Official TheSmallBook logo (`favicon.svg`) top-left; Login goes to `login.html`; “Open the app” goes to `home.html`.
+- One colour family only: warm paper, ink, yellow. Local fonts. No emojis, no splash screen.
+- No exact counts: “5,000+ lessons”, “500+ failure stories”, “8 minutes each”.
+- Scroll effects that play out: reveal on scroll, single thin progress bar, hero tilt on scroll. Reduced-motion is respected.
+- Single compact page: hero with app preview, tape strip, bento features with real covers and case images, shelf, dark Case Files section with both case titles (“Who Killed NovaChai?” and “Who Killed Loom & Lark?”) and real images, 4-step how-it-works, Ask band, Free/Gold plans, Google sign-in, footer.
+- Mobile checked at 390 px width: no horizontal overflow.
 
 ### Substack-style rich editor (`write.html`)
 - New sticky formatting toolbar: paragraph style (Paragraph, H1, H2, H3, Quote, Code block), Bold, Italic, Underline, Strikethrough, Highlight, Bullet list, Numbered list, Link, Image, Divider, Undo, Redo, Clear formatting, font picker.
@@ -52,6 +63,8 @@ Extract it over your local GitHub Desktop clone, review the changes, then commit
 - Notification popups still never repeat after they have popped once.
 
 ### Case File Kit (`kit.html`, `js/kit-order.js`, `assets/case/kit-intro.mp4`)
+- **Order form no longer asks for phone type or distance.** The page detects the phone (Android / iPhone) from the browser and the delivery band (within 5 km / 5–10 km / beyond 10 km) from the reader's location, measured from the dispatch point in Mumbai (`TSB_CONFIG.KIT.ORIGIN`). The bill shows the detected edition and distance.
+- **Case 002 is now named “Who Killed Loom & Lark?”** on the box, the kit cards, the open-kit panel, the PDF cover teaser and the order/bill/WhatsApp text. The evidence inside stays sealed.
 - New 11-second intro preview film (with poster and play button) at the top of the kit page.
 - New “How to order in 3 steps” section and a WhatsApp explainer panel.
 - Trust badges: PDF tonight, box in 5–10 days, COD/UPI, 24-hour cancellation.
@@ -63,11 +76,18 @@ Extract it over your local GitHub Desktop clone, review the changes, then commit
 - **Live re-test after SQL (16 Dec 2026):** Kit Two order insert + UTR save passed on live Supabase (test row `TSBK-261216-W27JXE`; delete it with the SQL in the audit). Scanner EAN-13, QR and manual ISBN-10 passed on the emulated camera. DM insert as anon is still blocked by RLS as expected; a signed-in reader is needed to test a real DM send.
 
 ### OG share image (`assets/og-image.png`)
-- New 1200×630 image: “Read the world's best books in 8 minutes.” with real covers and the key numbers (705 books, 5,395 lessons, 600 autopsies).
+- New 1200×630 image: “Read the world's best books in 8 minutes.” with real covers and key numbers (5,000+ lessons, 500+ failure stories).
+
+### Other fixes in the 16 Dec pass
+- **No old-UI flash on book pages:** the skeleton loader now covers book pages too (`tsb-boot` / `#tsbSkel` active again on 28 pages).
+- **Five-step plan for every book:** `js/book.js` now always builds exactly 5 steps (from `actionPlan` when it has 5, else from the lessons plus closing steps).
+- **Front-door overlay fixed:** `js/deepgate.js` now gates **book pages only**. It no longer appears on the home app, case files, graveyard or other non-book pages, and it no longer blocks links to them.
+- **Service worker:** cache version `tsb-v432-r2`; `home.html`, `css/landing.css` and `js/landing.js` are in the precache. `manifest.json` `start_url` is `home.html`.
+- **Back fallback:** `js/prevback.js` falls back to `/home.html`.
+- **Case files:** both case titles show on the landing page and on the kit page; real exhibit images load.
 
 ### Earlier Build 432 fixes still included
 - Translation engine rewritten (Google translate endpoint, cached, no replay on every page move).
-- No splash / skeleton shell on pages.
 - Listen: 3-day free trial, no splash, player survives page changes, no duplicate speed/sleep buttons.
 - Book page: extra ASK button removed.
 - Sign-in session fallback, avatar sync, reading minutes merge, chat prefs (dedupe, haptics, preload).
@@ -86,7 +106,7 @@ Extract it over your local GitHub Desktop clone, review the changes, then commit
 - ZXing library loads on the scanner page and decodes frames through the same code path used in `scan.html`.
 
 ## Not done in this build
-- Live Kit Two order + UTR insert was tested against live Supabase and **failed until the SQL is run** (the live table still has the old `kit_orders` schema; `kit` and `utr_ts` are missing). Run `supabase/sql/RUN-THIS-v432-FIX.sql` once. No test row was created.
+- Live Kit Two order + UTR insert passed after the owner ran `supabase/sql/RUN-THIS-v432-FIX.sql`. The test order `TSBK-261216-W27JXE` is still in live `kit_orders`; delete it with the SQL in `V432-FINAL-AUDIT.md`.
 - Live DM send/receive and sign-in testing need a signed-in reader account; anon write is correctly blocked by RLS.
 - Real phone camera and real WhatsApp app were not available here. Scanner was tested with an emulated camera (QR and EAN-13 both decoded and matched books); WhatsApp click was verified by capturing the `wa.me` link and text.
 - Live YouPI / Razorpay payout confirmation could not be tested (keys empty).
@@ -94,3 +114,11 @@ Extract it over your local GitHub Desktop clone, review the changes, then commit
 - Lesson-to-animation videos for every lesson were not built.
 - The old `tests/client-suite.js` still needs `jsdom` and has stale Build 430 expectations; it was not run.
 - Camera scanning was checked for code and library loading only; a real camera test on a phone is still needed.
+
+## Latest pass (17 Dec 2026): full quality review
+- Setup now runs only on `home.html` Today, starts at step 1 of 5, and never opens on book, library, You, Graveyard or Kit pages.
+- Landing uses designed case-file art instead of AI-looking photos; the kit poster and all three exhibit images are new designed graphics.
+- Visible em dashes removed from landing, kit and book pages.
+- Stories offline message is friendly; quotes inspect image no longer reports an empty `src`.
+- Checked: 705 books all have covers, lessons, categories and pages; recommendation engine excludes finished books and updates Today; share sheet, settings theme toggle, story open, People tab and 27-page crawl pass with no JS errors or overflow.
+- Rebuilt `thesmallbook-v432-full.zip` with all files and no `.git`.

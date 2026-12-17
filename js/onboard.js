@@ -61,6 +61,12 @@
     if ((get("tsb_onboard_v", 0) || 0) >= BUILD_NOW) return false;
     if (/404\.html|login\.html|story\.html|chat\.html|settings\.html|kids\.html/.test(location.pathname)) return false;
     if (/[?&]code=/.test(location.search)) return false;
+    /* v432: setup runs on the app home only, never on a book, library, story,
+       message or profile page. Opening a book must go straight to the book. */
+    var obPage = (location.pathname.split("/").pop() || "home.html").toLowerCase();
+    if (obPage !== "home.html") return false;
+    if (/^#(library|grid|filters|searchWrap|shelf)/.test(location.hash)) return false;
+    if (/[?&](q|cat|shelf)=/.test(location.search)) return false;
     /* v432: the landing page comes first. On the home page a new visitor sees
        what TheSmallBook is, scrolls, and enters the app themselves - onboarding
        only starts after that click, never on top of the landing page. */
@@ -612,7 +618,7 @@
   function open(at) {
     if (wrap) return;
     updating = UPDATE;
-    hasNews = updating || at === -1 || !alreadySetUp();
+    hasNews = updating || at === -1;
     wrap = build(); bind(); step = at || 0; mount(step, "fwd");
     if (updating) wrap.classList.add("fo--upd");
   }
@@ -635,8 +641,8 @@
 
   function boot() {
     if (!shouldShow()) return;
-    /* every first open begins with the news card, then the four questions */
-    open(-1);
+    /* v432: go straight to the setup questions. The extra welcome card is gone. */
+    open(0);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

@@ -18,7 +18,7 @@
       '<div style="font:800 11px/1 \'Space Grotesk\',system-ui;letter-spacing:1.4px;color:#8a7a55;margin-bottom:10px">NOT FOUND</div>' +
       '<h2 style="font-size:26px;line-height:1.2;margin:0 0 10px">That link does not point to a book</h2>' +
       '<p style="font-size:16px;line-height:1.6;margin:0 0 22px">The address you opened has a book id that is not on the shelf. Nothing is broken on your side.</p>' +
-      '<a href="index.html#library" style="display:inline-block;background:#FFC800;color:#16130f;border-radius:14px;padding:12px 20px;text-decoration:none;font:800 14px \'Space Grotesk\',system-ui">Browse the library</a>' +
+      '<a href="home.html#library" style="display:inline-block;background:#FFC800;color:#16130f;border-radius:14px;padding:12px 20px;text-decoration:none;font:800 14px \'Space Grotesk\',system-ui">Browse the library</a>' +
       '</div>';
     document.title = 'Book not found | TheSmallBook';
     return;

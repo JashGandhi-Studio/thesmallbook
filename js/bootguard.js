@@ -21,6 +21,8 @@
    the book's text is lost for the life of the page. This stub holds the payload
    and hands it to the real function as soon as it exists. */
 (function () {
+  /* v432: the landing page shows once. Any app page marks the reader as entered. */
+  try { localStorage.setItem("tsb_entered", "432"); } catch (eE) {}
   /* v423: TSB.toast was called by the audio engine and half a dozen other
      modules for years, but nothing ever defined it - every one of those
      calls silently did nothing (including "this device has no voice").

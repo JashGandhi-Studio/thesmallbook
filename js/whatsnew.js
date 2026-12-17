@@ -94,7 +94,7 @@
       '<div class="wn-grab" data-wnx></div>' +
       '<div class="wn-hd"><span class="wn-badge">✦ UPDATED</span><button type="button" class="wn-x" data-wnx aria-label="Close">✕</button></div>' +
       secs +
-      '<a class="wn-cta" href="index.html#library" data-wnx>START READING →</a>' +
+      '<a class="wn-cta" href="home.html#library" data-wnx>START READING →</a>' +
       '<a class="wn-sub" href="about.html" data-wnx>Full changelog on About →</a>' +
       "</div>";
     document.body.appendChild(w);

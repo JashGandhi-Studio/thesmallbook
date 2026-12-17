@@ -450,7 +450,7 @@
   /* ---- full-page chat mode: back button + library search + auto-open ---- */
   function goBack() {
     if (history.length > 1) history.back();
-    else location.href = "index.html";
+    else location.href = "home.html";
   }
   function pageExtras() {
     var panel = root.querySelector(".aq-panel");

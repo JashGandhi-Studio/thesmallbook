@@ -11,7 +11,7 @@
   if (window.TSB_GATE) return;
   window.TSB_GATE = true;
 
-  var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var path = (location.pathname.split("/").pop() || "home.html").toLowerCase();
   if (/login\.html|settings\.html|scan\.html|404\.html/.test(path)) return;
 
   /* v317: THE FINISH GATE - a fresh sign-in must claim an @username before

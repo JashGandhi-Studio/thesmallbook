@@ -13,7 +13,7 @@
       var t = localStorage.getItem("tsb_from_tab");
       if (t) return "/" + String(t).replace(/^\/+/, "").replace(/\.html$/, "") + ".html";
     } catch (e) {}
-    return "/index.html";
+    return "/home.html";
   }
   function mount() {
     if (existing()) return;

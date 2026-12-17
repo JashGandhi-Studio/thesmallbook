@@ -41,7 +41,7 @@
   window.TSB_BAR = true;
 
   var path = (location.pathname.split("/").pop() || "").toLowerCase();
-  if (!path) path = "index.html";
+  if (!path) path = "home.html";
 
   /* ---------- outline icons (stroke = currentColor) ---------- */
   var SVG_OPEN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -63,14 +63,14 @@
 
   /* Available customizable item definitions */
   var ITEM_DEFS = {
-    home:      { id: "home", url: "index.html", lbl: "Today", ico: ICO.home, cls: "tsb-bar__item--home" },
+    home:      { id: "home", url: "home.html", lbl: "Today", ico: ICO.home, cls: "tsb-bar__item--home" },
     audio:     { id: "audio", url: "audio.html", lbl: "Listen", ico: ICO.audio, cls: "tsb-bar__item--audio" },
     stories:   { id: "stories", url: "stories.html", lbl: "Stories", ico: ICO.stories, cls: "tsb-bar__item--stories" },
     you:       { id: "you", url: "you.html", lbl: "You", ico: ICO.you, cls: "tsb-bar__item--you" },
     messages:  { id: "messages", url: "dm.html", lbl: "Messages", ico: ICO.messages, cls: "tsb-bar__item--messages" },
     ask:       { id: "ask", url: "chat.html", lbl: "Ask Library", ico: ICO.ask, cls: "tsb-bar__item--ask" },
     continue:  { id: "continue", url: "book.html?resume=1", lbl: "Continue", ico: ICO.continue, cls: "tsb-bar__item--continue" },
-    library:   { id: "library", url: "index.html#library", lbl: "Library", ico: ICO.library, cls: "tsb-bar__item--library" },
+    library:   { id: "library", url: "home.html#library", lbl: "Library", ico: ICO.library, cls: "tsb-bar__item--library" },
     scan:      { id: "scan", url: "scan.html", lbl: "Scan", ico: ICO.scan, cls: "tsb-bar__item--scan" },
     notes:     { id: "notes", url: "notes.html", lbl: "Notebook", ico: ICO.notes, cls: "tsb-bar__item--notes" },
     random:    { id: "random", url: "random.html", lbl: "3D Discovery", ico: ICO.random, cls: "tsb-bar__item--random" },
@@ -79,11 +79,11 @@
 
   /* ---------- active tab for this page (follows your selection) ---------- */
   function pageName() {
-    return (location.pathname.split("/").pop() || "").toLowerCase() || "index.html";
+    return (location.pathname.split("/").pop() || "").toLowerCase() || "home.html";
   }
   function currentActive() {
     var p = pageName();
-    if (p === "index.html") return /^#(library|grid|filters|searchWrap|shelf)/.test(location.hash) ? "library" : "home";
+    if (p === "home.html") return /^#(library|grid|filters|searchWrap|shelf)/.test(location.hash) ? "library" : "home";
     if (p === "podcasts.html" || p === "audio.html") return "audio";
     if (p === "stories.html" || p === "story.html" || p === "write.html") return "stories";
     if (p === "login.html" || p === "settings.html" || p === "profile.html" || p === "you.html") return "you";
@@ -194,7 +194,7 @@
   try {
     var brand = document.createElement("a");
     brand.className = "tsb-bar__brand";
-    brand.href = "index.html";
+    brand.href = "home.html";
     brand.setAttribute("aria-label", "TheSmallBook, back to Today");
     brand.innerHTML =
       '<span class="tsb-bar__mark"><svg class="tsb-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="tsb-mark__a" d="M32 18c-6-5-13-6-20-6v34c7 0 14 1 20 6V18z"/><path class="tsb-mark__b" d="M32 18c6-5 13-6 20-6v34c-7 0-14 1-20 6V18z"/><path class="tsb-mark__sp" d="M32 18v34"/></svg><img class="tsb-bar__icon" src="assets/brand-book.png" alt="" width="512" height="512"></span>' +
@@ -263,7 +263,7 @@
     });
   }
   window.addEventListener("hashchange", function () {
-    if (pageName() === "index.html") setActive(currentActive());
+    if (pageName() === "home.html") setActive(currentActive());
   });
   function rebuild() {
     activeSlots = getActiveSlots();
@@ -342,7 +342,7 @@
       var last = null;
       try { last = localStorage.getItem("tsb_last_book"); } catch (eL) {}
       if (last) { location.href = "book.html?id=" + encodeURIComponent(last); }
-      else { location.href = "index.html#library"; }
+      else { location.href = "home.html#library"; }
       return;
     }
 
@@ -352,7 +352,7 @@
     }
 
     /* READ on the home page → glide to the shelf, highlight follows */
-    if (id === "read" && pageName() === "index.html") {
+    if (id === "read" && pageName() === "home.html") {
       e.preventDefault();
       var lib = document.getElementById("library");
       if (lib) lib.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -362,7 +362,7 @@
     }
 
     /* HOME on the home page → back to top, highlight follows */
-    if (id === "home" && pageName() === "index.html") {
+    if (id === "home" && pageName() === "home.html") {
       e.preventDefault();
       try { history.replaceState(null, "", location.pathname); } catch (err) {}
       setActive("home");

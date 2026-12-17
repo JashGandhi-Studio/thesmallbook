@@ -377,6 +377,8 @@ window.TSB_CONFIG = {
     ],
     FIRST_ORDER_PRICE: 99,
     COUPON_SHA256: [],
+    /* v432: dispatch point for the automatic distance check (Mumbai). */
+    ORIGIN: { lat: 19.076, lng: 72.8777, label: "Mumbai" },
     UPI_ID: "9702510680@fam",
     PAYEE_NAME: "TheSmallBook",
     OPERATOR_WHATSAPP: "919702510680",

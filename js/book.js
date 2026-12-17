@@ -20,7 +20,7 @@
         '<div style="font:800 11px/1 \'Space Grotesk\',system-ui;letter-spacing:1.4px;color:#8a7a55;margin-bottom:10px">NOT FOUND</div>' +
         '<h2 style="font-family:Newsreader,Georgia,serif;font-size:25px;line-height:1.2;margin:0 0 10px">That link does not point to a book</h2>' +
         '<p style="font-family:Newsreader,Georgia,serif;font-size:16px;line-height:1.6;margin:0 0 20px">The address you opened has a book id that is not on the shelf. Nothing is broken on your side.</p>' +
-        '<a href="index.html#library" style="display:inline-block;background:#FFC800;color:#16130f;border:1.5px solid #16130f;border-radius:14px;padding:12px 20px;text-decoration:none;font:800 14px \'Space Grotesk\',system-ui">Browse the library</a></div>';
+        '<a href="home.html#library" style="display:inline-block;background:#FFC800;color:#16130f;border:1.5px solid #16130f;border-radius:14px;padding:12px 20px;text-decoration:none;font:800 14px \'Space Grotesk\',system-ui">Browse the library</a></div>';
     }
     return;
   }
@@ -1814,12 +1814,31 @@
      throw on every book page and kill everything wired after it (share,
      truth box, related shelf). The plan is now derived from the chapters, so
      every book has one and the page finishes wiring. */
-  const PLAN_STEPS = (book.actionPlan && book.actionPlan.length)
-    ? book.actionPlan
-    : (book.lessons || []).slice(0, 3).map((l, i) => {
-        const where = (l.chapter || "").replace(/^Chapter\s+\d+\s*:\s*/i, "");
-        return "Take one action from " + (where || "chapter " + (i + 1)) + ": " + (l.title || "this chapter") + ".";
+  /* v432: every book shows a 5-step plan. Use actionPlan when it has 5,
+     otherwise build 5 steps from the lessons and close the gap. */
+  function planStepsFor(b) {
+    const out = [];
+    if (b.actionPlan && b.actionPlan.length) {
+      b.actionPlan.slice(0, 5).forEach((s) => {
+        const txt = typeof s === "string" ? s : (s && (s.step || s.text || s.title)) || "";
+        if (txt) out.push(String(txt));
       });
+    }
+    const lessons = b.lessons || [];
+    for (let i = 0; i < lessons.length && out.length < 5; i++) {
+      const l = lessons[i] || {};
+      const where = String(l.chapter || "").replace(/^Chapter\s+\d+\s*:\s*/i, "");
+      out.push("Take one action from " + (where || "chapter " + (i + 1)) + ": " + (l.title || "this chapter") + ".");
+    }
+    const extra = [
+      "Write down the one lesson you will use this week, and where you will use it.",
+      "Tell one person what you learned and the step you chose.",
+      "Check your step in 7 days. Note what worked and what did not."
+    ];
+    for (let j = 0; out.length < 5 && j < extra.length; j++) out.push(extra[j]);
+    return out.slice(0, 5);
+  }
+  const PLAN_STEPS = planStepsFor(book);
   const doneSteps = new Set(TSB.plans.forBook(book.id));
   if (!planWrap) return;
   PLAN_STEPS.forEach((step, i) => {

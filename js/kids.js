@@ -170,7 +170,7 @@
       ex.classList.add("is-holding");
       clearTimeout(tip);
       showTip(t("hold"));
-      timer = setTimeout(function () { stopSpeech(); location.href = "index.html"; }, 2000);
+      timer = setTimeout(function () { stopSpeech(); location.href = "home.html"; }, 2000);
     });
     ex.addEventListener("pointerup", cancel);
     ex.addEventListener("pointerleave", cancel);
