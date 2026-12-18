@@ -112,7 +112,7 @@
         <div class="fuel-hero">
           <div class="pizza">🍕</div>
           <h3>FUEL THE LIBRARY</h3>
-          <p>₹0 forever, no ads, no paywall. Toss a coin to your summarizer 💛</p>
+          <p>₹0 forever, Free to start, Gold for more. Toss a coin to your summarizer 💛</p>
         </div>
         <p style="font-weight:600; margin-bottom:6px; font-size:13px;">
           Reading books so you don't have to burns a <em>lot</em> of chai. ☕

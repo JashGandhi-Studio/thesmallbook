@@ -21,8 +21,17 @@
    the book's text is lost for the life of the page. This stub holds the payload
    and hands it to the real function as soon as it exists. */
 (function () {
-  /* v432: the landing page shows once. Any app page marks the reader as entered. */
-  try { localStorage.setItem("tsb_entered", "432"); } catch (eE) {}
+  /* v433: the app needs a signed-in reader. Visitors who are not signed in
+     see the landing page; signed-in readers pass straight through. */
+  try {
+    var _p = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var _GATED = { "home.html":1,"audio.html":1,"book.html":1,"stories.html":1,"story.html":1,"write.html":1,"you.html":1,"settings.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"review.html":1,"quotes.html":1,"random.html":1,"scan.html":1,"store.html":1,"deepdive.html":1,"reader.html":1,"podcasts.html":1,"graveyard.html":1 };
+    if (_GATED[_p]) {
+      var _s = null;
+      try { _s = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); } catch (_e) {}
+      if (!(_s && (_s.user || _s.access_token))) { location.replace("index.html"); return; }
+    }
+  } catch (eE) {}
   /* v423: TSB.toast was called by the audio engine and half a dozen other
      modules for years, but nothing ever defined it - every one of those
      calls silently did nothing (including "this device has no voice").
@@ -239,7 +248,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "432";
+  var BUILD = "433";
 window.TSB_BUILD = BUILD;   /* v322: every page knows its era - the tutorial replays once per era */
 
   /* v400: ONE place owns the version number.

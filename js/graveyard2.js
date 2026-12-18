@@ -188,13 +188,29 @@
     if (!results.length) { list.innerHTML = '<p class="gy-empty">No grave matches that. Try a name, a year or a word like &ldquo;debt&rdquo;.</p>'; return; }
     grow(animate);
   }
+  /* v433: free readers see 50 files. Gold unlocks all 634. */
+  var FREE_LIMIT = 50;
+  function isGold() { try { return !!(window.TSB_GOLD && TSB_GOLD.isGold && TSB_GOLD.isGold()); } catch (e) { return false; } }
+  function lockCard() {
+    var left = Math.max(0, results.length - FREE_LIMIT);
+    return '<div class="gy-lock" style="margin:18px auto 6px;max-width:560px;text-align:center;padding:22px 18px;border-radius:20px;background:var(--paper,#fffdf5);border:2px dashed var(--ink,#16130f);box-shadow:var(--sh-2,0 8px 20px rgba(0,0,0,.12))">' +
+      '<div style="font-size:28px;line-height:1">🔒</div>' +
+      '<b style="display:block;margin:8px 0 4px;font:800 17px var(--font-head,\'Space Grotesk\',sans-serif)">You have seen 50 of ' + F.length + ' files</b>' +
+      '<p style="margin:0 0 12px;font:500 13px/1.5 var(--font-body,system-ui,sans-serif);color:var(--muted,#6E6658)">' + left + ' more failure files are waiting. Gold unlocks the whole Graveyard, all ' + F.length + ' files.</p>' +
+      '<a href="gold.html" style="display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;background:#FFC800;color:#16130F;font:800 13px var(--font-head,\'Space Grotesk\',sans-serif);text-decoration:none">Unlock all ' + F.length + ' files →</a></div>';
+  }
   function grow(animate) {
-    var end = Math.min(results.length, shown + PAGE), h = "";
+    var cap = isGold() ? results.length : Math.min(results.length, FREE_LIMIT);
+    var end = Math.min(cap, shown + PAGE), h = "";
     for (var k = shown; k < end; k++) h += row(results[k], k);
     list.insertAdjacentHTML("beforeend", h);
     if (animate && !reduce) list.classList.add("gy-in");
     shown = end;
+    if (!isGold() && shown >= cap && results.length > FREE_LIMIT && !list.querySelector(".gy-lock")) {
+      list.insertAdjacentHTML("beforeend", lockCard());
+    }
   }
+  try { window.addEventListener("tsbgold", function () { if (isGold()) paint(false); }); } catch (eG) {}
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (en) { if (en[0].isIntersecting && shown < results.length) grow(false); }, { rootMargin: "600px 0px" }).observe(more);
   }

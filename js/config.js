@@ -293,7 +293,10 @@ window.TSB_CONFIG = {
     "loneliness-cure",
     "phone-free-childhood",
     "second-act-advantage",
-    "slow-web-manifesto"
+    "slow-web-manifesto",
+    "art-of-persuasion",
+    "talking-to-psychopaths",
+    "the-lie-of-books"
   ],
 
   /* 💛 PAYWALL / TSB GOLD - CENTRAL SWITCH (v248).
@@ -332,7 +335,7 @@ window.TSB_CONFIG = {
     ASK_PER_DAY_BY_PLAN: { monthly: 10, yearly: 0 },
     PRICE_INR: 999,                    // default yearly pass
     PLANS: {
-      PDF_75_DAYS: 49,
+      PDF_75_DAYS: 149,
       MONTHLY: 99,
       YEARLY: 999
     },

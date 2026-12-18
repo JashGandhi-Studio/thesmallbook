@@ -110,7 +110,7 @@
     if (Array.isArray(saved)) {
       saved.forEach(function (k) { if (ITEM_DEFS[k] && out.indexOf(k) < 0) out.push(k); });
     }
-    ["home", "library", "audio", "you"].forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    ["home", "stories", "audio", "you"].forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
     return out.slice(0, keepFifth ? 5 : 4);
   }
   function storedSlots() {

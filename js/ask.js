@@ -130,13 +130,29 @@
   function searchLessons(q, limit) {
     var ws = words(q);
     if (!ws.length) return [];
+    var qLow = String(q || "").toLowerCase().trim();
     var out = [];
     (window.BOOKS || []).forEach(function (b) {
       b.lessons.forEach(function (l, i) {
-        var title = l.title.toLowerCase();
-        var body = ((l.summary || "") + " " + (l.action || "")).toLowerCase();
+        var title = String(l.title || "").toLowerCase();
+        var summary = String(l.summary || "").toLowerCase();
+        var action = String(l.action || "").toLowerCase();
+        var bookTitle = String(b.title || "").toLowerCase();
+        var bookSub = String(b.subtitle || "").toLowerCase();
         var score = 0;
-        ws.forEach(function (w) { if (title.indexOf(w) !== -1) score += 3; if (body.indexOf(w) !== -1) score += 1; });
+        ws.forEach(function (w) {
+          if (title.indexOf(w) !== -1) score += 4;
+          if (summary.indexOf(w) !== -1) score += 2;
+          if (action.indexOf(w) !== -1) score += 1;
+          if (bookTitle.indexOf(w) !== -1) score += 1;
+          if (bookSub.indexOf(w) !== -1) score += 1;
+        });
+        /* exact phrase bonus */
+        if (qLow.length > 3 && title.indexOf(qLow) !== -1) score += 6;
+        if (qLow.length > 3 && summary.indexOf(qLow) !== -1) score += 3;
+        /* coverage: require at least one title hit for relevance */
+        var titleHits = ws.filter(function (w) { return title.indexOf(w) !== -1; }).length;
+        if (titleHits === 0 && score < 4) score = 0;
         if (score > 0) out.push({ book: b, lesson: l, idx: i, score: score });
       });
     });

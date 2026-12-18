@@ -503,3 +503,21 @@ html.dark .ld-gps__btn{background:var(--yellow);border-color:var(--yellow);color
   .ld-graveart{display:none}
   .ld-dossier em{padding-right:54px}
 }
+/* v433 · The Graveyard showcase on the landing page */
+.ld-graves{padding:clamp(56px,7vw,96px) clamp(16px,4vw,44px);background:linear-gradient(180deg,#16130F 0%,#1E1A14 100%);color:#F4EFE6}
+.ld-graves__in{max-width:1180px;margin:0 auto}
+.ld-graves .ld-k{color:#E9C46A}
+.ld-graves h2{color:#FBF7EF}
+.ld-graves .ld-sec__sub{color:#C9C2B2}
+.ld-gravegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.ld-gcard{position:relative;padding:20px 18px 18px;border-radius:18px;background:rgba(255,253,248,.055);border:1px solid rgba(244,239,230,.12);transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s,border-color .25s}
+.ld-gcard:hover{transform:translateY(-4px);background:rgba(255,253,248,.09);border-color:rgba(233,196,106,.45)}
+.ld-gcard__yr{position:absolute;right:16px;top:16px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#E9C46A}
+.ld-gcard b{display:block;font:500 22px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em;padding-right:44px}
+.ld-gcard p{margin:9px 0 12px;font:400 13.5px/1.55 'Space Grotesk',sans-serif;color:#C9C2B2}
+.ld-gcard em{display:block;font:600 12.5px/1.45 'Space Grotesk',sans-serif;font-style:normal;color:#F4EFE6;padding-top:10px;border-top:1px dashed rgba(244,239,230,.18)}
+.ld-graves__act{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px}
+.ld-graves__lock{font:600 13px 'Space Grotesk',sans-serif;color:#E9C46A;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.3);padding:9px 14px;border-radius:999px}
+.ld-graves .ld-btn--dark{background:#FFC800;color:#16130F}
+@media (max-width:900px){.ld-gravegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ld-gravegrid{grid-template-columns:1fr}.ld-gcard{padding:16px}.ld-graves__act{align-items:stretch;flex-direction:column}.ld-graves__act .ld-btn{justify-content:center}}

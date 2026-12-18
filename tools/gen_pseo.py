@@ -103,7 +103,7 @@ PSEO_TPL = '''<!DOCTYPE html>
     <header class="seohero">
       <p class="seocrumb">{CRUMB}</p>
       <h1>{H1}</h1>
-      <p class="seometa">&#128214; 8-minute summaries &middot; 26 languages &middot; no paywall</p>
+      <p class="seometa">&#128214; 8-minute summaries &middot; 26 languages</p>
       <p class="seotagline">{INTRO}</p>
     </header>
     <section class="seoblock pseo__listwrap">

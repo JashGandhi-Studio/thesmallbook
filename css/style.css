@@ -11931,3 +11931,12 @@ html.dark :focus-visible { outline-color: #FFC800; }
 .dmpage .dm-thread { flex: 1 1 auto; min-height: 0; }
 .dmpage .dm-msgs { flex: 1 1 auto; min-height: 0; max-height: none; }
 .dmpage .dm-send { position: sticky; bottom: calc(var(--bar-total, 84px) + 8px); margin-top: 10px; flex: none; }
+
+/* v433 stories tools: one row, same shape and type for every button */
+.st-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-tools .cm-head__row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st-tools .cm-write,.st-tools .cm-chipbtn{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;border-radius:999px;font:700 13px 'Space Grotesk',system-ui,sans-serif;line-height:1;white-space:nowrap;box-sizing:border-box;box-shadow:var(--sh-2)}
+.st-tools .cm-chipbtn{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--edge)}
+.st-tools .cm-write{background:var(--yellow);color:var(--on-accent);border:var(--bw) solid var(--edge)}
+html.dark .st-tools .cm-chipbtn{background:#241f17;color:var(--ink)}
+@media (max-width:420px){.st-tools .cm-write,.st-tools .cm-chipbtn{height:40px;padding:0 12px;font-size:12px}}

@@ -757,6 +757,8 @@
     session = null;
     try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
     try { window.dispatchEvent(new CustomEvent("tsb:auth")); } catch (e) {}
+    /* v433: signing out returns the reader to the landing page. */
+    try { if (!/login\.html|index\.html/.test(location.pathname)) location.replace("index.html"); } catch (eS) {}
   }
 
   function user() {
@@ -1467,8 +1469,12 @@
        upward into this account. */
     try { const u = user(); if (u && u.id) switchAccount(u.id); } catch (e) {}
     try { syncAvatarFromSession(); } catch (eA) {}
-    /* logged-in users are returning users, never re-ask the onboarding */
-    try { localStorage.setItem("tsb_onboarded", JSON.stringify(true)); } catch (e) {}
+    /* v433: a reader who already has a name keeps their setup. A brand new
+       account still goes through the short setup, where the name is required. */
+    try {
+      var _nm = (localStorage.getItem("tsb_reader_name") || "").replace(/^"|"$/g, "").trim();
+      if (_nm && _nm !== "Guest Reader") localStorage.setItem("tsb_onboarded", JSON.stringify(true));
+    } catch (e) {}
     try { sessionStorage.removeItem("tsb_onboarded_pending"); } catch (e2) {}
     renderNav();
     renderChip();

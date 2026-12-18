@@ -20,7 +20,7 @@
   var PLANS = {
     gold_monthly: { inr: 99, name: "Gold, monthly", sub: "30 days of every Gold tool" },
     gold_yearly: { inr: 999, name: "Gold, yearly", sub: "365 days, two months free" },
-    pdf_75d: { inr: 49, name: "PDF pass", sub: "75 days of unlimited cheat-sheets" }
+    pdf_75d: { inr: 149, name: "PDF pass", sub: "75 days of unlimited cheat-sheets" }
   };
 
   function C() { return window.TSB_CONFIG || {}; }

@@ -44,10 +44,50 @@
   function dayAt(k) { var p = String(k).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0); }
   function today() { return key(new Date()); }
 
-  function mins(k) {
+  function secs(k) {
     var log = jget(LOG, {}) || {};
-    return Math.round((log[k] || 0) / 60);
+    return Number(log[k] || 0) || 0;
   }
+  function mins(k) {
+    var s = secs(k);
+    return s > 0 ? Math.max(1, Math.round(s / 60)) : 0;
+  }
+  /* v433: own recorder, used when film.js is not on the page. film.js sets
+     window.__tsbMinRec so time is never counted twice. */
+  (function ownRecorder() {
+    if (window.__tsbMinRec) return;
+    window.__tsbMinRec = true;
+    var last = Date.now(), vis = !document.hidden;
+    function playing() {
+      var a = document.querySelectorAll("audio");
+      for (var i = 0; i < a.length; i++) if (!a[i].paused) return true;
+      try { return !!(window.speechSynthesis && speechSynthesis.speaking); } catch (e) { return false; }
+    }
+    function flush() {
+      var now = Date.now(), el = (now - last) / 1000, start = last;
+      last = now;
+      if (el > 0 && (vis || playing())) {
+        var log = jget(LOG, {}) || {};
+        if (!log || typeof log !== "object" || Array.isArray(log)) log = {};
+        var take = Math.min(120, el), cur = start;
+        while (take > 0) {
+          var d = new Date(cur);
+          var mid = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
+          var part = Math.min(take, Math.max(1, (mid - cur) / 1000));
+          var k = key(d);
+          log[k] = Math.round((Number(log[k]) || 0) + part);
+          cur += part * 1000; take -= part;
+        }
+        jset(LOG, log);
+        try { window.dispatchEvent(new CustomEvent("tsb:minlog")); window.dispatchEvent(new CustomEvent("tsb:reading-change")); } catch (e) {}
+      }
+      vis = !document.hidden;
+    }
+    setInterval(flush, 5000);
+    document.addEventListener("visibilitychange", flush);
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+  })();
   function acts() { var a = jget(ACT, {}); return a && typeof a === "object" ? a : {}; }
   function actsOn(k) {
     var a = acts()[k];
@@ -166,12 +206,12 @@
     var html = '<div class="tm-card tm-week">' +
       '<div class="tm-head">' +
         '<div><p class="tm-kick">YOUR TIME</p>' +
-        '<h2 class="tm-title">' + (total ? fmtMin(total) + " <i>this week</i>" : "Your first minute <i>is close</i>") + "</h2></div>" +
+        '<h2 class="tm-title">' + (total ? fmtMin(total) + " <i>this week</i>" : "Your time <i>starts today</i>") + "</h2></div>" +
         '<button class="tm-more" type="button" data-tm-month aria-label="See the whole month">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>' +
           "<span>Month</span></button>" +
       "</div>" +
-      '<p class="tm-sub">' + (total ? "Tap a day to see what you read. Heaviest day: " + DOW[best.d.getDay()] + ", " + fmtMin(best.m) + "." : "Read one page and this fills up.") + "</p>" +
+      '<p class="tm-sub">' + (total ? "Tap a day to see what you read. Heaviest day: " + DOW[best.d.getDay()] + ", " + fmtMin(best.m) + "." : "Every minute in the app counts here, even under a minute.") + "</p>" +
       '<div class="tm-bars" role="list">' +
       bars.map(function (b) {
         var h = Math.max(3, Math.round((b.m / max) * 100));
@@ -414,7 +454,8 @@
        it settles, and keep the strip fresh when the day rolls over */
     setTimeout(paint, 900);
     setTimeout(paint, 2600);
-    setInterval(function () { if (!document.querySelector(".tm-day, .tm-month")) paint(); }, 60000);
+    setInterval(function () { if (!document.querySelector(".tm-day, .tm-month")) paint(); }, 15000);
+    try { window.addEventListener("tsb:minlog", paintSoon); window.addEventListener("storage", function (e) { if (e.key === LOG) paintSoon(); }); } catch (eL) {}
   }
   if (document.readyState === "complete" || document.readyState === "interactive") setTimeout(boot, 400);
   else document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 400); });

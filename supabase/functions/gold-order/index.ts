@@ -21,7 +21,7 @@ const json = (body: unknown, status = 200) =>
 export const PLANS: Record<string, { paise: number; days: number; label: string }> = {
   gold_monthly: { paise: 9900, days: 30, label: "TheSmallBook Gold, monthly" },
   gold_yearly: { paise: 99900, days: 365, label: "TheSmallBook Gold, yearly" },
-  pdf_75d: { paise: 4900, days: 75, label: "PDF cheat-sheet pass, 75 days" },
+  pdf_75d: { paise: 14900, days: 75, label: "PDF cheat-sheet pass, 75 days" },
 };
 
 Deno.serve(async (req) => {
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
   // v334: full Gold already includes cheat-sheets, so never sell a PDF pass on top
   if (plan === "pdf_75d") {
     const { data: cur } = await admin.from("gold_members").select("plan, expires_at").eq("user_id", user.id).maybeSingle();
-    if (cur && new Date(cur.expires_at) > new Date() && cur.plan !== "pdf-75d") return json({ ok: false, error: "You already have Gold, and it includes cheat-sheets." }, 409);
+    if (cur && new Date(cur.expires_at) > new Date() && cur.plan !== "pdf-75d" && cur.plan !== "gold-monthly") return json({ ok: false, error: "Your Gold plan already includes unlimited cheat-sheets." }, 409);
   }
 
   // one order id per attempt; the gateway rejects a reused id with another amount

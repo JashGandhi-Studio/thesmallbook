@@ -16,6 +16,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <link rel="manifest" href="manifest.json">
   <title>Sign in, TheSmallBook</title>
+  <script>/* v433: remember where the reader wanted to go (login.html?next=...) */
+  try { var tsb_next_param = new URLSearchParams(location.search).get("next"); if (tsb_next_param && /^[\w/.?=&#%+-]+$/.test(tsb_next_param) && !/^[a-z][a-z0-9+.-]*:/i.test(tsb_next_param) && !/^\/\//.test(tsb_next_param)) sessionStorage.setItem("tsb_auth_return", tsb_next_param); } catch (eN) {}
+  </script>
   <meta name="description" content="Your TheSmallBook window: sign in with Google to sync your shelf, streak and progress, then tune the app: darkness, text size, colour and language.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://thesmallbook.in/login.html">

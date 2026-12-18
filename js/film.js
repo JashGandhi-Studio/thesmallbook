@@ -60,7 +60,7 @@
   function mins(b) { var m = parseInt(b && b.readTime, 10); return isNaN(m) ? 10 : m; }
   function lessons(b) { return (b && b.lessons && b.lessons.length) || 0; }
   function readCount(id) { try { return window.TSB && TSB.progress ? TSB.progress.forBook(id).length : 0; } catch (e) { return 0; } }
-  function name() { var n = lsGet("tsb_reader_name", ""); n = typeof n === "string" ? n : ""; return n === "Guest Reader" ? "" : n.trim(); }
+  function name() { var n = lsGet("tsb_reader_name", ""); n = typeof n === "string" ? n : ""; if (!n || n === "Guest Reader") { try { var _s = lsGet("tsb_auth_session", null); var _u = _s && _s.user; var _m = _u && _u.user_metadata; n = (_m && (_m.full_name || _m.name || _m.username)) || ""; } catch (e) {} } return n === "Guest Reader" ? "" : String(n || "").trim(); }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function seed(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function coverEl(b, w, h) { return '<span class="f-cover" style="width:' + w + "px;height:" + h + 'px"><img src="' + esc(cover(b)) + '" alt="' + esc(b.title) + '" loading="lazy" decoding="async"></span>'; }
@@ -179,6 +179,7 @@
        and keeps counting behind a locked screen only while audio is playing.
        Only the setup screens are excluded. */
     if (/^(login|onboard|welcome|start)\.html$/.test(page)) return;
+    window.__tsbMinRec = true;
     var last = Date.now(), wasVisible = !document.hidden;
     function playing() {
       var a = document.querySelectorAll("audio");
@@ -201,6 +202,7 @@
       var keys = Object.keys(log).sort();
       while (keys.length > 400) delete log[keys.shift()];
       lsSet("tsb_min_log", log);
+      try { window.dispatchEvent(new CustomEvent("tsb:minlog")); window.dispatchEvent(new CustomEvent("tsb:reading-change")); } catch (eD) {}
     }
     function accrue() {
       var now = Date.now();
@@ -217,7 +219,7 @@
   })();
   function weekMinutes() {
     var log = lsGet("tsb_min_log", {}) || {}, out = [], d = new Date(), dow = (d.getDay() + 6) % 7;
-    for (var i = 0; i < 7; i++) { var x = new Date(d); x.setDate(d.getDate() - dow + i); out.push(Math.round((log[dayKey(x)] || 0) / 60)); }
+    for (var i = 0; i < 7; i++) { var x = new Date(d); x.setDate(d.getDate() - dow + i); var s = Number(log[dayKey(x)] || 0); out.push(s > 0 ? Math.max(1, Math.round(s / 60)) : 0); }
     return out;
   }
 
@@ -312,7 +314,7 @@
   /* ============================================================
      TODAY + LIBRARY (home.html)
      ============================================================ */
-  function graveDoor(kind) { return kind === "library" ? '<a class="f-libgrave" href="graveyard.html"><b>THE GRAVEYARD</b><span>518 real falls, turned into sharper decisions</span><i>→</i></a>' : '<a class="ft-tile ft-tile--grave" href="graveyard.html"><b>The Graveyard</b><span>Real falls. Useful lessons.</span></a>'; }
+  function graveDoor(kind) { return kind === "library" ? '<a class="f-libgrave" href="graveyard.html"><b>THE GRAVEYARD</b><span>634 real falls, turned into sharper decisions</span><i>→</i></a>' : '<a class="ft-tile ft-tile--grave" href="graveyard.html"><b>The Graveyard</b><span>Real falls. Useful lessons.</span></a>'; }
   function todayHtml() {
     var d = new Date(), h = d.getHours();
     var hi = h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
@@ -387,11 +389,15 @@
   }
   function originalsHtml() {
     var all = books().filter(isOriginal); if (!all.length) return "";
+    var gold = false; try { gold = !!(window.TSB_GOLD && TSB_GOLD.isGold && TSB_GOLD.isGold()); } catch (eG) {}
     var s = seed(dayKey() + "orig"), row = [];
     for (var i = 0; i < all.length && row.length < 10; i++) row.push(all[(i * 3 + s) % all.length]);
     row = row.filter(function (b, k, a) { return a.indexOf(b) === k; });
     return '<section class="ft-orig f-up" style="--d:.5" aria-label="TheSmallBook Originals"><div class="ft-orig__hd"><div><div class="ft-orig__k">' + ICON.spark4 + ' TheSmallBook Originals</div><h2>Written by us. <i>Found nowhere else.</i></h2></div><a href="#library" class="ft-orig__n" data-fbrowse="orig">' + all.length + ' books</a></div>' +
-      '<div class="ft-row ft-orig__row">' + row.map(function (b) { return '<a class="ft-rb" href="book.html?id=' + encodeURIComponent(b.id) + '">' + coverEl(b, 116, 174) + "<b>" + esc(b.title) + "</b><span>" + mins(b) + " min \u00b7 Original</span></a>"; }).join("") + "</div></section>";
+      '<div class="ft-row ft-orig__row">' + row.map(function (b) {
+        var lk = lockedOriginal(b) && !gold;
+        return '<a class="ft-rb" href="book.html?id=' + encodeURIComponent(b.id) + '">' + coverEl(b, 116, 174) + (lk ? '<span class="ft-rb__lock" style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#16130f;color:#ffc800;font:700 9px Space Grotesk,sans-serif;letter-spacing:1px">\ud83d\udd12 GOLD LOCK</span>' : '') + "<b>" + esc(b.title) + "</b><span>" + mins(b) + " min \u00b7 Original" + (lk ? " \u00b7 preview" : "") + "</span></a>";
+      }).join("") + "</div></section>";
   }
   /* v331: Today's "See all" opens a calm sheet of covers instead of throwing you into the library */
   function browseSheet(src) {
@@ -446,9 +452,21 @@
   function mindPickHtml() {
     var M = window.TSB_MINDPICK; if (!M || !M.daily || !M.problems) return "";
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
-    var servedQ = servedAll(), startQ = (day + seed(name() || "r") % 7) % M.daily.length, q = M.daily[startQ];
-    for (var qi = 0; qi < M.daily.length; qi++) {
-      var candQ = M.daily[(startQ + qi) % M.daily.length];
+    var servedQ = servedAll();
+    /* v433: today's line comes from every quote in the library, not a small
+       fixed bank. 803 books give thousands of lines, and the served history
+       keeps the same line from coming back for weeks. */
+    var catPick = { "Productivity": "focus", "Self-Improvement": "habits", "Money & Finance": "money", "Business & Startups": "start", "Power & Strategy": "people", "Psychology & People": "overthink", "Love & Relationships": "relationships", "Health & Body": "health", "Life & Meaning": "meaning", "Mind & Spirit": "meaning", "Creativity": "start", "Leadership": "people", "History": "meaning" };
+    var pool = [];
+    books().forEach(function (b) {
+      (b.quotes || []).forEach(function (qt) {
+        if (qt && String(qt).length > 15) pool.push({ kind: "quote", who: b.title, text: String(qt), pick: catPick[b.category] || "meaning", bookId: b.id });
+      });
+    });
+    if (!pool.length) pool = M.daily.slice();
+    var startQ = (day * 7 + seed(name() || "r")) % pool.length, q = pool[startQ];
+    for (var qi = 0; qi < pool.length; qi++) {
+      var candQ = pool[(startQ + qi) % pool.length];
       if (!servedStale(servedQ, "q", quoteKey(candQ))) { q = candQ; break; }
     }
     if (q) markServed("q", quoteKey(q));
@@ -834,7 +852,7 @@
     ["#btnCreate", /^.*create my account.*$/i, "Create my account"],
     ["#goldBuyYearly", /^.*yearly.*999.*$/i, "Get Gold yearly \u00b7 \u20b9999"],
     ["#goldBuyMonthly", /^.*monthly.*99.*$/i, "Choose monthly \u00b7 \u20b999"],
-    ["#goldBuyPdf", /^.*pdf.*49.*$/i, "Unlock PDFs \u00b7 \u20b949"],
+    ["#goldBuyPdf", /^.*pdf.*149.*$/i, "Unlock PDFs \u00b7 \u20b9149"],
     [".gs-open", /^.*listen to samples.*$/i, "Listen to samples"]
   ];
   var CALM_SEL = [".minibtn", "#expandBtn", ".pc-play", ".pc-browse", "#abMore", "#pcMoreShows", "#pcSearchGo", ".pc-cat", ".pc-ab__card button:not(.pc-ab__save)",
@@ -1032,7 +1050,7 @@
     p.className = "fg"; p.id = "fgPanel"; p.setAttribute("aria-label", "TheSmallBook Gold");
     wrap.insertBefore(p, wrap.firstChild);
     var plan = "y", mode = "";
-    var F = [["Deep dives on every book", ""], ["Unlimited PDF cheat-sheets", ""], ["Natural voices, every book", ""], ["Studio Pro, no watermark", ""], ["A streak freeze every month", ""], ["Offline library and export", "Soon"]];
+    var F = [["Deep dives on every book", ""], ["5 extra cheat-sheets a month", ""], ["Natural voices, every book", ""], ["Studio Pro, no watermark", ""], ["A streak freeze every month", ""], ["Offline library and export", "Soon"]];
     var I = {
       dive: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h7M8 11h5"/>',
       pdf: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
@@ -1045,7 +1063,7 @@
     function ic(k) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; }
     var TILES = [
       ["dive", "Deep dives", "Long reads behind the big books, all open.", "deepdive.html?id=dd-atomic-identity"],
-      ["pdf", "PDF cheat-sheets", "Unlimited, for every book. Open a book, tap Cheat-sheet.", "home.html#library"],
+      ["pdf", "PDF cheat-sheets", "Two designs per book. 2 free a month, 5 more with Gold monthly, unlimited with the ₹149 PDF pass.", "home.html#library"],
       ["voice", "Natural voices", "Every book read aloud in a human-sounding voice.", "audio.html"],
       ["studio", "Studio Pro", "Quote cards with Pro filters and no watermark.", "write.html"],
       ["flame", "Streak freeze", "Miss one day a month, keep your streak.", "you.html"],
@@ -1088,7 +1106,7 @@
           '<button type="button" class="fg-plan' + (plan === "y" ? " on" : "") + '" role="radio" aria-checked="' + (plan === "y") + '" data-fplan="y"><span class="fg-save">BEST VALUE</span><small>Gold forever</small><b>\u20b9999<span> once</span></b><i>One payment for life</i></button>' +
         "</div>" +
         '<button type="button" class="fg-cta" id="fgCta"><span class="fg-shim"></span><span class="fg-cta__t">' + (plan === "y" ? "Get Gold \u00b7 \u20b9999 once" : "Get Gold \u00b7 \u20b999 once") + "</span></button>" +
-        '<p class="fg-fine">One-time payment on UPI. Nothing to renew, nothing to cancel. ' + (m === "pdf" ? "" : 'Just want the PDFs? <button type="button" class="fg-link" data-fpdf>A 75-day pass is \u20b949</button>') + "</p>" +
+        '<p class="fg-fine">One-time payment on UPI. Nothing to renew, nothing to cancel. ' + (m === "pdf" ? "" : 'Just want the PDFs? <button type="button" class="fg-link" data-fpdf>A 75-day pass is \u20b9149</button>') + "</p>" +
         '<p class="fg-fine"><button type="button" class="fg-link" data-fact>Have a code?</button></p>' +
         '<button type="button" class="fg-more" id="fgMore" aria-expanded="false">See everything in Gold ' + ICON2.chev + "</button>";
     }

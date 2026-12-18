@@ -351,7 +351,7 @@
     wrap.style.zIndex="99992";
     wrap.innerHTML =
       '<div class=\"stu-sheet\" style=\"max-width:640px;max-height:94vh;display:flex;flex-direction:column;\">' +
-        '<div class=\"stu-top\" style=\"background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#ffb700 100%);color:#fff;border-bottom-color:#000;flex:none\"><b>✨ INSPIRE DESK<small style=\"color:#fde68a;opacity:1\">live library - quotes · images · research · tap to use</small></b><button class=\"stu-x\" id=\"inspX\">✕</button></div>' +
+        '<div class=\"stu-top\" style=\"background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#ffb700 100%);color:#fff;border-bottom-color:#000;flex:none\"><b>✨ INSPIRE DESK<small style=\"color:#fde68a;opacity:1\">quotes from your library · images · research</small></b><button class=\"stu-x\" id=\"inspX\">✕</button></div>' +
         '<div style=\"flex:1 1 auto;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:#fffdf5;\">' + inner + '</div>' +
         '<div class=\"stu-foot\" style=\"flex:none;gap:8px;background:#fff;border-top:2.5px solid #111\">' +
           '<button id=\"inspClose2\" class=\"stu-dl\" style=\"background:#fff\">Close</button>' +
@@ -378,6 +378,26 @@
     h+='</div>';
     return h;
   }
+
+
+  /* v433: Inspire Desk modern skin, matches the new app UI */
+  (function(){
+    if (typeof document === "undefined" || document.getElementById("tsb-inspire-v433")) return;
+    var st = document.createElement("style"); st.id = "tsb-inspire-v433";
+    st.textContent = [
+      ".stu-top{background:var(--ink,#16130f)!important;border-bottom:0!important;border-radius:22px 22px 0 0!important;padding:14px 16px!important}",
+      ".stu-top b{font:800 15px 'Space Grotesk',system-ui,sans-serif!important;letter-spacing:.2px!important;display:flex;flex-direction:column;gap:2px}",
+      ".stu-top small{font:600 11px 'Space Grotesk',system-ui,sans-serif!important;color:#ffc800!important;opacity:1!important}",
+      "#inspQ{border:1.5px solid rgba(20,17,12,.18)!important;border-radius:14px!important;padding:12px 14px!important;font:500 14px 'Space Grotesk',system-ui,sans-serif!important;background:#fffdf5!important;color:#16130f!important}",
+      "#inspGo{background:#ffc800!important;border:1.5px solid #16130f!important;border-radius:14px!important;padding:11px 16px!important;font:700 13px 'Space Grotesk',system-ui,sans-serif!important;color:#16130f!important;box-shadow:none!important}",
+      "#inspClear{border:1.5px solid rgba(20,17,12,.18)!important;border-radius:12px!important;background:#fffdf5!important;color:#16130f!important}",
+      "#inspChips button{border:1.5px solid rgba(20,17,12,.16)!important;background:#fffdf5!important;color:#16130f!important;border-radius:999px!important;font:600 12px 'Space Grotesk',system-ui,sans-serif!important;padding:7px 12px!important;box-shadow:none!important}",
+      "#inspResults>div{border:1.5px solid rgba(20,17,12,.12)!important;border-radius:18px!important;box-shadow:0 4px 14px rgba(20,17,12,.06)!important;background:#fffdf5!important}",
+      "#inspResults button[data-use-quote],#inspResults button[data-use-image]{background:#ffc800!important;border:1.5px solid #16130f!important;border-radius:999px!important;font:700 12px 'Space Grotesk',system-ui,sans-serif!important;color:#16130f!important;box-shadow:none!important;padding:10px 14px!important}",
+      "#inspResults button[data-copy-quote]{border:1.5px solid rgba(20,17,12,.18)!important;border-radius:999px!important;background:#fffdf5!important;color:#16130f!important;font:600 12px 'Space Grotesk',system-ui,sans-serif!important}"
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(st);
+  })();
 
   function openDesk(initialTab, seedQuery, callbacks){
     callbacks=callbacks||{};

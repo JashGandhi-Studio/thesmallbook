@@ -27,7 +27,7 @@
   function books() { return window.BOOKS || []; }
   function byId(id) { var B = books(); for (var i = 0; i < B.length; i++) if (B[i].id === id) return B[i]; return null; }
   function cover(b) { return (b && b.cover) || "assets/covers/" + (b ? b.id : "") + ".jpg"; }
-  function name() { var n = lsGet("tsb_reader_name", ""); n = typeof n === "string" ? n.trim() : ""; return n === "Guest Reader" ? "" : n; }
+  function name() { var n = lsGet("tsb_reader_name", ""); n = typeof n === "string" ? n.trim() : ""; if (!n || n === "Guest Reader") { try { var _s = lsGet("tsb_auth_session", null); var _u = _s && _s.user; var _m = _u && _u.user_metadata; n = (_m && (_m.full_name || _m.name || _m.username)) || ""; n = String(n || "").trim(); } catch (e) {} } return n === "Guest Reader" ? "" : n; }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function dayNum() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5); }
   function seed(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -995,7 +995,7 @@
       [AIC.globe, "Your language", "Read in " + langs + " languages, each in its own script.", "settings.html"],
       [AIC.chat, "Ask the books", "Ask a question, get an answer from the books, with the page it came from.", "chat.html"],
       [AIC.skull, "The Graveyard", "Real companies and empires that failed, and the one lesson each left.", "graveyard.html"],
-      [AIC.crown, "Gold", "Deep dives, natural voices and the extras, \u20b999 a month.", "gold.html"]
+      [AIC.crown, "Gold", "Deep dives, natural voices and extras from \u20b999 a month, or \u20b9149 for 75 days of cheat-sheets.", "gold.html"]
     ];
     var steps = [["Read the whole book", "Cover to cover, with a pencil. No summaries of summaries."], ["Find the few ideas", "The handful of lessons the book is really about, in plain words."], ["Show it working", "One example from the book and one from life here, so it sticks."], ["Give you one thing to do", "Every lesson ends with a small action you can try today."]];
     var promises = [["Open to read", "Every book and every lesson. Gold only adds extras on top."], ["No ads, nothing sold", "The app remembers your reading on this device to fit you."], ["Your data, your device", "Shelf, streak and notes live on your phone. Sign in only to sync."], ["Respect the authors", "Original lessons that send you to the full book, not replace it."]];
@@ -1094,7 +1094,7 @@
     var SI2 = { bag: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>', bulb: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>' };
     var mr = el("div", "fac-rows");
     mr.innerHTML = '<a class="ydept__row" href="store.html"><span class="ydept__ic">' + SI2.bag + '</span><span class="ydept__t">The Store<b>Kindle, Audible, Spotify and more real perks</b></span><i>' + IC.arrow + '</i></a>' +
-      '<button type="button" class="ydept__row" data-sub="subAudit"><span class="ydept__ic">' + SI2.bulb + '</span><span class="ydept__t">The idea autopsy<b>Test your plan against 360 real failures</b></span><i>' + IC.arrow + "</i></button>";
+      '<button type="button" class="ydept__row" data-sub="subAudit"><span class="ydept__ic">' + SI2.bulb + '</span><span class="ydept__t">The idea autopsy<b>Test your plan against 634 real failures</b></span><i>' + IC.arrow + "</i></button>";
     more.appendChild(mr);
     var ub = $(".acc__upgradebtn", fac); if (ub) ub.textContent = "Get Gold";
     var so = $("#signoutBtn"); if (so) fac.appendChild(so);

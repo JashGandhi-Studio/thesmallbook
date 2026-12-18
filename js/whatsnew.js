@@ -9,6 +9,16 @@
   var BUILD = String(window.TSB_BUILD || "430");
   var KEY = "tsb_whatsnew_seen";
   var NEWS = {
+    "433": {
+      title: "What's new in Build 433",
+      points: [
+        ["\ud83d\udcda", "Library reaches 803 books", "803 books distilled into 6,180 lessons, 7,527 minutes of reading. 39 new books added with full content and covers."],
+        ["\ud83d\udc80", "Graveyard grows to 634", "36 new autopsies: Tyco, Steinhoff, RBS, Cafe Coffee Day, PMC Bank, Manpasand and more."],
+        ["\udcdd", "Notebook rebuilt", "A calmer, simpler paper-first notebook. Storage, export, share and publish stay."],
+        ["\ud83d\udcb0", "\u20b9149 cheat-sheet pass", "75 days of PDF cheat-sheets for \u20b9149. The \u20b949 pass copy is removed."],
+        ["\u2728", "About and account refresh", "Film-style About, profile and settings. Gold Lock on the Home Originals rail. Login script fixed."]
+      ]
+    },
     "431": {
       title: "What's new in Build 431",
       points: [

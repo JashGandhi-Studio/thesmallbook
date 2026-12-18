@@ -39,7 +39,7 @@ TOPICS = [
      "The complete shelf on attention: killing distraction, doing harder things for longer, and why focus became the rarest resource of the century - %d books, all free to read.",
      ["focus", "deep work", "distraction", "attention", "indistractable", "shallow"], ["Productivity"]),
     ("money", "Money", "Everything on money",
-     "Every money book the library keeps: earning it, keeping it, letting it compound, and not letting it wreck you - %d free summaries, no paywall.",
+     "Every money book the library keeps: earning it, keeping it, letting it compound, and not letting it wreck you - %d free summaries.",
      ["money", "wealth", "rich", "millionaire", "finance", "psychology of money"], ["Money & Finance"]),
     ("investing", "Investing", "Everything on investing",
      "From your first SIP to reading a balance sheet: every investing book that made the cut - %d summaries with the lessons that survive contact with a real market.",

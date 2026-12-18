@@ -42,7 +42,15 @@
      setup stamps the current build so it cannot repeat. */
   var BUILD_NOW = parseInt(window.TSB_BUILD || "", 10) || OB_V;
   if (BUILD_NOW < OB_V) BUILD_NOW = OB_V;
+  function hasName() {
+    try {
+      var n = localStorage.getItem("tsb_reader_name") || "";
+      n = n.replace(/^"|"$/g, "").trim();
+      return !!n && n !== "Guest Reader";
+    } catch (e) { return false; }
+  }
   function alreadySetUp() {
+    if (!hasName()) return false;   /* v433: a name is part of setup, never skipped */
     try { if (get("tsb_onboarded", false)) return true; } catch (e) {}
     try {
       /* anyone who finished even a partial setup keeps it */
@@ -485,7 +493,15 @@
     }
     if (step === 0) {
       var n = wrap.querySelector("#foName"); draft.name = n ? n.value.trim().slice(0, 24) : "";
-      if (draft.name) try { localStorage.setItem("tsb_reader_name", draft.name); } catch (e) {}
+      /* v433: the name is required. No skipping, no blank pass-through. */
+      if (!draft.name) {
+        shake("#foName");
+        if (n) { try { n.focus(); } catch (eF) {} }
+        var lab = wrap.querySelector(".fo-lab");
+        if (lab) { lab.textContent = "PLEASE TELL US YOUR NAME FIRST"; lab.style.color = "#B3261E"; }
+        return;
+      }
+      try { localStorage.setItem("tsb_reader_name", draft.name); } catch (e) {}
     }
     if (step === 1 && !draft.mind.length) { shake(".fo-chips"); return; }
     if (step === 2) draft.picks = buildShelf();

@@ -72,7 +72,7 @@ for (const g of FAILURES) {
   let html = fs.readFileSync(f, "utf8");
   let title = "Why Did " + g.name + " Fail? " + g.title + " | TheSmallBook";
   if (title.length > 100) title = "Why Did " + g.name + " Fail? (" + g.year + ") Case Study | TheSmallBook";
-  const desc = trimTo("Why did " + g.name + " fail? " + g.mistake + " The damage: " + g.loss + ". Full case study — what happened, the fatal mistake, and the lesson. Free, no paywall.", 300);
+  const desc = trimTo("Why did " + g.name + " fail? " + g.mistake + " The damage: " + g.loss + ". Full case study — what happened, the fatal mistake, and the lesson. Free.", 300);
   let out = applyHead(html, title, desc);
   out = out.replace(/EXPLORE ALL \d+ FAILURE CASE STUDIES/, "EXPLORE ALL " + FAILURES.length + " FAILURE CASE STUDIES");
   if (WRITE && out !== html) fs.writeFileSync(f, out);
@@ -100,7 +100,7 @@ for (const fn of fs.readdirSync(adir)) {
   const lessons = list.reduce((s, b) => s + (b.lessons || []).length, 0);
   const title = "Books by " + name + " — " + list.length + " Free Summaries & Key Lessons | TheSmallBook";
   const names = list.slice(0, 4).map(b => b.title).join(", ");
-  const desc = trimTo("Read " + name + "'s books free, in minutes: " + names + (list.length > 4 ? " and more" : "") + ". " + lessons + " lessons with examples and action steps — no sign-up, no paywall.", 300);
+  const desc = trimTo("Read " + name + "'s books free, in minutes: " + names + (list.length > 4 ? " and more" : "") + ". " + lessons + " lessons with examples and action steps — no sign-up.", 300);
   const out = applyHead(html, title, desc);
   if (WRITE && out !== html) fs.writeFileSync(f, out);
   stats.authors++;

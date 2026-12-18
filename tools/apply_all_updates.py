@@ -82,11 +82,11 @@ def generate_graveyard_html():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>Why Did {name} Fail? Case Study &amp; Lesson | TheSmallBook</title>
-  <meta name="description" content="{name} ({year}): free case study, no paywall. {title}. Loss: {loss}. What happened, the fatal mistake...">
+  <meta name="description" content="{name} ({year}): free case study. {title}. Loss: {loss}. What happened, the fatal mistake...">
   <meta name="author" content="Jash Gandhi">
   <link rel="canonical" href="https://thesmallbook.in/graveyard/{id}.html">
   <meta property="og:title" content="Why Did {name} Fail? Case Study &amp; Lesson | TheSmallBook">
-  <meta property="og:description" content="{name} ({year}): free case study, no paywall. {title}. Loss: {loss}. What happened, the fatal mistake...">
+  <meta property="og:description" content="{name} ({year}): free case study. {title}. Loss: {loss}. What happened, the fatal mistake...">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thesmallbook.in/graveyard/{id}.html">
   <meta property="og:site_name" content="TheSmallBook">

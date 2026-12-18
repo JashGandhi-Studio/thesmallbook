@@ -26,6 +26,12 @@
   var SPEEDKEY = "tsb_audio_speed";
   var PLAYKEY = "tsb_audio_playing";      /* 1 = it was playing when you left, 0 = you paused it */
   var CANCELKEY = "tsb_audio_cancelled";  /* a swipe-away dismissal survives reloads; only an explicit new play or Continue lifts it */
+  /* v433: the player keeps moving across pages inside one app session, but a
+     fresh launch never starts playing by itself, and the lock-screen state is
+     never left as "playing" when nothing is actually playing. */
+  function liveSet(on) { try { if (on) sessionStorage.setItem("tsb_ap_live", "1"); else sessionStorage.removeItem("tsb_ap_live"); } catch (e) {} }
+  function liveGet() { try { return sessionStorage.getItem("tsb_ap_live") === "1"; } catch (e) { return false; } }
+  function mediaState(s) { try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = s; } catch (e) {} }
   var FEEDCACHE = "tsb_feed_";
   /* v423 · A DISMISSAL MUST SURVIVE THE DEVICE, NOT JUST THE STORAGE.
      The dismissal used to live only in localStorage. On a phone whose
@@ -276,6 +282,13 @@
       ".ap-playbig:active{transform:translate(2.5px,3px);box-shadow:none}" +
       ".ap-part{display:block;width:max-content;margin:2px auto 14px;border:var(--bw) solid var(--edge);background:var(--bg);border-radius:999px;padding:8px 15px;font:800 10.5px 'Space Grotesk','Arial Black',sans-serif;letter-spacing:1px;color:var(--ink)}" +
       ".ap-sleepnote{text-align:center;font:800 10.5px 'Space Grotesk',sans-serif;color:var(--ink);opacity:.65;margin:0 0 10px}" +
+      /* v433: play controls lead, sleep timer sits under the scrubber */
+      ".ap-ctl--lead{display:flex;align-items:center;justify-content:center;gap:16px;padding:2px 0 15px}" +
+      ".ap-quickrow{margin:10px 0 4px;padding:10px 12px 11px;border-radius:18px;background:var(--bg);border:1px solid rgba(22,19,15,.09)}" +
+      ".ap-quickrow .ap-lab{margin:0 0 7px}" +
+      ".ap-quickrow .ap-row{gap:6px;flex-wrap:wrap;align-items:center}" +
+      "html.dark .ap-quickrow{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}" +
+      "@media (max-width:400px){.ap-ctl--lead{gap:9px}.ap-ctl--lead .ap-playbig{width:72px;height:72px}}" +
       /* section labels as little ink tags */
       ".ap-lab{display:inline-block;font:800 9px 'Space Grotesk','Arial Black',sans-serif;letter-spacing:1px;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--edge);border-radius:999px;padding:5px 11px;margin:16px 0 9px}" +
       ".ap-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}" +
@@ -544,6 +557,7 @@
     closeSheet();
     document.body.classList.remove("tsb-audio-live");
     try { if (navigator.mediaSession) navigator.mediaSession.metadata = null; } catch (e) {}
+    mediaState("none");
   }
 
   /* ================= v323: THE ROOM - offline saves, up next, autoplay ================= */
@@ -767,6 +781,16 @@
         '<span class="ap-ribbon">' + EQ + 'NOW PLAYING</span>' +
         '<button class="ap-x" aria-label="Close">' + IC.x + '</button>' +
       '</div></div>' + cont +
+      /* v433: the play controls lead the player. Play/pause sits above the
+         cover and title, and the sleep timer lives right under the scrubber,
+         not three screens down. */
+      '<div class="ap-ctl ap-ctl--lead">' +
+        '<button class="ap-jump" id="apPrevC" aria-label="Previous chapter">' + IC.prev + '</button>' +
+        (isAudio ? '<button class="ap-skip" id="apBack" aria-label="Back 15 seconds">' + IC.back15 + '<b>15</b></button>' : '') +
+        '<button class="ap-playbig" id="apBigPlay" aria-label="Play or pause">' + IC.pauseBig + '</button>' +
+        (isAudio ? '<button class="ap-skip" id="apFwd" aria-label="Forward 30 seconds"><b>30</b>' + IC.fwd30 + '</button>' : '') +
+        '<button class="ap-jump" id="apNextC" aria-label="Next chapter">' + IC.next + '</button>' +
+      '</div>' +
       '<div class="ap-hero">' +
         '<span class="ap-art--big"' + (q.glyph ? ' style="font-size:15px;line-height:1.4"' : '') + '>' + (curArt() ? artImg(curArt(), HP_SVG) : (q.glyph && q.glyph.length < 3 ? HP_SVG : (q.glyph ? esc(q.glyph) : HP_SVG))) + '</span>' +
         '<span class="ap-npwrap"><span class="ap-np-t" id="apNpT"></span><span class="ap-np-s" id="apNpS"></span><span class="ap-np-x">' + esc(q.title) + '</span></span>' +
@@ -775,18 +799,17 @@
         ? '<div class="ap-seekrow"><span class="ap-time" id="apT0">0:00</span><input class="ap-seek" id="apSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="ap-time ap-time--r" id="apT1">-:--</span></div>' +
           '<div class="ap-chap" id="apChap"></div>'
         : '<div class="ap-part" id="apPart"></div>') +
+      '<div class="ap-quickrow">' +
+        '<span class="ap-lab ap-lab--in">SLEEP TIMER</span><div class="ap-row ap-row--sleep">' +
+          SLEEPS.map(function (m) { return '<button class="ap-chip ap-sl" data-sl="' + m + '">' + (m === 0 ? "OFF" : m + " min") + '</button>'; }).join("") +
+          (sl ? '<span class="ap-chip on" id="apSleepLeft">' + sl + ' min left</span>' : '') +
+        '</div>' +
+      '</div>' +
+      (sl ? '<div class="ap-sleepnote" id="apSleepNote">😴 pausing by itself in ' + sl + ' min</div>' : '') +
       '<div class="ap-actions">' +
         '<button class="ap-actionbtn" id="apMarkTitle" type="button" aria-pressed="false">' + IC.mark + '<span>Bookmark</span></button>' +
         '<button class="ap-actionbtn" id="apMarkMoment" type="button" aria-pressed="false">' + IC.moment + '<span>Save this moment</span></button>' +
       '</div>' +
-      '<div class="ap-ctl">' +
-        '<button class="ap-jump" id="apPrevC" aria-label="Previous chapter">' + IC.prev + '</button>' +
-        (isAudio ? '<button class="ap-skip" id="apBack" aria-label="Back 15 seconds">' + IC.back15 + '<b>15</b></button>' : '') +
-        '<button class="ap-playbig" id="apBigPlay" aria-label="Play or pause">' + IC.pauseBig + '</button>' +
-        (isAudio ? '<button class="ap-skip" id="apFwd" aria-label="Forward 30 seconds"><b>30</b>' + IC.fwd30 + '</button>' : '') +
-        '<button class="ap-jump" id="apNextC" aria-label="Next chapter">' + IC.next + '</button>' +
-      '</div>' +
-      (sl ? '<div class="ap-sleepnote" id="apSleepNote">😴 pausing by itself in ' + sl + ' min</div>' : '') +
       '<div class="ap-lab">SPEED</div><div class="ap-row">' +
         SPEEDS.map(function (s) { return '<button class="ap-chip ap-sp' + (s === speed ? " on" : "") + '" data-sp="' + s + '">' + s + 'x</button>'; }).join("") +
       '</div>' +
@@ -811,10 +834,6 @@
          the pair that makes a book playable with no signal at all. */
       '<div class="ap-lab">OFFLINE</div><div class="ap-row">' +
         '<button class="ap-chip ap-off' + (offlineReady(q) ? " on" : "") + '" id="apOffline">' + (offlineReady(q) ? "✓ READY OFFLINE" : "⤓ KEEP THIS " + (isAudio ? "ON THIS PHONE" : "BOOK OFFLINE")) + '</button>' +
-      '</div>' +
-      '<div class="ap-lab">SLEEP TIMER</div><div class="ap-row">' +
-        SLEEPS.map(function (m) { return '<button class="ap-chip ap-sl" data-sl="' + m + '">' + (m === 0 ? "OFF" : m + " min") + '</button>'; }).join("") +
-        (sl ? '<span class="ap-chip on" id="apSleepLeft">' + sl + ' min left</span>' : '') +
       '</div>' +
       (isAudio ? '<div class="ap-lab">AUTOPLAY · WHEN THE SHOW ENDS</div><div class="ap-row">' +
         '<button class="ap-chip ap-au' + (autoplayOn() ? " on" : "") + '" data-au="1">ON - FLOW INTO YOUR SHOWS</button>' +
@@ -1170,8 +1189,8 @@
        button is never simply dead. */
     if (!T || !T.playParts) { ensureEngine(function () { toggle(); }); return; }
     var wantPlay = !(T.playing && !T.paused);
-    if (T.playing && !T.paused) { T.pause(); jset(PLAYKEY, 0); paintPlay(); }
-    else if (T.paused) { T.resume(); jset(PLAYKEY, 1); paintPlay(); }
+    if (T.playing && !T.paused) { T.pause(); jset(PLAYKEY, 0); liveSet(false); mediaState("paused"); paintPlay(); }
+    else if (T.paused) { T.resume(); jset(PLAYKEY, 1); liveSet(true); mediaState("playing"); paintPlay(); }
     else if (T.loadParts && q && q.parts) {
       /* v425: the engine was never loaded on this page (a restore that
          predates loadParts, or a queue rebuilt by resurface) - load it
@@ -1377,8 +1396,9 @@
     curItem = parkedItem;
     try { savePos(); } catch (e2) {}
     jset(PLAYKEY, 0);           /* dismissed means paused */
+    liveSet(false);
     dismissMark(); /* and stays dismissed until a new play */
-    keepAliveOff();
+    keepAliveKeepOffSafe();
     unmountDock();
     try { window.dispatchEvent(new CustomEvent("tsb:ap-parked", { detail: { key: q ? q.key : "" } })); } catch (e3) {}
     toast("Player closed. Your place is kept.");
@@ -1419,6 +1439,7 @@
     try { jset(LASTKEY, null); } catch (eL3) {}
     try { localStorage.removeItem("tsb_last_played"); } catch (eL4) {}
     jset(PLAYKEY, 0);
+    liveSet(false);
     dismissMark();
     unmountDock();
   }
@@ -1426,6 +1447,7 @@
   /* ================= painting ================= */
 
   function paintPlay() {
+    mediaState(playing() ? "playing" : (q ? "paused" : "none"));
     if (!dock) return;
     dock.classList.toggle("ap-on", !!playing());
     dock.querySelector(".ap-play").innerHTML = playing() ? IC.pause : IC.play;
@@ -1561,6 +1583,7 @@
       if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
     } catch (e) { keepAliveEl = null; }
   }
+  function keepAliveKeepOffSafe() { try { keepAliveOff(); } catch (e) {} mediaState("none"); }
   function keepAliveOff() {
     if (keepAliveWatch) { clearInterval(keepAliveWatch); keepAliveWatch = null; }
     try {
@@ -1753,7 +1776,7 @@
        the lesson it stopped on, and waits for the tap. It never
        starts shouting just because a page loaded. */
     if (queue.restored) {
-      jset(PLAYKEY, 0); savePos(); paintAll(); paintPlay(); try { parkNote(); } catch (eP) {}
+      jset(PLAYKEY, 0); liveSet(false); mediaState("paused"); savePos(); paintAll(); paintPlay(); try { parkNote(); } catch (eP) {}
       /* v425: park the queue INSIDE the engine too. Without this the
          engine held no lines at all, so the dock's play button - the
          one control the reader is told to tap - did nothing, on every
@@ -1781,12 +1804,12 @@
   function newAU() {
     var a = new Audio();
     a.preload = "auto";
-    a.addEventListener("play", function () { jset(PLAYKEY, 1); try { if (actx && actx.state === "suspended" && actx.resume) actx.resume(); } catch (e) {} paintPlay(); });
+    a.addEventListener("play", function () { jset(PLAYKEY, 1); liveSet(true); mediaState("playing"); try { if (actx && actx.state === "suspended" && actx.resume) actx.resume(); } catch (e) {} paintPlay(); });
     a.addEventListener("waiting", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.add("loading"); });
     a.addEventListener("stalled", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.add("loading"); });
     a.addEventListener("canplay", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.remove("loading"); });
     a.addEventListener("playing", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.remove("loading"); });
-    a.addEventListener("pause", function () { jset(PLAYKEY, 0); paintPlay(); });
+    a.addEventListener("pause", function () { jset(PLAYKEY, 0); liveSet(false); mediaState(q ? "paused" : "none"); paintPlay(); });
     a.addEventListener("ended", function () {
       if (q && curItem < q.items.length - 1) { playChapter(curItem + 1, 0); return; }
       /* v323: the loop - a finished show flows into the next one you keep */
@@ -2611,7 +2634,7 @@
     if (!l || !l.key) return;
     if (l.type === "book" || (l.type === "doc" && l.bookId)) {
       var sleepHoldB = !!jget(SLEEPKEY, 0);
-      var autoB = !sleepHoldB && jget(PLAYKEY, 0) === 1;
+      var autoB = !sleepHoldB && jget(PLAYKEY, 0) === 1 && liveGet();
       var bidB = l.bookId || String(l.key).replace(/^book:/, "");
       var goB = function () {
         if (q) return;
@@ -2645,7 +2668,8 @@
     /* the state you left in is the state you get back: paused stays
        parked at the same second, playing picks up where it was */
     var sleepHold = !!jget(SLEEPKEY, 0);   /* sleep ran out while away → restore silent */
-    var auto = !sleepHold && jget(PLAYKEY, 0) === 1;
+    var auto = !sleepHold && jget(PLAYKEY, 0) === 1 && liveGet();
+    if (!auto) mediaState(q ? "paused" : "none");
     if (sleepHold) rearmSleep();
     if (l.key.indexOf("ab:") === 0) {
       var bid = l.key.slice(3);
@@ -2727,11 +2751,15 @@
          idle, and nudge the element back on the moment the system tries to
          park it. Real audio keeps streaming by itself; the narration keeps
          its place and continues from the sentence it stopped on. */
-      keepAliveOn();
-      if (q && jget(PLAYKEY, 0) === 1) { needResume = true; }
+      /* v433: the keep-alive element and the lock-screen card belong to real
+         playback only. Hiding the app while nothing plays used to leave a
+         silent looping element and a "playing" card on the phone. */
+      if (q && playing()) { keepAliveOn(); needResume = true; }
+      else { keepAliveOff(); mediaState(q ? "paused" : "none"); }
     } else {
       keepAliveOff();
       if (needResume) resyncAfterBackground();
+      mediaState(playing() ? "playing" : (q ? "paused" : "none"));
     }
   });
   /* a page that the system quietly parked while we were told not to be

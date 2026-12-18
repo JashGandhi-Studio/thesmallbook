@@ -72,10 +72,48 @@
       return +(localStorage.getItem(k) || 0);
     } catch (e) { return 0; }
   }
-  function allowance() { return MONTHLY_FREE_PDF; }
+  /* v433: cheat-sheet plans
+     · free            : 2 sheets a month
+     · Gold monthly    : 2 + 5 = 7 sheets a month (unlimited is NOT included)
+     · PDF pass (₹149) : unlimited sheets for 75 days
+     · Gold yearly     : unlimited sheets */
+  function goldPlan() { try { return String((window.TSB_GOLD && TSB_GOLD.info && TSB_GOLD.info().plan) || ""); } catch (e) { return ""; } }
+  function isUnlimited() {
+    try {
+      if (!window.TSB_GOLD) return false;
+      var p = goldPlan();
+      if (TSB_GOLD.hasPdf && TSB_GOLD.hasPdf() && p === "pdf-75d") return true;
+      if (TSB_GOLD.isGold && TSB_GOLD.isGold() && p !== "gold-monthly") return true;
+      return false;
+    } catch (e) { return false; }
+  }
+  function isMonthlyGold() {
+    try { return window.TSB_GOLD && TSB_GOLD.isGold && TSB_GOLD.isGold() && goldPlan() === "gold-monthly"; } catch (e) { return false; }
+  }
+  function allowance() { return isMonthlyGold() ? MONTHLY_FREE_PDF + 5 : MONTHLY_FREE_PDF; }
   function weekendBonus() { return 0; }
   /* v331: PDF cheat-sheets open for Gold and for the 75-day PDF pass */
   function isGold() { try { return !!(window.TSB_GOLD && (TSB_GOLD.isGold() || (TSB_GOLD.hasPdf && TSB_GOLD.hasPdf()))); } catch (e) { return false; } }
+  /* count one sheet, or say why not. Returns true when printing may go on. */
+  function consume() {
+    if (isUnlimited()) { updateQuota(); return true; }
+    if (pdfCount() >= allowance()) {
+      var msg = isMonthlyGold()
+        ? "You have used your " + allowance() + " cheat-sheets this month. The ₹149 PDF pass (75 days) gives unlimited cheat-sheets. Open Gold?"
+        : "You have used your " + allowance() + " cheat-sheets this month. The ₹149 PDF pass (75 days) gives unlimited sheets, or Gold monthly adds 5 more each month. Open Gold?";
+      if (!window.confirm(msg)) return false;
+      location.href = "gold.html";
+      return false;
+    }
+    try {
+      var k = currentMonthKey();
+      var nextCount = pdfCount() + 1;
+      localStorage.setItem(k, String(nextCount));
+      localStorage.setItem(STORE_KEY, String(nextCount));
+    } catch (e) {}
+    updateQuota();
+    return true;
+  }
   function upiId() {
     try { return (window.TSB_CONFIG && TSB_CONFIG.PAYWALL && TSB_CONFIG.PAYWALL.UPI_ID) || "9702510680@fam"; }
     catch (e) { return "9702510680@fam"; }
@@ -115,59 +153,31 @@
   }
 
   /* ============================================================
-     THE CHEAT SHEET v317 - page one: the whole book, handwritten.
-     page two: raw notes. Caps everywhere so one sheet stays one.
+     THE CHEAT SHEET v433 - two ways, both built from the book.
+     OPTION 1 · BOOK REVIEW JOURNAL
+       A soft, handwritten review page in the book's own colours:
+       cover, favourite quote, summary, my review, key takeaways,
+       would I recommend. The reader can type their own summary or
+       review first; leave it empty and one is written for them.
+     OPTION 2 · 7 KEY TAKEAWAYS POSTER
+       One bold page: "Everything I learnt from reading ..." with
+       the cover in the middle and seven numbered takeaways around it.
+     Fonts stay consistent. Colours and paper texture follow the book.
      ============================================================ */
-  /* today's question for this book - deterministic, changes daily */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
   function bhash(s) {
     var h = 5381, i;
     for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
     return h;
   }
-  function todayKey() {
-    var d = new Date();
-    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-  }
   var QUESTIONS = {
     "general": [
       "After {title}: which chapter felt like it was written about you - and what did it name that you never said out loud?",
       "If you had to bet one habit of yours that {title} would kill first, which one - and what replaces it this week?",
-      "What did {title} say that you instantly wanted to argue with? Argue it here - you keep what you defend.",
-      "One year from now, what would the you who actually applied {title} be doing differently every morning?",
-      "Which line of {title} is really a mirror? Write it, then write what it shows.",
-      "What is the smallest, almost-stupid step {title} points at - and what has stopped you from taking it so far?"
-    ],
-    "Money & Finance": [
-      "{title} in one line: money behaves, or you don't. Which of your money habits is really a mood wearing a costume?",
-      "What would future-you thank present-you for buying LESS of, starting this week - and what does {title} say about why you still buy it?"
-    ],
-    "Self-Improvement": [
-      "{title} wants one habit from you, not ten. Which one are you quietly avoiding - and what will you tell yourself tonight if you skip it again?",
-      "Where exactly did you quit last time, and what would {title} say was really happening at that exact moment?"
-    ],
-    "Power & Strategy": [
-      "Who around you is playing the game {title} describes - and what is one move you have been too polite to make?",
-      "What does {title} call strategy that you have been calling bad luck?"
-    ],
-    "Psychology & People": [
-      "Think of one person you keep misunderstanding. What would {title} say you are actually reading wrong in them?",
-      "Which of your reactions this week was really an old script - and what would {title} rewrite it to?"
-    ],
-    "Business & Startups": [
-      "What is the one assumption your plan stands on that {title} would poke first - and how would you test it for under ₹500?",
-      "If {title} audited your week, which hour would it call theatre - looking busy instead of getting customers?"
-    ],
-    "Productivity": [
-      "What did you say yes to this week that {title} would have you say no to - and what did that yes cost the thing you actually care about?",
-      "Which system, not intention, failed you this week - and what does {title} say a working system looks like?"
-    ],
-    "Creativity": [
-      "What would you make today if nobody ever saw it? {title} has an opinion - write yours against it.",
-      "Where did you last stop yourself from making the thing, and what would {title} call that voice?"
-    ],
-    "History": [
-      "Which decision in your life right now rhymes with a story {title} tells - and how does that story end for the people who ignored it?",
-      "What did the losers in {title} all have in common - and which of those do you still carry?"
+      "What did {title} say that you instantly wanted to argue with? Argue it here - you keep what you defend."
     ]
   };
   function questionFor(b) {
@@ -175,14 +185,11 @@
     var q = bank[bhash((b && b.id) + "|" + todayKey()) % bank.length];
     return q.replace(/\{title\}/g, b && b.title ? b.title : "this book");
   }
-  /* seven real takeaways: lessons first, the action plan fills the gaps.
-     Nothing invented - every line is compressed out of the book's own data. */
+  /* seven real takeaways: lessons first, the action plan fills the gaps. */
   function takeaways(b) {
     var out = [];
     var L = (b.lessons || []).filter(Boolean);
     for (var i = 0; i < L.length && out.length < 7; i++) {
-      /* v321: the third block - the book's own story/example, so the page
-         reads full the way the reference sheet does */
       out.push({ t: cleanHead(L[i].title || "Idea " + (out.length + 1)), d: firstSentence(L[i].summary || "", 265), x: clip(L[i].example || "", 105) });
     }
     var P = (b.actionPlan || []).filter(Boolean);
@@ -196,144 +203,285 @@
     s = s.split(/\s+[--]\s+/)[0].replace(/[:.]+$/, "");
     return clip(s, 56);
   }
-  function cs3Head(b, label, pal) {
-    return '<div class="cs3-bar">' + esc(clip(((b.title || "") + " - " + (b.author || "")).toUpperCase(), 64)) +
-      '<span class="cs3-bar__tag" style="background:' + pal.a + '">' + esc(label) + "</span></div>";
+
+  /* ---- colours per book: known titles first, category palettes after ---- */
+  var BOOK_THEMES = {
+    "ikigai":            { a: "#9cc7e0", b: "#e9f4fa", c: "#cfe6f3", ink: "#1d2d3a", accent: "#4f7fa0" },
+    "atomic-habits":     { a: "#ffc800", b: "#fff6d6", c: "#ffe08a", ink: "#1a160e", accent: "#c47f00" },
+    "deep-work":         { a: "#26374d", b: "#e7ecf2", c: "#c8d3e0", ink: "#111a25", accent: "#26374d" },
+    "psychology-of-money": { a: "#2f7d5b", b: "#e6f2ec", c: "#c6e2d3", ink: "#0e2419", accent: "#1f5c42" },
+    "rich-dad-poor-dad": { a: "#6b4bb8", b: "#efe9fb", c: "#d8c9f2", ink: "#1d1238", accent: "#553799" },
+    "sapiens":           { a: "#b0664a", b: "#f6ebe3", c: "#e6cdbd", ink: "#2b160e", accent: "#8e4b32" },
+    "48-laws-of-power":  { a: "#a52424", b: "#f6e7e3", c: "#e5c3bd", ink: "#2a0909", accent: "#7d1717" },
+    "ego-is-enemy":      { a: "#232323", b: "#efece6", c: "#d6d2c8", ink: "#16130f", accent: "#4a463f" },
+    "the-alchemist":     { a: "#d9a441", b: "#fbf2dc", c: "#f0dcaa", ink: "#2c2008", accent: "#a97b22" },
+    "think-and-grow-rich": { a: "#9a6a2a", b: "#f5ecdd", c: "#e5d2b4", ink: "#2a1a08", accent: "#7a4f18" }
+  };
+  function themeFor(b) {
+    var t = BOOK_THEMES[b && b.id];
+    if (!t) {
+      var p = palette(b);
+      /* give every book a slightly different tone so two books never look identical */
+      var rot = bhash(String((b && b.id) || "book")) % 18 - 9;
+      t = { a: p.a, b: p.b, c: p.c, ink: p.ink, accent: p.accent, rot: rot };
+    }
+    return t;
   }
-  function cs3Foot() {
-    return '<div class="cs3-foot"><span class="cs3-foot__by">notes by: <i></i></span>' +
-      '<span class="cs3-foot__brand">THE SMALL BOOK <b>·</b> thesmallbook.in <i>· for your personal study - please buy the book</i></span></div>';
+
+  /* one warm line for MY REVIEW when the reader leaves the box empty.
+     Chosen by book + day, so it changes day to day and never feels canned. */
+  var REVIEW_LINES = [
+    "{title} says one big thing and says it cleanly: {one}. The lessons stay with you after the last page.",
+    "A short, honest book. {title} is at its best when it stops explaining and shows you the next step.",
+    "I picked up {title} expecting a summary and left with a mirror. {one}",
+    "Not a book that shouts. {title} nudges, gives you five steps, and lets the week do the rest.",
+    "The kind of read that makes the day feel lighter. {one}",
+    "I finished {title} in one sitting and wrote three lines down. This is one of them: {one}",
+    "Simple, warm and quietly useful. {title} is a book to return to when things get loud."
+  ];
+  function autoReview(b) {
+    var one = clip(b.oneLiner || b.bigIdea || b.tagline || "small ideas, done daily, change a year", 150);
+    var line = REVIEW_LINES[bhash((b && b.id) + "|review|" + todayKey()) % REVIEW_LINES.length];
+    return line.replace(/\{title\}/g, b && b.title ? b.title : "This book").replace(/\{one\}/g, one);
   }
-  function buildSheet(b, gold) {
-    var pal = palette(b);
-    var takes = takeaways(b);
-    /* v318: the reference layout - the book sits IN THE CENTER, lessons
-       flank it left and right, the week's action anchors the bottom-left.
-       Three packed columns, almost no white space. */
-    var left = takes.slice(0, 3), right = takes.slice(3, 7);
-    var caveat = b.caveat || "";
-    var plan = (b.actionPlan || []).filter(Boolean);
-    var quotes = (b.quotes || []).filter(Boolean);
-    var openQuote = quotes[0] || "";
-    var q = questionFor(b);
-    var more = Math.max(0, ((b.lessons || []).filter(Boolean)).length - Math.min(7, (b.lessons || []).filter(Boolean).length));
-    var keyLabel = takes.length + " KEY TAKEAWAYS";
+  function autoSummary(b) {
+    var big = clip(b.bigIdea || b.oneLiner || b.tagline || "", 430);
+    if (big) return big;
+    var takes = takeaways(b).slice(0, 3).map(function (t) { return t.t; }).join(", ");
+    return "The book builds its case in a few clear moves: " + takes + ".";
+  }
+  function autoQuote(b) {
+    var q = (b.quotes || []).filter(Boolean)[0];
+    if (q) return q;
+    return b.oneLiner || b.tagline || "A small book that stays with you.";
+  }
+  function ratingFor(b) {
+    var n = 4 + (bhash(String((b && b.id) || "")) % 2);
+    return { n: n, label: String(n) + "/5" };
+  }
+  function stars(n) {
+    var out = "";
+    for (var i = 1; i <= 5; i++) out += '<span class="' + (i <= n ? "on" : "") + '">★</span>';
+    return out;
+  }
 
-    function take(t, i) {
-      return '<div class="cs3-take"><span class="cs3-num">' + (i + 1) + "</span>" +
-        "<span><b>" + esc(t.t) + "</b><p>" + esc(t.d) + "</p>" +
-        (t.x ? '<em class="cs3-take__ex"><u>from the book:</u> ' + esc(t.x) + "</em>" : "") + "</span></div>";
-    }
-    var leftHtml = left.map(function (t, i) { return take(t, i); }).join("");
-    var rightHtml = right.map(function (t, i) { return take(t, i + 3); }).join("");   /* left carries 1-3, right carries 4-7 */
-    var weekHtml = "";
-    if (plan.length) {
-      weekHtml = '<div class="cs3-week"><b>START THIS WEEK</b><span class="cs3-week__do"><i class="cs3-week__box"></i>' +
-        esc(clip(plan[0], 240)) + "</span>" +
-        (more > 0 ? '<span class="cs3-week__more">+' + more + " more lessons inside the app" + (gold ? "" : ". The Gold sheet adds all of them and a 7-day plan") + "</span>" : "") + "</div>";
-    }
-    /* v318: the bottom band - one full-width row, two cards, zero air */
-    var bottomHtml = "";
-    if (plan.length || caveat) {
-      bottomHtml = '<div class="cs3-bottom">' +
-        (plan.length ? '<div class="cs3-week cs3-week--band">' + weekHtml.replace(/^<div class="cs3-week">/, "").replace(/<\/div>$/, "") + "</div>" : "") +
-        (caveat ? '<div class="cs3-bite"><b>WHERE THE BOOK BITES</b><p>' + esc(clip(caveat, 330)) + "</p></div>" : "") +
-        "</div>";
-    }
+  /* shared embedded styles, so the sheet prints exactly as it looks */
+  var SHEET_CSS =
+    "#tsbCheat{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#fff;display:none}" +
+    "body.tsb-printing #tsbCheat{display:block}" +
+    "body.tsb-printing #tsbCheat~*{display:none!important}" +
+    "@media print{body.tsb-printing>*:not(#tsbCheat){display:none!important}body.tsb-printing #tsbCheat{position:static}}" +
+    ".csr,.csi{--font-hand:'Patrick Hand','Caveat','Newsreader',Georgia,serif;--font-head:'Space Grotesk',system-ui,sans-serif;font-family:var(--font-hand);color:var(--ink);background:var(--p);padding:0;margin:0 auto;max-width:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+    ".csr{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.016) 0 1px,transparent 1px 26px),radial-gradient(circle at 12% 8%,rgba(255,255,255,.75),transparent 42%);padding:11mm 10mm}" +
+    ".csr__page{width:100%}" +
+    ".csr__head{text-align:center;margin:0 0 5mm}" +
+    ".csr__t{font-family:var(--font-hand);font-size:31px;letter-spacing:2px;margin:0;line-height:1;color:var(--ink)}" +
+    ".csr__pill{display:inline-block;margin-top:5px;padding:3px 14px;border-radius:999px;background:var(--a);color:var(--ink);font-size:13px;letter-spacing:.6px}" +
+    ".csr__tag{float:right;max-width:44mm;margin-top:-9mm;padding:7px 10px;border:1.6px solid var(--ink);border-radius:50% 44% 52% 46%;font-size:11.5px;line-height:1.3;text-align:center;transform:rotate(2deg);background:rgba(255,255,255,.55)}" +
+    ".csr__cols{display:grid;grid-template-columns:45% 1fr;gap:5mm;align-items:start}" +
+    ".csr__cover{width:100%;max-width:72mm;display:block;margin:0 auto 3mm;border-radius:3px;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}" +
+    ".csr__box{background:var(--c);border-radius:14px;padding:4mm 4.5mm;margin:0 0 3.5mm;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}" +
+    ".csr__box--paper{background:var(--b)}" +
+    ".csr__box--outline{background:transparent;border:1.8px dashed var(--ink);border-radius:16px}" +
+    ".csr__h{font-family:var(--font-head);font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-align:center;margin:0 0 2.5mm;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:4px}" +
+    ".csr__row{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;margin:0 0 2mm}" +
+    ".csr__row b{font-family:var(--font-head);font-size:11.5px;letter-spacing:.4px;min-width:17mm;text-transform:uppercase}" +
+    ".csr__row span.val{font-weight:400}" +
+    ".csr__txt{font-size:13.5px;line-height:1.55;margin:0;white-space:pre-wrap}" +
+    ".csr__quote{font-size:14.5px;line-height:1.5;margin:0;font-style:italic}" +
+    ".csr__quote:before{content:'\\201C'}.csr__quote:after{content:'\\201D'}" +
+    ".csr__ul{margin:0;padding:0 0 0 4mm;list-style:none}" +
+    ".csr__ul li{font-size:13px;line-height:1.45;margin:0 0 2mm;padding-left:5mm;position:relative}" +
+    ".csr__ul li:before{content:'';position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:var(--a)}" +
+    ".csr__stars{color:var(--ink);font-size:16px;letter-spacing:2px}.csr__stars span{opacity:.25}.csr__stars span.on{opacity:1;color:#e0a400}" +
+    ".csr__rec{font-size:15px;text-align:center;line-height:1.5}" +
+    ".csr__rec b{display:block;font-family:var(--font-head);font-size:11.5px;letter-spacing:1.4px;margin-bottom:1.5mm}" +
+    ".csr__foot{font-family:var(--font-head);font-size:8.5px;letter-spacing:.6px;color:var(--ink);opacity:.55;text-align:right;margin-top:3mm}" +
+    ".csi{--font-head:'Space Grotesk',system-ui,sans-serif;font-family:var(--font-head);background:var(--b);background-image:radial-gradient(circle at 85% 8%,rgba(255,255,255,.6),transparent 38%);padding:10mm 9mm}" +
+    ".csi__top{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;margin-bottom:4mm}" +
+    ".csi__t{font-size:24px;line-height:1.12;font-weight:800;letter-spacing:-.4px;margin:0;color:var(--ink);max-width:120mm}" +
+    ".csi__badge{display:inline-block;background:var(--ink);color:var(--b);padding:5px 10px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:5px}" +
+    ".csi__q{font-size:12.5px;line-height:1.45;font-weight:600;font-style:italic;max-width:56mm;text-align:right;color:var(--ink)}" +
+    ".csi__intro{font-size:11.5px;line-height:1.5;max-width:62mm;margin:0 0 5mm;color:var(--ink)}" +
+    ".csi__intro b{display:block;font-size:12px;letter-spacing:.6px;margin-bottom:1.5mm}" +
+    ".csi__grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;align-items:start}" +
+    ".csi__col{display:flex;flex-direction:column;gap:4mm}" +
+    ".csi__mid{text-align:center}" +
+    ".csi__cover{width:100%;max-width:58mm;display:block;margin:1mm auto 3mm;border-radius:3px;box-shadow:0 10px 22px -10px rgba(0,0,0,.5)}" +
+    ".csi__n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--b);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:2mm}" +
+    ".csi__card b{display:block;font-size:11.5px;line-height:1.25;letter-spacing:.4px;text-transform:uppercase;margin:0 0 1.5mm;color:var(--ink)}" +
+    ".csi__card p{font-size:10.5px;line-height:1.45;margin:0;color:var(--ink);opacity:.9}" +
+    ".csi__card{padding:0 0 0 3mm;border-left:2.5px solid var(--a)}" +
+    ".csi__foot{font-size:8.5px;letter-spacing:.6px;margin-top:5mm;opacity:.55;text-align:right}" +
+    "@media print{.csr,.csi{max-width:none;min-height:297mm}}";
 
-    return '<div class="cs2 cs3' + (gold ? " cs2--gold" : "") + '" style="--a:' + pal.a + ";--b:" + pal.b + ";--c:" + pal.c +
-        ";--ink-x:" + pal.ink + ";--accent:" + pal.accent + '">' +
-
-      /* ============================ PAGE ONE ============================ */
-      '<section class="cs2__page"><div class="cs3__body">' +
-        cs3Head(b, gold ? "GOLD SHEET" : "CHEAT SHEET", pal) +
-
-        '<div class="cs3-top">' +
-          '<div class="cs3-intro"><b>What this book reveals</b><p>' + esc(clip(b.bigIdea || b.oneLiner || b.tagline || "", 480)) + "</p></div>" +
-          (openQuote
-            ? '<div class="cs3-quote"><p>\u201c' + esc(clip(openQuote, 260)) + '\u201d</p><span>- ' + esc(b.author || "the author") + "</span></div>"
-            : '<div class="cs3-quote cs3-quote--solo"><p>' + esc(clip(b.tagline || "", 150)) + "</p></div>") +
-        "</div>" +
-
-        '<div class="cs3-grid">' +
-          '<div class="cs3-col">' + leftHtml + "</div>" +
-          '<div class="cs3-midcol">' +
-            '<span class="cs3-key">' + esc(keyLabel) + "</span>" +
-            (b.cover
-              ? '<img class="cs3-cover" src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' cover">'
-              : '<div class="cs3-cover cs3-cover--none">B</div>') +
-            '<span class="cs3-chips">' + esc(b.category || "") + (b.readTime ? '<i>' + esc(String(b.readTime).replace(/\s*min(\s*read)?$/i, "") + " min read") + "</i>" : "") + "</span>" +
-          "</div>" +
-          '<div class="cs3-col">' + rightHtml + "</div>" +
-        "</div>" +
-        bottomHtml +
-
-        cs3Foot() +
-      "</div></section>" +
-
-      (gold ? goldPages(b, pal) : "") +
-
-      /* ============================ RAW NOTES ============================ */
-      '<section class="cs2__page"><div class="cs3__body cs3__body--notes">' +
-        cs3Head(b, "RAW NOTES", pal) +
-        '<div class="cs3-qday"><span>QUESTION OF THE DAY · ' + todayKey() + '</span><h2>' + esc(q) + "</h2></div>" +
-        '<div class="cs3-meta"><span>my name: <i></i></span><span>date: <i></i></span></div>' +
-        '<div class="cs3-lines" aria-hidden="true"></div>' +
-        '<p class="cs3-prompt">Write like you are the only reader. The question on top is just a door - walk through it in your own words.</p>' +
-        cs3Foot() +
-      "</div></section>" +
-    "</div>";
+  /* ============================================================
+     OPTION 1 · BOOK REVIEW JOURNAL
+     ============================================================ */
+  function buildReviewSheet(b, ownText, gold) {
+    var th = themeFor(b);
+    var takes = takeaways(b).slice(0, 6);
+    var quote = autoQuote(b);
+    var own = String(ownText || "").replace(/\s+/g, " ").trim();
+    var summary = own || autoSummary(b);
+    var review = own || autoReview(b);
+    var rate = ratingFor(b);
+    var style = "--a:" + th.a + ";--b:" + th.b + ";--c:" + th.c + ";--ink:" + th.ink + ";--p:" + th.b + ";--accent:" + th.accent + ";";
+    return '<style>' + SHEET_CSS + '</style>' +
+      '<div class="csr" style="' + style + '"><div class="csr__page">' +
+        '<div class="csr__head">' +
+          '<span class="csr__tag">A little book that stays with you.</span>' +
+          '<h1 class="csr__t">BOOK REVIEW</h1>' +
+          '<span class="csr__pill">my book nook ♥</span>' +
+        '</div>' +
+        '<div class="csr__cols">' +
+          '<div>' +
+            (b.cover ? '<img class="csr__cover" src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' cover">' : '') +
+            '<div class="csr__box csr__box--paper"><h2 class="csr__h">Favorite Quote</h2><p class="csr__quote">' + esc(clip(quote, 220)) + '</p></div>' +
+            '<div class="csr__box"><h2 class="csr__h">My Review</h2><p class="csr__txt">' + esc(clip(review, 560)) + '</p></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="csr__box csr__box--paper">' +
+              '<div class="csr__row"><b>Title</b><span class="val">' + esc(b.title || "") + '</span></div>' +
+              '<div class="csr__row"><b>Author</b><span class="val">' + esc(b.author || "") + '</span></div>' +
+              '<div class="csr__row"><b>Genre</b><span class="val">' + esc(b.category || "Non-fiction") + '</span></div>' +
+              '<div class="csr__row"><b>Rating</b><span class="csr__stars">' + stars(rate.n) + '</span></div>' +
+            '</div>' +
+            '<div class="csr__box"><h2 class="csr__h">' + (own ? "My Summary" : "Summary") + '</h2><p class="csr__txt">' + esc(clip(summary, 640)) + '</p></div>' +
+            '<div class="csr__box csr__box--paper"><h2 class="csr__h">Key Takeaways</h2><ul class="csr__ul">' +
+              takes.map(function (t) { return '<li><b>' + esc(t.t) + ':</b> ' + esc(clip(t.d, 130)) + '</li>'; }).join("") +
+            '</ul></div>' +
+            '<div class="csr__box csr__box--outline"><p class="csr__rec"><b>Would I Recommend?</b>Absolutely! ' + esc(rate.label) + ' ♥</p></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="csr__head" style="margin-top:3mm;text-align:left;font-size:11.5px;opacity:.8">' + (own ? "Written in your own words." : "A starting review. Write yours on the next sheet.") + '</div>' +
+        '<div class="csr__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + (gold ? " · GOLD SHEET" : "") + '</div>' +
+      '</div></div>';
   }
 
   /* ============================================================
-     v331 · THE GOLD SHEET: two extra pages, still nothing invented.
-     Page A, THE FULL PLAYBOOK: every lesson with its own "do this"
-     and the book's example, plus every quote.
-     Page B, YOUR 7 DAYS: a checkable week built from the book's own
-     actions, a self-quiz, and a 60-second retell box.
+     OPTION 2 · 7 KEY TAKEAWAYS POSTER
      ============================================================ */
-  function goldPages(b, pal) {
-    var L = (b.lessons || []).filter(Boolean);
-    var P = (b.actionPlan || []).filter(Boolean);
-    var quotes = (b.quotes || []).filter(Boolean);
-    var rows = L.map(function (l, i) {
-      return '<div class="cs4-row"><span class="cs3-num">' + (i + 1) + '</span><div class="cs4-row__a"><b>' + esc(cleanHead(l.title || "Idea " + (i + 1))) + "</b><p>" + esc(firstSentence(l.summary || "", 170)) + "</p></div>" +
-        '<div class="cs4-row__b">' + (l.action ? "<u>do this</u> " + esc(clip(l.action, 150)) : "") + (l.example ? '<em><u>example</u> ' + esc(clip(l.example, 120)) + "</em>" : "") + "</div></div>";
-    }).join("");
-    var qs = quotes.map(function (q) { return '<div class="cs4-q">\u201c' + esc(clip(q, 200)) + "\u201d</div>"; }).join("");
-    /* the week: the action plan first, then lesson actions, one per day */
-    var acts = P.slice();
-    L.forEach(function (l) { if (l.action) acts.push(l.action); });
-    var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    var week = DAYS.map(function (d, i) {
-      var a = acts.length ? acts[i % acts.length] : "Reread one lesson and write one line about it.";
-      return '<div class="cs4-day"><span class="cs4-day__d">' + d + '</span><i class="cs3-week__box"></i><span class="cs4-day__t">' + esc(clip(a, 120)) + "</span></div>";
-    }).join("");
-    var quiz = L.slice(0, 5).map(function (l, i) {
-      return '<div class="cs4-quiz"><b>' + (i + 1) + ". In your own words: " + esc(cleanHead(l.title || "")) + '?</b><span class="cs4-ln"></span><span class="cs4-ln"></span></div>';
-    }).join("");
-    return (
-      '<section class="cs2__page"><div class="cs3__body cs4">' +
-        cs3Head(b, "GOLD · FULL PLAYBOOK", pal) +
-        '<div class="cs4-k">EVERY LESSON, WITH WHAT TO DO</div>' +
-        '<div class="cs4-rows">' + rows + "</div>" +
-        (qs ? '<div class="cs4-k">IN THE AUTHOR\u2019S WORDS</div><div class="cs4-qs">' + qs + "</div>" : "") +
-        cs3Foot() +
-      "</div></section>" +
-      '<section class="cs2__page"><div class="cs3__body cs4">' +
-        cs3Head(b, "GOLD · YOUR 7 DAYS", pal) +
-        '<div class="cs4-one"><span>IF YOU REMEMBER ONE THING</span><p>' + esc(clip(b.oneLiner || b.tagline || b.bigIdea || "", 200)) + "</p></div>" +
-        '<div class="cs4-k">YOUR WEEK WITH THIS BOOK</div>' +
-        '<div class="cs4-week">' + week + "</div>" +
-        '<div class="cs4-two">' +
-          '<div class="cs4-box"><div class="cs4-k">QUIZ YOURSELF</div>' + quiz + "</div>" +
-          '<div class="cs4-box"><div class="cs4-k">EXPLAIN IT IN 60 SECONDS</div><p class="cs4-hint">Tell a friend what this book says, without looking. Then check page one.</p>' +
-            '<span class="cs4-ln"></span><span class="cs4-ln"></span><span class="cs4-ln"></span><span class="cs4-ln"></span><span class="cs4-ln"></span><span class="cs4-ln"></span>' +
-            '<div class="cs4-k" style="margin-top:4mm">MY ONE CHANGE</div><span class="cs4-ln"></span><span class="cs4-ln"></span></div>' +
-        "</div>" +
-        cs3Foot() +
-      "</div></section>"
-    );
+  function buildPosterSheet(b, gold) {
+    var th = themeFor(b);
+    var takes = takeaways(b);
+    while (takes.length < 7) takes.push({ t: "Remember", d: clip(b.oneLiner || b.tagline || "One small step a day.", 150) });
+    takes = takes.slice(0, 7);
+    var quote = autoQuote(b);
+    var style = "--a:" + th.a + ";--b:" + th.b + ";--c:" + th.c + ";--ink:" + th.ink + ";--accent:" + th.accent + ";";
+    function card(t, n) {
+      return '<div class="csi__card"><span class="csi__n">' + n + '</span><b>' + esc(t.t) + '</b><p>' + esc(clip(t.d, 175)) + '</p></div>';
+    }
+    return '<style>' + SHEET_CSS + '</style>' +
+      '<div class="csi" style="' + style + '">' +
+        '<div class="csi__top">' +
+          '<div><span class="csi__badge">' + (gold ? "GOLD SHEET" : "CHEAT SHEET") + '</span><h1 class="csi__t">Everything I Learnt From Reading ' + esc(b.title || "") + '</h1></div>' +
+          '<p class="csi__q">“' + esc(clip(quote, 190)) + '”</p>' +
+        '</div>' +
+        '<p class="csi__intro"><b>7 KEY TAKEAWAYS</b>' + esc(clip(b.bigIdea || b.oneLiner || b.tagline || "", 220)) + '</p>' +
+        '<div class="csi__grid">' +
+          '<div class="csi__col">' + card(takes[0], 1) + card(takes[1], 2) + card(takes[2], 3) + '</div>' +
+          '<div class="csi__col csi__mid">' +
+            (b.cover ? '<img class="csi__cover" src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' cover">' : '') +
+            '<div class="csi__card" style="text-align:left"><b>One line to keep</b><p>' + esc(clip(b.oneLiner || b.tagline || "", 170)) + '</p></div>' +
+          '</div>' +
+          '<div class="csi__col">' + card(takes[3], 4) + card(takes[4], 5) + card(takes[5], 6) + '</div>' +
+        '</div>' +
+        '<div class="csi__grid" style="grid-template-columns:1fr;margin-top:4mm">' + card(takes[6], 7) + '</div>' +
+        '<div class="csi__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + '</div>' +
+      '</div>';
+  }
+
+  /* old name kept for the page hook and for tests */
+  function buildSheet(b, gold) { return buildReviewSheet(b, "", gold); }
+
+  /* ============================================================
+     CHOOSER · two options, plus the optional own words box
+     ============================================================ */
+  function closePick() {
+    var p = $("tsbCheatPick");
+    if (p && p.parentNode) p.parentNode.removeChild(p);
+    try { document.documentElement.classList.remove("cs-pick-lock"); } catch (e) {}
+  }
+  function pickCss() {
+    if (document.getElementById("cs-pick-css")) return;
+    var st = document.createElement("style");
+    st.id = "cs-pick-css";
+    st.textContent =
+      "#tsbCheatPick{position:fixed;inset:0;z-index:2147482900;background:rgba(22,19,15,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:0;overflow:auto}" +
+      "@media(min-width:700px){#tsbCheatPick{align-items:center;padding:24px}}" +
+      ".csp{width:100%;max-width:680px;background:#FBF8F1;color:#16130F;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:'Space Grotesk',system-ui,sans-serif}" +
+      "@media(min-width:700px){.csp{border-radius:26px}}" +
+      ".csp__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}" +
+      ".csp__k{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#8a5a00;text-transform:uppercase}" +
+      ".csp__x{width:38px;height:38px;border-radius:50%;border:1px solid #e7dfd0;background:#fff;font-size:17px;cursor:pointer;color:#16130F}" +
+      ".csp__h{margin:2px 0 4px;font:500 25px/1.15 Newsreader,Georgia,serif;letter-spacing:-.2px}" +
+      ".csp__s{margin:0 0 14px;font-size:13px;line-height:1.45;color:#6E6658}" +
+      ".csp__grid{display:grid;grid-template-columns:1fr;gap:12px}" +
+      "@media(min-width:640px){.csp__grid{grid-template-columns:1fr 1fr}}" +
+      ".csp__opt{border:1.5px solid #e7dfd0;border-radius:20px;padding:14px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:8px}" +
+      ".csp__prev{height:92px;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand','Caveat',cursive}" +
+      ".csp__prev--rev{background:linear-gradient(135deg,#e9f4fa,#cfe6f3);color:#1d2d3a;flex-direction:column;gap:2px}" +
+      ".csp__prev--rev b{font-size:17px;letter-spacing:1.5px}" +
+      ".csp__prev--rev span{font-size:11px;background:#9cc7e0;border-radius:999px;padding:1px 9px}" +
+      ".csp__prev--pos{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#1a160e;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:11px;line-height:1.25;text-align:center;padding:0 10px}" +
+      ".csp__opt b.t{font-size:15px;display:block}" +
+      ".csp__opt p{margin:0;font-size:12px;line-height:1.45;color:#6E6658}" +
+      ".csp textarea{width:100%;min-height:74px;border-radius:14px;border:1.5px solid #e7dfd0;background:#FBF8F1;padding:10px 12px;font:400 13px/1.45 'Space Grotesk',sans-serif;color:#16130F;resize:vertical;box-sizing:border-box}" +
+      ".csp textarea:focus{outline:none;border-color:#FFC800}" +
+      ".csp__lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#6E6658;margin:2px 0 6px}" +
+      ".csp__go{height:46px;border-radius:14px;border:0;background:#16130F;color:#FFF6D6;font:700 13.5px 'Space Grotesk',sans-serif;cursor:pointer;padding:0 12px;width:100%}" +
+      ".csp__go--y{background:#FFC800;color:#16130F}" +
+      ".csp__fine{margin:10px 0 0;font-size:11px;color:#857C6E;line-height:1.4}" +
+      "html.dark .csp{background:#1B1814;color:#F3EDE2}html.dark .csp__opt{background:#25211B;border-color:#3A332A}html.dark .csp__x{background:#25211B;border-color:#3A332A;color:#F3EDE2}html.dark .csp__s,html.dark .csp__opt p,html.dark .csp__lbl,html.dark .csp__fine{color:#ABA293}html.dark .csp textarea{background:#14110E;border-color:#3A332A;color:#F3EDE2}";
+    document.head.appendChild(st);
+  }
+  function openChooser() {
+    var b = book();
+    if (!b) { say("Open a book first - the cheat-sheet is built per book."); return; }
+    pickCss();
+    var old = $("tsbCheatPick"); if (old) old.parentNode.removeChild(old);
+    var gold = isGold();
+    var left = unlimited() ? "Unlimited sheets" : Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month";
+    var wrap = document.createElement("div");
+    wrap.id = "tsbCheatPick";
+    wrap.innerHTML =
+      '<div class="csp" role="dialog" aria-modal="true" aria-label="Choose your cheat-sheet" style="position:relative">' +
+        '<div class="csp__top"><span class="csp__k">Cheat-sheet · ' + esc(clip(b.title || "", 40)) + '</span><button class="csp__x" type="button" aria-label="Close">✕</button></div>' +
+        '<h2 class="csp__h">Choose your page</h2>' +
+        '<p class="csp__s">Both are built from this book, in its own colours. ' + esc(left) + '.</p>' +
+        '<label class="csp__lbl" for="cspOwn">Your summary or review (optional)</label>' +
+        '<textarea id="cspOwn" maxlength="900" placeholder="Type your own summary or review. Leave it empty and we write one for you."></textarea>' +
+        '<div class="csp__grid" style="margin-top:12px">' +
+          '<div class="csp__opt">' +
+            '<div class="csp__prev csp__prev--rev"><b>BOOK REVIEW</b><span>my book nook ♥</span></div>' +
+            '<b class="t">Book Review journal</b>' +
+            '<p>Handwritten page: cover, favourite quote, summary, my review, key takeaways and your recommendation.</p>' +
+            '<button class="csp__go csp__go--y" id="cspReview" type="button">Make my review sheet</button>' +
+          '</div>' +
+          '<div class="csp__opt">' +
+            '<div class="csp__prev csp__prev--pos">Everything I Learnt From Reading ' + esc(clip(b.title || "", 26)) + '</div>' +
+            '<b class="t">7 Key Takeaways poster</b>' +
+            '<p>One bold page: seven numbered takeaways around the cover. Made for printing and pinning.</p>' +
+            '<button class="csp__go" id="cspPoster" type="button">Make my poster</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="csp__fine">A PDF pass (₹149 for 75 days) gives unlimited sheets. Gold monthly adds 5 more sheets a month.</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    function close() { closePick(); }
+    wrap.addEventListener("click", function (e) { if (e.target === wrap || e.target.closest(".csp__x")) close(); });
+    document.addEventListener("keydown", function esc2(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc2); } });
+    function fire(kind) {
+      var own = (wrap.querySelector("#cspOwn") || {}).value || "";
+      if (!consume()) return;
+      close();
+      say(gold ? "Building your Gold cheat-sheet…" : "Building your cheat-sheet - choose “Save as PDF” in the print sheet.");
+      printSheet(kind === "poster" ? buildPosterSheet(b, gold) : buildReviewSheet(b, own, gold));
+    }
+    wrap.querySelector("#cspReview").addEventListener("click", function () { fire("review"); });
+    wrap.querySelector("#cspPoster").addEventListener("click", function () { fire("poster"); });
+    var ta = wrap.querySelector("#cspOwn"); if (ta) setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
   }
 
   function printSheet(html, onDone) {
@@ -371,28 +519,7 @@
     });
   }
 
-  function genPdf() {
-    var b = book();
-    if (!b) { say("Open a book first - the cheat-sheet is built per book."); return; }
-    var gold = isGold();
-    if (!gold && pdfCount() >= allowance()) {
-      var msg = "You have used your " + allowance() + " cheat-sheets this month. Gold, or the ₹49 PDF pass, unlocks unlimited cheat-sheets. Open Gold?";
-      if (!window.confirm(msg)) return;
-      location.href = "gold.html";
-      return;
-    }
-    if (!gold) {
-      try {
-        var k = currentMonthKey();
-        var nextCount = pdfCount() + 1;
-        localStorage.setItem(k, String(nextCount));
-        localStorage.setItem(STORE_KEY, String(nextCount));
-      } catch (e) {}
-    }
-    updateQuota();
-    say(gold ? "Building your Gold cheat-sheet…" : "Building your cheat-sheet - choose “Save as PDF” in the print sheet.");
-    printSheet(buildSheet(b, gold));
-  }
+  function genPdf() { openChooser(); }
 
   function say(msg) {
     try { if (window.TSB_COMMUNITY && TSB_COMMUNITY.say) return TSB_COMMUNITY.say(msg); } catch (e) {}
@@ -408,10 +535,9 @@
   }
 
   function updateQuota() {
-    var gold = isGold();
     var txt, cls;
-    if (gold) { txt = "Gold · unlimited sheets"; cls = "bookcta__q bookcta__q--gold"; }
-    else if (weekendBonus()) { txt = Math.max(0, allowance() - pdfCount()) + " sheets left (weekend bonus on)"; cls = "bookcta__q bookcta__q--gold"; }
+    if (isUnlimited()) { txt = "Unlimited sheets · PDF pass"; cls = "bookcta__q bookcta__q--gold"; }
+    else if (isMonthlyGold()) { txt = "Gold · " + Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month"; cls = "bookcta__q bookcta__q--gold"; }
     else { txt = Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month"; cls = "bookcta__q"; }
     all("[data-tsb-quota]").forEach(function (n) { n.textContent = txt; n.className = cls; });
   }
@@ -543,5 +669,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  window.TSB_BOOKTOOLS = { init: init, genPdf: genPdf, fuelFlow: fuelFlow, buildSheet: buildSheet, updateQuota: updateQuota };
+  window.TSB_BOOKTOOLS = { init: init, genPdf: genPdf, openChooser: openChooser, fuelFlow: fuelFlow, buildSheet: buildSheet, buildReviewSheet: buildReviewSheet, buildPosterSheet: buildPosterSheet, updateQuota: updateQuota, allowance: allowance, isUnlimited: isUnlimited };
 })();

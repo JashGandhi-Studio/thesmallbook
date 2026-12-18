@@ -57664,6 +57664,8246 @@ const BOOKS = [
     ],
     "caveat": "The book is written primarily to women, in direct conversation with the expectations placed on them; readers outside that address will find the physiology universal and some chapters to translate. Its structural argument also cuts both ways: naming rigged games is liberating, and it can become a permission slip to stop examining the parts of exhaustion that are genuinely ours. The Nagoski sisters keep both in view - the reader should too.",
     "graveLink": "segway-hype"
+  },
+  {
+    "id": "tools-of-titans",
+    "title": "Tools of Titans",
+    "author": "Tim Ferriss",
+    "year": 2016,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/tools-of-titans.jpg",
+    "readTime": "11 min",
+    "tagline": "Habits, tools and routines from the world's top performers, reduced to what you can use today.",
+    "oneLiner": "Hundreds of interviews with elite performers, boiled down to the routines, questions and rules they actually use.",
+    "bigIdea": "Excellence is less about talent and more about systems, questions and small daily habits. Tim Ferriss collected the tools of world-class performers and found that the same handful of practices repeat: morning routines, focus blocks, honest feedback, hard physical training and a willingness to test ideas cheaply.",
+    "quotes": [
+      "What you do every day matters more than what you do once in a while.",
+      "Fear is not the enemy. Fearlessness is.",
+      "Success is a series of small wins repeated."
+    ],
+    "lessons": [
+      {
+        "title": "Define the Goal Before the Tool",
+        "chapter": "Chapter 1: The Questions That Change Everything",
+        "summary": "Before collecting tips, ask what you actually want. Ferriss found that clear questions redirect effort far more than new methods.",
+        "example": "A founder writes down the one outcome that would make the year a win, then rejects every project that does not serve it.",
+        "action": "Write your single most important outcome for this quarter."
+      },
+      {
+        "title": "Morning Routines That Stick",
+        "chapter": "Chapter 2: Morning Pages and Priming",
+        "summary": "The best routines are short and repeatable. Many guests use journaling, meditation or a few minutes of planning to set the tone.",
+        "example": "A CEO spends ten minutes writing what would make today great before opening email.",
+        "action": "Try a five-minute morning routine for seven days."
+      },
+      {
+        "title": "The 80/20 Question",
+        "chapter": "Chapter 3: Focus and Elimination",
+        "summary": "Ask which 20 percent of activities create most of the results, then remove or delegate the rest.",
+        "example": "A consultant lists every client and finds that two of them produce most of the profit.",
+        "action": "List your top five activities and cut the one that adds least."
+      },
+      {
+        "title": "Fear-Setting",
+        "chapter": "Chapter 4: Facing the Downside",
+        "summary": "Write down the worst that could happen, how you would recover, and the cost of doing nothing.",
+        "example": "Before leaving a stable job, a guest writes the worst-case budget and realises he could survive for a year.",
+        "action": "Do a one-page fear-setting exercise for a decision you avoid."
+      },
+      {
+        "title": "Ask Better Questions",
+        "chapter": "Chapter 5: The Interview Toolkit",
+        "summary": "Open questions such as 'What have you changed your mind about?' reveal more than requests for advice.",
+        "example": "A guest learns more from asking a mentor what she would never do again than from asking for a success formula.",
+        "action": "Use one open question in your next conversation with a mentor."
+      },
+      {
+        "title": "Train the Body for the Mind",
+        "chapter": "Chapter 6: Physical Foundations",
+        "summary": "Many top performers train hard because it improves mood, sleep and discipline. Exercise is a performance tool.",
+        "example": "A writer swims every morning before work and says it clears the day's first hour.",
+        "action": "Schedule two short workouts this week."
+      },
+      {
+        "title": "Small Experiments Beat Big Plans",
+        "chapter": "Chapter 7: Testing Ideas Cheaply",
+        "summary": "Run low-cost tests before making large commitments. Ferriss calls this running small experiments instead of betting the farm.",
+        "example": "A reader launches a one-page course outline to ten people before building the full course.",
+        "action": "Design a one-day test for an idea you have been planning."
+      },
+      {
+        "title": "Protect Your Attention",
+        "chapter": "Chapter 8: The Focus Toolkit",
+        "summary": "Deep work needs defended time. Many guests block mornings, turn off notifications and batch shallow tasks.",
+        "example": "An engineer keeps her phone in another room from 9 to 11 every morning.",
+        "action": "Block one 90-minute focus session this week and remove distractions."
+      }
+    ],
+    "actionPlan": [
+      "Pick one outcome for the next 90 days.",
+      "Build a five-minute morning routine.",
+      "Run one fear-setting page before a hard choice.",
+      "Cut or delegate your lowest-value task.",
+      "Protect one deep-work block each day."
+    ],
+    "caveat": "This is a collection of many people's habits, not a proven single method. Test ideas for yourself instead of copying routines that do not fit your life.",
+    "graveLink": "thomas-cook"
+  },
+  {
+    "id": "tribe-of-mentors",
+    "title": "Tribe of Mentors",
+    "author": "Tim Ferriss",
+    "year": 2017,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/tribe-of-mentors.jpg",
+    "readTime": "11 min",
+    "tagline": "Short, sharp answers from over a hundred achievers on what matters and what to ignore.",
+    "oneLiner": "A question-and-answer book where remarkable people share their routines, best purchases, failures and advice.",
+    "bigIdea": "Wisdom is easier to borrow than to invent. By asking the same short questions to over a hundred accomplished people, Ferriss shows that good advice repeats: focus on a few things, read widely, sleep well, and do not wait for permission.",
+    "quotes": [
+      "The best investment is in yourself.",
+      "Say no to almost everything.",
+      "What gets measured gets managed."
+    ],
+    "lessons": [
+      {
+        "title": "The Power of a Good Question",
+        "chapter": "Question 1: What Is Your Favourite Book?",
+        "summary": "Repeated answers reveal the books great performers return to: philosophy, biographies and practical craft books.",
+        "example": "Many guests name a biography because a life story teaches judgment faster than a list of rules.",
+        "action": "Ask a mentor for the one book they reread."
+      },
+      {
+        "title": "Failures as Tuition",
+        "chapter": "Question 2: What Have You Failed At?",
+        "summary": "Openly describing a failure turns shame into a lesson and makes the advice concrete.",
+        "example": "A founder explains a failed product launch and the single metric he ignored.",
+        "action": "Write down one failure and the lesson you paid for."
+      },
+      {
+        "title": "Buy Time and Energy",
+        "chapter": "Question 3: Best Purchase Under $100",
+        "summary": "Frequent answers are boring and practical: good shoes, a mattress, a timer, a water bottle.",
+        "example": "A writer says a cheap kitchen timer ended his endless phone breaks.",
+        "action": "Spend a small amount on a tool that saves you daily friction."
+      },
+      {
+        "title": "Morning Anchors",
+        "chapter": "Question 4: Morning Routine",
+        "summary": "Many guests anchor the morning with light, water, movement or writing before news and messages.",
+        "example": "A designer walks for twenty minutes before checking email.",
+        "action": "Add one anchor habit before your first screen check."
+      },
+      {
+        "title": "Ignore the Noise",
+        "chapter": "Question 5: What Do You Say No To?",
+        "summary": "High performers protect their calendar aggressively and decline meetings, events and projects by default.",
+        "example": "An investor holds no meetings on Mondays.",
+        "action": "Decline one optional commitment this week."
+      },
+      {
+        "title": "Health Comes First",
+        "chapter": "Question 6: How Do You Stay Healthy?",
+        "summary": "Sleep, walking and strength training show up again and again as the base of good work.",
+        "example": "A founder tracks steps and bedtime instead of calories.",
+        "action": "Set a fixed bedtime for the next three nights."
+      },
+      {
+        "title": "Kindness and Candour",
+        "chapter": "Question 7: Best Advice Received",
+        "summary": "Good mentors combine honesty with care, telling people what they need to hear without contempt.",
+        "example": "A leader gives feedback in private and praise in public.",
+        "action": "Give one honest, kind piece of feedback this week."
+      },
+      {
+        "title": "Life Is Short, Choose Depth",
+        "chapter": "Question 8: What Would You Tell Your Younger Self?",
+        "summary": "Guests often say to worry less about status and more about meaningful work and real relationships.",
+        "example": "A musician says he would have started writing his own songs years earlier.",
+        "action": "Name one thing you would do now if you stopped worrying about status."
+      }
+    ],
+    "actionPlan": [
+      "Collect three answers to the same question from people you respect.",
+      "Protect one morning habit before screens.",
+      "Decline one low-value commitment.",
+      "Fix your sleep window for a week.",
+      "Start the project you keep postponing."
+    ],
+    "caveat": "The answers come from successful people and may hide luck and privilege. Use them as prompts for thought, not as guaranteed formulas.",
+    "graveLink": "clubhouse-fade"
+  },
+  {
+    "id": "the-outsiders",
+    "title": "The Outsiders",
+    "author": "William N. Thorndike",
+    "year": 2012,
+    "category": "Business & Startups",
+    "cover": "assets/covers/the-outsiders.jpg",
+    "readTime": "11 min",
+    "tagline": "Eight unconventional CEOs who beat the market by thinking like owners.",
+    "oneLiner": "A study of eight chief executives who delivered extraordinary returns through discipline, cash focus and bold capital bets.",
+    "bigIdea": "Great CEOs are capital allocators first. The outsiders in this book ignored Wall Street's short-term expectations, focused on cash flow and per-share value, and were willing to do what was unpopular when the numbers justified it.",
+    "quotes": [
+      "Cash flow is the measure that matters.",
+      "Do not buy things you do not understand.",
+      "The best deals often look strange at first."
+    ],
+    "lessons": [
+      {
+        "title": "Capital Allocation Is the Job",
+        "chapter": "Chapter 1: The Outsider Mindset",
+        "summary": "The CEO's main task is deciding where cash goes: reinvest, acquire, pay debt, buy back stock or return it to owners.",
+        "example": "A CEO shuts a failing division and uses the cash to buy back shares cheaply.",
+        "action": "List where your team's money and time went this quarter."
+      },
+      {
+        "title": "Think Per Share",
+        "chapter": "Chapter 2: The Per-Share Mindset",
+        "summary": "Growth in total size can hide value destruction. Per-share value shows whether owners actually gained.",
+        "example": "A company buys a rival for more than its future cash is worth and shareholders lose value.",
+        "action": "Judge a project by its effect per owner, not by its size."
+      },
+      {
+        "title": "Be Willing to Be Different",
+        "chapter": "Chapter 3: Contrarian Bets",
+        "summary": "Outsiders buy when others are fearful and sell when prices are high, even if it looks odd.",
+        "example": "A CEO sells a headline business at the top of the cycle and reinvests elsewhere.",
+        "action": "Write down one popular assumption in your field to question."
+      },
+      {
+        "title": "Decentralise and Trust",
+        "chapter": "Chapter 4: Small Headquarters",
+        "summary": "Outsiders keep headquarters lean and give operational managers real authority and clear targets.",
+        "example": "A small head office lets division heads run their units with simple return targets.",
+        "action": "Remove one approval step that slows your team."
+      },
+      {
+        "title": "Use Debt Carefully",
+        "chapter": "Chapter 5: Financial Discipline",
+        "summary": "Debt can raise returns but only when cash flows are steady and the price is right.",
+        "example": "A firm locks in cheap long-term debt to buy an asset at a low price.",
+        "action": "Check the true cost and risk of any borrowing before you commit."
+      },
+      {
+        "title": "Buybacks Beat Empire Building",
+        "chapter": "Chapter 6: Repurchases and Dividends",
+        "summary": "When a company's shares sell below their value, buying back shares can be the best investment.",
+        "example": "A manager buys back stock during a slump instead of making an expensive acquisition.",
+        "action": "Compare two uses of spare cash before choosing."
+      },
+      {
+        "title": "Avoid the Herd",
+        "chapter": "Chapter 7: Ignoring the Crowd",
+        "summary": "Focus on long-term cash returns instead of quarterly expectations or media praise.",
+        "example": "A CEO refuses a popular merger because it would dilute shareholder value.",
+        "action": "Identify one decision you make mainly to please others."
+      },
+      {
+        "title": "Owner's Manual",
+        "chapter": "Chapter 8: Lessons for Leaders",
+        "summary": "Set clear targets, reward cash returns, stay humble and keep learning from mistakes.",
+        "example": "A CEO writes a short owner's manual for managers with the rules of the firm.",
+        "action": "Write three rules for how your team should judge a deal."
+      }
+    ],
+    "actionPlan": [
+      "Define how you will measure value per owner or per team.",
+      "Review where your cash and time went last quarter.",
+      "Challenge one popular assumption in your market.",
+      "Simplify one approval process.",
+      "Pick the best use of spare cash using clear criteria."
+    ],
+    "caveat": "The sample is small and selected after success, so survival bias is real. Copy the reasoning, not the specific deals.",
+    "graveLink": "daimler-chrysler"
+  },
+  {
+    "id": "inspired",
+    "title": "Inspired",
+    "author": "Marty Cagan",
+    "year": 2008,
+    "category": "Business & Startups",
+    "cover": "assets/covers/inspired.jpg",
+    "readTime": "11 min",
+    "tagline": "How great product teams build what customers actually need.",
+    "oneLiner": "A practical guide to product management: find real problems, validate them cheaply and build with empowered teams.",
+    "bigIdea": "Great products come from understanding customers deeply and giving small teams the authority to solve problems, not just write requirements. The job is to discover what is worth building before spending money on it.",
+    "quotes": [
+      "The job is to discover what is valuable, usable and feasible.",
+      "Features are not the goal. Outcomes are.",
+      "Great teams are empowered, not micromanaged."
+    ],
+    "lessons": [
+      {
+        "title": "Product Discovery Comes First",
+        "chapter": "Part 1: The Problem",
+        "summary": "Before building, discover whether the problem is real, who has it and why current solutions fail.",
+        "example": "A team interviews ten nurses and learns the real pain is shift handover, not reporting.",
+        "action": "Interview five people with the problem before writing any code."
+      },
+      {
+        "title": "Four Risks",
+        "chapter": "Part 2: Value, Usability, Feasibility",
+        "summary": "Test value, usability, feasibility and business viability early and cheaply.",
+        "example": "A clickable prototype reveals a confusing checkout before engineers build it.",
+        "action": "List the four risks for your next idea and how you will test each."
+      },
+      {
+        "title": "Empowered Teams",
+        "chapter": "Part 3: The Team",
+        "summary": "Give teams a clear problem to solve and the skills to solve it, instead of detailed feature orders.",
+        "example": "A leader asks a team to raise trial conversion, not to add a specific button.",
+        "action": "Reframe one task as a problem to solve instead of a feature to build."
+      },
+      {
+        "title": "Prototypes Are Thinking Tools",
+        "chapter": "Part 4: Discovery Techniques",
+        "summary": "Low-fidelity prototypes, user tests and journey maps help teams learn quickly without big spending.",
+        "example": "A paper sketch tested with three users avoids a costly redesign.",
+        "action": "Sketch a simple prototype and test it with three people."
+      },
+      {
+        "title": "Outcomes Over Output",
+        "chapter": "Part 5: Roadmaps",
+        "summary": "Measure success by customer and business outcomes, not by how many features shipped.",
+        "example": "A team reports a drop in support tickets instead of the number of new settings.",
+        "action": "Choose one outcome metric for your next quarter."
+      },
+      {
+        "title": "High-Integrity Commitments",
+        "chapter": "Part 6: Delivery",
+        "summary": "Discovery reduces risk, but delivery still needs discipline, clear ownership and honest estimates.",
+        "example": "A team cuts scope for launch rather than shipping a broken core feature.",
+        "action": "Agree on what you will not build for your next release."
+      },
+      {
+        "title": "Engineering and Design Together",
+        "chapter": "Part 7: Collaboration",
+        "summary": "Designers and engineers should sit with product managers in discovery so ideas are feasible and beautiful.",
+        "example": "An engineer suggests a simpler data model during a design session.",
+        "action": "Invite an engineer to your next customer interview."
+      },
+      {
+        "title": "Build the Team, Not Just the Product",
+        "chapter": "Part 8: Leadership",
+        "summary": "Hiring and coaching strong product teams is the real long-term advantage.",
+        "example": "A manager spends a full day each month coaching one product manager.",
+        "action": "Schedule a coaching conversation with one team member."
+      }
+    ],
+    "actionPlan": [
+      "Talk to five real customers this week.",
+      "Write the four risks for your biggest idea.",
+      "Turn one feature request into a problem statement.",
+      "Test a cheap prototype with three users.",
+      "Pick one outcome metric and track it weekly."
+    ],
+    "caveat": "The book is built around technology companies with skilled cross-functional teams. In heavily regulated or simple businesses, the same ideas need more adaptation.",
+    "graveLink": "clubhouse-fade"
+  },
+  {
+    "id": "death-by-meeting",
+    "title": "Death by Meeting",
+    "author": "Patrick Lencioni",
+    "year": 2004,
+    "category": "Business & Startups",
+    "cover": "assets/covers/death-by-meeting.jpg",
+    "readTime": "11 min",
+    "tagline": "A cure for boring meetings that waste time and drain energy.",
+    "oneLiner": "A fable and practical plan that turns meetings from painful rituals into focused tools for clarity and decisions.",
+    "bigIdea": "Meetings are not the real problem; bad meeting design is. Lencioni proposes separating meetings by purpose: daily check-ins, weekly tactical, monthly strategic and quarterly review. Each needs different energy, structure and types of conflict.",
+    "quotes": [
+      "The meeting is where the work of a team gets done.",
+      "Conflict is a sign of engagement, not a problem.",
+      "Clarity comes from honest disagreement."
+    ],
+    "lessons": [
+      {
+        "title": "Meetings Are Work",
+        "chapter": "The Problem",
+        "summary": "Leaders often hate meetings because they mix information sharing, problem solving and strategy in one long session.",
+        "example": "A team spends an hour reading updates and never gets to the real issue.",
+        "action": "List the purposes of your next team meeting."
+      },
+      {
+        "title": "The Daily Check-In",
+        "chapter": "Meeting 1",
+        "summary": "A quick ten-minute stand-up focuses on today's priorities and blocks.",
+        "example": "Engineers say what they will finish today and what is slowing them down.",
+        "action": "Try a ten-minute daily check-in for one week."
+      },
+      {
+        "title": "The Weekly Tactical",
+        "chapter": "Meeting 2",
+        "summary": "A 60-minute meeting reviews short-term metrics and resolves urgent obstacles, with a short light-detail section.",
+        "example": "A sales team reviews the weekly pipeline and fixes a delivery block.",
+        "action": "Set a clear agenda for your weekly team meeting."
+      },
+      {
+        "title": "The Monthly Strategic",
+        "chapter": "Meeting 3",
+        "summary": "A longer session for big choices, requiring real debate and preparation.",
+        "example": "Leaders spend two hours debating a new market entry with data.",
+        "action": "Plan one strategic topic for a monthly session."
+      },
+      {
+        "title": "The Quarterly Review",
+        "chapter": "Meeting 4",
+        "summary": "Step back to review strategy, values, team health and long-term goals.",
+        "example": "A team reviews its annual goals and reallocates staff for the next quarter.",
+        "action": "Schedule a quarterly review with one big question."
+      },
+      {
+        "title": "Mine for Conflict",
+        "chapter": "The Leader's Role",
+        "summary": "Leaders should invite disagreement and avoid rushing to harmony before the real issue is on the table.",
+        "example": "A manager asks the quietest person for the strongest objection.",
+        "action": "Ask for a dissenting view in your next decision meeting."
+      },
+      {
+        "title": "Keep It Light and Human",
+        "chapter": "Team Culture",
+        "summary": "Celebrate wins, share personal news and make meetings a place of trust, not fear.",
+        "example": "A team starts weekly meetings with one small personal update.",
+        "action": "Add one short human moment to your next team meeting."
+      },
+      {
+        "title": "Design Meetings on Purpose",
+        "chapter": "The Plan",
+        "summary": "Write down the purpose, length and required people for each recurring meeting and cut the rest.",
+        "example": "A firm cancels three overlapping status meetings and replaces them with one clear update.",
+        "action": "Review your recurring meetings and remove one."
+      }
+    ],
+    "actionPlan": [
+      "Separate your meetings by purpose.",
+      "Set a short daily check-in.",
+      "Prepare one strategic topic for the month.",
+      "Ask for honest disagreement in a decision.",
+      "Cancel one meeting that wastes time."
+    ],
+    "caveat": "The four-meeting model fits leadership teams with enough people to specialise. Very small teams may need a simpler rhythm.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "the-great-ceo-within",
+    "title": "The Great CEO Within",
+    "author": "Matt Mochary",
+    "year": 2019,
+    "category": "Business & Startups",
+    "cover": "assets/covers/the-great-ceo-within.jpg",
+    "readTime": "11 min",
+    "tagline": "Practical habits and systems for founders who want to lead calmly and well.",
+    "oneLiner": "A founder's playbook covering personal habits, team meetings, delegation, hiring and culture.",
+    "bigIdea": "Leadership is a set of learnable systems. A CEO who manages their own energy, builds clear goals, gives honest feedback and delegates well can scale far beyond the limits of pure willpower.",
+    "quotes": [
+      "What gets scheduled gets done.",
+      "People want clear feedback and clear ownership.",
+      "The CEO is the chief energy officer."
+    ],
+    "lessons": [
+      {
+        "title": "Manage Your Energy First",
+        "chapter": "Personal Habits",
+        "summary": "Sleep, exercise, meditation and focus blocks keep a leader calm and sharp under stress.",
+        "example": "A founder starts mornings with exercise and a ten-minute meditation before email.",
+        "action": "Choose one daily habit that protects your energy."
+      },
+      {
+        "title": "Set Clear Goals",
+        "chapter": "Goals",
+        "summary": "Turn strategy into a short list of measurable goals that everyone can see.",
+        "example": "A startup sets three company goals and one person responsible for each.",
+        "action": "Write three measurable goals for the next 90 days."
+      },
+      {
+        "title": "Give Direct Feedback",
+        "chapter": "Feedback",
+        "summary": "Speak honestly in the moment with care, and invite others to do the same to you.",
+        "example": "A manager says in a one-on-one that a report needs to arrive on time, without anger.",
+        "action": "Give one clear piece of feedback this week."
+      },
+      {
+        "title": "Delegate Properly",
+        "chapter": "Delegation",
+        "summary": "Delegate the outcome, not a list of tasks, and agree on how progress will be checked.",
+        "example": "A founder hands a whole project to a team lead and checks in weekly.",
+        "action": "Hand off one task completely and set a review date."
+      },
+      {
+        "title": "Run Effective Meetings",
+        "chapter": "Meetings",
+        "summary": "Use a weekly meeting with clear sections for metrics, updates, problems and decisions.",
+        "example": "A weekly leadership meeting starts with a dashboard and ends with owners and dates.",
+        "action": "Create an agenda with owners for your next team meeting."
+      },
+      {
+        "title": "Hire Slowly, Fire Fast",
+        "chapter": "Hiring",
+        "summary": "Use clear values and a paid trial project to test fit before adding full-time staff.",
+        "example": "A startup pays a candidate for a short real task and evaluates the work.",
+        "action": "Write the top three traits you need in your next hire."
+      },
+      {
+        "title": "Build Trust",
+        "chapter": "Culture",
+        "summary": "Team members trust people who are consistent, honest and care about their growth.",
+        "example": "A leader shares a personal mistake at a team meeting and explains the lesson.",
+        "action": "Keep one small promise and share a lesson from a mistake."
+      },
+      {
+        "title": "Keep Learning",
+        "chapter": "Growth",
+        "summary": "Use a journal, a coach or a peer group to catch blind spots and improve each month.",
+        "example": "A founder reviews the week every Friday and notes one change to make.",
+        "action": "Start a five-minute weekly review."
+      }
+    ],
+    "actionPlan": [
+      "Protect one daily energy habit.",
+      "Write three 90-day goals.",
+      "Give feedback within 24 hours.",
+      "Delegate one outcome fully.",
+      "Run a weekly review and adjust."
+    ],
+    "caveat": "Written for startup founders and managers with some authority. Some advice assumes a fast-moving tech company and may not fit every workplace.",
+    "graveLink": "wework-neumann"
+  },
+  {
+    "id": "financial-freedom",
+    "title": "Financial Freedom",
+    "author": "Grant Sabatier",
+    "year": 2019,
+    "category": "Money & Finance",
+    "cover": "assets/covers/financial-freedom.jpg",
+    "readTime": "11 min",
+    "tagline": "A practical path from broke to free in five years, without extreme frugality.",
+    "oneLiner": "Grant Sabatier's method for increasing income, saving aggressively and buying back your time through investing.",
+    "bigIdea": "Financial freedom is not about having a huge salary. It is the gap between income and spending, invested early and often, that determines how soon you can choose how to spend your days. Raise income, keep costs in check and let compounding work.",
+    "quotes": [
+      "Every dollar is a person-hour of freedom.",
+      "Income is the fastest lever you control.",
+      "Money is a tool for buying time."
+    ],
+    "lessons": [
+      {
+        "title": "Calculate Your Freedom Number",
+        "chapter": "Chapter 1: What Is Freedom?",
+        "summary": "Work out how much money you need to cover your expenses before you can choose work freely.",
+        "example": "A reader finds she needs 25 times her yearly spending invested.",
+        "action": "Write down your yearly spending and multiply it by 25."
+      },
+      {
+        "title": "Know Your Real Hourly Rate",
+        "chapter": "Chapter 2: The Money Game",
+        "summary": "Cut low-value spending by comparing each cost to the hours of your life it takes.",
+        "example": "A man notices he spends two hours of work every month on unused subscriptions.",
+        "action": "Cancel one subscription you do not use."
+      },
+      {
+        "title": "Raise Income First",
+        "chapter": "Chapter 3: Side Hustles",
+        "summary": "Most people can grow income faster by learning skills and taking extra work than by cutting small expenses.",
+        "example": "A teacher earns extra by tutoring online two evenings a week.",
+        "action": "Find one skill you can sell part-time this month."
+      },
+      {
+        "title": "Save the Gap",
+        "chapter": "Chapter 4: Saving Rate",
+        "summary": "The savings rate you reach matters more than the salary you earn.",
+        "example": "Two people with the same pay: one saves 50 percent and reaches freedom years earlier.",
+        "action": "Set a target savings rate and automate it."
+      },
+      {
+        "title": "Invest Simply and Early",
+        "chapter": "Chapter 5: Investing",
+        "summary": "Low-cost index funds and steady contributions beat chasing hot stocks for most people.",
+        "example": "A new investor puts a fixed amount into a broad index fund every month.",
+        "action": "Automate one monthly investment into a low-cost index fund."
+      },
+      {
+        "title": "Build a Cash Cushion",
+        "chapter": "Chapter 6: Safety",
+        "summary": "Keep three to six months of expenses in savings so emergencies do not force bad debt.",
+        "example": "A freelancer keeps six months of costs in a separate savings account.",
+        "action": "Open a separate account and start your cushion."
+      },
+      {
+        "title": "Use House Hacking Wisely",
+        "chapter": "Chapter 7: Housing",
+        "summary": "Housing is most people's largest cost. Shared housing or renting out a room can cut it fast.",
+        "example": "A young professional rents a second bedroom to a friend and halves her rent.",
+        "action": "Find one way to lower your housing cost or share it."
+      },
+      {
+        "title": "Freedom Is Time, Not Stuff",
+        "chapter": "Chapter 8: The Mindset",
+        "summary": "Track what you truly value and spend on those things while cutting the rest.",
+        "example": "A reader cuts cable and eating out but keeps a weekly trip that matters to him.",
+        "action": "List three spending categories to cut and two to keep."
+      }
+    ],
+    "actionPlan": [
+      "Calculate your freedom number.",
+      "Cancel unused subscriptions.",
+      "Raise your savings rate by 5 points.",
+      "Automate a monthly index-fund investment.",
+      "Start a three-month emergency fund."
+    ],
+    "caveat": "Results depend heavily on income and market returns. The five-year claim assumes strong income growth and steady investing, which not everyone can do.",
+    "graveLink": "svb-bankrun"
+  },
+  {
+    "id": "the-biggest-bluff",
+    "title": "The Biggest Bluff",
+    "author": "Maria Konnikova",
+    "year": 2020,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-biggest-bluff.jpg",
+    "readTime": "11 min",
+    "tagline": "What a year of professional poker taught a writer about luck, skill and thinking clearly.",
+    "oneLiner": "Maria Konnikova learned poker from scratch to study luck and judgment, and became a champion.",
+    "bigIdea": "Life is a game of incomplete information mixed with luck. Poker teaches you to separate skill from chance, manage emotions, choose good spots and decide based on process rather than outcome.",
+    "quotes": [
+      "You are only in control of your decisions, not the result.",
+      "Thinking in bets means asking what happens if you are wrong.",
+      "Tilt is where clear minds go to die."
+    ],
+    "lessons": [
+      {
+        "title": "Separate Skill from Luck",
+        "chapter": "Chapter 1: The Game",
+        "summary": "Judge decisions by the information available at the time, not only by whether the result went your way.",
+        "example": "A good poker player loses a hand while playing the odds correctly.",
+        "action": "Review one recent choice by the process you used, not the result."
+      },
+      {
+        "title": "Think in Probabilities",
+        "chapter": "Chapter 2: Bets",
+        "summary": "Ask how likely a result is instead of treating an outcome as certain.",
+        "example": "A team bets on a launch date by listing the chances of each delay.",
+        "action": "Put a rough percentage on two possible outcomes for your next decision."
+      },
+      {
+        "title": "Control Your Tilt",
+        "chapter": "Chapter 3: Emotion",
+        "summary": "Anger and fear after a loss lead to worse decisions. Notice the feeling and pause.",
+        "example": "After a bad hand, a player takes a short break instead of chasing the loss.",
+        "action": "Use a two-minute pause before any decision made in frustration."
+      },
+      {
+        "title": "Choose Your Spots",
+        "chapter": "Chapter 4: Selectivity",
+        "summary": "Success comes from choosing the right opportunities and folding on the rest.",
+        "example": "A player waits for strong hands instead of playing every deal.",
+        "action": "List your current commitments and drop the weakest one."
+      },
+      {
+        "title": "Read People Without Stereotypes",
+        "chapter": "Chapter 5: Cues",
+        "summary": "Observe patterns and context rather than relying on simple tells or first impressions.",
+        "example": "A player notices a rival only raises on late nights and adjusts.",
+        "action": "Observe a colleague's behaviour in two meetings before judging."
+      },
+      {
+        "title": "Variance Is Real",
+        "chapter": "Chapter 6: Downswings",
+        "summary": "Even good decisions can bring long losing streaks. Protect your bankroll and your confidence.",
+        "example": "A pro keeps a cash reserve so a bad month does not end the career.",
+        "action": "Write a plan for how you will handle a setback."
+      },
+      {
+        "title": "Let Go of Ego",
+        "chapter": "Chapter 7: Identity",
+        "summary": "A loud ego makes you defend bad choices. Ask what the evidence says instead.",
+        "example": "A player admits a bluff failed and changes strategy.",
+        "action": "Ask where you are defending a decision out of pride."
+      },
+      {
+        "title": "Life Is a Poker Game",
+        "chapter": "Chapter 8: Lessons",
+        "summary": "Apply probabilistic thinking, patience and emotional control to work and relationships.",
+        "example": "A reader asks what would make the decision worth it before accepting a job.",
+        "action": "Use one 'thinking in bets' question on a decision this week."
+      }
+    ],
+    "actionPlan": [
+      "Judge decisions by process, not outcome.",
+      "Put rough probabilities on choices.",
+      "Pause when emotional.",
+      "Say no to weak opportunities.",
+      "Plan for bad luck."
+    ],
+    "caveat": "Poker involves real financial risk and is not a path to easy money. The book is about thinking, not a strategy for gambling.",
+    "graveLink": "melvin-gamestop"
+  },
+  {
+    "id": "think-faster-talk-smarter",
+    "title": "Think Faster, Talk Smarter",
+    "author": "Matt Abrahams",
+    "year": 2023,
+    "category": "Business & Startups",
+    "cover": "assets/covers/think-faster-talk-smarter.jpg",
+    "readTime": "11 min",
+    "tagline": "Six steps to speak well when you have no time to prepare.",
+    "oneLiner": "A practical guide to impromptu speaking for meetings, questions, toasts and difficult conversations.",
+    "bigIdea": "Good spontaneous speaking is a skill you can train. Instead of memorising lines, use simple structures, manage anxiety and focus on your audience's needs so you can respond clearly under pressure.",
+    "quotes": [
+      "Structure sets people free.",
+      "Your audience's attention is a gift; do not waste it.",
+      "Pause is a power move."
+    ],
+    "lessons": [
+      {
+        "title": "Manage the Anxiety",
+        "chapter": "Chapter 1: Speaking Up",
+        "summary": "Calm yourself with breathing, reframing and a focus on your message rather than on your nerves.",
+        "example": "Before a meeting, a manager takes three slow breaths and asks what the listener needs.",
+        "action": "Practise a slow four-count breath before your next speaking moment."
+      },
+      {
+        "title": "Listen to Answer, Not to Reply",
+        "chapter": "Chapter 2: Listening",
+        "summary": "Listen fully to the question and the speaker's intent before you start forming your response.",
+        "example": "A job candidate repeats the question in her own words before answering.",
+        "action": "Summarise someone's question before answering it this week."
+      },
+      {
+        "title": "Use Simple Structures",
+        "chapter": "Chapter 3: Organising",
+        "summary": "Clear frameworks such as what-so-what-now-what help you speak without rambling.",
+        "example": "A manager says: the deadline moved, here is why, here is the new plan.",
+        "action": "Try the what-so-what-now-what structure in a short update."
+      },
+      {
+        "title": "Make One Point",
+        "chapter": "Chapter 4: Clarity",
+        "summary": "A single clear message is easier to remember than five half-formed ideas.",
+        "example": "A speaker answers a complex question with one main recommendation.",
+        "action": "State your main point in one sentence before adding details."
+      },
+      {
+        "title": "Start Strong and End Well",
+        "chapter": "Chapter 5: Openings and Closings",
+        "summary": "Open with a hook or clear takeaway and end with a short summary and next step.",
+        "example": "A toast starts with a memorable story and ends with a simple wish.",
+        "action": "Prepare a one-line opening and closing for your next talk."
+      },
+      {
+        "title": "Tell a Small Story",
+        "chapter": "Chapter 6: Storytelling",
+        "summary": "Brief, concrete stories make ideas stick better than general claims.",
+        "example": "A leader explains a mistake with a short anecdote and the lesson learned.",
+        "action": "Prepare a 30-second story you can use to make a point."
+      },
+      {
+        "title": "Read the Room",
+        "chapter": "Chapter 7: Audience",
+        "summary": "Adapt your language, detail and examples to the people in front of you.",
+        "example": "An engineer explains the same bug to a customer and to a technical team in different words.",
+        "action": "Ask who your listener is and what they already know."
+      },
+      {
+        "title": "Practise Out Loud",
+        "chapter": "Chapter 8: Rehearsal",
+        "summary": "Practice with a timer, record yourself and ask for feedback to improve quickly.",
+        "example": "A speaker records a two-minute answer and cuts half the words.",
+        "action": "Record a one-minute answer and listen for one thing to fix."
+      }
+    ],
+    "actionPlan": [
+      "Breathe before speaking.",
+      "Summarise the question first.",
+      "Use a simple three-part structure.",
+      "Keep one main point.",
+      "Record and review one spoken answer."
+    ],
+    "caveat": "The book offers practical tools but cannot remove real fear in a few days. Repeated practice is what makes them work.",
+    "graveLink": "clubhouse-fade"
+  },
+  {
+    "id": "do-hard-things",
+    "title": "Do Hard Things",
+    "author": "Steve Magness",
+    "year": 2022,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/do-hard-things.jpg",
+    "readTime": "11 min",
+    "tagline": "Why toughness is not about gritting your teeth, and how real resilience works.",
+    "oneLiner": "A science-based look at resilience, stress and performance that replaces harsh self-punishment with steady self-awareness.",
+    "bigIdea": "Real toughness is not bravado or ignoring pain. It is learning to face discomfort with curiosity, choose your response and build confidence through small challenges.",
+    "quotes": [
+      "Toughness is not about ignoring discomfort but about working with it.",
+      "Confidence is built, not declared.",
+      "You can be soft and strong at the same time."
+    ],
+    "lessons": [
+      {
+        "title": "Redefine Toughness",
+        "chapter": "Chapter 1: The Myth",
+        "summary": "Harshness and ignoring your limits often backfire. True toughness is flexible and self-aware.",
+        "example": "An athlete shares that he is exhausted and reduces his training to recover faster.",
+        "action": "Name one place you confuse harshness with strength."
+      },
+      {
+        "title": "Listen to Your Body",
+        "chapter": "Chapter 2: Interoception",
+        "summary": "Noticing signals like heart rate, breath and muscle tension helps you respond well under stress.",
+        "example": "A runner slows down when her breathing becomes shallow instead of pushing through.",
+        "action": "Pause for one minute and notice five body signals."
+      },
+      {
+        "title": "Stress with Support",
+        "chapter": "Chapter 3: Challenge",
+        "summary": "Stress is useful when it is a challenge you feel able to handle, not a threat you feel powerless against.",
+        "example": "A new employee gets a mentor and feels ready to try a hard task.",
+        "action": "Break a hard task into a step you feel ready to try."
+      },
+      {
+        "title": "Choose Your Response",
+        "chapter": "Chapter 4: Freedom",
+        "summary": "Between a trigger and your reaction, you can choose how to respond.",
+        "example": "A leader takes a breath before answering a rude email.",
+        "action": "Pause for five seconds before your next difficult reply."
+      },
+      {
+        "title": "Confidence Through Action",
+        "chapter": "Chapter 5: Evidence",
+        "summary": "Doing hard things in small doses builds proof that you can handle more.",
+        "example": "A shy speaker gives one short toast before inviting a bigger talk.",
+        "action": "Take one small uncomfortable action today."
+      },
+      {
+        "title": "Failure Is Data",
+        "chapter": "Chapter 6: Mistakes",
+        "summary": "Treat failure as information rather than a verdict on your worth.",
+        "example": "A founder writes a short post-mortem after a failed launch.",
+        "action": "Write one lesson from a recent mistake."
+      },
+      {
+        "title": "Rest Is Training",
+        "chapter": "Chapter 7: Recovery",
+        "summary": "Energy comes back with sleep, breaks and slow moments, not constant effort.",
+        "example": "A student schedules a walk between study blocks and remembers more.",
+        "action": "Plan a real rest break today."
+      },
+      {
+        "title": "Care for Yourself",
+        "chapter": "Chapter 8: Compassion",
+        "summary": "Speak to yourself as a good coach would, with honesty and care.",
+        "example": "An athlete tells herself 'you prepared for this' before a race.",
+        "action": "Use one kind, honest sentence with yourself during a hard moment."
+      }
+    ],
+    "actionPlan": [
+      "Notice body signals under stress.",
+      "Break a hard goal into one small step.",
+      "Pause before reacting.",
+      "Take one small risk today.",
+      "Plan one real rest."
+    ],
+    "caveat": "The book focuses on individual mindset. Ongoing trauma or mental illness needs professional support, not only self-coaching.",
+    "graveLink": "katerra-collapse"
+  },
+  {
+    "id": "right-kind-of-wrong",
+    "title": "Right Kind of Wrong",
+    "author": "Amy C. Edmondson",
+    "year": 2023,
+    "category": "Business & Startups",
+    "cover": "assets/covers/right-kind-of-wrong.jpg",
+    "readTime": "11 min",
+    "tagline": "The science of intelligent failure and why some mistakes move us forward.",
+    "oneLiner": "Harvard professor Amy Edmondson explains how to tell good failures from bad ones and build teams that learn from them.",
+    "bigIdea": "Failure comes in three kinds: blameworthy sabotage, basic process failures and intelligent failures from new experiments. Progress needs psychological safety so people can report errors and learn from intelligent failure.",
+    "quotes": [
+      "Failure is a fact of life. Failing well is a skill.",
+      "Psychological safety is not comfort; it is candour.",
+      "Intelligent failures are new, thoughtful and purposeful."
+    ],
+    "lessons": [
+      {
+        "title": "Three Types of Failure",
+        "chapter": "Chapter 1: The Typology",
+        "summary": "Distinguish preventable errors, complex process failures and intelligent experiments.",
+        "example": "A typo in a report is preventable; a new product test that fails is a learning experiment.",
+        "action": "Classify three recent failures in your work."
+      },
+      {
+        "title": "Intelligent Failure Needs Learning",
+        "chapter": "Chapter 2: Experimentation",
+        "summary": "Failures are intelligent only when they explore new ground, produce useful knowledge and are kept small.",
+        "example": "A team tests a new pricing page with 500 visitors instead of changing it for everyone.",
+        "action": "Design a small test that will teach you something useful."
+      },
+      {
+        "title": "Build Psychological Safety",
+        "chapter": "Chapter 3: Safety",
+        "summary": "People share mistakes when they trust they will not be punished for honesty.",
+        "example": "A leader thanks an engineer for flagging a serious bug early.",
+        "action": "Reward one person for speaking up this week."
+      },
+      {
+        "title": "Avoid Blame",
+        "chapter": "Chapter 4: Blameless Review",
+        "summary": "Look for system causes instead of naming a culprit.",
+        "example": "A hospital reviews a medication error and fixes the process and labels.",
+        "action": "Hold a short blameless review of one recent problem."
+      },
+      {
+        "title": "Learn Fast and Share",
+        "chapter": "Chapter 5: Learning",
+        "summary": "Capture lessons from experiments and pass them to others so the same mistake is not repeated.",
+        "example": "A team writes a one-page post-mortem and presents it at a weekly meeting.",
+        "action": "Write a one-page note on what you learned from a recent test."
+      },
+      {
+        "title": "Embrace Uncertainty",
+        "chapter": "Chapter 6: Complexity",
+        "summary": "In complex systems, some failures are inevitable. Prepare to detect and recover quickly.",
+        "example": "A power grid team runs drills so it can restore electricity faster after a fault.",
+        "action": "Plan one recovery step for a likely problem."
+      },
+      {
+        "title": "Leaders Go First",
+        "chapter": "Chapter 7: Leadership",
+        "summary": "Leaders model honesty by admitting their own mistakes and uncertainty.",
+        "example": "A manager tells the team about a wrong decision and what she learned.",
+        "action": "Admit one small mistake publicly."
+      },
+      {
+        "title": "Fail Forward, Not Recklessly",
+        "chapter": "Chapter 8: Practice",
+        "summary": "Balance experimentation with good process. Careless errors should shrink as learning grows.",
+        "example": "A factory improves its safety checklist while testing a new layout.",
+        "action": "List one process error to prevent and one experiment to run."
+      }
+    ],
+    "actionPlan": [
+      "Classify a recent failure.",
+      "Design one small, safe test.",
+      "Thank someone for speaking up.",
+      "Run a blameless review.",
+      "Share the lesson with your team."
+    ],
+    "caveat": "Psychological safety can be misused as an excuse for poor standards. The book stresses high standards alongside openness.",
+    "graveLink": "color-labs"
+  },
+  {
+    "id": "the-5-types-of-wealth",
+    "title": "The 5 Types of Wealth",
+    "author": "Sahil Bloom",
+    "year": 2025,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-5-types-of-wealth.jpg",
+    "readTime": "11 min",
+    "tagline": "A richer life than money alone: time, social, mental, physical and financial wealth.",
+    "oneLiner": "A framework for a good life built on five kinds of wealth and small changes you can make today.",
+    "bigIdea": "Money is one kind of wealth, not the only one. Time, relationships, mental peace and physical health all need deliberate investment. A truly rich life balances all five and revisits them at each season.",
+    "quotes": [
+      "Time is the currency of life.",
+      "Wealth is what you have when you stop chasing more.",
+      "Relationships are the longest-running investment."
+    ],
+    "lessons": [
+      {
+        "title": "Time Wealth",
+        "chapter": "Type 1: Time",
+        "summary": "Control over your time matters more than income after basic needs are met.",
+        "example": "A worker negotiates four longer days to gain a free day each week.",
+        "action": "Track how you spend time for three days."
+      },
+      {
+        "title": "Social Wealth",
+        "chapter": "Type 2: Relationships",
+        "summary": "Deep relationships need regular, unhurried time.",
+        "example": "A family keeps a phone-free dinner every Sunday.",
+        "action": "Book one screen-free hour with someone you care about."
+      },
+      {
+        "title": "Mental Wealth",
+        "chapter": "Type 3: Mind",
+        "summary": "Practise attention, gratitude and space from constant input.",
+        "example": "A reader leaves the phone outside the bedroom and sleeps better.",
+        "action": "Take a ten-minute walk without your phone."
+      },
+      {
+        "title": "Physical Wealth",
+        "chapter": "Type 4: Body",
+        "summary": "Move daily, sleep well and eat food that fuels you most of the time.",
+        "example": "A busy parent walks 20 minutes after lunch each day.",
+        "action": "Walk for fifteen minutes today."
+      },
+      {
+        "title": "Financial Wealth",
+        "chapter": "Type 5: Money",
+        "summary": "Save, invest simply and spend on what brings real value.",
+        "example": "A couple automates savings on payday and plans one yearly trip.",
+        "action": "Automate a small monthly saving amount."
+      },
+      {
+        "title": "Design Your Life",
+        "chapter": "The Framework",
+        "summary": "Write down what a rich life looks like in each area and choose one change.",
+        "example": "A reader sets one goal for each of the five types.",
+        "action": "Write one goal for each type of wealth."
+      },
+      {
+        "title": "Seasons of Life",
+        "chapter": "Seasons",
+        "summary": "Different periods need different trade-offs. A season of building a career may need more time focus.",
+        "example": "A new parent accepts slower career progress for a season.",
+        "action": "Name your current season and what it needs."
+      },
+      {
+        "title": "Small Daily Deposits",
+        "chapter": "Habits",
+        "summary": "Tiny consistent actions grow each kind of wealth.",
+        "example": "A father reads to his child for ten minutes every night.",
+        "action": "Pick one daily deposit and do it for a week."
+      }
+    ],
+    "actionPlan": [
+      "Track your time for three days.",
+      "Schedule one phone-free hour.",
+      "Walk daily.",
+      "Automate a small saving.",
+      "Write one goal for each type of wealth."
+    ],
+    "caveat": "The framework is a personal guide, not a guarantee of happiness. Different people need different balances.",
+    "graveLink": "vice-media"
+  },
+  {
+    "id": "the-greatness-mindset",
+    "title": "The Greatness Mindset",
+    "author": "Lewis Howes",
+    "year": 2023,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-greatness-mindset.jpg",
+    "readTime": "11 min",
+    "tagline": "Turn self-doubt into purpose and build a life that feels meaningful.",
+    "oneLiner": "Lewis Howes shares exercises and interviews to help readers find purpose, heal self-doubt and take brave action.",
+    "bigIdea": "Greatness is not fame or wealth. It starts with self-awareness, healing old stories and serving others. Small brave actions and clear purpose move you from survival to significance.",
+    "quotes": [
+      "Your mess becomes your message.",
+      "Greatness is giving more than you take.",
+      "Fear is a signal to grow."
+    ],
+    "lessons": [
+      {
+        "title": "Face Your Fear",
+        "chapter": "Part 1: Fear",
+        "summary": "Name the fear and ask what it costs you to avoid it.",
+        "example": "A reader writes down the fear of judgment and decides to publish anyway.",
+        "action": "Write one fear and the cost of avoiding it."
+      },
+      {
+        "title": "Rewrite Old Stories",
+        "chapter": "Part 2: Self-Doubt",
+        "summary": "Childhood and past experiences shape beliefs that may no longer be true.",
+        "example": "A man realises his fear of speaking came from a school embarrassment.",
+        "action": "Write one belief about yourself that may be outdated."
+      },
+      {
+        "title": "Find Your Why",
+        "chapter": "Part 3: Purpose",
+        "summary": "Ask what you would do if money and judgment did not matter.",
+        "example": "A designer volunteers for a cause and finds new direction in her work.",
+        "action": "Write three answers to 'what would I do if money did not matter?'"
+      },
+      {
+        "title": "Set Meaningful Goals",
+        "chapter": "Part 4: Goals",
+        "summary": "Turn purpose into one bold goal and break it into weekly steps.",
+        "example": "A reader decides to run a charity 5k and trains three times a week.",
+        "action": "Set one meaningful goal for the next 90 days."
+      },
+      {
+        "title": "Heal and Forgive",
+        "chapter": "Part 5: Healing",
+        "summary": "Forgiveness releases old pain and energy for the future.",
+        "example": "A woman writes a letter she never sends to forgive an old hurt.",
+        "action": "Write a short letter of forgiveness or closure."
+      },
+      {
+        "title": "Serve Others",
+        "chapter": "Part 6: Service",
+        "summary": "Helping others is a powerful way to make life meaningful.",
+        "example": "A reader mentors a junior colleague each month.",
+        "action": "Do one small act of service today."
+      },
+      {
+        "title": "Take Brave Action",
+        "chapter": "Part 7: Courage",
+        "summary": "Confidence comes after action. Start before you feel ready.",
+        "example": "A writer publishes a first article before feeling like an expert.",
+        "action": "Take one brave action within 48 hours."
+      },
+      {
+        "title": "Keep Going",
+        "chapter": "Part 8: Resilience",
+        "summary": "Build routines and community that hold you steady through hard seasons.",
+        "example": "A founder meets a peer group monthly to stay accountable.",
+        "action": "Pick one supporter to share your goal with."
+      }
+    ],
+    "actionPlan": [
+      "Name one fear and its cost.",
+      "Write your why in one page.",
+      "Set one 90-day goal.",
+      "Do one act of service.",
+      "Take one brave action now."
+    ],
+    "caveat": "Some claims draw on interviews and personal story rather than controlled studies. Use the exercises and keep realistic expectations.",
+    "graveLink": "clubhouse-fade"
+  },
+  {
+    "id": "hold-on-to-your-kids",
+    "title": "Hold On to Your Kids",
+    "author": "Gordon Neufeld and Gabor Maté",
+    "year": 2004,
+    "category": "Psychology & People",
+    "cover": "assets/covers/hold-on-to-your-kids.jpg",
+    "readTime": "11 min",
+    "tagline": "Why children need their parents first, and how to keep that bond strong.",
+    "oneLiner": "Two psychologists argue that peer orientation has weakened parental bonds and show how to restore adult leadership.",
+    "bigIdea": "Children thrive when they attach to caring adults rather than mainly to peers. Erosion of parental authority leaves children seeking approval from friends who are not ready to guide them. Calm, warm and firm adult leadership rebuilds the bond.",
+    "quotes": [
+      "A child needs someone to follow before they can learn to lead themselves.",
+      "Attachment is not about control; it is about connection.",
+      "Be the parent your child can lean on."
+    ],
+    "lessons": [
+      {
+        "title": "Attachment Comes First",
+        "chapter": "Chapter 1: The Attachment Instinct",
+        "summary": "Children need a stable adult to feel safe and learn self-control.",
+        "example": "A toddler calms faster when a familiar parent is nearby.",
+        "action": "Set aside ten minutes of full attention for your child today."
+      },
+      {
+        "title": "Beware Peer Orientation",
+        "chapter": "Chapter 2: Peer Orientation",
+        "summary": "When peers replace parents as the main source of guidance, children lose a protective anchor.",
+        "example": "A teenager hides a problem because she fears her friends' judgment more than her parents' care.",
+        "action": "Learn who your child looks up to this week."
+      },
+      {
+        "title": "Welcome Dependence",
+        "chapter": "Chapter 3: Dependence",
+        "summary": "Do not rush a child to be independent; a secure base supports healthy growth.",
+        "example": "A parent rocks a worried child to sleep without shame.",
+        "action": "Respond warmly to one request for comfort."
+      },
+      {
+        "title": "Preserve Authority",
+        "chapter": "Chapter 4: Authority",
+        "summary": "Children accept limits better when they feel close to the adult setting them.",
+        "example": "A parent says a calm 'no' about a late movie and keeps the relationship warm.",
+        "action": "Set one limit calmly and stick to it."
+      },
+      {
+        "title": "Keep Doing the Boring Work",
+        "chapter": "Chapter 5: Connection",
+        "summary": "Small daily rituals, meals and drives keep the bond strong.",
+        "example": "A family eats dinner together without phones three times a week.",
+        "action": "Create one regular phone-free ritual."
+      },
+      {
+        "title": "Collect Before You Direct",
+        "chapter": "Chapter 6: Managing Behaviour",
+        "summary": "Before giving an instruction, reconnect with the child so they receive it well.",
+        "example": "A parent kneels to eye level and touches the child's arm before asking for help.",
+        "action": "Reconnect with a short greeting before a request."
+      },
+      {
+        "title": "Handle Aggression and Boredom",
+        "chapter": "Chapter 7: Hard Moments",
+        "summary": "Children need help to express big feelings safely and to manage empty time.",
+        "example": "A parent stays calm and names the anger after a thrown toy.",
+        "action": "Stay calm and name the feeling next time."
+      },
+      {
+        "title": "Keep the Doors Open",
+        "chapter": "Chapter 8: Teens",
+        "summary": "Teenagers still need supportive adults who accept feelings and offer guidance without controlling everything.",
+        "example": "A father listens to a plan he disagrees with and asks what the teen thinks will happen.",
+        "action": "Listen to a teen's view without rushing to advise."
+      }
+    ],
+    "actionPlan": [
+      "Give ten minutes of full attention daily.",
+      "Do one phone-free family meal a week.",
+      "Reconnect before giving instructions.",
+      "Set calm limits and keep them.",
+      "Listen to feelings before advice."
+    ],
+    "caveat": "The authors make strong claims about peers that some researchers find overstated. Use the focus on connection, without isolating children from friends.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "simplicity-parenting",
+    "title": "Simplicity Parenting",
+    "author": "Kim John Payne",
+    "year": 2009,
+    "category": "Family & Parenting",
+    "cover": "assets/covers/simplicity-parenting.jpg",
+    "readTime": "11 min",
+    "tagline": "Use the power of less to raise calmer, happier, more secure children.",
+    "oneLiner": "A gentle guide to reducing stuff, schedules, screens and noise so children can play, rest and grow well.",
+    "bigIdea": "Modern childhood is overloaded with possessions, activities, media and adult pressure. Simplifying the home and rhythm gives children space to develop, reduces anxiety and strengthens family life.",
+    "quotes": [
+      "Simplify to make room for childhood.",
+      "Rhythm gives children a sense of safety.",
+      "Less stuff means more play."
+    ],
+    "lessons": [
+      {
+        "title": "Why Less Helps",
+        "chapter": "Chapter 1: The Overload",
+        "summary": "Too many choices and activities overstimulate children. Reducing inputs helps them relax and focus.",
+        "example": "A family clears half of the toys from a child's room and sees longer, calmer play.",
+        "action": "Remove a few toys from view and rotate them later."
+      },
+      {
+        "title": "Reclaim the Schedule",
+        "chapter": "Chapter 2: Rhythm",
+        "summary": "Predictable routines for meals, bedtime and weekends help children feel secure.",
+        "example": "A family keeps a relaxed bedtime routine and notices fewer meltdowns.",
+        "action": "Set a regular bedtime and wind-down routine."
+      },
+      {
+        "title": "Filter the Screen",
+        "chapter": "Chapter 3: Screens",
+        "summary": "Reduce screen time and choose content together so children are not overexposed.",
+        "example": "A family sets phone-free dinners and one movie night a week.",
+        "action": "Choose one screen limit and tell the family."
+      },
+      {
+        "title": "Protect Play",
+        "chapter": "Chapter 4: Play",
+        "summary": "Unstructured play builds creativity and emotional skills. Boredom can be useful.",
+        "example": "Two children build a cardboard city without any app or instructions.",
+        "action": "Leave an afternoon open for unstructured play."
+      },
+      {
+        "title": "Create Family Rituals",
+        "chapter": "Chapter 5: Rituals",
+        "summary": "Small repeated moments such as Sunday pancakes or Friday walks create belonging.",
+        "example": "A family lights a candle at dinner on Sundays and shares one good thing.",
+        "action": "Start one simple weekly ritual."
+      },
+      {
+        "title": "Simplify the Home",
+        "chapter": "Chapter 6: The Environment",
+        "summary": "Fewer visible things mean fewer distractions and easier tidying.",
+        "example": "A parent uses baskets and a small shelf so a toddler can tidy independently.",
+        "action": "Clear one surface in the home today."
+      },
+      {
+        "title": "Watch Your Words",
+        "chapter": "Chapter 7: Language",
+        "summary": "Speak calmly and simply, with fewer warnings and lectures.",
+        "example": "Instead of a long lecture, a parent says, 'I need your help with shoes now.'",
+        "action": "Shorten one instruction you usually repeat."
+      },
+      {
+        "title": "Slow Family Life",
+        "chapter": "Chapter 8: The Family",
+        "summary": "Choose calm over constant activity for the whole family.",
+        "example": "A family cancels one weekend activity and has a slow morning at home.",
+        "action": "Cancel or postpone one optional family activity this week."
+      }
+    ],
+    "actionPlan": [
+      "Remove a few toys from view.",
+      "Set a steady bedtime.",
+      "Limit screens to chosen times.",
+      "Add one family ritual.",
+      "Keep one slow day."
+    ],
+    "caveat": "The advice is warm but not a strict research prescription. Families with demanding jobs need practical adaptations.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "the-conscious-parent",
+    "title": "The Conscious Parent",
+    "author": "Shefali Tsabary",
+    "year": 2010,
+    "category": "Family & Parenting",
+    "cover": "assets/covers/the-conscious-parent.jpg",
+    "readTime": "11 min",
+    "tagline": "Parenting as a practice of self-awareness and connection.",
+    "oneLiner": "A psychologist shows how raising children can become a mirror for our own growth and reactions.",
+    "bigIdea": "Children do not need perfect parents. They need parents who notice their own emotions and patterns and respond with awareness rather than reacting from old wounds. Parenting is a shared journey of growth.",
+    "quotes": [
+      "Children are not projects to perfect.",
+      "Your reaction is about you, not always about your child.",
+      "Connection begins with seeing your child as they are."
+    ],
+    "lessons": [
+      {
+        "title": "See Your Own Trigger",
+        "chapter": "Chapter 1: The Mirror",
+        "summary": "A child's behaviour can activate your own fear or shame. Notice your reaction before responding.",
+        "example": "A parent realises her anger at messy clothes comes from fear of being judged.",
+        "action": "Pause and name your feeling before reacting to your child."
+      },
+      {
+        "title": "Let Go of the Ideal Child",
+        "chapter": "Chapter 2: Expectations",
+        "summary": "Accept the child you have instead of comparing them with an imagined ideal.",
+        "example": "A father accepts his quiet son prefers drawing to team sports.",
+        "action": "Name one expectation you can relax this week."
+      },
+      {
+        "title": "Emotions Are Information",
+        "chapter": "Chapter 3: Feelings",
+        "summary": "Children's strong feelings need acceptance, not fixing or punishment.",
+        "example": "A mother holds her crying daughter and says, 'It is okay to be sad.'",
+        "action": "Sit with a child's feeling without trying to fix it immediately."
+      },
+      {
+        "title": "Authority with Warmth",
+        "chapter": "Chapter 4: Boundaries",
+        "summary": "Calm limits give children safety without shame.",
+        "example": "A parent says, 'Screens off at eight,' and holds firm without shouting.",
+        "action": "Choose one limit and set it calmly."
+      },
+      {
+        "title": "Let Them Learn",
+        "chapter": "Chapter 5: Independence",
+        "summary": "Children learn from safe mistakes. Avoid rescuing every small problem.",
+        "example": "A child spills water and is given a cloth to clean it.",
+        "action": "Let a child solve one small problem without help."
+      },
+      {
+        "title": "Be Present",
+        "chapter": "Chapter 6: Presence",
+        "summary": "Put away distractions and really listen when your child speaks.",
+        "example": "A parent turns off the phone and gives full attention for five minutes.",
+        "action": "Put your phone away during one conversation today."
+      },
+      {
+        "title": "Drop Your Agenda",
+        "chapter": "Chapter 7: Control",
+        "summary": "Ask whether your instruction serves the child or your own comfort.",
+        "example": "A parent lets a child wear a mismatched shirt to school.",
+        "action": "Let one harmless preference go today."
+      },
+      {
+        "title": "Grow Together",
+        "chapter": "Chapter 8: The Journey",
+        "summary": "Parenting exposes our limits and offers a chance to heal and change.",
+        "example": "A father writes a short journal after a hard moment and apologises.",
+        "action": "Apologise once when you react poorly."
+      }
+    ],
+    "actionPlan": [
+      "Notice your triggers before reacting.",
+      "Relax one expectation.",
+      "Accept a big feeling.",
+      "Set one calm limit.",
+      "Apologise when needed."
+    ],
+    "caveat": "The book is spiritual and introspective. It is not a substitute for medical or therapeutic support when a child or parent is in crisis.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "zen-and-the-art-of-motorcycle-maintenance",
+    "title": "Zen and the Art of Motorcycle Maintenance",
+    "author": "Robert M. Pirsig",
+    "year": 1974,
+    "category": "Philosophy",
+    "cover": "assets/covers/zen-and-the-art-of-motorcycle-maintenance.jpg",
+    "readTime": "11 min",
+    "tagline": "A road journey through the question of what makes life and work good.",
+    "oneLiner": "A father and son travel on a motorcycle while exploring quality, care and how to live with attention.",
+    "bigIdea": "The book weaves a road trip with philosophy. Its central question is 'What is quality?' and its answer lies not in a fixed rule but in caring attention to the details of whatever you do.",
+    "quotes": [
+      "The real cycle you are working on is yourself.",
+      "Quality is the relationship between the craftsman and the work.",
+      "To live well is to care about what you do."
+    ],
+    "lessons": [
+      {
+        "title": "Care About the Details",
+        "chapter": "Part 1: The Road",
+        "summary": "Pirsig contrasts a careful mechanic with a careless one. Good work comes from noticing details.",
+        "example": "The narrator takes time to maintain his bike properly on the road.",
+        "action": "Do one small task with extra care today."
+      },
+      {
+        "title": "Classical and Romantic Views",
+        "chapter": "Part 2: Two Ways of Seeing",
+        "summary": "People see the world through reason and through feeling. A good life integrates both.",
+        "example": "A traveller loves the scenic beauty of a road, while the narrator studies its mechanics.",
+        "action": "Notice one situation where you lead with logic or feeling, then try the other view."
+      },
+      {
+        "title": "The Ghost of Old Ideas",
+        "chapter": "Part 3: Phaedrus",
+        "summary": "The narrator reflects on past ideas that still shape him and on letting go of the need to win arguments.",
+        "example": "A man argues to prove he is right and damages a friendship.",
+        "action": "Choose one disagreement where you can listen more than convince."
+      },
+      {
+        "title": "Quality Cannot Be Defined Easily",
+        "chapter": "Part 4: Quality",
+        "summary": "Quality is easier to recognise than to define. It lives in the care you bring to the work.",
+        "example": "A reader recognises a well-made chair by how it feels and holds up.",
+        "action": "Ask what good quality would look like in your next task."
+      },
+      {
+        "title": "The Motorcycle as a System",
+        "chapter": "Part 5: Maintenance",
+        "summary": "Understanding systems helps you care for them. Check small parts before they break.",
+        "example": "The narrator checks the chain and brakes regularly, not only after trouble.",
+        "action": "Run a quick check on one routine you maintain."
+      },
+      {
+        "title": "Be Here Now",
+        "chapter": "Part 6: The Present",
+        "summary": "The journey matters, not only the destination. Pay attention to the place you are in.",
+        "example": "The travellers stop to notice a quiet field instead of rushing to the next town.",
+        "action": "Pause for two minutes and notice your surroundings."
+      },
+      {
+        "title": "Avoid Living in Ideas Alone",
+        "chapter": "Part 7: Integration",
+        "summary": "Pirsig warns that endless analysis can cut you off from practical life and other people.",
+        "example": "A thinker gets lost in theory while his son waits for attention.",
+        "action": "Do one practical, hands-on task today."
+      },
+      {
+        "title": "Bring the Two Halves Together",
+        "chapter": "Part 8: Resolution",
+        "summary": "Technical skill and emotional depth belong together. Care unites them.",
+        "example": "A repair job is done well and with respect for the owner's needs.",
+        "action": "Choose one task to do with both skill and care."
+      }
+    ],
+    "actionPlan": [
+      "Do one small task with extra care today.",
+      "Notice one situation where you lead with logic or feeling, then try the other view.",
+      "Choose one disagreement where you can listen more than convince.",
+      "Ask what good quality would look like in your next task.",
+      "Run a quick check on one routine you maintain."
+    ],
+    "caveat": "This is a philosophical novel, not a practical guide. Read it for questions and perspective, not for a checklist.",
+    "graveLink": "hyperloop-one"
+  },
+  {
+    "id": "discourses-epictetus",
+    "title": "Discourses",
+    "author": "Epictetus",
+    "year": 108,
+    "category": "Philosophy",
+    "cover": "assets/covers/discourses-epictetus.jpg",
+    "readTime": "11 min",
+    "tagline": "Stoic lessons on freedom, judgment and doing your best with what you control.",
+    "oneLiner": "The recorded teachings of a former slave who became a leading Stoic philosopher.",
+    "bigIdea": "We suffer mainly from our judgments about events, not the events themselves. Freedom comes from focusing on what is in our power, accepting what is not, and acting with integrity.",
+    "quotes": [
+      "It is not what happens to you, but how you react to it that matters.",
+      "Some things are in our control and others are not.",
+      "No one can hurt you without your consent."
+    ],
+    "lessons": [
+      {
+        "title": "The Dichotomy of Control",
+        "chapter": "Book 1",
+        "summary": "Divide everything into what you can control and what you cannot, and put your energy in the first.",
+        "example": "A commuter accepts the traffic delay but controls her reaction and music choice.",
+        "action": "Write one worry in the control or no-control column."
+      },
+      {
+        "title": "Judgments Shape Feelings",
+        "chapter": "Book 1",
+        "summary": "Our opinions about events create distress. Change the judgment and the feeling changes.",
+        "example": "A person sees a cancelled meeting as a chance to finish a report.",
+        "action": "Reframe one annoying event as neutral or useful."
+      },
+      {
+        "title": "Wish for What Is",
+        "chapter": "Book 1",
+        "summary": "Align your desires with what actually happens rather than fighting reality.",
+        "example": "A runner accepts bad weather and adjusts the session.",
+        "action": "Accept one thing you cannot change today."
+      },
+      {
+        "title": "Be Useful, Not Impressive",
+        "chapter": "Book 2",
+        "summary": "Focus on character and service rather than applause.",
+        "example": "A colleague helps a junior quietly without mentioning it.",
+        "action": "Do one helpful act without telling anyone."
+      },
+      {
+        "title": "Handle Insults with Distance",
+        "chapter": "Book 2",
+        "summary": "If someone insults you, their judgment belongs to them. Do not take it on.",
+        "example": "A leader ignores a rude comment and replies calmly to the issue.",
+        "action": "Respond calmly to one provoking remark."
+      },
+      {
+        "title": "Practice Every Day",
+        "chapter": "Book 3",
+        "summary": "Philosophy is training, not theory. Repeat good actions until they become habit.",
+        "example": "A student practices patience in a queue instead of reading about it.",
+        "action": "Choose one Stoic practice to rehearse today."
+      },
+      {
+        "title": "Think Like a Citizen",
+        "chapter": "Book 4",
+        "summary": "We belong to a community and should act for the common good.",
+        "example": "A neighbour helps clean a shared park.",
+        "action": "Contribute one small thing to your community."
+      },
+      {
+        "title": "Death and Freedom",
+        "chapter": "Book 4",
+        "summary": "Remembering that life is short helps you value the present and act honestly.",
+        "example": "A man reconciles with a friend instead of waiting for a better moment.",
+        "action": "Reach out to someone you have been meaning to contact."
+      }
+    ],
+    "actionPlan": [
+      "Sort a worry into control and no-control.",
+      "Reframe one event.",
+      "Do one quiet helpful act.",
+      "Respond calmly to a provocation.",
+      "Practise one Stoic idea today."
+    ],
+    "caveat": "These teachings come from a very different ancient world. Use the principles as tools for modern life without rejecting practical help or medical care.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "the-republic",
+    "title": "The Republic",
+    "author": "Plato",
+    "year": -380,
+    "category": "Philosophy",
+    "cover": "assets/covers/the-republic.jpg",
+    "readTime": "11 min",
+    "tagline": "Plato's dialogue on justice, education and the ideal society.",
+    "oneLiner": "Socrates and friends ask what justice is and build an imaginary city to find out.",
+    "bigIdea": "Plato explores justice through the idea of a just soul and a just city. He argues that people should do work suited to their abilities and that leaders need wisdom, not just popularity. The book also gives the famous Allegory of the Cave.",
+    "quotes": [
+      "The beginning is the most important part of any work.",
+      "We are all prisoners in a cave until we see the light.",
+      "The price of good government is wisdom."
+    ],
+    "lessons": [
+      {
+        "title": "What Is Justice?",
+        "chapter": "Book 1",
+        "summary": "The dialogue considers common answers such as helping friends and harming enemies, then tests them.",
+        "example": "Socrates shows that harming others makes people worse, so justice cannot be doing harm.",
+        "action": "Ask what fairness means in a dispute you face."
+      },
+      {
+        "title": "The City as a Bigger Picture",
+        "chapter": "Book 2",
+        "summary": "To understand justice in a person, examine it in a community.",
+        "example": "A village needs farmers, builders and guards to meet basic needs.",
+        "action": "List the roles that make your team function."
+      },
+      {
+        "title": "The Noble Lie and Education",
+        "chapter": "Book 3",
+        "summary": "Plato discusses stories and education shaping the values of citizens.",
+        "example": "A society chooses literature and training to teach children courage and honesty.",
+        "action": "Notice one story that shapes your view of the world."
+      },
+      {
+        "title": "The Divided Line",
+        "chapter": "Book 6",
+        "summary": "Knowledge has levels, from shadows and opinion up to reason and the good.",
+        "example": "A student moves from memorising facts to understanding the reasons behind them.",
+        "action": "Ask 'why' three times about a fact you trust."
+      },
+      {
+        "title": "The Allegory of the Cave",
+        "chapter": "Book 7",
+        "summary": "Most people see shadows and mistake them for reality. Education turns the soul towards truth.",
+        "example": "A villager learns a rumour is false and changes his mind.",
+        "action": "Question one thing you believe without evidence."
+      },
+      {
+        "title": "The Philosopher King",
+        "chapter": "Book 6",
+        "summary": "Plato imagines rulers who love wisdom and act for the common good.",
+        "example": "A leader makes a decision based on long-term welfare rather than polls.",
+        "action": "Ask how a wise leader would handle a problem you face."
+      },
+      {
+        "title": "The Three Parts of the Soul",
+        "chapter": "Book 4",
+        "summary": "Reason, spirit and desire must be in balance. Justice is each doing its proper part.",
+        "example": "A person feels anger but lets reason choose the response.",
+        "action": "Notice a moment where desire or anger leads, then pause."
+      },
+      {
+        "title": "The Critique of Democracy and Art",
+        "chapter": "Book 10",
+        "summary": "Plato worries that crowds and imitation can mislead. Education and critical thought protect us.",
+        "example": "A reader checks a viral video before sharing it.",
+        "action": "Check the source of one claim before believing it."
+      }
+    ],
+    "actionPlan": [
+      "Ask what fairness means in a dispute you face.",
+      "List the roles that make your team function.",
+      "Notice one story that shapes your view of the world.",
+      "Ask 'why' three times about a fact you trust.",
+      "Question one thing you believe without evidence."
+    ],
+    "caveat": "Plato's ideal city includes ideas that most modern readers reject, such as strict social classes. Read it as a classic of questions, not a political blueprint.",
+    "graveLink": "ozy-media"
+  },
+  {
+    "id": "the-wealth-of-nations",
+    "title": "The Wealth of Nations",
+    "author": "Adam Smith",
+    "year": 1776,
+    "category": "Economics",
+    "cover": "assets/covers/the-wealth-of-nations.jpg",
+    "readTime": "11 min",
+    "tagline": "The classic book on markets, division of labour and why nations grow rich.",
+    "oneLiner": "Adam Smith explains how specialisation, trade and self-interest can raise prosperity.",
+    "bigIdea": "Wealth grows when people specialise and trade freely. A worker who makes one part repeatedly becomes far more productive. Markets can coordinate many people through prices, though Smith also warns about monopolies and the need for laws.",
+    "quotes": [
+      "It is not from the benevolence of the butcher that we expect our dinner.",
+      "Division of labour is the great cause of plenty.",
+      "Consumption is the sole end and purpose of all production."
+    ],
+    "lessons": [
+      {
+        "title": "Specialisation Raises Output",
+        "chapter": "Book 1: Division of Labour",
+        "summary": "When people focus on one task, they master it and produce far more.",
+        "example": "A pin factory divides work into many steps and makes thousands of pins a day.",
+        "action": "Find one task you can specialise or simplify."
+      },
+      {
+        "title": "Trade Benefits Both Sides",
+        "chapter": "Book 1: Exchange",
+        "summary": "Voluntary trade helps both people because each gets what they value more.",
+        "example": "A baker and a tailor trade bread for clothes and both are better off.",
+        "action": "Look for a trade that benefits you and someone else."
+      },
+      {
+        "title": "Prices Carry Information",
+        "chapter": "Book 1: Prices",
+        "summary": "Market prices rise and fall with supply and demand, guiding what gets produced.",
+        "example": "A shortage of apples makes their price rise, so farmers plant more trees.",
+        "action": "Check how a price in your daily life reflects supply."
+      },
+      {
+        "title": "Money Grew from Trade",
+        "chapter": "Book 1: Money",
+        "summary": "Barter is awkward, so societies invented money as a common measure of value.",
+        "example": "A village uses coins instead of trading chickens for shoes.",
+        "action": "List what money makes easier in your own life."
+      },
+      {
+        "title": "Capital and Wages",
+        "chapter": "Book 2: Capital",
+        "summary": "Productive work needs tools and savings. Wages depend on the growth of capital.",
+        "example": "A workshop saves to buy a better machine that lifts everyone's output.",
+        "action": "Plan one tool or skill that would raise your output."
+      },
+      {
+        "title": "Monopoly and Self-Interest",
+        "chapter": "Book 4",
+        "summary": "Smith warns that business owners may lobby against competition. Good laws should protect open markets.",
+        "example": "A group of merchants pushes for rules that block new rivals.",
+        "action": "Notice a rule that mainly protects insiders."
+      },
+      {
+        "title": "Role of Government",
+        "chapter": "Book 5",
+        "summary": "Government should defend the nation, enforce justice and provide public works that markets may not.",
+        "example": "A town builds roads that no single merchant could fund alone.",
+        "action": "Name one public good you rely on."
+      },
+      {
+        "title": "Consumption Is the Goal",
+        "chapter": "Book 4",
+        "summary": "Production matters because it serves real needs, not because it adds to a nation's pride.",
+        "example": "A country judges growth by health and wellbeing, not only by exports.",
+        "action": "Ask who really benefits from one company goal."
+      }
+    ],
+    "actionPlan": [
+      "Find one task you can specialise or simplify.",
+      "Look for a trade that benefits you and someone else.",
+      "Check how a price in your daily life reflects supply.",
+      "List what money makes easier in your own life.",
+      "Plan one tool or skill that would raise your output."
+    ],
+    "caveat": "Smith wrote in the 1700s, so historical examples and details are dated. Modern markets need regulation and worker protections he did not fully address.",
+    "graveLink": "daimler-chrysler"
+  },
+  {
+    "id": "democracy-in-america",
+    "title": "Democracy in America",
+    "author": "Alexis de Tocqueville",
+    "year": 1835,
+    "category": "History",
+    "cover": "assets/covers/democracy-in-america.jpg",
+    "readTime": "11 min",
+    "tagline": "A French thinker's lasting observations on equality, community and freedom.",
+    "oneLiner": "Tocqueville travels America and describes its habits, institutions and risks to democracy.",
+    "bigIdea": "Democracy is more than voting. It depends on local associations, a free press, religion and citizens' habits. Tocqueville warned that individualism and centralised power could weaken these supports if people withdraw from public life.",
+    "quotes": [
+      "Despotism is dangerous because it is easy.",
+      "Local self-government is the school of liberty.",
+      "A nation needs habits of the heart."
+    ],
+    "lessons": [
+      {
+        "title": "Equality Creates New Questions",
+        "chapter": "Volume 1",
+        "summary": "As people become more equal, the question is how they preserve freedom and meaning.",
+        "example": "A society gives all citizens a vote but still needs people to run community groups.",
+        "action": "Join or help one local group."
+      },
+      {
+        "title": "Townships and Participation",
+        "chapter": "Local Government",
+        "summary": "Local self-rule teaches people to solve shared problems and care for public life.",
+        "example": "A town meeting decides how to fix a drain.",
+        "action": "Attend or follow one local decision."
+      },
+      {
+        "title": "Associations Matter",
+        "chapter": "Civil Society",
+        "summary": "Citizens who band together for common goals can check power and help each other.",
+        "example": "Parents create a school library association.",
+        "action": "Support a group that solves a shared need."
+      },
+      {
+        "title": "The Press as a Check",
+        "chapter": "The Press",
+        "summary": "A free and lively press helps citizens share information and watch those in power.",
+        "example": "A local paper reports on a hidden contract.",
+        "action": "Read beyond one source before forming a view."
+      },
+      {
+        "title": "The Tyranny of the Majority",
+        "chapter": "The Risks",
+        "summary": "Majorities may pressure minorities. Strong rights and courts help protect people.",
+        "example": "A majority vote should not be allowed to silence a religious minority.",
+        "action": "Listen to a minority view with respect today."
+      },
+      {
+        "title": "Individualism and Withdrawal",
+        "chapter": "Volume 2",
+        "summary": "When people care only for their circle, public life weakens and power concentrates.",
+        "example": "Neighbours stop helping at community events and rely on authorities for everything.",
+        "action": "Volunteer for one small public task."
+      },
+      {
+        "title": "Centralisation and Democracy",
+        "chapter": "Volume 2",
+        "summary": "A distant central power can make decisions easier but may drain local freedom.",
+        "example": "A city votes on a school policy that parents feel excluded from.",
+        "action": "Ask who decides in a local issue."
+      },
+      {
+        "title": "Habits of Freedom",
+        "chapter": "Volume 2",
+        "summary": "Democracy needs mores: trust, respect for law, and a willingness to take part.",
+        "example": "A community keeps a tradition of honest reporting and helping neighbours.",
+        "action": "Practice one small democratic habit today."
+      }
+    ],
+    "actionPlan": [
+      "Join or help one local group.",
+      "Attend or follow one local decision.",
+      "Support a group that solves a shared need.",
+      "Read beyond one source before forming a view.",
+      "Listen to a minority view with respect today."
+    ],
+    "caveat": "Written in the 1830s, the book has outdated views on race and women that sit uneasily with its theory. Modern readers must weigh the context critically.",
+    "graveLink": "wamu-2008"
+  },
+  {
+    "id": "the-guns-of-august",
+    "title": "The Guns of August",
+    "author": "Barbara W. Tuchman",
+    "year": 1962,
+    "category": "History",
+    "cover": "assets/covers/the-guns-of-august.jpg",
+    "readTime": "11 min",
+    "tagline": "How Europe slid into the First World War in one month.",
+    "oneLiner": "A famous narrative history of the first weeks of World War I and the decisions that set the war in motion.",
+    "bigIdea": "The war began through a chain of mobilisation plans, mistaken assumptions and risky messages. Tuchman shows how leaders, trapped by pride and rigid plans, chose moves that made a broader conflict almost impossible to stop.",
+    "quotes": [
+      "No one who seems to know the facts is going to stop the machine.",
+      "War is a game of guessing wrong.",
+      "Mobilisation is a chain you cannot easily undo."
+    ],
+    "lessons": [
+      {
+        "title": "Plans Create Traps",
+        "chapter": "Chapter 1: The Plans",
+        "summary": "Nations built detailed war plans that turned a crisis into a countdown.",
+        "example": "Germany's plan required attacking France quickly if Russia mobilised.",
+        "action": "Check if a plan you follow has a built-in chain reaction."
+      },
+      {
+        "title": "Assassination and Miscalculation",
+        "chapter": "Sarajevo",
+        "summary": "The killing of the Austrian heir triggered ultimatums that few expected to go so far.",
+        "example": "Austria sent an ultimatum to Serbia and hoped to win a local war.",
+        "action": "Think of one small step that could escalate a conflict you face."
+      },
+      {
+        "title": "Belief in a Short War",
+        "chapter": "Analysis of the Mood",
+        "summary": "Leaders assumed quick victories and were unprepared for a long, brutal war.",
+        "example": "Publics celebrated the declaration of war in 1914.",
+        "action": "Ask what you assume will be short or easy in a current plan."
+      },
+      {
+        "title": "Countries Bet on the Wrong Side",
+        "chapter": "Chapters 5-9",
+        "summary": "Each power misjudged the others' willingness to fight and the speed of events.",
+        "example": "France and Russia tied their plans together and Germany counted on Britain staying out.",
+        "action": "Question one assumption you make about another person's motives."
+      },
+      {
+        "title": "Heartbreak at the Marne",
+        "chapter": "The Battle",
+        "summary": "German armies advanced to the edge of Paris but regrouped and faced a counterattack that saved Paris.",
+        "example": "Hope for a quick German victory ended near the Marne river.",
+        "action": "Notice where a small pause or turn changes an outcome."
+      },
+      {
+        "title": "Leaders and Character",
+        "chapter": "The Commanders",
+        "summary": "Tuchman highlights how pride, fear and communication failures shaped decisions.",
+        "example": "A commander hesitates to ask for clarification, leaving a gap in the line.",
+        "action": "Ask a clarifying question instead of guessing."
+      },
+      {
+        "title": "War at Sea",
+        "chapter": "The Naval Race",
+        "summary": "Naval blockades and battles added uncertainty and global consequences.",
+        "example": "Britain used its fleet to disrupt German trade.",
+        "action": "Look for hidden dependencies in a situation you face."
+      },
+      {
+        "title": "What History Teaches",
+        "chapter": "Conclusion",
+        "summary": "Knowing how this war started can help us spot dangerous momentum before it is too late.",
+        "example": "A crisis begins with mobilisation orders that are hard to reverse.",
+        "action": "Name one early warning sign in a conflict you know."
+      }
+    ],
+    "actionPlan": [
+      "Check if a plan you follow has a built-in chain reaction.",
+      "Think of one small step that could escalate a conflict you face.",
+      "Ask what you assume will be short or easy in a current plan.",
+      "Question one assumption you make about another person's motives.",
+      "Notice where a small pause or turn changes an outcome."
+    ],
+    "caveat": "Tuchman's book is a vivid narrative, not a complete diplomatic history. It focuses on the first month and leaves out later causes of the war.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "the-demon-haunted-world",
+    "title": "The Demon-Haunted World",
+    "author": "Carl Sagan",
+    "year": 1995,
+    "category": "History",
+    "cover": "assets/covers/the-demon-haunted-world.jpg",
+    "readTime": "11 min",
+    "tagline": "Science as a candle in a dark room of superstition and false claims.",
+    "oneLiner": "Carl Sagan's defence of scientific thinking and a practical 'baloney detection kit'.",
+    "bigIdea": "Science is a way of thinking, not just a body of facts. It requires testing claims, demanding evidence and staying open to changing your mind. Sagan worried that a society unable to tell real from fake would be easily misled.",
+    "quotes": [
+      "Extraordinary claims require extraordinary evidence.",
+      "Science is a way of thinking much more than it is a body of knowledge.",
+      "It pays to keep an open mind, but not so open your brains fall out."
+    ],
+    "lessons": [
+      {
+        "title": "The Baloney Detection Kit",
+        "chapter": "Chapter 12",
+        "summary": "Ask where evidence comes from, whether an argument has been tested, and what alternative explanations exist.",
+        "example": "A reader checks a health claim against a medical study instead of sharing a meme.",
+        "action": "Use one baloney detection question on a viral claim."
+      },
+      {
+        "title": "Question Authority, Not Reason",
+        "chapter": "Chapter 2",
+        "summary": "Experts can be wrong, and so can we. Ask for evidence even from someone you trust.",
+        "example": "A patient asks a doctor about the source of a diagnosis.",
+        "action": "Ask one polite 'how do you know?' question today."
+      },
+      {
+        "title": "Avoid False Balance",
+        "chapter": "Chapter 1",
+        "summary": "Some questions have strong evidence; not every opinion deserves equal airtime.",
+        "example": "A TV debate on the earth's shape treats two views as equally valid, misleading viewers.",
+        "action": "Look for strong evidence before treating a claim as a serious debate."
+      },
+      {
+        "title": "Wonders of Nature Are Real",
+        "chapter": "Chapters 3-4",
+        "summary": "Science reveals a universe more amazing than many myths.",
+        "example": "A child learns how stars formed and finds it more awesome than a horoscope.",
+        "action": "Learn one new scientific fact about something you see daily."
+      },
+      {
+        "title": "Aliens and UFO Claims",
+        "chapter": "Chapters 5-6",
+        "summary": "Sagan encourages wonder about space while testing UFO stories carefully.",
+        "example": "A sighting is checked against satellites and weather balloons.",
+        "action": "Check a strange story against simple explanations first."
+      },
+      {
+        "title": "Memory and False Memories",
+        "chapter": "Chapter 7",
+        "summary": "People can sincerely remember events that did not happen. Careful testing matters in courts and therapy.",
+        "example": "A witness recalls details after being guided by leading questions.",
+        "action": "Compare two accounts of an event before deciding what happened."
+      },
+      {
+        "title": "Education and Freedom",
+        "chapter": "Chapter 17",
+        "summary": "Citizens need enough science to judge public issues and protect democracy.",
+        "example": "A community debates a local water safety report and asks for data.",
+        "action": "Learn one scientific idea behind a public issue."
+      },
+      {
+        "title": "A Candle in the Dark",
+        "chapter": "Conclusion",
+        "summary": "Science brings humility and hope. Keep asking questions and testing ideas.",
+        "example": "Scientists disagree in public but test claims with data.",
+        "action": "Change your mind about one small thing when you see better evidence."
+      }
+    ],
+    "actionPlan": [
+      "Use one baloney detection question on a viral claim.",
+      "Ask one polite 'how do you know?' question today.",
+      "Look for strong evidence before treating a claim as a serious debate.",
+      "Learn one new scientific fact about something you see daily.",
+      "Check a strange story against simple explanations first."
+    ],
+    "caveat": "The book is passionate and sometimes dismissive of religion. The scientific methods are useful even if readers hold personal faith.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "behind-the-beautiful-forevers",
+    "title": "Behind the Beautiful Forevers",
+    "author": "Katherine Boo",
+    "year": 2012,
+    "category": "History",
+    "cover": "assets/covers/behind-the-beautiful-forevers.jpg",
+    "readTime": "11 min",
+    "tagline": "Life, hope and survival in a Mumbai slum.",
+    "oneLiner": "A journalist follows families in Annawadi, a slum beside Mumbai's airport, revealing their struggles and resourcefulness.",
+    "bigIdea": "Poverty is not just a lack of money. It is a web of insecurity, corruption, fragile hope and competition for small gains. Boo shows the courage and calculation people use to survive and the systems that keep them trapped.",
+    "quotes": [
+      "Every person has a story the world prefers not to see.",
+      "Hope is a risky gamble when the ground keeps shifting.",
+      "The poor are not passive; they work constantly to get ahead."
+    ],
+    "lessons": [
+      {
+        "title": "Survival Is a Job",
+        "chapter": "Part 1",
+        "summary": "Residents work constantly to find money, food and protection.",
+        "example": "A girl collects plastic bottles to sell while dreaming of school.",
+        "action": "List the small efforts you make each day that go unnoticed."
+      },
+      {
+        "title": "Dreams in a Slum",
+        "chapter": "Part 1",
+        "summary": "People hold big hopes despite poor conditions.",
+        "example": "A young man wants to become a manager and studies late.",
+        "action": "Write one hope you carry and one step towards it."
+      },
+      {
+        "title": "Corruption as a Tax",
+        "chapter": "Part 2",
+        "summary": "Officials and middlemen take money or favours, making progress harder.",
+        "example": "A family pays a fee to register a small business.",
+        "action": "Notice one unnecessary cost or delay around you."
+      },
+      {
+        "title": "Rumours and Blame",
+        "chapter": "Part 2",
+        "summary": "Fear and gossip can turn neighbours against each other.",
+        "example": "A rumour about a boy spreads after a neighbour is found burned.",
+        "action": "Check a rumour before repeating it."
+      },
+      {
+        "title": "The Fragile Body",
+        "chapter": "Part 3",
+        "summary": "Illness can destroy a family's gains. Healthcare is uncertain and expensive.",
+        "example": "A sick child needs medicine that costs a week's income.",
+        "action": "Keep a small emergency fund for health costs."
+      },
+      {
+        "title": "Competition and Kindness",
+        "chapter": "Part 3",
+        "summary": "People compete for advantage but also help each other.",
+        "example": "A neighbour shares food during a hard week.",
+        "action": "Share or help a neighbour in one small way."
+      },
+      {
+        "title": "The System and the Individual",
+        "chapter": "Part 4",
+        "summary": "Many outcomes depend on systems, not personal effort alone.",
+        "example": "A court case drags on and drains the hope of a family.",
+        "action": "Ask what system could make one problem you see fairer."
+      },
+      {
+        "title": "Dignity and Witness",
+        "chapter": "Conclusion",
+        "summary": "Seeing people fully, beyond statistics, is a first step towards justice.",
+        "example": "A journalist listens to a woman's story with care.",
+        "action": "Learn one person's story beyond labels today."
+      }
+    ],
+    "actionPlan": [
+      "List the small efforts you make each day that go unnoticed.",
+      "Write one hope you carry and one step towards it.",
+      "Notice one unnecessary cost or delay around you.",
+      "Check a rumour before repeating it.",
+      "Keep a small emergency fund for health costs."
+    ],
+    "caveat": "The book is based on years of reporting in one community. It illuminates poverty but does not generalise to every slum or family.",
+    "graveLink": "tinyowl-food"
+  },
+  {
+    "id": "why-nations-fail",
+    "title": "Why Nations Fail",
+    "author": "Daron Acemoglu and James A. Robinson",
+    "year": 2012,
+    "category": "Economics",
+    "cover": "assets/covers/why-nations-fail.jpg",
+    "readTime": "11 min",
+    "tagline": "The roots of power, prosperity and poverty.",
+    "oneLiner": "Two economists explain how political and economic institutions shape whether countries grow rich.",
+    "bigIdea": "Nations succeed when they have inclusive institutions that share power, protect rights and allow broad participation. Extractive institutions that enrich a few at the expense of many create poverty and eventually collapse.",
+    "quotes": [
+      "Institutions are the rules that shape incentives.",
+      "Growth needs creative destruction, which insiders resist.",
+      "Power creates both prosperity and poverty."
+    ],
+    "lessons": [
+      {
+        "title": "Inclusive Institutions",
+        "chapter": "Chapter 1",
+        "summary": "Rule of law, fair competition and broad access to education and markets help nations grow.",
+        "example": "A country protects small businesses and courts enforce contracts.",
+        "action": "Name one fair rule that helps you earn a living."
+      },
+      {
+        "title": "Extractive Institutions",
+        "chapter": "Chapter 2",
+        "summary": "When power serves a narrow elite, most people lack incentives to invest and create.",
+        "example": "A dictator's family controls key industries and blocks rivals.",
+        "action": "Notice who benefits from a local restriction."
+      },
+      {
+        "title": "Critical Junctures",
+        "chapter": "Chapter 4",
+        "summary": "Big events such as plagues, wars and colonisation change institutions in lasting ways.",
+        "example": "A crisis hands power to reformers or to insiders.",
+        "action": "Think of a crisis that changed your family or community."
+      },
+      {
+        "title": "The Colonial Legacy",
+        "chapter": "Chapter 3",
+        "summary": "Colonial powers often created extractive systems that left long shadows.",
+        "example": "A colony built only roads and mines for extraction, not schools.",
+        "action": "Read one historical source about a place you know."
+      },
+      {
+        "title": "Creative Destruction",
+        "chapter": "Chapter 5",
+        "summary": "New ideas replace old ones, and the losers often fight back.",
+        "example": "A railway threatens cart drivers who lobby to restrict it.",
+        "action": "Support one new idea that could challenge an old habit."
+      },
+      {
+        "title": "Why Nations Stay Poor",
+        "chapter": "Chapter 8",
+        "summary": "Countries can get stuck in cycles where elites block reforms.",
+        "example": "An economy remains dependent on one resource controlled by a few.",
+        "action": "Identify one blocked reform in a system you know."
+      },
+      {
+        "title": "The Role of Politics",
+        "chapter": "Chapter 11",
+        "summary": "Technologies and advice only help when institutions let people use them.",
+        "example": "A farming method fails where land ownership is unfair.",
+        "action": "Ask who has access to a useful tool in your community."
+      },
+      {
+        "title": "Breaking the Cycle",
+        "chapter": "Chapter 15",
+        "summary": "Broad coalitions and open markets can push institutions towards inclusiveness.",
+        "example": "Citizens demand courts and transparency and attract investment.",
+        "action": "Support one transparent, fair decision in your group."
+      }
+    ],
+    "actionPlan": [
+      "Name one fair rule that helps you earn a living.",
+      "Notice who benefits from a local restriction.",
+      "Think of a crisis that changed your family or community.",
+      "Read one historical source about a place you know.",
+      "Support one new idea that could challenge an old habit."
+    ],
+    "caveat": "The theory is broad and critics say it underplays culture and geography. Use it as one lens among several for understanding economies.",
+    "graveLink": "wamu-2008"
+  },
+  {
+    "id": "the-order-of-time",
+    "title": "The Order of Time",
+    "author": "Carlo Rovelli",
+    "year": 2017,
+    "category": "Science",
+    "cover": "assets/covers/the-order-of-time.jpg",
+    "readTime": "11 min",
+    "tagline": "A physicist's poetic look at why time feels the way it does.",
+    "oneLiner": "Carlo Rovelli explains what modern physics says about time, memory and change in short, clear chapters.",
+    "bigIdea": "At the deepest level, time may not be fundamental. Our sense of time comes from heat, entropy, memory and perspective. The book links physics with philosophy and reminds us to cherish the present.",
+    "quotes": [
+      "Time is the measure of change.",
+      "The past exists only in our memory.",
+      "We are time."
+    ],
+    "lessons": [
+      {
+        "title": "Time Is Not Universal",
+        "chapter": "Chapter 1",
+        "summary": "Einstein showed that time passes differently for people moving at different speeds.",
+        "example": "A clock on a fast plane runs slightly slower than one on the ground.",
+        "action": "Notice how time feels slow or fast in different moments."
+      },
+      {
+        "title": "The Arrow of Time",
+        "chapter": "Chapter 2",
+        "summary": "The difference between past and future comes from increasing disorder, or entropy.",
+        "example": "A cup breaks but does not unbreak by itself.",
+        "action": "Notice one process that only moves one way today."
+      },
+      {
+        "title": "Memory and the Present",
+        "chapter": "Chapter 3",
+        "summary": "We perceive the present with a small delay and reconstruct the past through memory.",
+        "example": "We hear a sentence as a whole even though sounds arrive one by one.",
+        "action": "Recall one memory and notice how you have reshaped it."
+      },
+      {
+        "title": "No Need for a Master Clock",
+        "chapter": "Chapter 4",
+        "summary": "The universe does not need one universal clock to follow.",
+        "example": "Two friends moving differently can disagree about what happened at the same moment.",
+        "action": "Accept that two people may see the same event differently."
+      },
+      {
+        "title": "Quantum Uncertainty",
+        "chapter": "Chapter 5",
+        "summary": "At tiny scales, events have probabilities and time becomes more subtle.",
+        "example": "A particle's exact future path cannot be known in advance.",
+        "action": "Make peace with one uncertainty you cannot resolve."
+      },
+      {
+        "title": "We Are Made of Time",
+        "chapter": "Chapter 6",
+        "summary": "Living things are patterns of change. Our identity is a process, not a fixed thing.",
+        "example": "Your body replaces cells and thoughts over years, yet you feel like the same person.",
+        "action": "Appreciate one moment of change in your day."
+      },
+      {
+        "title": "Perspective Matters",
+        "chapter": "Chapter 7",
+        "summary": "Our sense of time comes from limited perspective, not a flaw to fix.",
+        "example": "A quiet afternoon feels longer than a busy hour.",
+        "action": "Spend ten minutes doing one thing slowly."
+      },
+      {
+        "title": "Live in the Present",
+        "chapter": "Conclusion",
+        "summary": "Because time is precious and not guaranteed, attention to now is the wise response.",
+        "example": "A reader puts the phone down to watch the sunset.",
+        "action": "Take one minute to notice where you are right now."
+      }
+    ],
+    "actionPlan": [
+      "Notice how time feels slow or fast in different moments.",
+      "Notice one process that only moves one way today.",
+      "Recall one memory and notice how you have reshaped it.",
+      "Accept that two people may see the same event differently.",
+      "Make peace with one uncertainty you cannot resolve."
+    ],
+    "caveat": "The book is a short poetic meditation, not a textbook. Some analogies simplify complex physics.",
+    "graveLink": "hyperloop-one"
+  },
+  {
+    "id": "the-true-believer",
+    "title": "The True Believer",
+    "author": "Eric Hoffer",
+    "year": 1951,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-true-believer.jpg",
+    "readTime": "11 min",
+    "tagline": "Thoughts on the nature of mass movements and why people join them.",
+    "oneLiner": "A short, sharp study of the motives that draw people into passionate mass movements.",
+    "bigIdea": "People join fanatical movements not mainly because of the cause, but because of their own frustration and need for identity. Hoffer shows how the same psychological patterns appear in religious, political and social movements.",
+    "quotes": [
+      "A leader needs followers more than followers need a leader.",
+      "Faith in a cause can replace faith in oneself.",
+      "The fanatic is often a person escaping a failed self."
+    ],
+    "lessons": [
+      {
+        "title": "Why People Join",
+        "chapter": "Section 1",
+        "summary": "People who feel their life is broken or meaningless look for a cause to belong to.",
+        "example": "A lonely worker finds purpose in a protest group that gives him friends and a mission.",
+        "action": "Notice what need a group you know seems to meet for its members."
+      },
+      {
+        "title": "The Frustrated Self",
+        "chapter": "Section 1",
+        "summary": "Hate of the present and fear of the future make people ready to sacrifice for a movement.",
+        "example": "A person who feels stuck blames a group for their problems and joins a campaign against it.",
+        "action": "Name one frustration that could push you toward a hasty commitment."
+      },
+      {
+        "title": "Unifying Faith",
+        "chapter": "Section 2",
+        "summary": "Movements thrive on a shared, simple story that explains everything.",
+        "example": "A movement offers one enemy and one bright future to its followers.",
+        "action": "Ask what simple story a group is asking you to believe."
+      },
+      {
+        "title": "The Role of Action",
+        "chapter": "Section 2",
+        "summary": "Acting together creates loyalty more than hearing speeches.",
+        "example": "Volunteers bond through marches and shared tasks.",
+        "action": "Join a group activity rather than only reading about it."
+      },
+      {
+        "title": "The Fanatic and the Moderate",
+        "chapter": "Section 3",
+        "summary": "Fanatics seek certainty; moderates can be more open but less driven.",
+        "example": "A fanatic refuses any compromise while a reformer negotiates.",
+        "action": "Check whether you are listening to other views."
+      },
+      {
+        "title": "Leaders and Followers",
+        "chapter": "Section 3",
+        "summary": "Leaders often give voice to feelings their followers already hold.",
+        "example": "A speaker rises because the crowd already feels ignored.",
+        "action": "Ask what unspoken feeling a leader is voicing."
+      },
+      {
+        "title": "Movements in Power",
+        "chapter": "Section 4",
+        "summary": "When a movement wins, it must govern and may lose the passion that built it.",
+        "example": "A protest group forms a party and struggles with practical decisions.",
+        "action": "Think about how a cause you support would work in practice."
+      },
+      {
+        "title": "The Danger of Certainty",
+        "chapter": "Conclusion",
+        "summary": "Hoffer warns that mass movements can destroy freedom when followers surrender judgment.",
+        "example": "A crowd turns on a former ally who asks hard questions.",
+        "action": "Keep one question open instead of rushing to be certain."
+      }
+    ],
+    "actionPlan": [
+      "Notice what need a group you know seems to meet for its members.",
+      "Name one frustration that could push you toward a hasty commitment.",
+      "Ask what simple story a group is asking you to believe.",
+      "Join a group activity rather than only reading about it.",
+      "Check whether you are listening to other views."
+    ],
+    "caveat": "Hoffer writes in generalisations and aphorisms. The book describes patterns, not a rigorous scientific study.",
+    "graveLink": "cambridge-analytica"
+  },
+  {
+    "id": "man-and-his-symbols",
+    "title": "Man and His Symbols",
+    "author": "Carl G. Jung",
+    "year": 1964,
+    "category": "Psychology & People",
+    "cover": "assets/covers/man-and-his-symbols.jpg",
+    "readTime": "11 min",
+    "tagline": "Jung's guide to dreams, archetypes and the language of the unconscious.",
+    "oneLiner": "A richly illustrated introduction to Jung's ideas on symbols, dreams and the human psyche.",
+    "bigIdea": "Our minds speak in symbols, especially in dreams. Jung argued that beneath personal experience lie shared patterns, or archetypes, that appear in myths, art and dreams. Understanding symbols can help us integrate parts of ourselves.",
+    "quotes": [
+      "Who looks outside, dreams; who looks inside, awakes.",
+      "The dream is a small hidden door in the soul.",
+      "Until you make the unconscious conscious, it will direct your life."
+    ],
+    "lessons": [
+      {
+        "title": "The Unconscious Mind",
+        "chapter": "Part 1",
+        "summary": "Much of our mental life is unconscious and shows itself in dreams and symbols.",
+        "example": "A person keeps forgetting a meeting and later realises it reflects fear of conflict.",
+        "action": "Write down one dream and the feeling it left."
+      },
+      {
+        "title": "Archetypes",
+        "chapter": "Part 1",
+        "summary": "Shared figures like the wise old man, the mother and the shadow appear across cultures.",
+        "example": "Hero stories in many lands follow a similar pattern of trial and return.",
+        "action": "Notice one recurring character type in a story you like."
+      },
+      {
+        "title": "Dreams as Messages",
+        "chapter": "Part 2",
+        "summary": "Dreams can reflect conflicts and hopes we have not yet put into words.",
+        "example": "A student dreams of missing an exam and recalls worry about a deadline.",
+        "action": "Ask what a recent dream might be saying about your day."
+      },
+      {
+        "title": "The Shadow",
+        "chapter": "Part 2",
+        "summary": "The shadow holds qualities we reject in ourselves and project onto others.",
+        "example": "A person who hates boastfulness may hide their own wish for recognition.",
+        "action": "Name one trait you criticise strongly in others and ask why."
+      },
+      {
+        "title": "Symbols in Everyday Life",
+        "chapter": "Part 3",
+        "summary": "Symbols appear in art, religion and even advertising, carrying emotional power.",
+        "example": "A brand uses a tree to suggest growth and stability.",
+        "action": "Notice one symbol that appears often in your daily life."
+      },
+      {
+        "title": "The Individual Journey",
+        "chapter": "Part 4",
+        "summary": "Growth involves facing your own depths and becoming more whole.",
+        "example": "A man admits his fear of failure and starts a small business.",
+        "action": "Take one small step towards a part of yourself you avoid."
+      },
+      {
+        "title": "Art and the Collective",
+        "chapter": "Part 5",
+        "summary": "Artists often express unconscious moods of their time.",
+        "example": "Post-war paintings show confusion and loss felt by many.",
+        "action": "Ask what feeling a piece of art or music brings up in you."
+      },
+      {
+        "title": "Balance the Opposites",
+        "chapter": "Conclusion",
+        "summary": "Health comes from holding tension between opposites rather than rejecting one side.",
+        "example": "A driven worker learns to value rest without losing ambition.",
+        "action": "Find a middle ground in one area where you are extreme."
+      }
+    ],
+    "actionPlan": [
+      "Write down one dream and the feeling it left.",
+      "Notice one recurring character type in a story you like.",
+      "Ask what a recent dream might be saying about your day.",
+      "Name one trait you criticise strongly in others and ask why.",
+      "Notice one symbol that appears often in your daily life."
+    ],
+    "caveat": "Jung's theories are influential in therapy and culture but are not all supported by modern experimental science. Use them as tools for reflection.",
+    "graveLink": "ozy-media"
+  },
+  {
+    "id": "the-hero-with-a-thousand-faces",
+    "title": "The Hero with a Thousand Faces",
+    "author": "Joseph Campbell",
+    "year": 1949,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-hero-with-a-thousand-faces.jpg",
+    "readTime": "11 min",
+    "tagline": "The shared pattern behind myths and stories across cultures.",
+    "oneLiner": "Campbell compares myths worldwide and finds a common journey of departure, trial and return.",
+    "bigIdea": "Stories from many cultures share a structure Campbell called the hero's journey: a call to adventure, a crossing into the unknown, trials, a transformation and a return with something valuable. This pattern still shapes films, novels and our own life stories.",
+    "quotes": [
+      "The cave you fear to enter holds the treasure you seek.",
+      "Follow your bliss and the universe will open doors.",
+      "The hero is the person who dares to leave the familiar."
+    ],
+    "lessons": [
+      {
+        "title": "The Call to Adventure",
+        "chapter": "Departure",
+        "summary": "The story begins when something disrupts ordinary life and invites change.",
+        "example": "A messenger asks a young hero to leave the village and find a cure.",
+        "action": "Name one call you have been ignoring."
+      },
+      {
+        "title": "Refusing the Call",
+        "chapter": "Departure",
+        "summary": "Heroes often hesitate because leaving home feels risky.",
+        "example": "An artist delays showing her work because she fears rejection.",
+        "action": "Notice one hesitation and decide whether it protects or limits you."
+      },
+      {
+        "title": "The Threshold",
+        "chapter": "Departure",
+        "summary": "Crossing into a new world brings tests and guides.",
+        "example": "A new job brings a mentor who teaches the unwritten rules.",
+        "action": "Find a person who can guide you in a new challenge."
+      },
+      {
+        "title": "Trials and Allies",
+        "chapter": "Initiation",
+        "summary": "The hero faces challenges and gains help from unexpected allies.",
+        "example": "A traveller is helped by a stranger when his bag is stolen.",
+        "action": "Ask for help with a problem you usually carry alone."
+      },
+      {
+        "title": "The Belly of the Whale",
+        "chapter": "Initiation",
+        "summary": "A dark moment of apparent defeat becomes a turning point.",
+        "example": "A failed exam leads a student to choose a better path.",
+        "action": "Look for one lesson inside a recent setback."
+      },
+      {
+        "title": "The Ultimate Boon",
+        "chapter": "Initiation",
+        "summary": "The hero gains a treasure, knowledge or new self-understanding.",
+        "example": "After caring for a sick parent, a person learns patience and gratitude.",
+        "action": "Name one gift you gained from a hard experience."
+      },
+      {
+        "title": "The Return",
+        "chapter": "Return",
+        "summary": "Heroes bring the lesson home to share with others.",
+        "example": "A recovered patient volunteers to help others in the hospital.",
+        "action": "Share one lesson you learned with someone who needs it."
+      },
+      {
+        "title": "Live Your Own Myth",
+        "chapter": "Conclusion",
+        "summary": "Campbell encourages readers to follow what truly calls them rather than copied dreams.",
+        "example": "A reader chooses work she loves over a role chosen for prestige.",
+        "action": "Write one thing you truly want to explore, regardless of status."
+      }
+    ],
+    "actionPlan": [
+      "Name one call you have been ignoring.",
+      "Notice one hesitation and decide whether it protects or limits you.",
+      "Find a person who can guide you in a new challenge.",
+      "Ask for help with a problem you usually carry alone.",
+      "Look for one lesson inside a recent setback."
+    ],
+    "caveat": "Campbell's search for universal patterns can smooth over real differences between cultures. Use the pattern as a mirror for your own life, not a rule for all stories.",
+    "graveLink": "commodore-64"
+  },
+  {
+    "id": "escape-from-freedom",
+    "title": "Escape from Freedom",
+    "author": "Erich Fromm",
+    "year": 1941,
+    "category": "Psychology & People",
+    "cover": "assets/covers/escape-from-freedom.jpg",
+    "readTime": "11 min",
+    "tagline": "Why people sometimes give up freedom for security and belonging.",
+    "oneLiner": "Erich Fromm explores why modern people, freed from old ties, often seek new forms of submission.",
+    "bigIdea": "Modern freedom brings independence but also loneliness and uncertainty. When people cannot bear that burden, they may seek safety in conformity or a strong authority. Healthy freedom needs connection, purpose and love, not control.",
+    "quotes": [
+      "Freedom is not just the absence of rules but a way of relating to the world.",
+      "People escape from freedom when they cannot bear its responsibility.",
+      "Love and productive work connect a free person to others."
+    ],
+    "lessons": [
+      {
+        "title": "Freedom Brings Loneliness",
+        "chapter": "Chapter 1",
+        "summary": "Breaking free from tradition can bring isolation and doubt along with independence.",
+        "example": "A young person moves to a new city and feels both free and very alone.",
+        "action": "Notice a moment when independence felt lonely."
+      },
+      {
+        "title": "Conformity as Escape",
+        "chapter": "Chapter 2",
+        "summary": "People may give up individuality to fit in and feel safe.",
+        "example": "A worker agrees with every group opinion to avoid standing out.",
+        "action": "Share one honest view that differs from the group."
+      },
+      {
+        "title": "Submission to Authority",
+        "chapter": "Chapter 3",
+        "summary": "Seeking a strong leader can feel safe but weakens personal freedom.",
+        "example": "A team follows a manager who makes every decision without discussion.",
+        "action": "Ask one question in a meeting where you usually stay silent."
+      },
+      {
+        "title": "Destructiveness as Escape",
+        "chapter": "Chapter 4",
+        "summary": "Some people destroy what they cannot control to escape helplessness.",
+        "example": "A frustrated employee sabotages a project he cannot manage.",
+        "action": "Notice frustration early and choose a constructive outlet."
+      },
+      {
+        "title": "Automaton Conformity",
+        "chapter": "Chapter 5",
+        "summary": "People can feel independent while simply following the crowd.",
+        "example": "A shopper buys a trending product because everyone does.",
+        "action": "Ask whether one recent choice was truly yours."
+      },
+      {
+        "title": "Positive Freedom",
+        "chapter": "Chapter 6",
+        "summary": "Real freedom means choosing connection, love and meaningful work with awareness.",
+        "example": "A volunteer freely chooses to care for others and finds purpose.",
+        "action": "Choose one activity that connects you to others."
+      },
+      {
+        "title": "Love and Work",
+        "chapter": "Chapter 6",
+        "summary": "Fromm names love and productive work as ways to feel connected without losing the self.",
+        "example": "A carpenter takes care in a table and builds a strong bond with customers.",
+        "action": "Do one piece of work with care and intention today."
+      },
+      {
+        "title": "Know Yourself",
+        "chapter": "Conclusion",
+        "summary": "Self-awareness helps us see how we escape freedom and choose more consciously.",
+        "example": "A person notices they always agree in groups and starts to pause before nodding.",
+        "action": "Pause before agreeing and ask what you truly think."
+      }
+    ],
+    "actionPlan": [
+      "Notice a moment when independence felt lonely.",
+      "Share one honest view that differs from the group.",
+      "Ask one question in a meeting where you usually stay silent.",
+      "Notice frustration early and choose a constructive outlet.",
+      "Ask whether one recent choice was truly yours."
+    ],
+    "caveat": "Fromm's theory is philosophical and historical, not a quantitative study. His claims about history are debated, but his questions about conformity remain useful.",
+    "graveLink": "wamu-2008"
+  },
+  {
+    "id": "feeling-good",
+    "title": "Feeling Good",
+    "author": "David D. Burns",
+    "year": 1980,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/feeling-good.jpg",
+    "readTime": "11 min",
+    "tagline": "The classic guide to changing the thoughts that make you feel low.",
+    "oneLiner": "A practical workbook based on cognitive therapy for understanding moods and building healthier thought habits.",
+    "bigIdea": "Moods are strongly linked to thoughts. Distorted thinking patterns, such as all-or-nothing thinking and mind reading, make problems feel worse. You can learn to identify and question these thoughts and feel better.",
+    "quotes": [
+      "You feel the way you think.",
+      "Every bad mood is built on a distorted thought.",
+      "Do not believe everything you think."
+    ],
+    "lessons": [
+      {
+        "title": "Thoughts and Feelings",
+        "chapter": "Chapter 2",
+        "summary": "Emotions usually follow a stream of thoughts, often automatic and unnoticed.",
+        "example": "A friend does not reply. The thought 'she hates me' leads to sadness; 'she is busy' leads to calm.",
+        "action": "Write one negative feeling and the thought that came just before it."
+      },
+      {
+        "title": "Spot the Distortions",
+        "chapter": "Chapter 3",
+        "summary": "Common distortions include all-or-nothing thinking, overgeneralising and mind reading.",
+        "example": "Getting one low mark and thinking 'I am a total failure' is overgeneralising.",
+        "action": "Name one thinking distortion you used today."
+      },
+      {
+        "title": "Question the Evidence",
+        "chapter": "Chapter 4",
+        "summary": "Ask what facts for and against the thought exist.",
+        "example": "A person worries everyone noticed her mistake; she asks how many people she remembers noticing yesterday.",
+        "action": "Write the evidence for and against one worrying thought."
+      },
+      {
+        "title": "Alternative Explanations",
+        "chapter": "Chapter 4",
+        "summary": "There are usually several ways to read a situation. Be fair to yourself.",
+        "example": "A boss's short email could mean he is busy, not angry.",
+        "action": "List three other explanations for a negative event."
+      },
+      {
+        "title": "Decatastrophising",
+        "chapter": "Chapter 5",
+        "summary": "Ask how bad the worst outcome would really be and how you could cope.",
+        "example": "A speaker imagines forgetting her lines and realises she could pause and recover.",
+        "action": "Write the worst case and one way to cope with it."
+      },
+      {
+        "title": "Stop Blaming Yourself",
+        "chapter": "Chapter 8",
+        "summary": "Take responsibility for what you can change and let go of excessive guilt.",
+        "example": "A person apologises for a mistake and stops replaying it for weeks.",
+        "action": "Write one thing you can do, then set the guilt aside."
+      },
+      {
+        "title": "Overcome Procrastination",
+        "chapter": "Chapter 5",
+        "summary": "Break big tasks into small steps and reward yourself for progress.",
+        "example": "A student writes one paragraph instead of planning the whole essay.",
+        "action": "Choose a task and do a five-minute version now."
+      },
+      {
+        "title": "Practice Daily",
+        "chapter": "Chapter 17",
+        "summary": "Mood improvement is a skill. Record thoughts and review progress regularly.",
+        "example": "A reader writes a short morning thought log for two weeks.",
+        "action": "Start a daily three-line thought journal."
+      }
+    ],
+    "actionPlan": [
+      "Write one negative feeling and the thought that came just before it.",
+      "Name one thinking distortion you used today.",
+      "Write the evidence for and against one worrying thought.",
+      "List three other explanations for a negative event.",
+      "Write the worst case and one way to cope with it."
+    ],
+    "caveat": "This is a self-help book based on therapy, but it is not a replacement for professional care. If you feel unsafe or depressed for a long time, contact a doctor or therapist.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "loving-what-is",
+    "title": "Loving What Is",
+    "author": "Byron Katie",
+    "year": 2001,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/loving-what-is.jpg",
+    "readTime": "11 min",
+    "tagline": "Four questions that can turn stressful thoughts into clarity.",
+    "oneLiner": "Byron Katie's inquiry method helps you question painful beliefs and find peace with reality.",
+    "bigIdea": "Suffering often comes from arguing with reality. Katie teaches four questions and a turnaround: Is it true? Can you know it is true? How do you react when you believe it? Who would you be without it? Then turn the thought around to see another side.",
+    "quotes": [
+      "Reality is always kinder than the story we tell about it.",
+      "I am a lover of what is.",
+      "Question your thoughts, not the world."
+    ],
+    "lessons": [
+      {
+        "title": "Argue with Reality",
+        "chapter": "Introduction",
+        "summary": "When we demand reality match our wishes, we suffer.",
+        "example": "A driver fume over traffic, though traffic is simply what is happening.",
+        "action": "Notice one thing today you are resisting."
+      },
+      {
+        "title": "Question One: Is It True?",
+        "chapter": "The Work",
+        "summary": "Ask honestly whether your thought is actually true.",
+        "example": "The thought 'He never listens' is easily shown untrue by one example.",
+        "action": "Choose one painful thought and ask if it is true."
+      },
+      {
+        "title": "Question Two: Can You Be Sure?",
+        "chapter": "The Work",
+        "summary": "Ask whether you can really know for sure.",
+        "example": "You assume a colleague dislikes you but have no direct evidence.",
+        "action": "Ask if you can know for certain."
+      },
+      {
+        "title": "Question Three: How Do You React?",
+        "chapter": "The Work",
+        "summary": "Notice how the thought affects your mood and behaviour.",
+        "example": "Believing 'they think I am stupid' makes a person stay silent in meetings.",
+        "action": "Write how one belief makes you act."
+      },
+      {
+        "title": "Question Four: Who Without the Thought?",
+        "chapter": "The Work",
+        "summary": "Imagine the same situation without the thought.",
+        "example": "Without 'he hates me,' a person speaks more freely to the neighbour.",
+        "action": "Picture one situation free of the stressful thought."
+      },
+      {
+        "title": "Turn It Around",
+        "chapter": "Turnarounds",
+        "summary": "Flip the thought to find other angles, including the opposite and a view about yourself.",
+        "example": "'She should listen to me' turns into 'I should listen to her.'",
+        "action": "Turn around one thought and write the opposite view."
+      },
+      {
+        "title": "Who Are You Beyond the Story?",
+        "chapter": "The Story",
+        "summary": "Letting go of old identity stories can free your energy.",
+        "example": "A woman stops calling herself 'bad with money' and starts learning.",
+        "action": "Name one old label you can question."
+      },
+      {
+        "title": "Doing the Work Daily",
+        "chapter": "Practice",
+        "summary": "Write a judge-your-neighbour worksheet and question each belief.",
+        "example": "A reader fills a worksheet about a sibling and feels lighter.",
+        "action": "Write a short worksheet about one relationship."
+      }
+    ],
+    "actionPlan": [
+      "Notice one thing today you are resisting.",
+      "Choose one painful thought and ask if it is true.",
+      "Ask if you can know for certain.",
+      "Write how one belief makes you act.",
+      "Picture one situation free of the stressful thought."
+    ],
+    "caveat": "The method helps with everyday stress but can be misused to suppress real injustice. It is not a substitute for medical care or counselling.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "the-six-pillars-of-self-esteem",
+    "title": "The Six Pillars of Self-Esteem",
+    "author": "Nathaniel Branden",
+    "year": 1994,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-six-pillars-of-self-esteem.jpg",
+    "readTime": "11 min",
+    "tagline": "The foundations of healthy self-worth built through action, not praise.",
+    "oneLiner": "A psychologist explains six practices that build real confidence and self-respect.",
+    "bigIdea": "Self-esteem is not what others say about you. It comes from living with awareness and integrity. Branden names six pillars: living consciously, self-acceptance, self-responsibility, self-assertiveness, living purposefully and personal integrity.",
+    "quotes": [
+      "Self-esteem is the reputation we acquire with ourselves.",
+      "We are responsible for our choices.",
+      "No one can give you self-esteem."
+    ],
+    "lessons": [
+      {
+        "title": "Living Consciously",
+        "chapter": "Pillar 1",
+        "summary": "Pay attention to what you do and why, rather than drifting on autopilot.",
+        "example": "A worker notices he avoids a difficult conversation and schedules it.",
+        "action": "Notice one automatic habit and make it a choice."
+      },
+      {
+        "title": "Self-Acceptance",
+        "chapter": "Pillar 2",
+        "summary": "Accept your feelings and flaws without denying or exaggerating them.",
+        "example": "A speaker admits she is nervous instead of pretending not to care.",
+        "action": "Write one flaw you accept without judging yourself."
+      },
+      {
+        "title": "Self-Responsibility",
+        "chapter": "Pillar 3",
+        "summary": "Take ownership of your choices and well-being.",
+        "example": "An employee stops blaming his boss for his boredom and asks for new work.",
+        "action": "Pick one problem and ask what you can change."
+      },
+      {
+        "title": "Self-Assertiveness",
+        "chapter": "Pillar 4",
+        "summary": "Express your needs and boundaries respectfully.",
+        "example": "A friend says she cannot lend money this month without apologising.",
+        "action": "Say one clear 'no' or request today."
+      },
+      {
+        "title": "Living Purposefully",
+        "chapter": "Pillar 5",
+        "summary": "Set goals and act on them steadily.",
+        "example": "A reader plans ten minutes of writing each morning.",
+        "action": "Write one goal and a small step for tomorrow."
+      },
+      {
+        "title": "Personal Integrity",
+        "chapter": "Pillar 6",
+        "summary": "Keep your promises and act in line with your values.",
+        "example": "A man returns extra change at a shop even when no one sees.",
+        "action": "Keep one small promise you made to yourself."
+      },
+      {
+        "title": "The Inner Voice",
+        "chapter": "The Voice",
+        "summary": "Notice the critical voice in your head and answer it fairly.",
+        "example": "A reader replaces 'you always fail' with 'you made one mistake, try again.'",
+        "action": "Write one critical thought and a fair reply."
+      },
+      {
+        "title": "Build a Practice",
+        "chapter": "Living with Self-Esteem",
+        "summary": "Self-esteem grows through daily choices rather than one big achievement.",
+        "example": "A student reviews her week and marks one pillar she practiced well.",
+        "action": "Choose one pillar to practise for a week."
+      }
+    ],
+    "actionPlan": [
+      "Notice one automatic habit and make it a choice.",
+      "Write one flaw you accept without judging yourself.",
+      "Pick one problem and ask what you can change.",
+      "Say one clear 'no' or request today.",
+      "Write one goal and a small step for tomorrow."
+    ],
+    "caveat": "Some of Branden's claims about self-esteem's effects go beyond well-controlled research. Use the practical exercises and keep realistic expectations.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "the-surrender-experiment",
+    "title": "The Surrender Experiment",
+    "author": "Michael A. Singer",
+    "year": 2015,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-surrender-experiment.jpg",
+    "readTime": "11 min",
+    "tagline": "A life lived by saying yes to what came next.",
+    "oneLiner": "Michael Singer's memoir of letting go of personal preferences and following unexpected opportunities.",
+    "bigIdea": "Singer describes how quieting his inner resistance changed his life. Instead of forcing outcomes, he chose to accept whatever came and do his best with it. This led to unexpected adventures, a business and a deep inner peace.",
+    "quotes": [
+      "The only thing you can control is your reaction.",
+      "Let life be your teacher.",
+      "Surrender is not giving up; it is letting go of resistance."
+    ],
+    "lessons": [
+      {
+        "title": "Listen to the Voice",
+        "chapter": "Part 1",
+        "summary": "Singer notices a constant inner commentary and begins to step back from it.",
+        "example": "He hears himself worrying about a decision and chooses to observe the worry.",
+        "action": "Notice your inner commentary for five minutes without acting on it."
+      },
+      {
+        "title": "Say Yes to Life",
+        "chapter": "Part 1",
+        "summary": "He decides to accept opportunities that come naturally instead of resisting.",
+        "example": "Friends invite him to teach a class and he agrees despite never having taught.",
+        "action": "Say yes to one small appropriate opportunity this week."
+      },
+      {
+        "title": "Build the Cabin",
+        "chapter": "Part 2",
+        "summary": "He withdraws for solitude, meditation and simplicity.",
+        "example": "He spends time in the woods learning to quiet his mind.",
+        "action": "Spend fifteen minutes in quiet where you are."
+      },
+      {
+        "title": "Teach and Serve",
+        "chapter": "Part 2",
+        "summary": "His openness leads to teaching and helping people.",
+        "example": "He starts meditation classes for people who ask.",
+        "action": "Share one skill with someone who asks for help."
+      },
+      {
+        "title": "Build a Business",
+        "chapter": "Part 3",
+        "summary": "Unexpected work grows into a software company because he keeps serving.",
+        "example": "A small project for a customer becomes a larger company.",
+        "action": "Do one small task well for a client or friend."
+      },
+      {
+        "title": "Face the Crisis",
+        "chapter": "Part 3",
+        "summary": "The company faces a legal crisis. He stays grounded and works through it.",
+        "example": "He responds to a legal threat by focusing on what he can do next.",
+        "action": "Take one calm step in a problem you are anxious about."
+      },
+      {
+        "title": "Let Go of Outcome",
+        "chapter": "Part 4",
+        "summary": "He keeps his peace even as life grows busy and uncertain.",
+        "example": "He accepts success and failure as experiences, not judgments.",
+        "action": "Do one thing today without worrying about its result."
+      },
+      {
+        "title": "Peace Is Inside",
+        "chapter": "Conclusion",
+        "summary": "Lasting peace comes from how you relate to life, not from controlling events.",
+        "example": "A reader calms themselves during a bad commute instead of fighting it.",
+        "action": "Sit quietly for two minutes and notice your breath."
+      }
+    ],
+    "actionPlan": [
+      "Notice your inner commentary for five minutes without acting on it.",
+      "Say yes to one small appropriate opportunity this week.",
+      "Spend fifteen minutes in quiet where you are.",
+      "Share one skill with someone who asks for help.",
+      "Do one small task well for a client or friend."
+    ],
+    "caveat": "This is a personal memoir and its path suited the author's unusual life. Do not avoid practical planning or needed safety in the name of surrender.",
+    "graveLink": "olive-ai"
+  },
+  {
+    "id": "the-wisdom-of-insecurity",
+    "title": "The Wisdom of Insecurity",
+    "author": "Alan Watts",
+    "year": 1951,
+    "category": "Philosophy",
+    "cover": "assets/covers/the-wisdom-of-insecurity.jpg",
+    "readTime": "11 min",
+    "tagline": "A clear, short guide to living in the present moment.",
+    "oneLiner": "Alan Watts explains why chasing security fails and how accepting uncertainty brings freedom.",
+    "bigIdea": "We try to secure the future with plans and possessions, but life is always changing. Resisting change creates anxiety. Watts invites us to accept impermanence and feel fully alive in the present, not in our thoughts about it.",
+    "quotes": [
+      "This is the real secret of life: to be completely engaged with what you are doing in the here and now.",
+      "The more we try to hold on, the more we lose.",
+      "You are not separate from the changing world."
+    ],
+    "lessons": [
+      {
+        "title": "The Illusion of Security",
+        "chapter": "Chapter 1",
+        "summary": "Nothing is permanent, so chasing total security creates anxiety.",
+        "example": "A person saves endlessly for future comfort but never enjoys today.",
+        "action": "Name one thing you cling to for comfort."
+      },
+      {
+        "title": "The Split Self",
+        "chapter": "Chapter 2",
+        "summary": "Thinking about the self as separate from life causes tension.",
+        "example": "A reader watches herself while writing and worries about how she sounds.",
+        "action": "Do one activity fully without self-commentary."
+      },
+      {
+        "title": "Thinking About Living",
+        "chapter": "Chapter 3",
+        "summary": "Words and ideas are not the same as direct experience.",
+        "example": "Reading about the ocean is not the same as swimming in it.",
+        "action": "Do something with full attention and no labels for one minute."
+      },
+      {
+        "title": "Live in the Present",
+        "chapter": "Chapter 4",
+        "summary": "The future is never here; only this moment is real.",
+        "example": "A person eating slowly tastes the food instead of planning tomorrow.",
+        "action": "Eat or walk for a minute with full attention."
+      },
+      {
+        "title": "Accept Uncertainty",
+        "chapter": "Chapter 5",
+        "summary": "Accepting that you cannot know everything brings freedom.",
+        "example": "A traveller relaxes when plans change instead of fighting the change.",
+        "action": "Let one uncertain thing be for now."
+      },
+      {
+        "title": "Death and Life",
+        "chapter": "Chapter 6",
+        "summary": "Facing impermanence can make life vivid and meaningful.",
+        "example": "A person who recovers from an illness spends more time with loved ones.",
+        "action": "Spend one hour today doing what matters most."
+      },
+      {
+        "title": "Spontaneous Action",
+        "chapter": "Chapter 7",
+        "summary": "When the mind is quiet, action can flow naturally.",
+        "example": "A musician stops overthinking and plays with the band.",
+        "action": "Do one familiar task without over-planning."
+      },
+      {
+        "title": "Be Here",
+        "chapter": "Conclusion",
+        "summary": "Peace comes from being present with what is, not from controlling everything.",
+        "example": "A reader sits by a window and simply watches the light.",
+        "action": "Sit still for three minutes and notice the present."
+      }
+    ],
+    "actionPlan": [
+      "Name one thing you cling to for comfort.",
+      "Do one activity fully without self-commentary.",
+      "Do something with full attention and no labels for one minute.",
+      "Eat or walk for a minute with full attention.",
+      "Let one uncertain thing be for now."
+    ],
+    "caveat": "The ideas are philosophical and can be misread as avoiding responsibilities. The point is awareness, not passivity.",
+    "graveLink": "clubhouse-fade"
+  },
+  {
+    "id": "beyond-good-and-evil",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Nietzsche",
+    "year": 1886,
+    "category": "Philosophy",
+    "cover": "assets/covers/beyond-good-and-evil.jpg",
+    "readTime": "11 min",
+    "tagline": "Nietzsche's challenge to ordinary morals and philosophical certainty.",
+    "oneLiner": "A collection of sharp aphorisms questioning truth, morality and the foundations of traditional philosophy.",
+    "bigIdea": "Nietzsche questions beliefs that seem obvious, including the idea that our moral values are simply 'true' or 'good'. He invites readers to examine where values come from, to think beyond simple opposites and to create their own lives with courage.",
+    "quotes": [
+      "He who has a why to live can bear almost any how.",
+      "There are no facts, only interpretations.",
+      "Becoming who you are requires courage."
+    ],
+    "lessons": [
+      {
+        "title": "Question the Will to Truth",
+        "chapter": "Preface and Part 1",
+        "summary": "Nietzsche asks why we value truth and whether philosophers hide their own assumptions.",
+        "example": "A reader asks why they trust one news source more than another.",
+        "action": "Question one belief you have never examined."
+      },
+      {
+        "title": "Good and Evil as Perspectives",
+        "chapter": "Part 1",
+        "summary": "He argues that moral ideas have histories and serve different needs.",
+        "example": "A society that values humility may once have valued warriors.",
+        "action": "Ask where one moral rule you follow came from."
+      },
+      {
+        "title": "Beyond Simple Opposites",
+        "chapter": "Part 2",
+        "summary": "Not everything is purely good or bad; think in terms of context and consequences.",
+        "example": "Ambition can build a business as easily as it can harm a family.",
+        "action": "Look for nuance in one issue you see as black and white."
+      },
+      {
+        "title": "The Free Spirit",
+        "chapter": "Part 2",
+        "summary": "A free thinker tests ideas and learns to live with uncertainty.",
+        "example": "A student changes her mind after reading a stronger argument.",
+        "action": "Consider changing one position if the evidence is stronger."
+      },
+      {
+        "title": "The Herd and the Individual",
+        "chapter": "Part 5",
+        "summary": "Nietzsche warns against accepting the crowd's values without thought.",
+        "example": "A person chooses a less prestigious career path that fits her.",
+        "action": "Name one choice you make because it is expected."
+      },
+      {
+        "title": "Power and Self-Overcoming",
+        "chapter": "Part 1",
+        "summary": "He sees life as a drive to grow and overcome oneself, not to dominate others.",
+        "example": "A writer pushes her skills further rather than comparing herself with rivals.",
+        "action": "Set one challenge that stretches your abilities."
+      },
+      {
+        "title": "Create Your Own Values",
+        "chapter": "Part 9",
+        "summary": "He calls for a nobility of spirit that creates values and accepts responsibility.",
+        "example": "A volunteer commits to a cause she chose for herself.",
+        "action": "Write your own definition of a good life."
+      },
+      {
+        "title": "Think with a Hammer",
+        "chapter": "Conclusion",
+        "summary": "Test ideas and values by tapping them for emptiness or strength.",
+        "example": "A reader tests a popular slogan by asking who it benefits.",
+        "action": "Test one popular idea by asking who benefits from it."
+      }
+    ],
+    "actionPlan": [
+      "Question one belief you have never examined.",
+      "Ask where one moral rule you follow came from.",
+      "Look for nuance in one issue you see as black and white.",
+      "Consider changing one position if the evidence is stronger.",
+      "Name one choice you make because it is expected."
+    ],
+    "caveat": "Nietzsche's writing is deliberately provocative and has been misused politically. Read him as a thinker who questions assumptions, not as a guide to cruelty.",
+    "graveLink": "cambridge-analytica"
+  },
+  {
+    "id": "the-interpretation-of-dreams",
+    "title": "The Interpretation of Dreams",
+    "author": "Sigmund Freud",
+    "year": 1899,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-interpretation-of-dreams.jpg",
+    "readTime": "11 min",
+    "tagline": "Freud's famous study of dreams as paths to hidden wishes.",
+    "oneLiner": "Freud argues that dreams are coded expressions of unconscious wishes and shows how to interpret them.",
+    "bigIdea": "Dreams are not meaningless noise. Freud proposed that during sleep, hidden wishes and fears slip past the mind's guard in disguised form. By examining the day's residue and associations, a dreamer can uncover what a dream may be expressing.",
+    "quotes": [
+      "The dream is the guardian of sleep.",
+      "A dream is often a disguised wish.",
+      "The unconscious speaks through images."
+    ],
+    "lessons": [
+      {
+        "title": "Dreams Have Meaning",
+        "chapter": "Chapter 1",
+        "summary": "Freud rejects the view that dreams are random and looks for patterns and wishes.",
+        "example": "A man dreams of missing a train before a job interview.",
+        "action": "Write one recent dream and the day before it."
+      },
+      {
+        "title": "The Dream Work",
+        "chapter": "Chapter 2",
+        "summary": "Dreams disguise thoughts through condensation, displacement and symbolism.",
+        "example": "One dream figure may combine traits of several real people.",
+        "action": "Notice one strange combination in a dream you recall."
+      },
+      {
+        "title": "Wish Fulfilment",
+        "chapter": "Chapter 3",
+        "summary": "Freud sees many dreams as hidden wishes, often related to the previous day.",
+        "example": "A hungry student dreams of a feast.",
+        "action": "Ask what simple wish a dream might express."
+      },
+      {
+        "title": "Free Association",
+        "chapter": "Chapter 4",
+        "summary": "Interpretation uses the dreamer's own associations rather than a fixed symbol dictionary.",
+        "example": "A patient links a dream of water to a memory of losing a pet.",
+        "action": "Write whatever comes to mind about one dream image."
+      },
+      {
+        "title": "The Day's Residue",
+        "chapter": "Chapter 4",
+        "summary": "Recent events often appear in dreams as material for deeper concerns.",
+        "example": "A conflict at work appears as an argument with a stranger in a dream.",
+        "action": "Compare a dream with the day's main event."
+      },
+      {
+        "title": "Anxiety Dreams",
+        "chapter": "Chapter 5",
+        "summary": "Anxiety dreams can show fears and conflict the mind is working through.",
+        "example": "A student dreams of a blank exam paper the week before a test.",
+        "action": "Write one worry and notice how it shows up in dreams."
+      },
+      {
+        "title": "Children's Dreams",
+        "chapter": "Chapter 3",
+        "summary": "Simple wishes often appear plainly in children's dreams.",
+        "example": "A child dreams of the toy she wanted that day.",
+        "action": "Recall a childhood dream if you can."
+      },
+      {
+        "title": "Limits and Legacy",
+        "chapter": "Conclusion",
+        "summary": "Freud's theory shaped psychology and culture, though many claims remain debated.",
+        "example": "A reader uses dream journaling for reflection without treating every symbol as literal.",
+        "action": "Keep a dream note by your bed for one week."
+      }
+    ],
+    "actionPlan": [
+      "Write one recent dream and the day before it.",
+      "Notice one strange combination in a dream you recall.",
+      "Ask what simple wish a dream might express.",
+      "Write whatever comes to mind about one dream image.",
+      "Compare a dream with the day's main event."
+    ],
+    "caveat": "Many of Freud's specific claims about dreams and sexual wishes are not supported by modern evidence. Use dream reflection as a personal tool, not a diagnosis.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "the-crowd",
+    "title": "The Crowd",
+    "author": "Gustave Le Bon",
+    "year": 1895,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-crowd.jpg",
+    "readTime": "11 min",
+    "tagline": "A classic study of how people think and behave in groups.",
+    "oneLiner": "Le Bon describes how individuals change when they become part of a crowd, for better and worse.",
+    "bigIdea": "In a crowd, people lose some individual judgment and become more emotional and suggestible. Le Bon argued that leaders use simple images and repetition to move crowds. His ideas influenced later study of group behaviour, though some claims are exaggerated.",
+    "quotes": [
+      "The crowd is a single being with its own character.",
+      "Ideas spread through images and repetition.",
+      "An individual in a crowd is not just one person among many."
+    ],
+    "lessons": [
+      {
+        "title": "The Crowd Mind",
+        "chapter": "Book 1",
+        "summary": "People in a crowd feel stronger emotions and less personal responsibility.",
+        "example": "A peaceful protest turns angry when a few people start shouting.",
+        "action": "Notice how your mood changes in a group."
+      },
+      {
+        "title": "Contagion",
+        "chapter": "Book 1",
+        "summary": "Emotions and actions spread quickly among people in a crowd.",
+        "example": "Panic spreads in a crowded hall when one person shouts fire.",
+        "action": "Stay calm and check facts when others panic."
+      },
+      {
+        "title": "Images and Slogans",
+        "chapter": "Book 2",
+        "summary": "Crowds respond to vivid images and simple phrases more than to detailed reasons.",
+        "example": "A short slogan moves a rally faster than a long report.",
+        "action": "Look for the simple image behind a message you hear."
+      },
+      {
+        "title": "Leaders and Authority",
+        "chapter": "Book 3",
+        "summary": "Leaders hold influence through confidence, repetition and a clear promise.",
+        "example": "A leader repeats the same hopeful phrase at every speech.",
+        "action": "Ask what a leader repeats and why."
+      },
+      {
+        "title": "Repetition Works",
+        "chapter": "Book 2",
+        "summary": "Repeated claims begin to feel true to listeners.",
+        "example": "An advertisement repeated for weeks starts to feel familiar and believable.",
+        "action": "Notice one claim you have heard repeated often."
+      },
+      {
+        "title": "Races and Nations",
+        "chapter": "Book 3",
+        "summary": "Le Bon wrote about national character in ways that reflect the prejudices of his time.",
+        "example": "He treats nations as having fixed traits.",
+        "action": "Question a generalisation about a group of people."
+      },
+      {
+        "title": "The Power of Belief",
+        "chapter": "Book 1",
+        "summary": "Shared beliefs can move people to great sacrifice.",
+        "example": "Volunteers give up weekends for a cause they believe in.",
+        "action": "Name one belief that motivates your choices."
+      },
+      {
+        "title": "Use the Insight Carefully",
+        "chapter": "Conclusion",
+        "summary": "Understanding crowds helps you resist manipulation and communicate better.",
+        "example": "A voter checks a viral claim before sharing it with friends.",
+        "action": "Pause before sharing an emotional post."
+      }
+    ],
+    "actionPlan": [
+      "Notice how your mood changes in a group.",
+      "Stay calm and check facts when others panic.",
+      "Look for the simple image behind a message you hear.",
+      "Ask what a leader repeats and why.",
+      "Notice one claim you have heard repeated often."
+    ],
+    "caveat": "The book contains outdated and prejudiced views about race and gender. Its useful ideas about group behaviour should be read critically.",
+    "graveLink": "cambridge-analytica"
+  },
+  {
+    "id": "the-lonely-crowd",
+    "title": "The Lonely Crowd",
+    "author": "David Riesman",
+    "year": 1950,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-lonely-crowd.jpg",
+    "readTime": "11 min",
+    "tagline": "A study of changing social character in modern America.",
+    "oneLiner": "Riesman describes how people moved from being guided by tradition to being guided by inner values and then by what others think.",
+    "bigIdea": "Societies shape personality. In earlier times people were tradition-directed; later they became inner-directed, guided by strong values learned early. Modern consumer societies push people toward being other-directed, constantly adjusting to what peers expect.",
+    "quotes": [
+      "People may become anxious when their guide is the approval of others.",
+      "Inner direction gave people a strong compass.",
+      "The opinions of others can become a subtle ruler."
+    ],
+    "lessons": [
+      {
+        "title": "Three Social Characters",
+        "chapter": "Chapter 1",
+        "summary": "Riesman describes tradition-, inner- and other-directed people.",
+        "example": "A village elder follows custom; a reformer follows personal conviction; a teenager follows trends.",
+        "action": "Ask what guides most of your decisions."
+      },
+      {
+        "title": "Inner Direction",
+        "chapter": "Chapter 2",
+        "summary": "Inner-directed people carry strong values from childhood and pursue goals steadily.",
+        "example": "A doctor from a family of doctors works long hours from a sense of duty.",
+        "action": "Name one value you would keep even without approval."
+      },
+      {
+        "title": "Other Direction",
+        "chapter": "Chapter 2",
+        "summary": "Other-directed people seek approval from peers and adjust constantly.",
+        "example": "A shopper chooses a brand mainly because friends like it.",
+        "action": "Notice one choice made for approval."
+      },
+      {
+        "title": "The Peer Group",
+        "chapter": "Chapter 3",
+        "summary": "Friends and colleagues become powerful guides in modern life.",
+        "example": "A young worker checks what the team does before deciding how to dress.",
+        "action": "Spend a day noticing what you copy from others."
+      },
+      {
+        "title": "Apathy and Conformity",
+        "chapter": "Chapter 4",
+        "summary": "Too much attention to others can produce quiet conformity.",
+        "example": "A team never raises a concern because everyone seems fine.",
+        "action": "Raise one honest concern in a group."
+      },
+      {
+        "title": "Politics and Work",
+        "chapter": "Chapter 5",
+        "summary": "Other-directed people often value smooth relationships and consensus.",
+        "example": "A manager prefers a friendly meeting over a tough decision.",
+        "action": "Notice whether a decision needs more honesty than harmony."
+      },
+      {
+        "title": "Autonomy Is Possible",
+        "chapter": "Conclusion",
+        "summary": "Knowing these pressures helps people act with more personal freedom.",
+        "example": "A reader chooses a hobby he loves rather than one that looks impressive.",
+        "action": "Choose one activity for your own enjoyment."
+      },
+      {
+        "title": "Find Your Compass",
+        "chapter": "Reading It Today",
+        "summary": "Balance inner values with healthy connection to others.",
+        "example": "A person listens to friends but makes a final decision from her own values.",
+        "action": "Write a short personal statement of values."
+      }
+    ],
+    "actionPlan": [
+      "Ask what guides most of your decisions.",
+      "Name one value you would keep even without approval.",
+      "Notice one choice made for approval.",
+      "Spend a day noticing what you copy from others.",
+      "Raise one honest concern in a group."
+    ],
+    "caveat": "The book uses broad historical character types that later sociologists criticised as simplified. Read it as a lens on peer pressure, not a proven map of society.",
+    "graveLink": "better-place"
+  },
+  {
+    "id": "the-origins-of-totalitarianism",
+    "title": "The Origins of Totalitarianism",
+    "author": "Hannah Arendt",
+    "year": 1951,
+    "category": "History",
+    "cover": "assets/covers/the-origins-of-totalitarianism.jpg",
+    "readTime": "11 min",
+    "tagline": "How loneliness, ideology and terror made total rule possible.",
+    "oneLiner": "Hannah Arendt analyses the conditions that gave rise to Nazism and Stalinism.",
+    "bigIdea": "Totalitarian movements grow when people feel isolated and uprooted. They offer a total explanation of the world and demand loyalty. Terror and propaganda keep people atomised and obedient. Arendt shows how loneliness can become a political danger.",
+    "quotes": [
+      "The ideal subject of total rule is a person for whom the distinction between fact and fiction no longer exists.",
+      "Loneliness prepares people for total domination.",
+      "Totalitarianism turns people into interchangeable parts."
+    ],
+    "lessons": [
+      {
+        "title": "Loneliness and Uprooting",
+        "chapter": "Part 2: Imperialism",
+        "summary": "When people lose community and place, they can become open to extremist movements.",
+        "example": "A displaced family struggles to belong and responds to a group that offers simple belonging.",
+        "action": "Notice a person near you who seems isolated and reach out."
+      },
+      {
+        "title": "The Role of Ideology",
+        "chapter": "Part 3: Totalitarianism",
+        "summary": "An ideology that explains everything can attract people who feel lost.",
+        "example": "A movement claims all problems come from one enemy.",
+        "action": "Ask whether an explanation you hear leaves room for facts."
+      },
+      {
+        "title": "Propaganda and Lies",
+        "chapter": "Part 3",
+        "summary": "Repeated lies can make people doubt truth itself.",
+        "example": "A newspaper invents a story that others must deny, spreading confusion.",
+        "action": "Check one surprising claim against reliable sources."
+      },
+      {
+        "title": "Terror and Fear",
+        "chapter": "Part 3",
+        "summary": "Fear keeps people passive, while terror destroys trust among neighbours.",
+        "example": "People stop helping a neighbour who is arrested.",
+        "action": "Practice one act of solidarity with someone under pressure."
+      },
+      {
+        "title": "The Camps",
+        "chapter": "Part 3",
+        "summary": "Concentration camps were places of complete domination designed to erase human personality.",
+        "example": "Prisoners are treated as interchangeable units with no rights.",
+        "action": "Remember one historical victim and their name."
+      },
+      {
+        "title": "The Masses",
+        "chapter": "Part 1: Antisemitism",
+        "summary": "Movements gain from people who are not committed to any party but feel left out.",
+        "example": "A lonely clerk joins a rally because it makes him feel important.",
+        "action": "Think about what need a movement might satisfy."
+      },
+      {
+        "title": "The Loss of Politics",
+        "chapter": "Part 3",
+        "summary": "Arendt distinguishes total rule from ordinary dictatorship: it seeks total control.",
+        "example": "A government rewrites history and monitors private life.",
+        "action": "Value one place where you can speak freely."
+      },
+      {
+        "title": "A Free Public World",
+        "chapter": "Conclusion",
+        "summary": "Freedom needs public spaces where people can act and speak together.",
+        "example": "A community meeting lets neighbours disagree openly.",
+        "action": "Take part in one open discussion this week."
+      }
+    ],
+    "actionPlan": [
+      "Notice a person near you who seems isolated and reach out.",
+      "Ask whether an explanation you hear leaves room for facts.",
+      "Check one surprising claim against reliable sources.",
+      "Practice one act of solidarity with someone under pressure.",
+      "Remember one historical victim and their name."
+    ],
+    "caveat": "Arendt's historical analysis is debated and not a simple checklist for every regime. It is dense and written for careful readers.",
+    "graveLink": "ozy-media"
+  },
+  {
+    "id": "the-open-society-and-its-enemies",
+    "title": "The Open Society and Its Enemies",
+    "author": "Karl Popper",
+    "year": 1945,
+    "category": "Philosophy",
+    "cover": "assets/covers/the-open-society-and-its-enemies.jpg",
+    "readTime": "11 min",
+    "tagline": "A defence of free, critical and improvable societies.",
+    "oneLiner": "Popper argues for open societies that allow criticism and peaceful change, and critiques thinkers who claim to know the perfect future.",
+    "bigIdea": "No one has certain knowledge of the ideal society. We make progress by trial and error, criticising ideas and removing what fails. Open societies allow this process and protect freedom. Closed societies claim a mastery of history and end up causing suffering.",
+    "quotes": [
+      "Our knowledge is always tentative and open to revision.",
+      "We should prefer an open society to a closed one.",
+      "The attempt to make heaven on earth often creates hell."
+    ],
+    "lessons": [
+      {
+        "title": "Fallibilism",
+        "chapter": "Introduction",
+        "summary": "All our knowledge may be wrong and should stay open to criticism.",
+        "example": "A scientist's theory is useful until a better one replaces it.",
+        "action": "State one belief you are willing to test."
+      },
+      {
+        "title": "Against Utopian Planning",
+        "chapter": "Chapter 9",
+        "summary": "Big plans to remake society completely often ignore unforeseen harms.",
+        "example": "A radical reform disrupts food supplies and causes hardship.",
+        "action": "Choose one small gradual change over a risky big plan."
+      },
+      {
+        "title": "Piecemeal Engineering",
+        "chapter": "Chapter 9",
+        "summary": "Prefer small reforms that can be corrected step by step.",
+        "example": "A city tests a small bike lane before building a network.",
+        "action": "Try one small improvement to a system you use."
+      },
+      {
+        "title": "The Open Society",
+        "chapter": "Chapter 10",
+        "summary": "Open societies allow citizens to change leaders and ideas without violence.",
+        "example": "Voters replace a failing party through elections.",
+        "action": "Support one peaceful way to voice concerns."
+      },
+      {
+        "title": "The Critique of Plato",
+        "chapter": "Part 1",
+        "summary": "Popper argues Plato's ideal state suppresses criticism and concentrates power.",
+        "example": "A ruler claims to know the good for everyone and blocks debate.",
+        "action": "Ask who gets to criticise a plan in your group."
+      },
+      {
+        "title": "The Critique of Hegel and Marx",
+        "chapter": "Part 2",
+        "summary": "Claims about inevitable historical laws can justify harsh means.",
+        "example": "Leaders excuse suffering today by promising a perfect tomorrow.",
+        "action": "Be wary of arguments that justify harm for a promised future."
+      },
+      {
+        "title": "Tolerance and Its Limits",
+        "chapter": "Chapter 18",
+        "summary": "A free society should be tolerant, but cannot tolerate those who destroy freedom.",
+        "example": "A society bans incitement to violence while protecting peaceful speech.",
+        "action": "Balance openness with clear limits in one discussion."
+      },
+      {
+        "title": "Reason and Responsibility",
+        "chapter": "Conclusion",
+        "summary": "Freedom asks citizens to think for themselves and take part.",
+        "example": "A reader checks a policy claim before voting.",
+        "action": "Learn one issue and discuss it politely."
+      }
+    ],
+    "actionPlan": [
+      "State one belief you are willing to test.",
+      "Choose one small gradual change over a risky big plan.",
+      "Try one small improvement to a system you use.",
+      "Support one peaceful way to voice concerns.",
+      "Ask who gets to criticise a plan in your group."
+    ],
+    "caveat": "The book is long and polemical, with strong readings of historical philosophers. It is best read as a defence of critical thinking, not a neutral survey.",
+    "graveLink": "wamu-2008"
+  },
+  {
+    "id": "the-social-contract",
+    "title": "The Social Contract",
+    "author": "Jean-Jacques Rousseau",
+    "year": 1762,
+    "category": "Philosophy",
+    "cover": "assets/covers/the-social-contract.jpg",
+    "readTime": "11 min",
+    "tagline": "Rousseau's case for government based on the people's general will.",
+    "oneLiner": "Rousseau asks what makes political authority legitimate and argues that citizens should govern themselves.",
+    "bigIdea": "People agree to live together under rules they collectively choose. Legitimate authority comes from the people's general will, aimed at the common good. Freedom is not doing whatever you like; it is living under laws you have helped make.",
+    "quotes": [
+      "Man is born free, and everywhere he is in chains.",
+      "The general will is always right.",
+      "The people are the true sovereign."
+    ],
+    "lessons": [
+      {
+        "title": "The Problem of Authority",
+        "chapter": "Book 1",
+        "summary": "How can people be bound by rules and still be free?",
+        "example": "A village debates whether to accept a new rule about shared water.",
+        "action": "Ask what makes a rule in your group legitimate."
+      },
+      {
+        "title": "The Social Contract",
+        "chapter": "Book 1",
+        "summary": "Citizens agree to live under common rules that protect all.",
+        "example": "A community agrees to pay for a fire service that benefits everyone.",
+        "action": "Identify one shared agreement you rely on."
+      },
+      {
+        "title": "The General Will",
+        "chapter": "Book 2",
+        "summary": "Laws should aim at the common good, not private interests.",
+        "example": "A community chooses a park over a private contract.",
+        "action": "Ask what decision would serve everyone in a group you belong to."
+      },
+      {
+        "title": "Participation Matters",
+        "chapter": "Book 3",
+        "summary": "Citizens should take part in making laws, not just obey them.",
+        "example": "Residents attend a town meeting on a new tax.",
+        "action": "Join one decision-making meeting."
+      },
+      {
+        "title": "Good Laws and Education",
+        "chapter": "Book 4",
+        "summary": "Laws and habits shape citizens who care for the common good.",
+        "example": "A school teaches sharing and civic responsibility.",
+        "action": "Practice one habit that helps your community."
+      },
+      {
+        "title": "The Danger of Factions",
+        "chapter": "Book 2",
+        "summary": "Organised private interests can override the common will.",
+        "example": "A powerful company lobbies to weaken a health rule.",
+        "action": "Notice who benefits from a policy proposal."
+      },
+      {
+        "title": "Freedom and Limits",
+        "chapter": "Book 4",
+        "summary": "True freedom follows laws we helped choose.",
+        "example": "A cyclist stops at a red light that the city's citizens agreed on.",
+        "action": "Choose one agreed rule to respect today."
+      },
+      {
+        "title": "Risks of Rousseau's Idea",
+        "chapter": "Book 3",
+        "summary": "Who decides what the general will is? The idea can be misused by powerful leaders.",
+        "example": "A leader claims to speak for the people while silencing critics.",
+        "action": "Ask how a group can check its leadership."
+      }
+    ],
+    "actionPlan": [
+      "Ask what makes a rule in your group legitimate.",
+      "Identify one shared agreement you rely on.",
+      "Ask what decision would serve everyone in a group you belong to.",
+      "Join one decision-making meeting.",
+      "Practice one habit that helps your community."
+    ],
+    "caveat": "Rousseau's idea of the general will is controversial and can be twisted to justify tyranny. Modern freedom also needs rights that protect minorities from majorities.",
+    "graveLink": "wamu-2008"
+  },
+  {
+    "id": "the-rise-and-fall-of-the-third-reich",
+    "title": "The Rise and Fall of the Third Reich",
+    "author": "William L. Shirer",
+    "year": 1960,
+    "category": "History",
+    "cover": "assets/covers/the-rise-and-fall-of-the-third-reich.jpg",
+    "readTime": "11 min",
+    "tagline": "A detailed account of how Nazi Germany rose and collapsed.",
+    "oneLiner": "Journalist and historian William Shirer tells the story of Hitler's Germany from its origins to its defeat.",
+    "bigIdea": "The Nazi state was not inevitable. It grew through political opportunism, intimidation, propaganda and the failure of other leaders to resist. Shirer shows how democracy can be transformed from within and how total power leads to ruin.",
+    "quotes": [
+      "The people can be fooled, but history judges.",
+      "A nation that gives up freedom loses everything.",
+      "Propaganda, repetition and fear made dictatorship possible."
+    ],
+    "lessons": [
+      {
+        "title": "The Early Years of Hitler",
+        "chapter": "Book 1",
+        "summary": "Hitler's early failures and the Weimar Republic's troubles created opportunities.",
+        "example": "Economic crisis and anger made extremist parties popular.",
+        "action": "Notice how economic stress affects politics today."
+      },
+      {
+        "title": "Taking Power Legally",
+        "chapter": "Book 2",
+        "summary": "Nazis used elections, intimidation and emergency laws to gain control.",
+        "example": "A false emergency lets leaders suspend civil rights.",
+        "action": "Ask what checks protect freedom in your country."
+      },
+      {
+        "title": "Propaganda and Terror",
+        "chapter": "Book 3",
+        "summary": "Goebbels used radio and rallies, while the SS crushed opposition.",
+        "example": "Book burnings and secret police silence critics.",
+        "action": "Check the source of a political message you hear."
+      },
+      {
+        "title": "Rebuilding the Army",
+        "chapter": "Book 4",
+        "summary": "Hitler broke treaties and expanded the military while others looked away.",
+        "example": "Britain and France accept the occupation of the Rhineland without action.",
+        "action": "Think about how small ignored violations can grow."
+      },
+      {
+        "title": "The War Begins",
+        "chapter": "Book 6",
+        "summary": "The invasion of Poland triggered World War II.",
+        "example": "Germany attacks Poland in 1939 and Britain and France declare war.",
+        "action": "Learn one key date from this period."
+      },
+      {
+        "title": "The Holocaust",
+        "chapter": "Book 7",
+        "summary": "The Nazi regime murdered six million Jews and many others.",
+        "example": "Witnesses describe the systematic killings.",
+        "action": "Read one survivor's testimony."
+      },
+      {
+        "title": "Stalingrad and Turning Points",
+        "chapter": "Book 9",
+        "summary": "Germany's invasion of the Soviet Union ended in a turning point at Stalingrad.",
+        "example": "An army is surrounded and surrenders after months of cold and hunger.",
+        "action": "Reflect on one overreach in a plan you know."
+      },
+      {
+        "title": "Defeat and Aftermath",
+        "chapter": "Book 11",
+        "summary": "Germany is defeated, leaving Europe in ruins and revealing the full horror of the regime.",
+        "example": "Hitler kills himself in his bunker as Soviet troops arrive.",
+        "action": "Ask what lessons history offers for today."
+      }
+    ],
+    "actionPlan": [
+      "Notice how economic stress affects politics today.",
+      "Ask what checks protect freedom in your country.",
+      "Check the source of a political message you hear.",
+      "Think about how small ignored violations can grow.",
+      "Learn one key date from this period."
+    ],
+    "caveat": "Shirer wrote as a contemporary with strong personal views and some later-corrected details. Use it as a vivid narrative alongside modern scholarship.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "if-this-is-a-man",
+    "title": "If This Is a Man",
+    "author": "Primo Levi",
+    "year": 1947,
+    "category": "History",
+    "cover": "assets/covers/if-this-is-a-man.jpg",
+    "readTime": "11 min",
+    "tagline": "A calm, precise memoir of survival in Auschwitz.",
+    "oneLiner": "Primo Levi, an Italian chemist and Holocaust survivor, describes daily life in the concentration camp.",
+    "bigIdea": "Levi writes with restraint about the ordinary and extraordinary details of Auschwitz. He shows how the camp stripped people of names and humanity, and how small acts of solidarity and curiosity kept some alive. The book asks what it means to remain human.",
+    "quotes": [
+      "If we could understand, we could also endure.",
+      "Forgetting is dangerous.",
+      "To survive, we need others to see us as human."
+    ],
+    "lessons": [
+      {
+        "title": "Arrival",
+        "chapter": "On the Bottom",
+        "summary": "New prisoners are stripped of belongings, names and identity.",
+        "example": "Levi is given a number instead of a name.",
+        "action": "Notice one small thing you take for granted."
+      },
+      {
+        "title": "The Value of Work",
+        "chapter": "On the Bottom",
+        "summary": "Small tasks and skills can help a prisoner survive.",
+        "example": "Levi uses his chemistry knowledge to work inside the camp.",
+        "action": "Use one of your skills to help someone this week."
+      },
+      {
+        "title": "The Camp Economy",
+        "chapter": "Initiation",
+        "summary": "Prisoners traded food, tools and favours to survive.",
+        "example": "A prisoner saves bread to trade for a spoon.",
+        "action": "Recognise one small exchange of kindness around you."
+      },
+      {
+        "title": "The Gray Zone",
+        "chapter": "The Saved and the Drowned",
+        "summary": "Levi describes the uncomfortable moral complexity of survival.",
+        "example": "Some prisoners are forced to take roles that help the camp.",
+        "action": "Avoid quick judgments about people in extreme situations."
+      },
+      {
+        "title": "Chemistry and Humanity",
+        "chapter": "The Canto of Ulysses",
+        "summary": "Levi recites Dante and finds meaning and beauty in memory.",
+        "example": "He tries to remember lines of poetry to share with a fellow prisoner.",
+        "action": "Memorise one line of writing that matters to you."
+      },
+      {
+        "title": "The Drowned and the Saved",
+        "chapter": "The Drowned",
+        "summary": "Those with resources or luck are more likely to survive; many others are not.",
+        "example": "A prisoner with a trade gets a lighter job.",
+        "action": "Remember someone whose story does not end happily."
+      },
+      {
+        "title": "Winter and Illness",
+        "chapter": "Buna",
+        "summary": "Cold and illness make survival harder, and choices become brutal.",
+        "example": "Levi dreams of being home and wakes to the camp.",
+        "action": "Write about a difficult season in your life."
+      },
+      {
+        "title": "Liberation and Memory",
+        "chapter": "Liberated",
+        "summary": "The war ends, but survivors carry the camp with them.",
+        "example": "Levi begins to write down what he saw.",
+        "action": "Write down one important memory you want to keep."
+      }
+    ],
+    "actionPlan": [
+      "Notice one small thing you take for granted.",
+      "Use one of your skills to help someone this week.",
+      "Recognise one small exchange of kindness around you.",
+      "Avoid quick judgments about people in extreme situations.",
+      "Memorise one line of writing that matters to you."
+    ],
+    "caveat": "Levi presents a personal account and deliberately avoids speaking for everyone. It is a heavy book about atrocity and should be read with care.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "king-leopolds-ghost",
+    "title": "King Leopold's Ghost",
+    "author": "Adam Hochschild",
+    "year": 1998,
+    "category": "History",
+    "cover": "assets/covers/king-leopolds-ghost.jpg",
+    "readTime": "11 min",
+    "tagline": "The hidden history of the Congo and the men who exposed it.",
+    "oneLiner": "A journalist tells how Belgium's King Leopold II exploited the Congo and how campaigners fought back.",
+    "bigIdea": "Colonial cruelty was often hidden behind talk of progress and philanthropy. Hochschild shows that exposing injustice requires documents, witnesses and determined activists. He also shows how ordinary people can make a difference against powerful interests.",
+    "quotes": [
+      "History is written by the witnesses, not only the victors.",
+      "Philanthropy can hide exploitation.",
+      "One witness can start a movement."
+    ],
+    "lessons": [
+      {
+        "title": "The Congo Project",
+        "chapter": "Chapter 1",
+        "summary": "Leopold II took control of a vast territory for its rubber and ivory.",
+        "example": "He presented his project as a mission to bring civilisation.",
+        "action": "Ask what a project's stated goal hides."
+      },
+      {
+        "title": "The Rubber Boom",
+        "chapter": "Chapters",
+        "summary": "New rubber demand led to forced labour and brutal quotas.",
+        "example": "Villages were forced to collect rubber under threat of violence.",
+        "action": "Learn where one everyday product comes from."
+      },
+      {
+        "title": "The Evidence",
+        "chapter": "Chapters",
+        "summary": "Missionaries and officials collected reports and photographs of the violence.",
+        "example": "A missionary's letter describes a village attacked.",
+        "action": "Keep a careful record of something wrong you witness."
+      },
+      {
+        "title": "Casement's Report",
+        "chapter": "Chapter 12",
+        "summary": "A diplomat travels and documents the abuse in detail.",
+        "example": "His report gives the campaign facts it needs.",
+        "action": "Write a short factual report of one problem you see."
+      },
+      {
+        "title": "The First Human Rights Campaign",
+        "chapter": "Chapters",
+        "summary": "Activists held meetings, wrote books and pressured governments.",
+        "example": "A global campaign writes both of a British consul's reports.",
+        "action": "Take one small action on a cause you care about."
+      },
+      {
+        "title": "Conrad and Heart of Darkness",
+        "chapter": "Chapters",
+        "summary": "Joseph Conrad's novel reflected what he saw in the Congo.",
+        "example": "His story of the ivory trader exposes the greed behind civilised language.",
+        "action": "Read a novel or story that questions power."
+      },
+      {
+        "title": "Power and Denial",
+        "chapter": "Chapter 19",
+        "summary": "The Belgian state and business interests denied and resisted reform.",
+        "example": "Officials argue that their work brings progress.",
+        "action": "Ask who benefits from the official story."
+      },
+      {
+        "title": "Memory and Justice",
+        "chapter": "Conclusion",
+        "summary": "Hochschild ends by asking how such crimes are remembered and forgotten.",
+        "example": "Statues of Leopold II become a subject of public debate.",
+        "action": "Learn one piece of overlooked history this month."
+      }
+    ],
+    "actionPlan": [
+      "Ask what a project's stated goal hides.",
+      "Learn where one everyday product comes from.",
+      "Keep a careful record of something wrong you witness.",
+      "Write a short factual report of one problem you see.",
+      "Take one small action on a cause you care about."
+    ],
+    "caveat": "Some of Hochschild's estimates of deaths are debated by historians. The book is a readable account of a brutal history, not a full academic survey.",
+    "graveLink": "gomechanic-india"
+  },
+  {
+    "id": "the-diary-of-a-young-girl",
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": 1947,
+    "category": "History",
+    "cover": "assets/covers/the-diary-of-a-young-girl.jpg",
+    "readTime": "11 min",
+    "tagline": "A teenager's honest diary from two years in hiding during the Holocaust.",
+    "oneLiner": "Anne Frank wrote about family, fear, love and hope while hiding from the Nazis in Amsterdam.",
+    "bigIdea": "Even in terrible circumstances, Anne writes with honesty, curiosity and humour about ordinary teenage life. The diary shows the human cost of persecution and reminds us that such things happen to real people with dreams and opinions.",
+    "quotes": [
+      "In spite of everything, I still believe that people are really good at heart.",
+      "I can shake off everything as I write.",
+      "Ideas and dreams live on even when people are taken away."
+    ],
+    "lessons": [
+      {
+        "title": "Going into Hiding",
+        "chapter": "June 1942",
+        "summary": "Anne's family hides in an annex behind an office as deportations increase.",
+        "example": "The family lives quietly behind a secret bookcase.",
+        "action": "Imagine one ordinary freedom you enjoy."
+      },
+      {
+        "title": "Life in the Annex",
+        "chapter": "1942-1943",
+        "summary": "Eight people share a small space with constant fear and small routines.",
+        "example": "They must stay silent during office hours.",
+        "action": "Notice how routine helps you in hard times."
+      },
+      {
+        "title": "Relationships with Family",
+        "chapter": "1943",
+        "summary": "Anne clashes with her parents and sister while also loving them.",
+        "example": "She writes about arguing with her mother and feeling guilty.",
+        "action": "Write about one family relationship honestly."
+      },
+      {
+        "title": "War Through a Window",
+        "chapter": "1944",
+        "summary": "Anne listens to news of the war and the Allies' progress.",
+        "example": "She writes about freedom and the beauty of nature outside.",
+        "action": "Look for something beautiful near you today."
+      },
+      {
+        "title": "Her Growth",
+        "chapter": "Spring 1944",
+        "summary": "Anne matures and writes more confidently about her future.",
+        "example": "She decides to become a writer.",
+        "action": "Write one goal you had as a teenager."
+      },
+      {
+        "title": "The Annex Arrested",
+        "chapter": "August 1944",
+        "summary": "The hiding place is discovered and the residents are taken away.",
+        "example": "The secret bookcase is opened by police.",
+        "action": "Learn one fact about the people who helped the Frank family."
+      },
+      {
+        "title": "Miep and the Helpers",
+        "chapter": "Context",
+        "summary": "Friends who brought food and news risked their lives.",
+        "example": "Miep and Jan Gies kept the family supplied for two years.",
+        "action": "Thank someone who has supported you in a hard time."
+      },
+      {
+        "title": "Why It Matters",
+        "chapter": "Legacy",
+        "summary": "Anne's diary reaches millions and gives a personal face to history.",
+        "example": "Her father publishes the diary after the war.",
+        "action": "Read one page of the diary or a similar testimony."
+      }
+    ],
+    "actionPlan": [
+      "Imagine one ordinary freedom you enjoy.",
+      "Notice how routine helps you in hard times.",
+      "Write about one family relationship honestly.",
+      "Look for something beautiful near you today.",
+      "Write one goal you had as a teenager."
+    ],
+    "caveat": "The diary documents one person's experience and is not a complete history of the Holocaust. It is frank and includes adolescent feelings and tensions.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "the-gulag-archipelago",
+    "title": "The Gulag Archipelago",
+    "author": "Aleksandr Solzhenitsyn",
+    "year": 1973,
+    "category": "History",
+    "cover": "assets/covers/the-gulag-archipelago.jpg",
+    "readTime": "11 min",
+    "tagline": "Testimony to the Soviet labour camp system and the human spirit.",
+    "oneLiner": "Solzhenitsyn documents the Soviet prison camps through his own experience and hundreds of survivor accounts.",
+    "bigIdea": "Solzhenitsyn argues that tyranny depends on ordinary people participating, and that courage means refusing to lie or obey unjust orders. He also warns that good and evil run through every person's heart, so everyone must guard against cruelty.",
+    "quotes": [
+      "Live not by lies.",
+      "The line between good and evil runs through every human heart.",
+      "One word of truth weighs more than the world."
+    ],
+    "lessons": [
+      {
+        "title": "Arrest and the System",
+        "chapter": "Part 1: The Prison Industry",
+        "summary": "People are arrested on vague charges and moved through a vast camp network.",
+        "example": "A soldier is sentenced for a joke about a leader.",
+        "action": "Notice how fear can silence speech."
+      },
+      {
+        "title": "The Interrogation",
+        "chapter": "Part 1",
+        "summary": "Investigators use isolation and pressure to force confessions.",
+        "example": "A prisoner signs a false confession to stop sleepless nights.",
+        "action": "Value the right to a fair hearing."
+      },
+      {
+        "title": "Life in the Camp",
+        "chapter": "Part 2: Perpetual Motion",
+        "summary": "Inmates survive hard labour, hunger and cold through endurance and cleverness.",
+        "example": "A prisoner hides a bit of bread to eat later.",
+        "action": "Do one hard task with patience today."
+      },
+      {
+        "title": "Nations and Dissent",
+        "chapter": "Part 3",
+        "summary": "The camps held many groups, including religious believers and national minorities.",
+        "example": "A believer keeps faith in secret.",
+        "action": "Respect someone whose beliefs differ from yours."
+      },
+      {
+        "title": "The Soul",
+        "chapter": "Part 4: The Soul and Barbed Wire",
+        "summary": "Some prisoners preserve dignity and meaning despite terrible conditions.",
+        "example": "A prisoner shares food with someone weaker.",
+        "action": "Do one quiet generous act today."
+      },
+      {
+        "title": "Resistance Through Truth",
+        "chapter": "Part 4",
+        "summary": "Keeping accurate memory is a form of resistance to lies.",
+        "example": "Solzhenitsyn writes and hides his manuscript.",
+        "action": "Write one true account of an event you witnessed."
+      },
+      {
+        "title": "Live Not by Lies",
+        "chapter": "Essay",
+        "summary": "Refuse to repeat or endorse what you know is false.",
+        "example": "A worker refuses to sign a false report.",
+        "action": "Say a polite truth where you were tempted to echo a lie."
+      },
+      {
+        "title": "Remember and Learn",
+        "chapter": "Conclusion",
+        "summary": "Forgetting danger invites it to return.",
+        "example": "A reader learns about a part of history not taught at school.",
+        "action": "Read one survivor's account this month."
+      }
+    ],
+    "actionPlan": [
+      "Notice how fear can silence speech.",
+      "Value the right to a fair hearing.",
+      "Do one hard task with patience today.",
+      "Respect someone whose beliefs differ from yours.",
+      "Do one quiet generous act today."
+    ],
+    "caveat": "Solzhenitsyn is a powerful witness but not a neutral historian. Some numbers and claims are disputed, and the book is very long and intense.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "the-twelve-caesars",
+    "title": "The Twelve Caesars",
+    "author": "Suetonius",
+    "year": 121,
+    "category": "History",
+    "cover": "assets/covers/the-twelve-caesars.jpg",
+    "readTime": "11 min",
+    "tagline": "Scandal, power and character in the first Roman emperors.",
+    "oneLiner": "A Roman historian writes short, vivid biographies of Julius Caesar and the first eleven emperors.",
+    "bigIdea": "Suetonius shows how absolute power shapes character. He mixes public achievements with private vices, gossip and anecdotes. The book is a window into Roman politics and a lesson in how unchecked power can corrupt.",
+    "quotes": [
+      "Power reveals character.",
+      "A ruler's private habits shape public life.",
+      "History is full of warnings about unchecked power."
+    ],
+    "lessons": [
+      {
+        "title": "Julius Caesar",
+        "chapter": "Caesar",
+        "summary": "Caesar's ambition and military success led to civil war and dictatorship.",
+        "example": "Caesar crosses the Rubicon with his army and takes Rome.",
+        "action": "Ask when ambition crosses a line."
+      },
+      {
+        "title": "Augustus",
+        "chapter": "Augustus",
+        "summary": "Augustus built a stable empire while preserving the image of republican rule.",
+        "example": "He says he restored the Republic while keeping all power.",
+        "action": "Notice the gap between image and reality."
+      },
+      {
+        "title": "Tiberius",
+        "chapter": "Tiberius",
+        "summary": "Tiberius withdrew to Capri and left a mix of competent rule and fear.",
+        "example": "He governs from an island while informers thrive.",
+        "action": "Ask how a leader's absence affects an organisation."
+      },
+      {
+        "title": "Caligula",
+        "chapter": "Caligula",
+        "summary": "Caligula's erratic rule and cruelty shocked Rome.",
+        "example": "He demands to be treated like a god.",
+        "action": "List signs of unhealthy worship of a leader."
+      },
+      {
+        "title": "Claudius",
+        "chapter": "Claudius",
+        "summary": "Claudius expanded Roman citizenship and conquered Britain despite being mocked.",
+        "example": "He grants rights to provincial elites.",
+        "action": "Look beyond first impressions of a person's abilities."
+      },
+      {
+        "title": "Nero",
+        "chapter": "Nero",
+        "summary": "Nero's extravagance and cruelty ended in rebellion and suicide.",
+        "example": "He is blamed for the great fire of Rome.",
+        "action": "Notice how unchecked spending harms a group."
+      },
+      {
+        "title": "The Historian's Methods",
+        "chapter": "Reading Suetonius",
+        "summary": "Suetonius uses gossip and anecdote along with records.",
+        "example": "He reports colourful stories about emperors' private lives.",
+        "action": "Check one vivid story against another source."
+      },
+      {
+        "title": "Power and Character",
+        "chapter": "Conclusion",
+        "summary": "The biographies suggest that institutions matter more than hoping for good rulers.",
+        "example": "Rome's senate fails to control an emperor.",
+        "action": "Support one check on power in your community."
+      }
+    ],
+    "actionPlan": [
+      "Ask when ambition crosses a line.",
+      "Notice the gap between image and reality.",
+      "Ask how a leader's absence affects an organisation.",
+      "List signs of unhealthy worship of a leader.",
+      "Look beyond first impressions of a person's abilities."
+    ],
+    "caveat": "Suetonius repeats gossip and was not trying to be a modern objective historian. Treat the colourful stories with caution.",
+    "graveLink": "pan-am-fall"
+  },
+  {
+    "id": "pale-blue-dot",
+    "title": "Pale Blue Dot",
+    "author": "Carl Sagan",
+    "year": 1994,
+    "category": "History",
+    "cover": "assets/covers/pale-blue-dot.jpg",
+    "readTime": "11 min",
+    "tagline": "A vision of humanity's place in the vast cosmos.",
+    "oneLiner": "Sagan reflects on space exploration, Earth's fragility and our responsibility to each other.",
+    "bigIdea": "From space, Earth is a tiny pale blue dot with no visible borders. Sagan argues that our shared planet and common future should unite us. Space science gives us perspective and humility.",
+    "quotes": [
+      "That's here. That's home. That's us.",
+      "In our obscurity, in all this vastness, there is no hint that help will come from elsewhere.",
+      "Our planet is a lonely speck in the great enveloping cosmic dark."
+    ],
+    "lessons": [
+      {
+        "title": "The Pale Blue Dot",
+        "chapter": "Chapter 1",
+        "summary": "A distant photo of Earth shows how small and fragile our world is.",
+        "example": "Voyager 1 photographs Earth from billions of miles away.",
+        "action": "Explain the photo in one sentence in your own words."
+      },
+      {
+        "title": "Perspective and Humility",
+        "chapter": "Chapter 1",
+        "summary": "Cosmic scale shrinks our conflicts and reminds us to care for our planet.",
+        "example": "Sagan lists the wars fought over tiny territories.",
+        "action": "Step back from a small conflict and see the bigger picture."
+      },
+      {
+        "title": "Planetary Exploration",
+        "chapter": "Chapters 2-4",
+        "summary": "Sending probes to other planets teaches us about Earth and the solar system.",
+        "example": "Robotic explorers map Mars and Venus.",
+        "action": "Learn one fact about another planet."
+      },
+      {
+        "title": "The Dangers of Our Technology",
+        "chapter": "Chapters 5-6",
+        "summary": "Nuclear weapons and environmental damage threaten our survival.",
+        "example": "A war could destroy most of civilisation.",
+        "action": "Reduce one small harm you cause to the environment."
+      },
+      {
+        "title": "Communication and Alien Life",
+        "chapter": "Chapter 7",
+        "summary": "Sagan wonders about contact with other minds while respecting science.",
+        "example": "Pioneer and Voyager carry messages for distant civilisations.",
+        "action": "Think about how you would describe humanity to an outsider."
+      },
+      {
+        "title": "The Future of Space Travel",
+        "chapter": "Chapters 8-10",
+        "summary": "Long journeys need new ideas, careful planning and cooperation.",
+        "example": "Interstellar travel would take generations with current technology.",
+        "action": "Support one science project or museum in your area."
+      },
+      {
+        "title": "Our Responsibility",
+        "chapter": "Conclusion",
+        "summary": "Humanity is responsible for its own future. We should grow up as a species.",
+        "example": "Sagan urges care for the pale blue dot that holds everyone we love.",
+        "action": "Choose one action that protects the shared planet."
+      },
+      {
+        "title": "Awe and Wonder",
+        "chapter": "Reflections",
+        "summary": "Studying the universe can inspire joy and curiosity.",
+        "example": "A clear night sky amazes a child.",
+        "action": "Look at the night sky or a space image today."
+      }
+    ],
+    "actionPlan": [
+      "Explain the photo in one sentence in your own words.",
+      "Step back from a small conflict and see the bigger picture.",
+      "Learn one fact about another planet.",
+      "Reduce one small harm you cause to the environment.",
+      "Think about how you would describe humanity to an outsider."
+    ],
+    "caveat": "Sagan writes with passion and makes predictions about technology that may not arrive as expected. His broader call for responsibility remains practical.",
+    "graveLink": "hyperloop-one"
+  },
+  {
+    "id": "astrophysics-for-people-in-a-hurry",
+    "title": "Astrophysics for People in a Hurry",
+    "author": "Neil deGrasse Tyson",
+    "year": 2017,
+    "category": "Science",
+    "cover": "assets/covers/astrophysics-for-people-in-a-hurry.jpg",
+    "readTime": "11 min",
+    "tagline": "The basics of the universe in short, clear chapters.",
+    "oneLiner": "A fast tour through stars, galaxies, black holes and the origins of the cosmos.",
+    "bigIdea": "The universe has a story, and its main ideas can be shared in plain words without heavy maths. Tyson explains how atoms came from stars, how the Big Bang shaped everything and how humans fit into a vast, evolving cosmos.",
+    "quotes": [
+      "The atoms in your body were forged in stars.",
+      "The universe has no obligation to make sense to you.",
+      "We are the universe becoming aware of itself."
+    ],
+    "lessons": [
+      {
+        "title": "The Big Bang",
+        "chapter": "Chapter 1",
+        "summary": "The universe began hot and dense and has been expanding and cooling since.",
+        "example": "Remote galaxies move away from us, a sign of expansion.",
+        "action": "Imagine one point containing everything and try to picture it."
+      },
+      {
+        "title": "Atoms and Stars",
+        "chapter": "Chapter 2",
+        "summary": "Stars create heavier elements in their cores and spread them when they die.",
+        "example": "The iron in your blood came from an ancient star.",
+        "action": "Find one element in your body and learn where it formed."
+      },
+      {
+        "title": "Light and Distance",
+        "chapter": "Chapter 3",
+        "summary": "Light travels at a fixed speed, so looking far away is looking back in time.",
+        "example": "Sunlight takes about eight minutes to reach Earth.",
+        "action": "Look at the sun or stars and sense the travel time."
+      },
+      {
+        "title": "Dark Matter",
+        "chapter": "Chapter 5",
+        "summary": "Galaxies move in ways that suggest a hidden substance we call dark matter.",
+        "example": "Stars at the edge of a galaxy spin too fast for the visible mass alone.",
+        "action": "Notice one unknown you are comfortable admitting."
+      },
+      {
+        "title": "Dark Energy",
+        "chapter": "Chapter 5",
+        "summary": "The expansion of the universe is speeding up, driven by something called dark energy.",
+        "example": "Distant galaxies retreat faster than expected.",
+        "action": "Read one recent article about the expanding universe."
+      },
+      {
+        "title": "Black Holes",
+        "chapter": "Chapter 6",
+        "summary": "Very dense objects curve space so much that even light cannot escape.",
+        "example": "A black hole at a galaxy's centre holds millions of suns' worth of mass.",
+        "action": "Explain a black hole to someone in one sentence."
+      },
+      {
+        "title": "Planets and Life",
+        "chapter": "Chapter 4",
+        "summary": "Simple chemistry and water make life possible on some planets.",
+        "example": "Jupiter's moon Europa has an ocean under ice.",
+        "action": "Ask what conditions make life likely."
+      },
+      {
+        "title": "Cosmic Perspective",
+        "chapter": "Epilogue",
+        "summary": "Understanding the universe gives humility and wonder.",
+        "example": "Tyson describes the cosmic view as a way to unite people.",
+        "action": "Spend a few minutes looking up in wonder."
+      }
+    ],
+    "actionPlan": [
+      "Imagine one point containing everything and try to picture it.",
+      "Find one element in your body and learn where it formed.",
+      "Look at the sun or stars and sense the travel time.",
+      "Notice one unknown you are comfortable admitting.",
+      "Read one recent article about the expanding universe."
+    ],
+    "caveat": "It is a short introduction and skips technical detail. Some claims are simplified for clarity.",
+    "graveLink": "hyperloop-one"
+  },
+  {
+    "id": "the-art-of-statistics",
+    "title": "The Art of Statistics",
+    "author": "David Spiegelhalter",
+    "year": 2019,
+    "category": "Science",
+    "cover": "assets/covers/the-art-of-statistics.jpg",
+    "readTime": "11 min",
+    "tagline": "How to learn from data without being fooled.",
+    "oneLiner": "A statistician explains the essential ideas of data, uncertainty and evidence in real examples.",
+    "bigIdea": "Statistics is a practical way to learn from evidence. It helps us separate signal from noise, understand uncertainty and judge claims. Good statistical thinking needs curiosity and a sense of proportion, not just formulas.",
+    "quotes": [
+      "Data are not facts until interpreted.",
+      "Uncertainty is part of knowledge.",
+      "Ask what question the data can answer."
+    ],
+    "lessons": [
+      {
+        "title": "Start with a Question",
+        "chapter": "Chapter 1",
+        "summary": "Good analysis begins with a clear question and a plan for data.",
+        "example": "A team wants to know if a new teaching method improves scores before testing it.",
+        "action": "Write a precise question before collecting data."
+      },
+      {
+        "title": "Summarise and Visualise",
+        "chapter": "Chapter 2",
+        "summary": "Averages and charts can inform, but they can also hide variation.",
+        "example": "An average income hides a huge gap between rich and poor.",
+        "action": "Look for the spread behind one average you see."
+      },
+      {
+        "title": "Correlation Is Not Causation",
+        "chapter": "Chapter 3",
+        "summary": "Two things moving together may share another cause or happen by chance.",
+        "example": "Ice cream sales and drownings rise in summer because of hot weather.",
+        "action": "Find a possible third cause for a correlation you hear."
+      },
+      {
+        "title": "Probability and Risk",
+        "chapter": "Chapter 4",
+        "summary": "Probabilities describe uncertainty, and people often misread them.",
+        "example": "A 20 percent rain chance means it may rain, not that it will rain in 20 percent of the area.",
+        "action": "Translate one percentage into natural frequencies."
+      },
+      {
+        "title": "Sampling and Bias",
+        "chapter": "Chapter 5",
+        "summary": "A sample must represent the group you want to learn about.",
+        "example": "A survey of gym members says little about the general population.",
+        "action": "Ask who was left out of a survey you read."
+      },
+      {
+        "title": "Uncertainty and Confidence",
+        "chapter": "Chapter 6",
+        "summary": "Estimates come with ranges. A single number can create false confidence.",
+        "example": "An election poll gives a range of likely vote shares.",
+        "action": "Report an estimate as a range next time."
+      },
+      {
+        "title": "Testing Claims",
+        "chapter": "Chapter 7",
+        "summary": "Statistical tests help judge whether a result could be chance.",
+        "example": "A drug trial shows improvement larger than random variation.",
+        "action": "Ask how likely a result would be by chance."
+      },
+      {
+        "title": "Making Good Decisions",
+        "chapter": "Conclusion",
+        "summary": "Statistics supports better decisions in health, policy and daily life.",
+        "example": "A patient weighs benefits and risks using clear numbers.",
+        "action": "Use one statistical question on a news story today."
+      }
+    ],
+    "actionPlan": [
+      "Write a precise question before collecting data.",
+      "Look for the spread behind one average you see.",
+      "Find a possible third cause for a correlation you hear.",
+      "Translate one percentage into natural frequencies.",
+      "Ask who was left out of a survey you read."
+    ],
+    "caveat": "The book uses examples from medicine and policy and needs some attention to follow. It is an introduction, not a full textbook.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "the-signal-and-the-noise",
+    "title": "The Signal and the Noise",
+    "author": "Nate Silver",
+    "year": 2012,
+    "category": "Science",
+    "cover": "assets/covers/the-signal-and-the-noise.jpg",
+    "readTime": "11 min",
+    "tagline": "Why so many predictions fail and how some succeed.",
+    "oneLiner": "Nate Silver studies forecasting in weather, elections, sports, finance and climate.",
+    "bigIdea": "Good predictions require acknowledging uncertainty and updating beliefs as evidence arrives. Bad forecasts often come from overconfidence, bad incentives or ignoring base rates. The goal is to find the signal in the noise.",
+    "quotes": [
+      "The signal is the truth. The noise is what distracts us from the truth.",
+      "Most predictions fail because forecasters are overconfident.",
+      "Think probabilistically, not certainly."
+    ],
+    "lessons": [
+      {
+        "title": "Bayesian Thinking",
+        "chapter": "Chapter 1",
+        "summary": "Start with a prior belief and update it as new evidence arrives.",
+        "example": "A doctor combines test results with the patient's symptoms and risk factors.",
+        "action": "Write a belief and what evidence would change it."
+      },
+      {
+        "title": "Base Rates Matter",
+        "chapter": "Chapter 2",
+        "summary": "Start with how often something usually happens before looking at a specific case.",
+        "example": "Most new restaurants fail, so a plan needs strong reasons to beat that base rate.",
+        "action": "Find the base rate for a prediction you are making."
+      },
+      {
+        "title": "Overconfidence",
+        "chapter": "Chapter 3",
+        "summary": "People give ranges that are too narrow and feel surer than they should.",
+        "example": "A forecast says 70 to 75 percent when the real uncertainty is wider.",
+        "action": "Set a wide range for one uncertain estimate."
+      },
+      {
+        "title": "Weather Forecasts Work",
+        "chapter": "Chapter 4",
+        "summary": "Weather prediction improved by using probabilities and measuring error honestly.",
+        "example": "A 70 percent chance of rain is tested over many days.",
+        "action": "Notice a probability you meet today."
+      },
+      {
+        "title": "Elections and Polls",
+        "chapter": "Chapter 5",
+        "summary": "Polling averages with proper uncertainty beat single polls and pundit opinions.",
+        "example": "A model gives a candidate a 65 percent chance and is judged over many elections.",
+        "action": "Judge a forecast by its probability, not a single outcome."
+      },
+      {
+        "title": "Poker and Chess",
+        "chapter": "Chapters 6-7",
+        "summary": "Games teach how to separate luck from skill and update strategies.",
+        "example": "A poker player folds a good hand when the odds are bad.",
+        "action": "Make one decision by thinking in probabilities."
+      },
+      {
+        "title": "Financial Markets",
+        "chapter": "Chapter 8",
+        "summary": "Many market forecasts fail because noise looks like pattern.",
+        "example": "A fund with one great year may just have been lucky.",
+        "action": "Ask how many years a track record covers."
+      },
+      {
+        "title": "Climate and Progress",
+        "chapter": "Chapters 9-13",
+        "summary": "Climate models and long-term thinking show where forecasting can help.",
+        "example": "Multiple climate models agree on long-term warming trends.",
+        "action": "Look for long-term trends instead of one data point."
+      }
+    ],
+    "actionPlan": [
+      "Write a belief and what evidence would change it.",
+      "Find the base rate for a prediction you are making.",
+      "Set a wide range for one uncertain estimate.",
+      "Notice a probability you meet today.",
+      "Judge a forecast by its probability, not a single outcome."
+    ],
+    "caveat": "Silver's own forecasts are not infallible, and some examples are dated. The value is in the habits of probabilistic thinking.",
+    "graveLink": "melvin-gamestop"
+  },
+  {
+    "id": "the-blind-watchmaker",
+    "title": "The Blind Watchmaker",
+    "author": "Richard Dawkins",
+    "year": 1986,
+    "category": "Science",
+    "cover": "assets/covers/the-blind-watchmaker.jpg",
+    "readTime": "11 min",
+    "tagline": "How evolution explains the appearance of design without a designer.",
+    "oneLiner": "Dawkins explains natural selection and why complexity can arise without a plan.",
+    "bigIdea": "Living things look designed, but natural selection explains how cumulative small changes over huge time spans create complex features. Dawkins compares evolution to a blind watchmaker: no foresight, yet powerful results.",
+    "quotes": [
+      "Natural selection is the blind watchmaker, blind because it does not see ahead.",
+      "Evolution is a gradual, cumulative process.",
+      "The universe is full of design-like complexity without a designer."
+    ],
+    "lessons": [
+      {
+        "title": "The Watchmaker Analogy",
+        "chapter": "Chapter 1",
+        "summary": "Paley argued a watch needs a watchmaker. Dawkins replies that evolution explains apparent design.",
+        "example": "An eye seems designed, but it developed through many small steps.",
+        "action": "Ask how one complex feature could develop gradually."
+      },
+      {
+        "title": "Cumulative Selection",
+        "chapter": "Chapter 2",
+        "summary": "Small changes that help survival accumulate over generations.",
+        "example": "A slightly better beak helps a bird eat, and its chicks carry the trait.",
+        "action": "Break a big goal into small gradual steps."
+      },
+      {
+        "title": "Mutation and Variation",
+        "chapter": "Chapter 3",
+        "summary": "Random mutations create variation, and selection keeps what helps.",
+        "example": "A random change gives bacteria resistance to a drug, so they survive.",
+        "action": "Notice how variation helps a team adapt."
+      },
+      {
+        "title": "Time and Probability",
+        "chapter": "Chapter 4",
+        "summary": "Huge spans of time make gradual evolution plausible.",
+        "example": "A one-in-a-million event can happen many times over millions of years.",
+        "action": "Think in longer time scales for one big change."
+      },
+      {
+        "title": "Genes and Replicators",
+        "chapter": "Chapter 5",
+        "summary": "Genes are replicators that build bodies to help themselves survive.",
+        "example": "A gene builds an eye because eyes help the body survive and reproduce.",
+        "action": "Learn one basic idea about genes."
+      },
+      {
+        "title": "Co-evolution",
+        "chapter": "Chapter 6",
+        "summary": "Species evolve together, like predator and prey.",
+        "example": "Cheetahs get faster and gazelles get faster.",
+        "action": "Notice a competitive dynamic in a market you know."
+      },
+      {
+        "title": "Critiques of Evolution",
+        "chapter": "Chapter 7",
+        "summary": "Dawkins responds to common objections about missing fossils and complexity.",
+        "example": "Fossil and DNA evidence show gradual change.",
+        "action": "Check one claim about evolution against a reliable source."
+      },
+      {
+        "title": "Why It Matters",
+        "chapter": "Conclusion",
+        "summary": "Understanding evolution deepens wonder and informs medicine and agriculture.",
+        "example": "Antibiotic resistance makes sense only through evolution.",
+        "action": "Explain natural selection in two sentences."
+      }
+    ],
+    "actionPlan": [
+      "Ask how one complex feature could develop gradually.",
+      "Break a big goal into small gradual steps.",
+      "Notice how variation helps a team adapt.",
+      "Think in longer time scales for one big change.",
+      "Learn one basic idea about genes."
+    ],
+    "caveat": "Dawkins is a strong advocate and sometimes sharply critical of religion. The biology is well established; the tone is polemical.",
+    "graveLink": "23andme-dna"
+  },
+  {
+    "id": "the-origin-of-species",
+    "title": "On the Origin of Species",
+    "author": "Charles Darwin",
+    "year": 1859,
+    "category": "Science",
+    "cover": "assets/covers/the-origin-of-species.jpg",
+    "readTime": "11 min",
+    "tagline": "Darwin's classic argument for evolution by natural selection.",
+    "oneLiner": "Darwin presents evidence that living species descend from common ancestors and change over time.",
+    "bigIdea": "Species are not fixed. Variation within populations, competition for survival and inheritance mean that helpful traits spread over generations. Darwin built his case from careful observation of nature and breeding.",
+    "quotes": [
+      "There is grandeur in this view of life.",
+      "Species are not immutable.",
+      "Natural selection works through small differences."
+    ],
+    "lessons": [
+      {
+        "title": "Variation Exists",
+        "chapter": "Chapter 1",
+        "summary": "Individuals in a species differ in many traits.",
+        "example": "Some finches have slightly thicker beaks than others.",
+        "action": "Notice natural variation in a type of plant or animal."
+      },
+      {
+        "title": "Struggle for Existence",
+        "chapter": "Chapter 3",
+        "summary": "More offspring are born than can survive, creating competition.",
+        "example": "Many seeds fall, but few grow into mature trees.",
+        "action": "Give one example of competition in nature."
+      },
+      {
+        "title": "Natural Selection",
+        "chapter": "Chapter 4",
+        "summary": "Traits that help survival and reproduction become more common over time.",
+        "example": "Thicker beaks help birds eat tough seeds during a drought.",
+        "action": "Explain natural selection in your own words."
+      },
+      {
+        "title": "Evidence from Domestication",
+        "chapter": "Chapter 1",
+        "summary": "Breeders shape animals and plants by selecting traits for many generations.",
+        "example": "Farmers breed cows for more milk over many years.",
+        "action": "Ask how a selective process shaped something you use."
+      },
+      {
+        "title": "Evidence from Fossils",
+        "chapter": "Chapters 9-10",
+        "summary": "Fossil records show gradual change and extinct species.",
+        "example": "Ancient horse fossils show changes in teeth and legs.",
+        "action": "Learn one extinct species and its relatives."
+      },
+      {
+        "title": "Evidence from Geography",
+        "chapter": "Chapters 11-12",
+        "summary": "Isolated islands have species that resemble nearby mainland species.",
+        "example": "Finches on different islands have different beaks.",
+        "action": "Look at how geography shapes local species."
+      },
+      {
+        "title": "Difficulties and Answers",
+        "chapter": "Chapters 6-8",
+        "summary": "Darwin honestly addresses gaps and objections in his theory.",
+        "example": "He notes that the fossil record is incomplete.",
+        "action": "State one weakness of an idea you hold and how it could be tested."
+      },
+      {
+        "title": "The Tree of Life",
+        "chapter": "Chapter 13",
+        "summary": "All species connect through common ancestors.",
+        "example": "Modernd DNA studies confirm branching patterns Darwin predicted.",
+        "action": "Sketch a simple branching tree of life."
+      }
+    ],
+    "actionPlan": [
+      "Notice natural variation in a type of plant or animal.",
+      "Give one example of competition in nature.",
+      "Explain natural selection in your own words.",
+      "Ask how a selective process shaped something you use.",
+      "Learn one extinct species and its relatives."
+    ],
+    "caveat": "Darwin wrote before genetics was known, so some examples and details are outdated. Modern evolutionary biology has updated and expanded his theory.",
+    "graveLink": "23andme-dna"
+  },
+  {
+    "id": "the-blue-zones",
+    "title": "The Blue Zones",
+    "author": "Dan Buettner",
+    "year": 2008,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-blue-zones.jpg",
+    "readTime": "11 min",
+    "tagline": "Nine lessons from the world's longest-lived communities.",
+    "oneLiner": "Buettner visits places with many healthy centenarians and distils shared habits.",
+    "bigIdea": "Longevity is less about one miracle food and more about how daily life is set up. In Blue Zones, people move naturally, eat mostly plants, have strong social circles and live with purpose. The environment makes healthy choices easy.",
+    "quotes": [
+      "Longevity is about lifestyle, not luck.",
+      "People who live long often belong to a community.",
+      "Move naturally every day."
+    ],
+    "lessons": [
+      {
+        "title": "Move Naturally",
+        "chapter": "Lesson 1",
+        "summary": "Long-lived people walk and work in daily life rather than only exercising at a gym.",
+        "example": "An Okinawan elder gardens every morning.",
+        "action": "Add one natural walk to your day."
+      },
+      {
+        "title": "Purpose",
+        "chapter": "Lesson 2",
+        "summary": "Having a reason to get up helps people stay engaged and healthy.",
+        "example": "A Sardinian man cares for his sheep and grandchildren with pride.",
+        "action": "Write down one reason you look forward to the day."
+      },
+      {
+        "title": "Downshift",
+        "chapter": "Lesson 3",
+        "summary": "A daily routine to shed stress, such as rest or prayer, helps.",
+        "example": "A woman pauses at a fixed hour to relax and breathe.",
+        "action": "Schedule a five-minute pause each day."
+      },
+      {
+        "title": "The 80 Percent Rule",
+        "chapter": "Lesson 4",
+        "summary": "Stop eating before you feel completely full.",
+        "example": "An Okinawan family eats from small bowls and stops at 80 percent.",
+        "action": "Try stopping at 80 percent full for one meal."
+      },
+      {
+        "title": "Plant Slant",
+        "chapter": "Lesson 5",
+        "summary": "Eat mostly vegetables, beans and whole grains, with meat sparingly.",
+        "example": "A Mediterranean family eats beans and vegetables daily.",
+        "action": "Add one vegetable or bean dish today."
+      },
+      {
+        "title": "Wine at Five",
+        "chapter": "Lesson 6",
+        "summary": "Some Blue Zone communities drink a little wine regularly with food and friends.",
+        "example": "Sardinian friends share a small glass with dinner.",
+        "action": "If you drink, keep it small and social; otherwise skip."
+      },
+      {
+        "title": "Belong",
+        "chapter": "Lesson 7",
+        "summary": "Belonging to a faith or community group supports health.",
+        "example": "A church group in Loma Linda shares meals and support.",
+        "action": "Reconnect with one community group."
+      },
+      {
+        "title": "Loved Ones First",
+        "chapter": "Lesson 8",
+        "summary": "Strong family ties and supporting aging relatives are common.",
+        "example": "Three generations live near each other and eat together.",
+        "action": "Call or visit a family member this week."
+      },
+      {
+        "title": "Right Tribe",
+        "chapter": "Lesson 9",
+        "summary": "Social circles shape habits. Choose friends who support healthy routines.",
+        "example": "A walking group in Okinawa meets every morning.",
+        "action": "Join or form a small group with a healthy habit."
+      }
+    ],
+    "actionPlan": [
+      "Add one natural walk to your day.",
+      "Write down one reason you look forward to the day.",
+      "Schedule a five-minute pause each day.",
+      "Try stopping at 80 percent full for one meal.",
+      "Add one vegetable or bean dish today."
+    ],
+    "caveat": "Blue Zones research has been criticised for data quality in some cases. The habits are still sensible, but do not treat them as a guaranteed path to old age.",
+    "graveLink": "peloton-pandemic"
+  },
+  {
+    "id": "food-rules",
+    "title": "Food Rules",
+    "author": "Michael Pollan",
+    "year": 2009,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/food-rules.jpg",
+    "readTime": "11 min",
+    "tagline": "A short, practical guide to eating well.",
+    "oneLiner": "Michael Pollan boils healthy eating down to simple, memorable rules.",
+    "bigIdea": "Eat real food, mostly plants, not too much. Pollan argues that culture, cooking and simple principles work better than complicated diets or counting nutrients.",
+    "quotes": [
+      "Eat food. Not too much. Mostly plants.",
+      "If it came from a plant, eat it; if it was made in a plant, do not.",
+      "Do not eat anything your great-grandmother would not recognise as food."
+    ],
+    "lessons": [
+      {
+        "title": "Eat Real Food",
+        "chapter": "Part 1",
+        "summary": "Choose whole foods over highly processed products.",
+        "example": "An apple instead of a packaged fruit snack.",
+        "action": "Pick one whole food instead of a packaged snack today."
+      },
+      {
+        "title": "Mostly Plants",
+        "chapter": "Part 2",
+        "summary": "Centre meals on vegetables, fruits, grains and beans.",
+        "example": "A dinner plate with a big salad and beans.",
+        "action": "Make vegetables half of your next meal."
+      },
+      {
+        "title": "Not Too Much",
+        "chapter": "Part 3",
+        "summary": "Pay attention to portions and stop before feeling stuffed.",
+        "example": "A family uses smaller plates and serves food at the table.",
+        "action": "Use a smaller plate for one meal."
+      },
+      {
+        "title": "Cook at Home",
+        "chapter": "Part 1",
+        "summary": "Home cooking gives you control over ingredients.",
+        "example": "Cooking a simple dal with fresh ingredients.",
+        "action": "Cook one meal at home today."
+      },
+      {
+        "title": "Shop the Edges",
+        "chapter": "Part 2",
+        "summary": "Fresh foods usually sit around the edges of a supermarket.",
+        "example": "Fruits, vegetables and fresh bread line the walls.",
+        "action": "Buy one item from the fresh section."
+      },
+      {
+        "title": "Read Labels",
+        "chapter": "Part 2",
+        "summary": "Avoid products with long ingredient lists and unfamiliar names.",
+        "example": "A packet with thirty ingredients and added sugar.",
+        "action": "Check the label of one item in your kitchen."
+      },
+      {
+        "title": "Eat Slowly",
+        "chapter": "Part 3",
+        "summary": "Slowing down helps you notice fullness and enjoy food.",
+        "example": "A family puts phones away and eats together.",
+        "action": "Put your fork down between bites for one meal."
+      },
+      {
+        "title": "Enjoy Food",
+        "chapter": "Part 3",
+        "summary": "Small treats are fine in moderation; guilt is not helpful.",
+        "example": "A slice of cake at a birthday is a normal pleasure.",
+        "action": "Enjoy one favourite treat without guilt this week."
+      }
+    ],
+    "actionPlan": [
+      "Pick one whole food instead of a packaged snack today.",
+      "Make vegetables half of your next meal.",
+      "Use a smaller plate for one meal.",
+      "Cook one meal at home today.",
+      "Buy one item from the fresh section."
+    ],
+    "caveat": "These are general principles, not personalised medical advice. People with health conditions should follow their doctor or dietitian.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "the-omnivores-dilemma",
+    "title": "The Omnivore's Dilemma",
+    "author": "Michael Pollan",
+    "year": 2006,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-omnivores-dilemma.jpg",
+    "readTime": "11 min",
+    "tagline": "Four meals and the hidden chains that bring food to our tables.",
+    "oneLiner": "Pollan traces four very different meals back to the land and examines how food systems work.",
+    "bigIdea": "Modern food is shaped by industrial farming, subsidies, animal welfare and ecology. Pollan shows that choices about what we eat connect to the environment, public health and daily life. Understanding the food chain helps us choose more consciously.",
+    "quotes": [
+      "You are what you eat, and what you eat eats too.",
+      "Cheap food has hidden costs.",
+      "Eating is an agricultural act."
+    ],
+    "lessons": [
+      {
+        "title": "Industrial Corn",
+        "chapter": "Part 1: Industrial",
+        "summary": "Corn is in a huge share of processed foods, supported by subsidies.",
+        "example": "A fast-food meal contains corn in the meat, fries, drink and packaging.",
+        "action": "Check one packaged food for corn-based ingredients."
+      },
+      {
+        "title": "The Feedlot",
+        "chapter": "Part 1",
+        "summary": "Cattle raised on corn and confined feedlots create health and environmental costs.",
+        "example": "A feedlot uses antibiotics and produces huge waste.",
+        "action": "Choose one meal with less processed meat."
+      },
+      {
+        "title": "Industrial Organic",
+        "chapter": "Part 2: Pastoral",
+        "summary": "Large organic farms improve some things but can resemble industrial farms.",
+        "example": "Organic labels on a big salad bag shipped far away.",
+        "action": "Look at where your produce comes from."
+      },
+      {
+        "title": "Beyond Organic",
+        "chapter": "Part 2",
+        "summary": "Small mixed farms use grazing and diversity more naturally.",
+        "example": "A farm where chickens follow cows and enrich the soil.",
+        "action": "Buy one item from a local farmer or market."
+      },
+      {
+        "title": "Personal Hunting",
+        "chapter": "Part 3: Personal",
+        "summary": "Pollan hunts for a meal and confronts what eating animals means.",
+        "example": "He learns to hunt mushrooms and boar with care.",
+        "action": "Reflect on where your meat comes from."
+      },
+      {
+        "title": "Foraging and Gratitude",
+        "chapter": "Part 3",
+        "summary": "Gathering and preparing food with attention builds gratitude.",
+        "example": "A family cooks a meal from scratch with friends.",
+        "action": "Cook one meal with full attention this week."
+      },
+      {
+        "title": "The Cost of Cheap Food",
+        "chapter": "Conclusion",
+        "summary": "Prices at the till do not reflect environmental and health costs.",
+        "example": "Cheap soda is supported by corn subsidies.",
+        "action": "Compare two similar foods on cost and nutrition."
+      },
+      {
+        "title": "Eat with Awareness",
+        "chapter": "Conclusion",
+        "summary": "Knowing the story behind food helps us make better choices for our health and the planet.",
+        "example": "A reader chooses local seasonal produce once a week.",
+        "action": "Ask one question about where your next meal comes from."
+      }
+    ],
+    "actionPlan": [
+      "Check one packaged food for corn-based ingredients.",
+      "Choose one meal with less processed meat.",
+      "Look at where your produce comes from.",
+      "Buy one item from a local farmer or market.",
+      "Reflect on where your meat comes from."
+    ],
+    "caveat": "Pollan's observations are based on US agriculture and some claims have been debated. The questions about food chains apply widely.",
+    "graveLink": "quaker-snapple"
+  },
+  {
+    "id": "the-sleep-revolution",
+    "title": "The Sleep Revolution",
+    "author": "Arianna Huffington",
+    "year": 2016,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-sleep-revolution.jpg",
+    "readTime": "11 min",
+    "tagline": "Why sleep is the foundation of health, work and happiness.",
+    "oneLiner": "Huffington makes the case for treating sleep as essential and offers practical ways to improve it.",
+    "bigIdea": "Our culture treats sleeplessness as a badge of honour, but lack of sleep harms health, memory, mood and judgement. Sleep is a performance tool, not a luxury. Small changes, such as putting the phone away earlier, can make a big difference.",
+    "quotes": [
+      "Sleep is a pillar of health, not a waste of time.",
+      "You cannot make good decisions when exhausted.",
+      "Rest is productive."
+    ],
+    "lessons": [
+      {
+        "title": "The Sleep Crisis",
+        "chapter": "Part 1",
+        "summary": "Modern life, screens and work culture push people to cut sleep.",
+        "example": "A worker checks email late at night and sleeps six hours.",
+        "action": "Set a target bedtime for tonight."
+      },
+      {
+        "title": "What Sleep Does",
+        "chapter": "Part 2",
+        "summary": "Sleep restores the body, clears waste from the brain and strengthens memory.",
+        "example": "A student remembers more after a full night's sleep.",
+        "action": "Learn one fact about what sleep does for your brain."
+      },
+      {
+        "title": "Prepare for Bed",
+        "chapter": "Part 3",
+        "summary": "A calm wind-down routine helps you fall asleep faster.",
+        "example": "A reader dims the lights and reads a book instead of scrolling.",
+        "action": "Choose one screen-free activity for 30 minutes before bed."
+      },
+      {
+        "title": "Keep Phones Out",
+        "chapter": "Part 3",
+        "summary": "Phones keep the brain alert and delay sleep.",
+        "example": "Charging the phone outside the bedroom reduces late scrolling.",
+        "action": "Move your phone away from your bed tonight."
+      },
+      {
+        "title": "Rethink Work",
+        "chapter": "Part 4",
+        "summary": "Sleep-deprived teams make worse decisions. Leaders can model healthy habits.",
+        "example": "A manager tells staff not to answer emails after 9 pm.",
+        "action": "Avoid sending or answering non-urgent work messages late at night."
+      },
+      {
+        "title": "Handle Insomnia",
+        "chapter": "Part 5",
+        "summary": "If sleep is hard, a routine, daylight and managing worry help. See a doctor if it continues.",
+        "example": "A person writes down worries before bed to put them aside.",
+        "action": "Write your worries on paper before bed one night."
+      },
+      {
+        "title": "Create a Rest Ritual",
+        "chapter": "Part 5",
+        "summary": "Small rituals like a warm bath, tea or breathing calm the body.",
+        "example": "A family plays quiet music and drinks warm milk.",
+        "action": "Create a short relaxing bedtime ritual."
+      },
+      {
+        "title": "Treat Rest as Health",
+        "chapter": "Conclusion",
+        "summary": "Sleep supports every other area of life. Prioritise it like food and exercise.",
+        "example": "A busy parent goes to bed 30 minutes earlier three nights a week.",
+        "action": "Go to bed 30 minutes earlier tonight."
+      }
+    ],
+    "actionPlan": [
+      "Set a target bedtime for tonight.",
+      "Learn one fact about what sleep does for your brain.",
+      "Choose one screen-free activity for 30 minutes before bed.",
+      "Move your phone away from your bed tonight.",
+      "Avoid sending or answering non-urgent work messages late at night."
+    ],
+    "caveat": "The book includes personal stories and some simplifying. Persistent sleep problems need medical advice, not just willpower.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "the-4-hour-body",
+    "title": "The 4-Hour Body",
+    "author": "Tim Ferriss",
+    "year": 2010,
+    "category": "Self-Improvement",
+    "cover": "assets/covers/the-4-hour-body.jpg",
+    "readTime": "11 min",
+    "tagline": "Self-experiments and shortcuts for weight, strength, sleep and more.",
+    "oneLiner": "Tim Ferriss tests and describes rapid results in fat loss, muscle gain, sleep and recovery.",
+    "bigIdea": "Ferriss treats self-improvement like a series of experiments. By measuring results and testing changes, you can find what works for your body. The book is a collection of tools and protocols, not a single diet.",
+    "quotes": [
+      "What gets measured gets managed.",
+      "Test ideas on yourself and keep what works.",
+      "Small changes can bring big results."
+    ],
+    "lessons": [
+      {
+        "title": "Measure Everything",
+        "chapter": "Chapter 1: The Minimum Effective Dose",
+        "summary": "Track simple numbers to see what actually moves your goals.",
+        "example": "A reader weighs himself weekly and logs waist size.",
+        "action": "Measure one health number today and write it down."
+      },
+      {
+        "title": "The Slow Carb Approach",
+        "chapter": "Chapter 8",
+        "summary": "Ferriss suggests simple meals, protein, beans and vegetables, with one free day a week.",
+        "example": "A dieter eats eggs and beans for breakfast and takes a weekly break.",
+        "action": "Add vegetables and protein to one meal today."
+      },
+      {
+        "title": "Cheat Days",
+        "chapter": "Chapter 8",
+        "summary": "A planned weekly break can help people stay consistent.",
+        "example": "A reader enjoys a favourite meal every Saturday.",
+        "action": "Plan one balanced treat this week."
+      },
+      {
+        "title": "Short Workouts",
+        "chapter": "Chapter 20: Muscle",
+        "summary": "Brief, focused strength training can build muscle with less time.",
+        "example": "A busy worker does a short, intense set of squats and presses.",
+        "action": "Do a short bodyweight exercise session today."
+      },
+      {
+        "title": "Sleep Hacks",
+        "chapter": "Chapter 28",
+        "summary": "Ferriss tests ways to fall asleep faster and sleep better.",
+        "example": "A reader darkens the room and keeps a cool temperature.",
+        "action": "Keep your room dark and cool tonight."
+      },
+      {
+        "title": "Recovery Tools",
+        "chapter": "Chapter 30",
+        "summary": "Rest, heat, cold and walking help the body recover from stress.",
+        "example": "An athlete takes a short walk after training.",
+        "action": "Take a ten-minute walk today."
+      },
+      {
+        "title": "Blood Tests and Doctors",
+        "chapter": "Section",
+        "summary": "Get professional tests to understand your health before big changes.",
+        "example": "A reader checks iron and cholesterol with a doctor.",
+        "action": "Book a check-up if you have not had one recently."
+      },
+      {
+        "title": "Keep What Works",
+        "chapter": "Conclusion",
+        "summary": "Use the book as a set of ideas to test, not rules to follow blindly.",
+        "example": "A reader tries a sleep tip for a week and keeps it if it helps.",
+        "action": "Test one idea for seven days and review it."
+      }
+    ],
+    "actionPlan": [
+      "Measure one health number today and write it down.",
+      "Add vegetables and protein to one meal today.",
+      "Plan one balanced treat this week.",
+      "Do a short bodyweight exercise session today.",
+      "Keep your room dark and cool tonight."
+    ],
+    "caveat": "Some protocols are extreme and some claims are not backed by strong science. Consult a doctor before major diet, supplement or training changes.",
+    "graveLink": "peloton-pandemic"
+  },
+  {
+    "id": "dare-to-lead",
+    "title": "Dare to Lead",
+    "author": "Brené Brown",
+    "year": 2018,
+    "category": "Leadership",
+    "cover": "assets/covers/dare-to-lead.jpg",
+    "readTime": "11 min",
+    "tagline": "Courage is a skill you can teach, and trust is built in small, specific acts.",
+    "oneLiner": "Brave leadership rests on four skills: vulnerability, values, trust and the courage to rise again after failure.",
+    "bigIdea": "Leadership is not a title or a personality. It is a set of behaviours anyone can practise: saying what you do not know, naming your values, giving clear feedback and owning failure without shame. Brown argues that armour protects us from hurt and also blocks us from connection, learning and trust. The leader who admits a mistake creates permission for the whole team to tell the truth sooner.",
+    "quotes": [
+      "Clear is kind. Unclear is unkind.",
+      "Trust is built in very small moments.",
+      "You can choose courage, or you can choose comfort, but you cannot choose both."
+    ],
+    "lessons": [
+      {
+        "title": "The armour costs more than the risk",
+        "chapter": "Chapter 1: The Heart of Daring Leadership",
+        "summary": "We wear armour to avoid looking weak: perfectionism, cynicism, control and constant busyness. Armour stops criticism, but it also stops feedback, new ideas and trust. Brown calls the unarmoured state vulnerability, and shows it is the birthplace of courage, not its opposite.",
+        "example": "A manager hides a missed deadline from the team for a week. When it finally surfaces, the team loses a week of work and trust drops. A manager who says on day one that the date will slip gets help immediately.",
+        "action": "Name one armour behaviour you use at work and one small way to lower it."
+      },
+      {
+        "title": "Values are behaviours, not posters",
+        "chapter": "Chapter 2: Values, Empathy and Boundaries",
+        "summary": "A value only guides behaviour when you translate it into two or three observable actions. Brown asks leaders to choose two values and define what they look like when things are hard. Empathy means listening without rushing to fix or judge; boundaries protect the person who gives it.",
+        "example": "A team writes 'integrity' on the wall. Brown's exercise turns it into three actions: admit mistakes within 24 hours, credit sources by name, and say no to targets that require hiding data. The second version changes what people do on Monday.",
+        "action": "List three values you claim, then write one behaviour that proves each."
+      },
+      {
+        "title": "BRAVING trust",
+        "chapter": "Chapter 3: The Anatomy of Trust",
+        "summary": "Trust is not a feeling. Brown breaks it into seven parts: Boundaries, Reliability, Accountability, Vault, Integrity, Non-judgement and Generosity. Each can be named, measured and repaired in a specific conversation.",
+        "example": "A teammate misses a commitment for the third time. Instead of deciding they are unreliable in general, a leader names the broken part: 'We agreed you would send the draft by Thursday. That was the third miss. What is going on?'",
+        "action": "Use the BRAVING list to agree trust rules with one teammate."
+      },
+      {
+        "title": "Rumble skills: stay in the conversation",
+        "chapter": "Chapter 4: The Rising Strong Process",
+        "summary": "A rumble is a tough conversation held with curiosity instead of blame. Brown's process has three parts: notice the story you are telling yourself, own the emotion, and ask what is really true. Most conflict escalates because people defend a story they never checked.",
+        "example": "A colleague answers an email in two words. You tell yourself she is angry. Before responding, you ask: 'The short reply made me wonder if something is wrong. Are we okay?' Often the answer is that she was typing on a phone at a bus stop.",
+        "action": "In your next hard talk, ask one curious question before defending yourself."
+      },
+      {
+        "title": "Feedback is a gift with a skill set",
+        "chapter": "Chapter 5: The Courage to Be Vulnerable",
+        "summary": "Leaders separate feedback from identity. Good feedback describes a behaviour and its effect, opens a conversation about what to change, and ends with a clear next step. Praise and criticism both require specificity to change anything.",
+        "example": "'Your presentation was fine' teaches nothing. 'When you opened with the customer quote, I understood the problem in ten seconds. When you added the three cost slides, I lost the thread' teaches exactly what to keep and remove.",
+        "action": "Ask for one piece of feedback this week and only say thank you."
+      },
+      {
+        "title": "Clear is kind",
+        "chapter": "Chapter 6: Clear Is Kind, Unclear Is Unkind",
+        "summary": "People avoid hard conversations because they want to be nice. Brown shows that vagueness is the unkind option: it leaves the other person guessing and keeps the problem alive. Clear does not mean harsh; it means honest, specific and delivered with respect.",
+        "example": "An employee is passed over for a promotion. 'It was a close call' leaves them confused. 'You need to lead one project end to end and show you can make decisions without checking in' gives them a real path.",
+        "action": "Rewrite one vague request as a clear, kind expectation."
+      },
+      {
+        "title": "Shame and blame shut down learning",
+        "chapter": "Chapter 7: The Armory of Shame",
+        "summary": "When mistakes are met with humiliation, people hide them, and hidden mistakes grow. Fear-driven organisations become slow because every bad news needs a messenger who is willing to be punished. Leaders can lower that cost by owning their own failures first.",
+        "example": "A junior analyst discovers a pricing error from three months ago. In a blaming culture she stays silent, and the loss triples. In a learning culture she reports it in an hour, and the team fixes the process the same day.",
+        "action": "When a mistake happens, ask what process failed before who is to blame."
+      },
+      {
+        "title": "Choose courage over comfort",
+        "chapter": "Chapter 8: Daring Leadership Is Learned",
+        "summary": "Courage is not a trait you are born with. It is a decision made in small moments: to speak, to ask, to listen, to try again. Brown also warns against 'people who are hard to be in a rumble with', those who need to win more than to learn.",
+        "example": "A founder admits in an investor update that the new product did not sell as planned. Some investors are uncomfortable, but the honest update leads to a useful introduction and avoids a bigger failure next quarter.",
+        "action": "Choose one uncomfortable but honest conversation and hold it within three days."
+      }
+    ],
+    "actionPlan": [
+      "Write your two core values and define one observable behaviour for each.",
+      "Request one piece of feedback from a colleague this week.",
+      "When you feel a defensive story forming, write it down and check it with a question.",
+      "Give one specific feedback message naming behaviour, effect and request.",
+      "Admit one mistake within 24 hours and say what you will change."
+    ],
+    "caveat": "Vulnerability is not oversharing or a licence to avoid accountability. It works when boundaries are clear, feedback is direct and the team has real power to change. In unsafe workplaces, sharing weakness can be punished; build formal protections first.",
+    "graveLink": "tyco"
+  },
+  {
+    "id": "the-peter-principle",
+    "title": "The Peter Principle",
+    "author": "Laurence J. Peter",
+    "year": 1969,
+    "category": "Leadership",
+    "cover": "assets/covers/the-peter-principle.jpg",
+    "readTime": "11 min",
+    "tagline": "People rise to the level where they stop being competent, because promotion rewards the old job, not the new one.",
+    "oneLiner": "A satirical but sharp warning: organisations promote good workers until they reach a role they cannot do, then leave them there.",
+    "bigIdea": "Peter noticed that employees are promoted based on performance in their current role. A great teacher becomes a poor principal; a great engineer becomes a struggling manager. The hierarchy keeps promoting until the person fails, and that is where they stay. The book is funny, but the diagnosis is serious: promotion must test for the skills of the next job, and organisations need real paths for people who are excellent at the work itself.",
+    "quotes": [
+      "In a hierarchy every employee tends to rise to his level of incompetence.",
+      "The final placement is inevitable: every post tends to be occupied by an employee who is incompetent to carry out its duties.",
+      "Work is accomplished by those employees who have not yet reached their level of incompetence."
+    ],
+    "lessons": [
+      {
+        "title": "The principle in one sentence",
+        "chapter": "Chapter 1: The Peter Principle",
+        "summary": "Competence in one role gets you promoted to another. If the new role needs different abilities, you may fail. Since failure is rarely a reason to demote, the person remains stuck at that level.",
+        "example": "A top salesperson is made regional manager. He struggles to coach, forecast and run meetings. The company loses a great salesperson and gains a poor manager, and nobody reverses it.",
+        "action": "Write one promotion you or a colleague took that did not match the skills needed."
+      },
+      {
+        "title": "Promotion is often a reward, not a match",
+        "chapter": "Chapter 2: The Principle in Action",
+        "summary": "Organisations use promotion to reward loyalty and past performance because it is easy to justify. The result is a mismatch between the person's strengths and the new job's demands.",
+        "example": "A star support agent is promoted to team lead because there is no senior-agent track. She misses customer work and dislikes managing. Both she and the team are less happy within a year.",
+        "action": "List the skills your current role needs and rate yourself honestly on each."
+      },
+      {
+        "title": "The cream rises until it sours",
+        "chapter": "Chapter 3: Apparent Exceptions",
+        "summary": "Peter argues that apparent exceptions, like a competent leader, usually mean the role is below the person's final level of competence or the job is small enough to fit. Success does not disprove the principle; it describes a good match.",
+        "example": "A founder who is brilliant at building the first product may struggle once the company needs formal processes. The role changed under the same person.",
+        "action": "Name one role you would be promoted into but might dislike."
+      },
+      {
+        "title": "Pull and push: why people accept promotion",
+        "chapter": "Chapter 4: Pull and Promotion",
+        "summary": "People accept promotion for status, pay and expectations. Organisations push promotion through structure. Neither side always checks whether the person wants the actual daily work of the new role.",
+        "example": "An engineer accepts a management role for the pay rise, then discovers 70% of the job is meetings and conflict. He never wanted that work.",
+        "action": "Ask yourself what pull or push made you accept your current job."
+      },
+      {
+        "title": "The hierarchy trap",
+        "chapter": "Chapter 6: The Hangers-On and the Helpers",
+        "summary": "When someone is stuck at their level of incompetence, colleagues often work around them. The organisation appears to function because competent peers quietly cover the gap. This hides the problem and burns out the helpers.",
+        "example": "A weak department head signs off badly on projects. Two senior staff members correct every decision behind the scenes. They are exhausted, but management thinks the department is fine.",
+        "action": "Find one task you do badly and one way to redesign or delegate it."
+      },
+      {
+        "title": "The Peter Principle in management",
+        "chapter": "Chapter 8: The Peter Principle in Management",
+        "summary": "Managers who are competent at managing are promoted again, sometimes beyond the size of team they can handle. The principle applies to every layer, including executives.",
+        "example": "A manager runs a team of eight well and is given sixty people and five managers. Without help to learn budgeting and delegation, the new structure collapses into confusion.",
+        "action": "Write one question a manager should ask before promoting someone."
+      },
+      {
+        "title": "Sidestepping incompetence",
+        "chapter": "Chapter 10: Peter's Prescriptions",
+        "summary": "Peter suggests realistic ways out: avoid unnecessary hierarchy, create parallel career tracks for individual contributors, test candidates in the next role before promoting them, and allow demotion without shame.",
+        "example": "A hospital lets a skilled surgeon stay on a clinical track with higher pay instead of forcing her into administration. She keeps doing the work she excels at, and a trained administrator runs the department.",
+        "action": "Name one way you sidestep a weakness instead of hiding it."
+      },
+      {
+        "title": "Be honest about your own level",
+        "chapter": "Chapter 12: The Principle in Everyday Life",
+        "summary": "The principle is also personal. People often chase the next title because it looks like progress. Peter asks readers to notice whether they actually enjoy the work of the level they are aiming for.",
+        "example": "A writer loves reporting and hates managing a team. She turns down an editor-in-chief role and builds a career as a senior correspondent. Ten years later she is still producing her best work.",
+        "action": "Write the level where you do your best work and what keeps you there."
+      }
+    ],
+    "actionPlan": [
+      "Compare the skills of your job with the next role on the ladder.",
+      "Write a realistic day-in-the-life for the next role before you pursue it.",
+      "Ask whether your organisation has an expert track that does not require managing.",
+      "If a team member is struggling in a promoted role, discuss a fit-based move without shame.",
+      "Stop covering for one stuck role and name the issue directly."
+    ],
+    "caveat": "The book is satire, and some examples exaggerate for laughs. It also predates modern flat organisations, project work and frequent career changes. Use it as a warning about promotion design and personal fit, not as proof that hierarchy always fails.",
+    "graveLink": "waste-management"
+  },
+  {
+    "id": "security-analysis",
+    "title": "Security Analysis",
+    "author": "Benjamin Graham and David L. Dodd",
+    "year": 1934,
+    "category": "Money & Finance",
+    "cover": "assets/covers/security-analysis.jpg",
+    "readTime": "11 min",
+    "tagline": "The founding textbook of value investing: buy assets for less than they are worth, and demand a margin of safety.",
+    "oneLiner": "A bond-like discipline for stocks: analyse the business, separate investment from speculation and always leave room for being wrong.",
+    "bigIdea": "Graham and Dodd wrote after the 1929 crash, when many stocks traded far below the value of their assets. They treated a stock as a share of a business, not a ticker. Analysis means estimating the earning power and asset value, then buying only at a discount. The margin of safety, the difference between price and value, protects against bad forecasts and bad luck. The book is dense, but its core idea underpins nearly every serious long-term investor since.",
+    "quotes": [
+      "An investment operation is one which, upon thorough analysis, promises safety of principal and an adequate return.",
+      "The margin of safety is always dependent on the price paid.",
+      "Operations not meeting these requirements are speculative."
+    ],
+    "lessons": [
+      {
+        "title": "Investment versus speculation",
+        "chapter": "Part I: Survey and Approach",
+        "summary": "Graham separates investment from speculation by three tests: thorough analysis, safety of principal and an adequate return. Most buying that calls itself investing is speculation with a story.",
+        "example": "Buying a company because revenue grew last year and the chart looks good is speculation. Buying because assets, cash flow and debt give a margin of safety is closer to investment.",
+        "action": "Write one holding you own for income and one you hold for price gain."
+      },
+      {
+        "title": "A stock is part of a business",
+        "chapter": "Chapter 1: The Scope and Limits of Security Analysis",
+        "summary": "A share gives ownership in a real business with assets, earnings and risks. Prices move on mood, but value comes from the business. The analyst's job is to estimate value and compare it with price.",
+        "example": "A retailer trades at half the value of its inventory and property after a bad quarter. The price is a fact; the business's assets and earning power decide whether it is cheap.",
+        "action": "Pick one stock and write three facts about the business, not the chart."
+      },
+      {
+        "title": "Margin of safety",
+        "chapter": "Part IV: Theory of Common-Stock Investment",
+        "summary": "Never buy at the estimated value. Buy at a discount large enough to absorb errors in your estimate and surprises in the economy. The larger the uncertainty, the larger the discount required.",
+        "example": "You estimate a company is worth ₹100 per share. You buy at ₹70. If the estimate is 20% too high, you still have room. If you paid ₹105, the whole position depends on being exactly right.",
+        "action": "Set a price well below your estimate of value and wait for it."
+      },
+      {
+        "title": "Earnings power, not one good year",
+        "chapter": "Chapter 12: The Valuation of Earning Power",
+        "summary": "Average earnings over several years smooth out booms and collapses. A single exceptional year can make a mediocre business look cheap or a cyclically high business look expensive.",
+        "example": "A steel producer earns record profits in a commodity boom. A buyer using that year pays too much. A seven-year average shows the normal level and changes the valuation completely.",
+        "action": "Average one company earnings over seven years instead of using last year."
+      },
+      {
+        "title": "Assets can protect, but only if real",
+        "chapter": "Part II: Analysis of Balance Sheets",
+        "summary": "Graham looks for cash, securities, inventory and property relative to debt. Asset value is not a number on a screen; it must be checked for quality, hidden liabilities and what the assets could actually sell for.",
+        "example": "A company reports massive timber assets. An analyst who reads the lease terms finds that most of the forest is not owned outright. The asset value collapses.",
+        "action": "List one asset on a balance sheet and how you would verify its value."
+      },
+      {
+        "title": "The analyst is not a forecaster",
+        "chapter": "Chapter 7: Quantitative and Qualitative Factors",
+        "summary": "Graham warns against pretending to predict the future. Analysis should rely on facts that can be checked and conservatively interpreted. Qualitative factors like management matter, but they cannot justify any price.",
+        "example": "A charismatic founder promises a new market. A disciplined analyst gives the plan a small value and waits for evidence. When the market arrives later than promised, the conservative buyer survives.",
+        "action": "Write one forecast you made last year and compare it with what happened."
+      },
+      {
+        "title": "Diversify across cheap, not stories",
+        "chapter": "Chapter 15: Common-Stock Investment",
+        "summary": "Graham recommends a diversified group of issues bought at discounts rather than one brilliant pick. The margin of safety works across a group because some estimates will be wrong.",
+        "example": "An investor buys ten cheap net-current-asset stocks. Three fail, four do nothing and three double. The group still earns a good return, while a single pick could have wiped out the portfolio.",
+        "action": "Draw a line between three cheap holdings and three story stocks."
+      },
+      {
+        "title": "The market is a voting machine short term, a weighing machine long term",
+        "chapter": "Chapter 8: The Margin of Safety Idea",
+        "summary": "Prices swing with popularity and fear. Over time, value tends to show through. The patient analyst uses mood swings as opportunities rather than as information about worth.",
+        "example": "A quiet utility falls 30% because it misses one quarterly estimate. Its long-term contracts are unchanged. A buyer with a margin of safety can own more of the same cash flow for less.",
+        "action": "Write one rule that stops you buying because a price is rising."
+      }
+    ],
+    "actionPlan": [
+      "Label one current holding investment or speculation using Graham's three tests.",
+      "Write the business model of one stock in four sentences.",
+      "Set a maximum price to pay based on a conservative value estimate.",
+      "Use a 5 to 7 year earnings average for one cyclical company.",
+      "Set a position-size limit and a rule for a 20% drawdown."
+    ],
+    "caveat": "The 1934 edition reflects old accounting, old industries and fewer intangible assets. Modern technology and brand value are poorly captured by asset tests alone. The concepts endure, but readers should pair it with modern standards and remember that cheap can still be a bad business.",
+    "graveLink": "sino-forest"
+  },
+  {
+    "id": "market-wizards",
+    "title": "Market Wizards",
+    "author": "Jack D. Schwager",
+    "year": 1989,
+    "category": "Money & Finance",
+    "cover": "assets/covers/market-wizards.jpg",
+    "readTime": "11 min",
+    "tagline": "Conversations with the world's best traders, and the habits they share more than their methods.",
+    "oneLiner": "Top traders differ in markets and style, but they agree on risk control, discipline and knowing their edge.",
+    "bigIdea": "Schwager interviewed a group of extraordinary traders: futures legends, currency traders, a short seller and a pure tape reader. There is no single winning method. There is a single winning approach to risk: cut losses fast, know why you are in a trade, trade small enough to survive being wrong, and keep learning. The book is a set of conversations, not a system, and its value is in seeing how different personalities handle uncertainty.",
+    "quotes": [
+      "The first step is to learn how to lose. You have to be able to lose.",
+      "There is no single market secret to discover, no single correct way to trade.",
+      "The key to trading success is emotional discipline."
+    ],
+    "lessons": [
+      {
+        "title": "Cut losses, let winners run",
+        "chapter": "Chapter 1: Richard Dennis",
+        "summary": "Dennis, a legendary commodity trader, repeats the oldest rule: protect capital by getting out of losing positions quickly, and allow winning positions to grow. Most traders do the opposite: take small profits and hold big losses.",
+        "example": "A trader buys a futures contract expecting a price rise. It falls 5%. He doubles the position, hoping to recover. It falls further and wipes out months of gains. A pre-set exit would have cost 5%.",
+        "action": "Set a stop-loss rule for one position and write why that level is right."
+      },
+      {
+        "title": "Trade small enough to be wrong",
+        "chapter": "Chapter 2: William Eckhardt",
+        "summary": "Eckhardt argues that survival is the first goal. If a position is big enough to force bad decisions when it moves against you, it is too big. Position sizing is a risk tool, not a detail.",
+        "example": "A trader risks 20% of capital on one idea. A normal string of three losses ends the account. The same trades at 1% risk leave 97% of capital intact and a clear head.",
+        "action": "Cut one position size so a wrong call would hurt but not cripple you."
+      },
+      {
+        "title": "Know your edge and its limits",
+        "chapter": "Chapter 3: Paul Tudor Jones",
+        "summary": "Jones describes trading as a probability game. A good trader knows what market condition their method works in and stays out when that condition is absent. The edge is specific, not general.",
+        "example": "A momentum trader makes money in trending markets and loses in choppy ones. After three whipsaw weeks she stops trading until a trend appears. Her yearly return doubles.",
+        "action": "Write your edge in one sentence and what would prove it gone."
+      },
+      {
+        "title": "Do not ask the market to prove you right",
+        "chapter": "Chapter 4: Marty Schwartz",
+        "summary": "Schwartz, a former analyst who became a successful futures trader, says the market does not care about your opinion. Traders who need to be right argue with the tape. Profitable traders ask what the market is doing and adjust.",
+        "example": "A trader expects interest rates to rise. Bonds rally for three days. Instead of adding to the losing bet, he closes it and asks what traders know that he does not. The rally continues for a month.",
+        "action": "When a trade goes against you, ask what you missed instead of blaming the market."
+      },
+      {
+        "title": "A plan for every trade",
+        "chapter": "Chapter 5: Bruce Kovner",
+        "summary": "Kovner, a macro trader, says he never enters a position without knowing the exit, the risk and the reason. He also says the first loss is the cheapest one. A trade without a plan is a hope.",
+        "example": "Kovner buys a currency expected to rise after a policy change. Before entering, he sets the price that would prove him wrong. When the price hits it, he exits without debate.",
+        "action": "Write the entry, exit and loss limit for your next trade."
+      },
+      {
+        "title": "Traders are made by repeated losses",
+        "chapter": "Chapter 6: Tom Baldwin",
+        "summary": "Baldwin lost his savings early in his career. What changed was not a secret indicator but a change in behaviour: smaller size, strict stop rules and accepting many small losses as the cost of doing business.",
+        "example": "A new trader has a 40% win rate and loses money because losses are twice as large as wins. The same 40% win rate with losses half the size of wins becomes profitable.",
+        "action": "Review your worst loss and list one lesson for next time."
+      },
+      {
+        "title": "Keep a journal",
+        "chapter": "Chapter 7: The Tape Reader",
+        "summary": "Traders in the book emphasise reviewing decisions, not outcomes. A trade that lost can still be a good trade if it followed the plan. A win can be a bad trade if it broke every rule.",
+        "example": "A trader wins on a reckless bet and feels brilliant. He repeats the behaviour and loses five times the gain next month. A journal catches the bad process before the loss.",
+        "action": "Start a trade journal with one row for every decision."
+      },
+      {
+        "title": "Passion without balance burns out",
+        "chapter": "Chapter 8: The Psychology of Trading",
+        "summary": "Several traders describe obsession, divorce and burnout from years of staring at screens. The best survivors found routines that protected sleep, health and relationships. The market is a long game.",
+        "example": "A day trader stops trading after 9pm, takes one full day offline each week and keeps a written routine. His results improve because his decisions are no longer made in exhaustion.",
+        "action": "Set one non-market activity in your calendar each week."
+      }
+    ],
+    "actionPlan": [
+      "Write your maximum loss for the next idea before entering.",
+      "Set a maximum risk per position as a share of capital.",
+      "Write the conditions in which you will not trade.",
+      "Add a three-line plan to your next trade or investment.",
+      "Keep a decision journal with a process score, separate from profit."
+    ],
+    "caveat": "The interviews are from the 1970s and 1980s and many trades involve leverage, futures and macro bets that are dangerous for beginners. Survivor bias is real: the book mostly interviews winners. Use it for risk habits, not as a reason to trade frequently or with debt.",
+    "graveLink": "salomon"
+  },
+  {
+    "id": "trading-in-the-zone",
+    "title": "Trading in the Zone",
+    "author": "Mark Douglas",
+    "year": 2000,
+    "category": "Money & Finance",
+    "cover": "assets/covers/trading-in-the-zone.jpg",
+    "readTime": "11 min",
+    "tagline": "The market is not the problem. Your beliefs about being right, losing and uncertainty are.",
+    "oneLiner": "A trading psychology classic: consistent results come from thinking in probabilities and accepting every trade as one of many.",
+    "bigIdea": "Douglas argues that a trader's technical method matters less than their mindset. Most traders secretly want certainty, need to be right and treat a loss as a personal failure. The market only offers probabilities. A trader who accepts five losses as part of a ten-trade plan can execute without fear, while a trader who needs a win on every trade hesitates, chases and holds losers. The book is a set of exercises to build a probabilistic identity.",
+    "quotes": [
+      "The market is a probability game, not a certainty game.",
+      "Losing is a cost of doing business, not a personal failure.",
+      "You do not need to know what will happen next to make money."
+    ],
+    "lessons": [
+      {
+        "title": "The market is always uncertain",
+        "chapter": "Chapter 1: The Road to Success",
+        "summary": "Every trade is one event in a distribution. The trader who tries to predict the next tick is fighting the nature of markets. A good method produces positive odds over a large number of trades.",
+        "example": "A trader buys a breakout and is stopped out. The next five similar setups work. If she judged each trade as a verdict on herself, she would quit before the edge showed up.",
+        "action": "Write three things you do not know about your next trade."
+      },
+      {
+        "title": "Think in probabilities",
+        "chapter": "Chapter 2: The Nature of Trading",
+        "summary": "A successful trader believes five things: anything can happen, you do not need to know what happens next, wins and losses are randomly distributed across a period, an edge is simply a higher probability and every moment is unique.",
+        "example": "A card counter at blackjack does not expect every hand to win. She plays the same when the odds are in her favour and accepts losing hands without changing the system.",
+        "action": "Give a probability to one trade idea instead of saying it will work."
+      },
+      {
+        "title": "The need to be right",
+        "chapter": "Chapter 3: Taking Responsibility",
+        "summary": "Traders who need to be right treat a losing trade as an attack on their ego. They move stops, add to losers and blame the market. Taking full responsibility means accepting that the entry, exit and size were your choices.",
+        "example": "A trader sets a stop at ₹95, price touches ₹94.80, and he moves the stop to ₹90 to avoid the loss. Price falls to ₹82. The original stop would have cost ₹5; the rescue costs ₹18.",
+        "action": "Notice one time you wanted to be right more than to make money."
+      },
+      {
+        "title": "Five fundamental truths",
+        "chapter": "Chapter 4: The Consistency of Trading",
+        "summary": "Douglas lists five truths: anything can happen; you do not need to know the future to profit; wins and losses are distributed unevenly; an edge is a higher probability of one outcome; and each moment is unique.",
+        "example": "A trend follower has eight losing months and four huge winning months. If she judged the method after month three, she would stop before the large moves arrived.",
+        "action": "Write the five truths in your own words and read them before trading."
+      },
+      {
+        "title": "Losing is a business cost",
+        "chapter": "Chapter 5: The Dynamics of Perception",
+        "summary": "A trader who accepts losing in advance is calm when it happens. A trader who expects every trade to win takes each loss as proof of failure. The first keeps executing; the second freezes or forcedly recovers.",
+        "example": "A trader budgets ₹20,000 for ten trades. Four losses cost ₹8,000, which is inside budget. He takes the next trade without emotion. The second trader has no budget and panics after two losses.",
+        "action": "Treat one loss as a cost of doing business and note the amount allowed."
+      },
+      {
+        "title": "The three-stage trader",
+        "chapter": "Chapter 6: The Market's Perspective",
+        "summary": "Douglas describes three stages: the mechanical stage, where you follow a tested rule; the subjective stage, where you bend rules; and the intuitive stage, where experience supports effortless judgement. Most people skip the first stage.",
+        "example": "A new trader adds rules after each loss, changing the system every week. A disciplined new trader trades the same simple rule for 50 trades and learns its real win rate.",
+        "action": "Name one stage you are in as a trader and what to practise next."
+      },
+      {
+        "title": "Confidence is a skill",
+        "chapter": "Chapter 7: The Trader's Edge",
+        "summary": "Confidence is not certainty about the next trade. It is trust in your ability to execute a plan over a series of trades. It comes from repetition under real conditions, not from positive thinking.",
+        "example": "A trader writes 100 setups in a simulator and then takes 20 small live trades. After the series she trusts the process even after three losses in a row.",
+        "action": "List five trades that followed your plan and five that did not."
+      },
+      {
+        "title": "Accept the risk and act",
+        "chapter": "Chapter 8: The First Steps to Becoming a Consistent Trader",
+        "summary": "The final step is to pre-accept the risk of every trade so that the outcome no longer controls you. When you have truly accepted the loss, you can execute signals without hesitation.",
+        "example": "A trader pays the risk up front: 'This trade can lose ₹1,000, and that is fine.' She enters on the signal, sets a stop and lets the market decide. She stops watching every tick.",
+        "action": "Write your risk per trade before you enter the next one."
+      }
+    ],
+    "actionPlan": [
+      "Write your edge in one sentence and the sample size you will judge it over.",
+      "Set a monthly loss budget and trade count.",
+      "Pre-accept the maximum loss for every trade.",
+      "Commit to 30 trades of one rule set without changes.",
+      "Log results by month and review only after the sample is complete."
+    ],
+    "caveat": "This is a psychology book, not a strategy. It assumes you already have a positive-expectancy method and a tested risk plan. Many readers confuse 'accepting risk' with taking bigger positions. The exercises are repeating self-reflection, and some readers may need professional support for money anxiety.",
+    "graveLink": "sumitomo"
+  },
+  {
+    "id": "reminiscences-of-a-stock-operator",
+    "title": "Reminiscences of a Stock Operator",
+    "author": "Edwin Lefèvre",
+    "year": 1923,
+    "category": "Money & Finance",
+    "cover": "assets/covers/reminiscences-of-a-stock-operator.jpg",
+    "readTime": "11 min",
+    "tagline": "A thinly disguised story of Jesse Livermore, and the oldest lesson in speculation: the big money is in the waiting.",
+    "oneLiner": "A trader learns that tips lose money, patience makes it, and the market punishes the need to be active.",
+    "bigIdea": "Lefèvre tells the story of Larry Livingston, based on Jesse Livermore, from bucket-shop boy to Wall Street operator. The lessons arrive through losses: tips from friends, trading too often, trying to force the market, and adding to a losing position. Livermore's fortune comes from waiting for the right moment, testing a position small and pyramiding only when it works. It is a novel, and a more honest picture of speculation than most textbooks.",
+    "quotes": [
+      "The big money is not in the buying and selling, but in the waiting.",
+      "Wall Street never changes, the pockets change.",
+      "There is nothing new in Wall Street. There can't be because speculation is as old as the hills."
+    ],
+    "lessons": [
+      {
+        "title": "The bucket shops teach the first loss",
+        "chapter": "Chapter 1: The Boy Trader",
+        "summary": "Livingston starts by reading price patterns in bucket shops. He learns that a small edge repeated can pay, but also that leverage and a crowd of losers make the game fragile.",
+        "example": "A new trader wins ten quick trades in a simulator and thinks he has found a system. A real position with leverage and slippage turns the same method into a loss.",
+        "action": "Write one small trade you made to test an idea before adding more."
+      },
+      {
+        "title": "Tips are the road to ruin",
+        "chapter": "Chapter 5: The Tip",
+        "summary": "Livingston loses money after acting on a friend's confident tip about a stock. He later sees the same person lose on another tip. Information without your own analysis is not an edge.",
+        "example": "A friend recommends a stock at a party. You buy. The friend got in earlier and sells into the demand. You hold the loss.",
+        "action": "Name one tip you followed and what it cost you."
+      },
+      {
+        "title": "The market does not care about your opinion",
+        "chapter": "Chapter 8: The Big Bull Market",
+        "summary": "Livingston spends years learning that a strong market can stay strong longer than a bear can stay solvent. He stops arguing with the trend and starts waiting for confirmation.",
+        "example": "A trader shorted a stock because it 'should' fall. It doubled over six months. The market was not wrong; the timing was.",
+        "action": "Check whether your reason to buy is your own analysis or someone else opinion."
+      },
+      {
+        "title": "Wait for the right moment",
+        "chapter": "Chapter 9: The Boy Plunger",
+        "summary": "The big trades come from sitting still until the odds are clearly in your favour. Livingston says he made most of his money by waiting, not by trading.",
+        "example": "A trader checks the market every morning and feels pressure to place a trade. He sets an alert for his setup and goes to work. He trades twice a month instead of every day and his returns improve.",
+        "action": "Write the condition you are waiting for before your next entry."
+      },
+      {
+        "title": "Test small, then add on strength",
+        "chapter": "Chapter 10: The Stock Market Is Not a Perfect Game",
+        "summary": "Livingston enters a position in small pieces. If the first piece shows a profit, he adds more. If it loses, he accepts the small loss and waits. This is pyramiding on confirmation, the opposite of averaging down.",
+        "example": "A trader buys a third of the intended position at ₹100. It falls to ₹95; he sells. Another time it rises to ₹105; he adds a second third. His winners are big and his losers are small.",
+        "action": "Plan a test position with a plan to add only if it works."
+      },
+      {
+        "title": "The public is always wrong at extremes",
+        "chapter": "Chapter 11: The Public and the Market",
+        "summary": "Livingston notices that ordinary investors buy most at the top because everyone is excited, and sell at the bottom because everyone is afraid. The crowd is a warning sign, not a guide.",
+        "example": "During a boom, taxi drivers give stock tips. Livingston treats it as a sign to tighten stops. Months later, when nobody wants to talk about stocks, the bargains appear.",
+        "action": "When everyone agrees on a trade, write the opposite case."
+      },
+      {
+        "title": "A trader's worst enemy is himself",
+        "chapter": "Chapter 12: The Diogenes Club",
+        "summary": "Livingston breaks his own rules, makes a fortune, loses it and makes it again. He says the market taught him lessons but he still repeated old mistakes. Discipline is a daily practice, not a one-time decision.",
+        "example": "A trader follows a risk rule for a year, has a great quarter and doubles position size. One bad week removes the gains. The rule was not the problem; the exception was.",
+        "action": "List one emotion that has cost you money and the rule that limits it."
+      },
+      {
+        "title": "The game never changes",
+        "chapter": "Chapter 13: The End of the Game",
+        "summary": "Markets, technology and regulators change. Human fear and greed do not. That is why stories from the 1900s still read true. The edge is not a secret formula; it is patience, risk control and self-knowledge.",
+        "example": "A new generation discovers leverage and a new asset. The chart looks different, but the pattern of borrowing to chase a rise is the same as a century ago.",
+        "action": "Write one pattern from a past trade that you expect to see again."
+      }
+    ],
+    "actionPlan": [
+      "Subtract fees, spreads and taxes from your expected edge.",
+      "Require price confirmation before acting on an opinion.",
+      "Enter one third of the planned position and add only on profit.",
+      "Set alerts instead of watching the market all day.",
+      "Write three non-negotiable risk rules and keep them visible."
+    ],
+    "caveat": "It is a novel written in 1923. It compresses and dramatises events, and Livermore's own life ended in bankruptcy and suicide. The book should not be read as a system or as proof that aggressive speculation works. Take the risk lessons, not the leverage.",
+    "graveLink": "kidder-peabody"
+  },
+  {
+    "id": "the-big-short",
+    "title": "The Big Short",
+    "author": "Michael Lewis",
+    "year": 2010,
+    "category": "Money & Finance",
+    "cover": "assets/covers/the-big-short.jpg",
+    "readTime": "11 min",
+    "tagline": "The outsiders who saw the 2008 mortgage bubble, bet against it, and discovered how broken Wall Street was.",
+    "oneLiner": "A narrative of the investors who shorted subprime mortgages, and a warning about incentives and financial complexity.",
+    "bigIdea": "Lewis follows a handful of investors and analysts who read the mortgage bond prospectuses and found what the ratings agencies missed: loans that would fail when house prices stopped rising. They bought credit default swaps to bet against the bonds, endured mockery and losses, and made billions when the market collapsed. The deeper story is about incentives: lenders paid for volume, banks paid for securitisation, rating agencies were paid by issuers, and almost everyone preferred not to ask questions.",
+    "quotes": [
+      "People want to be told what to do.",
+      "The market was not calm. It was asleep.",
+      "You have to be a little bit crazy to do this."
+    ],
+    "lessons": [
+      {
+        "title": "Read the fine print",
+        "chapter": "Chapter 1: A Secret Origin Story",
+        "summary": "Michael Burry, a fund manager, read the prospectuses of subprime mortgage bonds and found the underlying loans were much riskier than their ratings suggested. The information was public; the willingness to read it was rare.",
+        "example": "A bond rated AAA contains loans with no income proof and rising payments. The rating says safe; the loan file says fragile. Burry reads the file.",
+        "action": "For one investment, read the primary document instead of a summary. Note one risk most summaries leave out."
+      },
+      {
+        "title": "Incentives explain the system",
+        "chapter": "Chapter 2: In the Land of the Blind",
+        "summary": "Mortgage brokers were paid when loans closed, not when they were repaid. Banks were paid for volume of securitisation, and rating agencies were paid by the issuers they rated. Everyone earned today and left the risk to someone else.",
+        "example": "A broker earns a fee for a no-document loan to a borrower who cannot repay. The bank sells the loan to a bond, the bond is rated AAA and bought by a pension fund. The broker has no reason to call the borrower later.",
+        "action": "For a company you study, write how each intermediary is paid and what behaviour that rewards."
+      },
+      {
+        "title": "Complexity hides risk",
+        "chapter": "Chapter 3: The Goldman Sardine",
+        "summary": "Collateralised debt obligations were sliced into layers with confusing names. Investors trusted ratings rather than the underlying loans. Complexity made it easy to sell risk to people who did not understand it.",
+        "example": "A CDO squared is a bond made of bonds. When the underlying homeowners default, the layers collapse in an order nobody can easily model.",
+        "action": "If you cannot explain an investment in three sentences to a friend, write out what you do not understand before buying."
+      },
+      {
+        "title": "The rating agencies were not referees",
+        "chapter": "Chapter 4: The Ratings Agency",
+        "summary": "Moody's and S&P were paid by the banks whose securities they rated. Their models assumed house prices would keep rising and homeowners would behave rationally. A high rating was a business arrangement, not a guarantee.",
+        "example": "Two rating analysts ask for a higher fee to rate a complex bond. The bank agrees, and the bond gets a top rating. Later the bond loses most of its value.",
+        "action": "Note which experts in your investment are paid by the seller. Discount their opinion accordingly."
+      },
+      {
+        "title": "Watch the smart outsiders",
+        "chapter": "Chapter 5: The Long Beach Short",
+        "summary": "A group of smaller funds noticed the same data and bought insurance against mortgage bonds. They were ridiculed for losing money while the trade was early. Being right too early feels like being wrong.",
+        "example": "The funds pay insurance premiums every month while house prices keep rising. Investors ask why they are losing money. Then the market turns and the insurance pays many times the premium.",
+        "action": "Write a position you believe in and the time you will give it before judging the outcome."
+      },
+      {
+        "title": "Shorting is hard even when you are right",
+        "chapter": "Chapter 6: The Vegas Face",
+        "summary": "A short seller faces unlimited losses if the price rises and must pay borrowing costs. Even a correct bet can fail if the timing is wrong or the crowd keeps buying.",
+        "example": "A short fund is right that a company is overvalued, but the stock doubles during a mania and the fund is forced to cover at a huge loss.",
+        "action": "Before any short or contrarian bet, write the maximum time and money you can lose before being forced out."
+      },
+      {
+        "title": "The system was not built to hear warnings",
+        "chapter": "Chapter 7: The Man Who Needed a Bubble",
+        "summary": "Regulators, bankers and rating agencies ignored repeated warnings. Even people inside the banks who saw the risk were not rewarded for speaking up. A culture that pays only for optimism loses its alarm system.",
+        "example": "An analyst warns that mortgage defaults will rise in a specific region. Management ignores him because the trading desk is still profitable. The warning is found in emails after the crash.",
+        "action": "In your work, name one person who is rewarded for raising bad news. Ask how the team could reward early warnings."
+      },
+      {
+        "title": "The aftermath is paid by everyone",
+        "chapter": "Chapter 9: The Game",
+        "summary": "When the bubble burst, millions lost homes and jobs. The investors who shorted made huge profits. Lewis's point is not that shorting was wrong, but that the people who caused the damage walked away while the public paid.",
+        "example": "A Wall Street executive keeps his bonus from the boom years. A family in Nevada loses its home. The risk was transferred through the system until it reached people least able to carry it.",
+        "action": "When you buy a product promising high returns, ask who carries the downside if it fails."
+      }
+    ],
+    "actionPlan": [
+      "Read one primary financial document instead of a summary.",
+      "Map how every intermediary in an investment gets paid.",
+      "Explain your investment in three sentences without jargon.",
+      "Write the time limit and maximum loss for a contrarian idea.",
+      "Ask who carries the downside if a product fails."
+    ],
+    "caveat": "Lewis is a storyteller, not an academic economist. The book focuses on a few short sellers and simplifies the roles of government housing policy, global savings and rating models. The investors in the book were not heroes in every respect and their bets required costly insurance and strong nerves. Read it alongside data on the crisis.",
+    "graveLink": "fannie-mae"
+  },
+  {
+    "id": "traction",
+    "title": "Traction",
+    "author": "Gino Wickman",
+    "year": 2007,
+    "category": "Business & Startups",
+    "cover": "assets/covers/traction.jpg",
+    "readTime": "11 min",
+    "tagline": "A practical operating system for small companies: vision, people, data, issues, process and traction.",
+    "oneLiner": "Six simple components, run weekly, turn a busy founder-led company into a focused team that executes.",
+    "bigIdea": "Wickman built the Entrepreneurial Operating System from his experience turning around a struggling family business. Traction says a business needs six things working together: a clear vision, the right people in the right seats, a scorecard of numbers, a list of issues, documented core processes and a weekly rhythm. The tools are simple: a one-page strategic plan, a weekly meeting with a fixed agenda, quarterly rocks and a system for solving problems once.",
+    "quotes": [
+      "Keep it simple.",
+      "The EOS Process is a set of simple tools that work when you use them consistently.",
+      "You cannot be a great company without great people."
+    ],
+    "lessons": [
+      {
+        "title": "The six components",
+        "chapter": "Chapter 1: The EOS Process",
+        "summary": "Vision sets direction, People sets who does the work, Data gives an objective pulse, Issues lists what must be solved, Process documents how the work gets done, and Traction creates discipline to execute. Weakness in one limits the rest.",
+        "example": "A company has a clear plan and great people but no weekly meeting. Deadlines keep slipping because nobody reviews priorities. Adding the traction component reveals the missing piece.",
+        "action": "Rate your team from 1 to 10 on each of the six components. Pick the lowest one to fix first."
+      },
+      {
+        "title": "Vision: answer eight questions",
+        "chapter": "Chapter 2: Letting Go of the Vine",
+        "summary": "The vision is a one-page document answering eight questions: what are our core values, core focus, ten-year target, marketing strategy, three-year picture, one-year plan, quarterly rocks and issues. Everyone should be able to recite the key parts.",
+        "example": "A team argues over every new client request. Once they write their core focus and target market, the team can say no to out-of-scope work without a long debate.",
+        "action": "Draft the eight vision questions on one page. Ask three team members to read them back and correct what they misunderstood."
+      },
+      {
+        "title": "People: right people, right seats",
+        "chapter": "Chapter 4: Right People, Right Seats",
+        "summary": "The right people share your core values; the right seats fit their strengths. A person can be right for the company but wrong for the seat. The quarterly people review compares both.",
+        "example": "A brilliant coder does not share the team's value of telling clients the truth. Clients are surprised by missed deadlines. Moving him to an internal role solves the fit problem.",
+        "action": "List your team and mark each person's values fit and seat fit. Discuss one gap directly."
+      },
+      {
+        "title": "Data: one scorecard",
+        "chapter": "Chapter 5: The Scorecard",
+        "summary": "A scorecard has five to fifteen weekly numbers that predict whether the company is on track. Each has an owner and a target. A weekly pulse catches problems before the monthly report does.",
+        "example": "A sales scorecard tracks qualified calls, proposals sent, close rate, cash collected and customer complaints. When qualified calls drop, the team sees the pipeline problem three weeks early.",
+        "action": "Create a scorecard with 5 to 8 weekly numbers, an owner and a target for each."
+      },
+      {
+        "title": "Issues: solve once",
+        "chapter": "Chapter 7: Issues",
+        "summary": "An issues list captures obstacles, ideas and concerns. The weekly meeting solves the top three and stops re-solving. For each issue, the team states the real problem, lists options, agrees an action and checks for disagreement.",
+        "example": "A delivery team has the same complaint every week. The issue list forces the team to find the root cause, a missing handoff step, and add it to the process. It never returns.",
+        "action": "Start an issues list. In your next meeting, solve the top three with a clear owner and date."
+      },
+      {
+        "title": "The weekly meeting pulse",
+        "chapter": "Chapter 8: The Level 10 Meeting",
+        "summary": "A weekly 90-minute meeting with a fixed agenda: a brief personal check-in, scorecard, rocks, customer and employee headlines, issues list and a recap. It starts and ends on time and keeps the team aligned.",
+        "example": "A team replaces a three-hour rambling meeting with a timed 90-minute pulse. The scorecard and issues list take 15 minutes; the rest goes to solving the top three problems.",
+        "action": "Run one meeting with a five-part agenda and a timer. End on time even if the list is unfinished."
+      },
+      {
+        "title": "Rocks: 90-day priorities",
+        "chapter": "Chapter 6: Traction",
+        "summary": "Each quarter the team chooses three to seven most important goals, called rocks. Each rock has one owner and a clear done state. Everything else is the day-to-day work that keeps the business running.",
+        "example": "A marketing team tries to launch six campaigns in a quarter and finishes none. They pick two rocks, a new referral funnel and a refreshed pricing page, and complete both.",
+        "action": "Choose three rocks for the next 90 days. Give each one owner and one clear completion definition."
+      },
+      {
+        "title": "Process: document the few core ones",
+        "chapter": "Chapter 3: The Core Process",
+        "summary": "A business runs on a handful of core processes, such as sales, delivery and billing. Document the 20% that matters on a simple one-page flowchart. Clarity reduces training time and mistakes.",
+        "example": "New hires take six weeks to learn delivery because the steps live only in one person's head. A one-page checklist cuts training to one week and cuts missed steps.",
+        "action": "Pick one core process and draw its steps on a single page. Ask the person doing it what is missing."
+      }
+    ],
+    "actionPlan": [
+      "Rate the six EOS components and fix the weakest first.",
+      "Write a one-page vision and test it with the team.",
+      "Create a weekly scorecard with owners and targets.",
+      "Start an issues list and solve the top three each week.",
+      "Choose three rocks for the next 90 days with one owner each."
+    ],
+    "caveat": "EOS fits small, founder-led companies with a stable team and room to meet weekly. It can become another layer of meetings if managers do not actually trust the process. Documented processes must stay short, or they become shelfware. Adapt the cadence to your size and industry.",
+    "graveLink": "cafe-coffee-day"
+  },
+  {
+    "id": "running-lean",
+    "title": "Running Lean",
+    "author": "Ash Maurya",
+    "year": 2010,
+    "category": "Business & Startups",
+    "cover": "assets/covers/running-lean.jpg",
+    "readTime": "11 min",
+    "tagline": "A step-by-step method to test a startup idea before you build the wrong product.",
+    "oneLiner": "Use a one-page Lean Canvas, talk to customers, run small experiments and iterate until you find a business that works.",
+    "bigIdea": "Most startups fail not because they cannot build the product, but because they build something nobody wants. Running Lean adapts lean startup ideas into a practical workbook. Write the problem, customer segments, unique value and channels on one page. Then get out and test the riskiest assumptions with interviews and small experiments. The goal is to find product-market fit with the least wasted time and money.",
+    "quotes": [
+      "Life is too short to build something nobody wants.",
+      "A startup is a temporary organisation designed to search for a repeatable and scalable business model.",
+      "Your product is not your business. A business model is."
+    ],
+    "lessons": [
+      {
+        "title": "Start with a problem, not a product",
+        "chapter": "Part I: Lean Canvas",
+        "summary": "Describe a specific problem for a specific group before designing features. A problem that is urgent, frequent and expensive is easier to build a business around.",
+        "example": "A founder wants to build an app for restaurant menus. Customer interviews show restaurants care more about food waste than digital menus. She pivots to inventory forecasting before writing code.",
+        "action": "Write one clear problem for one specific group. Ask five potential customers how they solve it today."
+      },
+      {
+        "title": "The Lean Canvas",
+        "chapter": "Part I: The Lean Canvas",
+        "summary": "A one-page canvas has nine blocks: problem, customer segments, unique value proposition, solution, channels, revenue, costs, key metrics and unfair advantage. It captures the assumptions a business rests on.",
+        "example": "A tutor marketplace fills the canvas and sees that customer acquisition depends on one school partnership. That block becomes the first experiment.",
+        "action": "Fill a Lean Canvas for your idea in 20 minutes. Circle the block you are least sure about."
+      },
+      {
+        "title": "Find the riskiest assumption",
+        "chapter": "Part I: The First Ten Customers",
+        "summary": "Not all assumptions are equal. Identify the one that would kill the business if false, and test it before anything else. Often it is willingness to pay, not product quality.",
+        "example": "A team spends six months building an analytics dashboard before asking if customers will pay. When they finally ask, most say they would use it only if free. The riskiest assumption was postponed.",
+        "action": "List your top five assumptions and mark the one that would end the idea if wrong. Design a one-week test for it."
+      },
+      {
+        "title": "Customer interviews, not pitches",
+        "chapter": "Part II: Customer Development",
+        "summary": "Talk to customers about their current behaviour and problems, not about your idea. Ask what they did last time the problem occurred and what they paid to solve it. Avoid leading questions.",
+        "example": "Instead of 'Would you use an app that saves time?', ask 'Walk me through how you did inventory last week.' The answer reveals real steps, workarounds and pain.",
+        "action": "Write five past-behaviour questions and interview three people this week. Do not mention your solution."
+      },
+      {
+        "title": "The 90-day cycle",
+        "chapter": "Part I: Reaching Product/Market Fit",
+        "summary": "Work in short cycles: state the goal, pick the riskiest assumption, run an experiment, measure and decide to persevere or pivot. A cycle is faster than a full product build.",
+        "example": "A team runs a two-week landing page test. 40 visitors sign up for a waitlist, but only 2 of 20 calls convert to a pre-order. They change the offer instead of building the full app.",
+        "action": "Plan one two-week experiment with a clear pass/fail number before you start."
+      },
+      {
+        "title": "Your product is not your business",
+        "chapter": "Part II: Business Model",
+        "summary": "A product can be useful and still lack a business model. You need a clear answer to who pays, how much, how often and what it costs to acquire and serve them.",
+        "example": "A free budgeting app has 100,000 users and no revenue. Ads earn less than server costs. A paid premium tier for freelancers with invoices creates a real business.",
+        "action": "Write your revenue model in four numbers: price, frequency, acquisition cost and delivery cost."
+      },
+      {
+        "title": "Measure what matters",
+        "chapter": "Part III: Metrics",
+        "summary": "Use a few actionable metrics tied to real customer behaviour, not vanity numbers like downloads. Cohorts show whether users return and pay over time.",
+        "example": "An app boasts 50,000 downloads. Cohort data shows only 3% use it in week two. The team fixes onboarding before spending more on ads.",
+        "action": "Pick one behaviour metric that predicts a user getting value. Measure it for the next 30 days."
+      },
+      {
+        "title": "Pivot or persevere",
+        "chapter": "Part IV: Making the Decision",
+        "summary": "At the end of a cycle, review the evidence. A pivot changes one canvas block while keeping what was learned. Perseverance without evidence is hope; a pivot without evidence is drift.",
+        "example": "A team tests a subscription for restaurants and finds no demand, but a one-time audit service sells. They pivot the revenue and channel blocks while keeping the same customer and problem.",
+        "action": "At the end of your next experiment, write one sentence: evidence says pivot or persevere, because..."
+      }
+    ],
+    "actionPlan": [
+      "Write one problem for one specific customer group.",
+      "Fill a Lean Canvas and find your riskiest assumption.",
+      "Interview five customers about past behaviour.",
+      "Run one two-week experiment with a pass/fail number.",
+      "Write your business model in price, frequency, acquisition cost and delivery cost."
+    ],
+    "caveat": "Lean startup methods work best where customers can be interviewed and experiments are cheap. Hardware, health, regulated industries and deep tech have long build cycles and cannot be validated with a landing page. Customer interviews can also mislead if people are polite rather than honest about paying.",
+    "graveLink": "urban-ladder"
+  },
+  {
+    "id": "the-machine-that-changed-the-world",
+    "title": "The Machine That Changed the World",
+    "author": "James P. Womack, Daniel T. Jones and Daniel Roos",
+    "year": 1990,
+    "category": "Business & Startups",
+    "cover": "assets/covers/the-machine-that-changed-the-world.jpg",
+    "readTime": "11 min",
+    "tagline": "The book that named lean production and explained why Toyota beat mass production.",
+    "oneLiner": "A five-year study of the global car industry shows how lean systems do more with less by removing waste across the whole value chain.",
+    "bigIdea": "The authors studied car plants around the world and found Toyota's system used half the human effort, half the manufacturing space and half the inventory of mass production, with fewer defects. They called it lean production. The key ideas are teamwork, rapid problem-solving, continuous improvement and a supply chain that pulls parts only when needed. The book explains why mass production with large buffers looked efficient on paper but wasted enormous resources.",
+    "quotes": [
+      "Lean production is lean because it uses less of everything compared with mass production.",
+      "The machine that changed the world was not a machine at all; it was a system.",
+      "The goal is to get the right part to the right place at the right time."
+    ],
+    "lessons": [
+      {
+        "title": "Mass production versus lean",
+        "chapter": "Chapter 1: The Industry Moves On",
+        "summary": "Mass production builds large batches to keep machines busy and uses inventory to hide problems. Lean builds to demand, uses small batches and stops to fix problems. The difference is visible in defects, space and inventory.",
+        "example": "A mass plant stamps 10,000 doors and stores them. A lean plant stamps 100 doors, sees a defect, fixes the press and continues. Less space, fewer bad parts.",
+        "action": "Find one batch of work in your team that waits in a queue. Try halving the batch size for one cycle."
+      },
+      {
+        "title": "Waste is anything the customer would not pay for",
+        "chapter": "Chapter 2: The Elements of Lean Production",
+        "summary": "Lean identifies seven wastes: overproduction, waiting, transport, extra processing, inventory, motion and defects. Removing waste is not about working faster; it is about stopping unnecessary work.",
+        "example": "A design team makes three versions of a layout and sends them all to approval. Only one is used. Two thirds of the work is overproduction waste.",
+        "action": "List every step in one weekly process and mark which ones a customer would pay for. Find one to cut."
+      },
+      {
+        "title": "Pull, not push",
+        "chapter": "Chapter 3: The Elements of Lean Production",
+        "summary": "In a push system, each step produces as much as it can and sends it forward. In a pull system, the next step asks for what it needs, when it needs it. Pull reduces queues and unsold stock.",
+        "example": "A kitchen cooks 50 dishes at 6pm and throws away 15. A restaurant that cooks to orders has less waste and fresher food.",
+        "action": "Change one handoff to happen only when the next person asks. Track how much waiting time drops."
+      },
+      {
+        "title": "Stop and fix the problem",
+        "chapter": "Chapter 4: The Elements of Lean Production",
+        "summary": "In mass production, a worker who pulls the cord stops the line, so problems are hidden and defects travel. In lean, any worker can stop the line to fix a problem at its source. The short pause prevents a much longer repair later.",
+        "example": "A software team lets broken builds sit for hours because stopping feels expensive. They make fixing a broken build the top priority within 15 minutes. The build stays green and releases become predictable.",
+        "action": "Agree with your team that the first person who sees a quality problem can stop the work. Fix one problem this week."
+      },
+      {
+        "title": "Kaizen: small improvements every day",
+        "chapter": "Chapter 5: The Elements of Lean Production",
+        "summary": "Continuous improvement comes from the people doing the work, not a yearly project. Small changes suggested daily add up faster than big reorganisations.",
+        "example": "A warehouse worker moves a scanner closer to the packing table. The change saves four seconds per parcel, which becomes hours every week.",
+        "action": "Ask the person doing a task for one small improvement. Implement it within a week."
+      },
+      {
+        "title": "The supplier is part of the team",
+        "chapter": "Chapter 6: The Elements of Lean Production",
+        "summary": "Toyota works closely with a small group of suppliers, shares plans and helps them improve. Mass producers treat suppliers as interchangeable bidders, creating distance and hidden costs.",
+        "example": "A carmaker that changes supplier every year gets cheaper parts but more defects. A long-term supplier who shares design data improves quality and cuts total cost.",
+        "action": "Pick one key supplier. Share your next quarter plan and ask what they need to improve delivery."
+      },
+      {
+        "title": "Design for manufacturing",
+        "chapter": "Chapter 7: The Elements of Lean Production",
+        "summary": "Lean companies involve manufacturing and suppliers early in design. Fewer parts and simpler assembly reduce cost and defects later.",
+        "example": "A product designed with 12 screws needs 40 seconds longer assembly per unit. Redesigning with clips cuts assembly time and errors.",
+        "action": "In your next project, invite the person who will deliver or support it to the first design review."
+      },
+      {
+        "title": "Lean is a journey, not a copy",
+        "chapter": "Chapter 9: The Lessons for the West",
+        "summary": "The authors warn that copying Toyota's tools without its culture fails. Lean needs management trust, long-term thinking and respect for workers. It took Toyota decades, not a single programme.",
+        "example": "A company copies a kanban board but keeps punishing workers who stop the line. The board becomes decoration. Trust and problem-solving habits must come first.",
+        "action": "Before copying a tool from another company, ask which management habit makes it work. Start with that habit."
+      }
+    ],
+    "actionPlan": [
+      "Find one batch size and halve it for a trial.",
+      "List steps in one process and cut one non-value step.",
+      "Let the team stop work to fix a quality problem within 15 minutes.",
+      "Ask the person doing the work for one small improvement.",
+      "Share your next-quarter plan with one key supplier."
+    ],
+    "caveat": "The study is about car manufacturing in the 1980s, with heavy physical inventory and assembly lines. Software and services have different constraints, and lean tools can become rigid if applied as rules rather than habits. The book also treats Toyota's employment model positively; the reality has been more complicated.",
+    "graveLink": "future-retail"
+  },
+  {
+    "id": "effortless",
+    "title": "Effortless",
+    "author": "Greg McKeown",
+    "year": 2021,
+    "category": "Productivity",
+    "cover": "assets/covers/effortless.jpg",
+    "readTime": "11 min",
+    "tagline": "Make the right things the easy things, so important work happens without burnout.",
+    "oneLiner": "McKeown's follow-up to Essentialism: get the right things done in an easier way, not by pushing harder.",
+    "bigIdea": "Many high achievers confuse effort with value. They wear exhaustion as a badge and turn important goals into grind. McKeown argues that the best approach is effortless: simplify the problem, start small, pace yourself, build routines and choose joy. Effortless does not mean lazy. It means removing friction so that the essential work happens with less strain and more consistency.",
+    "quotes": [
+      "What if the problem is not that you are doing too little, but that you are doing too much?",
+      "Effortless is not lazy. It is the opposite of trying too hard.",
+      "When we let go of the need to be busy, we make room for what matters."
+    ],
+    "lessons": [
+      {
+        "title": "The effort paradox",
+        "chapter": "Chapter 1: The Effortless State",
+        "summary": "When a task feels like grinding, we often add more effort. McKeown says stop and ask whether the method, not the goal, is wrong. Doing the right thing in an easy way is a skill, not a weakness.",
+        "example": "A writer forces 1,000 words every morning and burns out by lunch. She switches to a 25-minute session after a walk and writes more over the week with less stress.",
+        "action": "Name one task you are pushing hard on. Ask what would make it easier without lowering the standard."
+      },
+      {
+        "title": "Invert the question",
+        "chapter": "Chapter 2: Invert",
+        "summary": "Instead of asking 'How can I do more?', ask 'What can I stop doing?' or 'What would make this impossible to fail?' Inversion removes unnecessary work before optimizing.",
+        "example": "A team tries to make a 12-step approval process faster. Inverting the question reveals that five steps exist only because of an old rule. Removing them saves more time than any tool.",
+        "action": "Take one goal and ask: what would happen if I did nothing? What could I remove first?"
+      },
+      {
+        "title": "Start with the easiest step",
+        "chapter": "Chapter 3: Start Small",
+        "summary": "When a task feels heavy, shrink the first step until it is too small to resist. A five-minute start builds momentum and lowers the emotional cost.",
+        "example": "A manager avoids writing a strategy memo for weeks. He opens the document and writes only the title and three bullet headings. The next morning he fills them in quickly.",
+        "action": "Shrink one avoided task to a five-minute first step and do it now."
+      },
+      {
+        "title": "Pace yourself",
+        "chapter": "Chapter 4: Slow Down",
+        "summary": "Sustainable pace beats bursts. McKeown recommends working in natural rhythms, taking real breaks and stopping before exhaustion. Rest is part of the work.",
+        "example": "A consultant works 11-hour days for three weeks, then crashes for two days. Another works focused blocks with a walk and a proper lunch, finishing at 6pm with steady output.",
+        "action": "Set one hard stop time this week and take a real break before it."
+      },
+      {
+        "title": "Build simple routines",
+        "chapter": "Chapter 5: Simplify",
+        "summary": "A routine removes the need to decide each day. A few simple rules and a repeatable checklist make good habits easy to keep.",
+        "example": "A founder used to plan every morning from scratch. He creates a simple three-block day: deep work, meetings, admin. The plan takes two minutes and protects his attention.",
+        "action": "Write a simple routine for your morning or work start, with no more than three blocks."
+      },
+      {
+        "title": "Accept the right kind of effort",
+        "chapter": "Chapter 6: Accept",
+        "summary": "Some effort is necessary. Effortless means accepting the work that is truly required without adding drama or resistance. Resistance is often harder than the task.",
+        "example": "A difficult client email sits unanswered for two days because the writer dreads it. Drafting it in five minutes reveals a simple answer and clears the anxiety.",
+        "action": "Pick one task you are avoiding and start it for five minutes. Notice how much of the weight was fear."
+      },
+      {
+        "title": "Build a team that makes it easy",
+        "chapter": "Chapter 7: Delegate",
+        "summary": "Doing everything yourself makes your work harder and your team weaker. Teach once, then hand over complete tasks with trust. Clear handoffs reduce effort for everyone.",
+        "example": "A manager rewrites every report late at night. She writes a simple template and reviews the first draft once. Team members learn faster and she gets her evenings back.",
+        "action": "Write a simple template for one repeated task and hand it to someone with clear ownership."
+      },
+      {
+        "title": "Choose joy and meaning",
+        "chapter": "Chapter 8: Savor",
+        "summary": "Effortless work is easier to keep when you enjoy it. Choose projects that matter and celebrate small wins. Joy is not a reward after success; it sustains the work.",
+        "example": "A runner trains for a marathon through grit, then switches to a weekly run with friends. He keeps training through the year and finishes faster.",
+        "action": "Add one enjoyable element to a task you must do this week. Notice if you keep the habit longer."
+      }
+    ],
+    "actionPlan": [
+      "Stop one unnecessary task or approval step.",
+      "Shrink one avoided task to a five-minute first step.",
+      "Set one hard stop time and protect it.",
+      "Write a simple two- or three-block routine.",
+      "Create a template and hand over one repeated task."
+    ],
+    "caveat": "Effortless can sound like a promise of ease that is not possible for people in poverty, caregiving or demanding jobs. It works best when you already have some control over your schedule. Some difficult goals truly need sustained strain; the point is to remove wasted effort, not necessary effort.",
+    "graveLink": "lanco"
+  },
+  {
+    "id": "the-practicing-mind",
+    "title": "The Practicing Mind",
+    "author": "Thomas M. Sterner",
+    "year": 2006,
+    "category": "Productivity",
+    "cover": "assets/covers/the-practicing-mind.jpg",
+    "readTime": "11 min",
+    "tagline": "Stop focusing on the goal and fall in love with the process; the results follow without burnout.",
+    "oneLiner": "A short book on patience, focus and practising for its own sake, drawn from piano tuning and golf.",
+    "bigIdea": "Sterner repaired pianos and played golf, and noticed that his happiest, most productive work happened when he stopped obsessing over the goal and paid attention to each small step. The mind wants to be somewhere else: it either resents the process or dreams of the outcome. The Practicing Mind teaches a calm focus on the present action, patience with slow progress and the 'process, not product' mindset. It has no complicated system, only a shift in attention.",
+    "quotes": [
+      "Focus on the process, and the product will take care of itself.",
+      "The only thing you can control is the present moment.",
+      "Patience is not waiting; it is how you behave while waiting."
+    ],
+    "lessons": [
+      {
+        "title": "The process is the practice",
+        "chapter": "Chapter 1: The Beginning",
+        "summary": "When you focus on the end result, every imperfect step feels like failure. When you focus on the process, each step is the practice. The work becomes calmer and more consistent.",
+        "example": "A guitarist wants to play a song flawlessly at a recital. Focusing on every chord change instead of the future audience makes the practice slower and more focused, and the performance improves.",
+        "action": "Pick one skill and define a 20-minute practice session in which you only judge attention, not results."
+      },
+      {
+        "title": "Stay in the present",
+        "chapter": "Chapter 2: The Process, Not the Product",
+        "summary": "The mind wanders to the end or to the past. Sterner suggests a simple question during practice: what am I doing right now? Returning attention to the next small step reduces stress.",
+        "example": "A manager writing a report keeps thinking about the deadline. He focuses on writing only the next paragraph. The report is done in half the time without the usual anxiety.",
+        "action": "During one task today, put a note beside you: what am I doing right now? Return to it each time you drift."
+      },
+      {
+        "title": "Why practice feels hard",
+        "chapter": "Chapter 3: The Power of the Present",
+        "summary": "The mind resists repetition because it wants novelty. The resistance itself creates suffering more than the task. Sterner calls this the 'second thought'. Accepting the boredom of repetition removes half the difficulty.",
+        "example": "A runner stops thinking about how many kilometres remain and focuses on the rhythm of her breath. The run feels lighter even though the distance is the same.",
+        "action": "When a task feels boring, say silently 'this is the practice' and continue for 10 more minutes without switching."
+      },
+      {
+        "title": "Have patience with slow progress",
+        "chapter": "Chapter 4: Patience and the Practice",
+        "summary": "Change happens over months and years, not days. Sterner says frustration at slow progress comes from measuring today's result against the finished goal. Measure consistency instead.",
+        "example": "A pianist expects a piece to be perfect in two weeks. When it is not, she quits. Another practices 15 minutes daily and plays it well after three months.",
+        "action": "Track days practised in a month instead of measuring how close you are to perfect."
+      },
+      {
+        "title": "The two minds",
+        "chapter": "Chapter 5: The Ego and the Observer",
+        "summary": "One part of the mind judges and worries; the other simply watches. Sterner says you can observe the judging mind without obeying it. The observer returns you to the work.",
+        "example": "A public speaker hears a voice saying 'you will forget your lines'. He notices the thought, takes a breath and returns to his first sentence. The fear does not stop him.",
+        "action": "When a self-critical thought appears today, label it 'judging' and return to the next action."
+      },
+      {
+        "title": "Goals make sense only as a direction",
+        "chapter": "Chapter 6: The Practice of Goals",
+        "summary": "Goals are useful as a compass, but once you set one, attach your attention to the daily practice rather than the trophy. Otherwise the goal becomes a source of worry.",
+        "example": "A salesperson sets a monthly target and checks the dashboard hourly. Switching to a daily routine of 10 calls and reviewing the target weekly reduces anxiety and improves calls.",
+        "action": "Write your goal on one line. Then list the daily process that makes it likely. Track only the process this week."
+      },
+      {
+        "title": "Relax into the effort",
+        "chapter": "Chapter 7: The Art of the Practice",
+        "summary": "Effortless attention is alert and relaxed. Trying too hard creates tension and mistakes. Sterner suggests slowing down until you can feel the movement, then building speed naturally.",
+        "example": "A typist trying to type faster makes more errors. She slows to perfect rhythm, and over a week her speed surpasses her old pace.",
+        "action": "Do one familiar task at 80% speed with full attention. Notice quality and stress."
+      },
+      {
+        "title": "You are not your results",
+        "chapter": "Chapter 8: The Last Lesson",
+        "summary": "Sterner's final idea is that self-worth does not depend on outcomes. You bring full attention to the process, and the result is feedback, not a verdict on who you are.",
+        "example": "An entrepreneur's launch fails. She looks at what she practised, learned and improved, and uses it for the next launch instead of deciding she is not good enough.",
+        "action": "After your next setback, write two sentences: what skill I practised, and what I will do next."
+      }
+    ],
+    "actionPlan": [
+      "Use a 20-minute practice session focused on attention, not results.",
+      "Put a 'what am I doing now?' note on your desk for one task.",
+      "Track consistency days, not perfection.",
+      "Label one self-critical thought today and return to the task.",
+      "Write your goal and the daily process, then track the process only."
+    ],
+    "caveat": "The book's calm attention advice is easier for people with quiet, flexible work and not enough for acute anxiety or ADHD. It is not a substitute for support with mental health. Some readers may also feel it underplays the value of concrete feedback and coaching.",
+    "graveLink": "amtek"
+  },
+  {
+    "id": "how-to-measure-anything",
+    "title": "How to Measure Anything",
+    "author": "Douglas W. Hubbard",
+    "year": 2007,
+    "category": "Productivity",
+    "cover": "assets/covers/how-to-measure-anything.jpg",
+    "readTime": "11 min",
+    "tagline": "Anything can be measured, even uncertainty and intangible value, by reducing uncertainty enough to decide.",
+    "oneLiner": "A practical guide to measuring intangibles and uncertainty with simple calibrated estimates and small samples.",
+    "bigIdea": "Managers often say some things cannot be measured: risk, morale, brand value, the benefit of a new feature. Hubbard argues that measurement does not mean certainty; it means reducing uncertainty enough to make a better decision. He introduces calibrated estimation, where people learn to give ranges that are right a known percentage of the time, and the value of information, which tells you when a measurement is worth paying for. Small samples and simple models often beat endless debate.",
+    "quotes": [
+      "If it matters, it can be measured.",
+      "Measurement is a process of reducing uncertainty, not eliminating it.",
+      "The measure of a good decision is the process, not the outcome."
+    ],
+    "lessons": [
+      {
+        "title": "Measurement is uncertainty reduction",
+        "chapter": "Part I: Introduction",
+        "summary": "Stop asking 'Can we measure this?' and ask 'What decision are we making, and what would reduce uncertainty enough?' A rough range can be enough to choose between options.",
+        "example": "A team argues about whether a new feature will increase retention. They estimate retention gain between 1% and 5%. Even the low end does not justify the cost. The decision becomes clear without a big study.",
+        "action": "Write one decision you are stuck on. State the uncertainty as a range, then see if the decision still needs a precise number."
+      },
+      {
+        "title": "The illusion of intangibles",
+        "chapter": "Chapter 2: The Illusion of Intangibles",
+        "summary": "'Soft' benefits like customer satisfaction, brand or employee morale eventually affect a measurable business outcome. Trace them to observable behaviours such as repeat purchases, referrals or turnover.",
+        "example": "A company treats 'employee engagement' as unmeasurable. It measures voluntary turnover, sick days and internal referrals over two years. The trend is clear and actionable.",
+        "action": "Take one intangible goal and list two observable behaviours that would show it is improving."
+      },
+      {
+        "title": "Clarify the decision first",
+        "chapter": "Chapter 4: Clarifying the Measurement Problem",
+        "summary": "Before measuring, define the decision, the alternatives and what would change your mind. This prevents collecting data that does not affect any choice.",
+        "example": "A marketing team wants to measure brand awareness. The decision is whether to renew a sponsorship. Only awareness among the target city's buyers matters, so they run a small targeted survey instead of a national poll.",
+        "action": "Write the decision, the options and the threshold that would make you choose each."
+      },
+      {
+        "title": "Calibrated estimates",
+        "chapter": "Chapter 6: Measuring Uncertainty",
+        "summary": "People are overconfident. Calibration training teaches you to give 90% confidence intervals that contain the true value nine times out of ten. With feedback, estimates become more honest.",
+        "example": "Asked for a project duration, a manager says 'six to eight weeks' and believes it 90% likely. Tracking shows only half of his ranges were right. He widens future ranges and sets a reference class.",
+        "action": "Make three 90% ranges for a project's cost, time or impact. Check later whether they were right."
+      },
+      {
+        "title": "The value of information",
+        "chapter": "Chapter 8: The Value of Information",
+        "summary": "Measuring costs time and money. Information is worth paying for only if it could change your decision. Estimate the value of perfect information and the expected value of a smaller study.",
+        "example": "A founder wants to survey 1,000 customers before choosing a price. A quick test with 30 buyers and a direct sale shows the answer in a week. The large survey would have cost more than the price question is worth.",
+        "action": "For an upcoming study or survey, ask what decision it could change. Set a budget as a fraction of that decision's value."
+      },
+      {
+        "title": "Small samples can be enough",
+        "chapter": "Chapter 9: Sampling Reality",
+        "summary": "A random sample of 15 to 30 can often reveal a direction clearly enough. The rule of five: in a random sample of five, there is a 93% chance the median of the population falls between the lowest and highest values.",
+        "example": "A product team interviews 12 users. In 10 of 12, the same onboarding step caused confusion. They do not need 1,000 interviews to test a fix.",
+        "action": "Run a small test with 10 to 20 users or data points before proposing a large research budget."
+      },
+      {
+        "title": "Models and estimation",
+        "chapter": "Chapter 11: Measuring Power and Value",
+        "summary": "Simple models such as expected value and decision trees reduce vague arguments. Use ranges and probabilities instead of single numbers. A model is a thinking aid, not a crystal ball.",
+        "example": "A software team compares two features. One has a 70% chance of saving 100 hours and 30% chance of saving 20. The other saves 50 hours for sure. Expected values are 76 versus 50, and the team chooses the first.",
+        "action": "Build a one-page expected-value model for a current choice using ranges and simple probabilities."
+      },
+      {
+        "title": "Measure the process, not only outcomes",
+        "chapter": "Chapter 14: The Measurement Culture",
+        "summary": "Good organisations track decisions and predictions, compare them with outcomes and learn without blame. A measurement culture rewards finding out you were wrong early.",
+        "example": "A sales team records each deal's forecast probability and reviews misses. Over a quarter, forecasts become more accurate, and the team stops arguing about optimism.",
+        "action": "Record three predictions with confidence levels. Review them after the outcome without blame."
+      }
+    ],
+    "actionPlan": [
+      "Write one stuck decision and the uncertainty that blocks it.",
+      "Trace one intangible goal to two observable behaviours.",
+      "Give 90% ranges for one project and check them later.",
+      "Ask what decision a study could change before funding it.",
+      "Build a one-page expected-value model for one choice."
+    ],
+    "caveat": "Calibrated estimation requires feedback and practice; untrained ranges can be worse than no estimate. The book is aimed at business analysts and can feel heavy on statistics for casual readers. Some decisions involve values, safety and ethics where a number alone should not decide.",
+    "graveLink": "punjab-maharashtra"
+  },
+  {
+    "id": "the-elements-of-style",
+    "title": "The Elements of Style",
+    "author": "William Strunk Jr. and E. B. White",
+    "year": 1959,
+    "category": "Creativity",
+    "cover": "assets/covers/the-elements-of-style.jpg",
+    "readTime": "11 min",
+    "tagline": "A tiny grammar and writing manual that makes every sentence clearer, shorter and stronger.",
+    "oneLiner": "Strunk and White's rules for concise English: omit needless words, use active verbs and write for the reader.",
+    "bigIdea": "What began as a professor's short handout became one of the most used writing guides in English. Its message is simple: good writing is clear thinking made visible. Cut every word that does not work. Prefer the active voice and concrete nouns. Keep related words together. Do not dress up a plain idea with fancy language. The book is short on purpose; its rules are easy to remember and hard to follow, which is why writers return to it for decades.",
+    "quotes": [
+      "Omit needless words.",
+      "Vigorous writing is concise.",
+      "The writer must make the reader feel at home."
+    ],
+    "lessons": [
+      {
+        "title": "Omit needless words",
+        "chapter": "II: Elementary Principles of Composition",
+        "summary": "A sentence should contain no unnecessary words, for the same reason a drawing should have no unnecessary lines. Cut filler phrases like 'in order to', 'due to the fact that' and 'the question as to whether'.",
+        "example": "'Due to the fact that it was raining, we decided to cancel the event in order to keep everyone safe.' becomes 'Because it rained, we cancelled the event to keep everyone safe.'",
+        "action": "Take one paragraph you wrote and cut 20% of its words without losing meaning."
+      },
+      {
+        "title": "Use active verbs",
+        "chapter": "II: Elementary Principles of Composition",
+        "summary": "The active voice is direct and clear: the subject does the action. Passive constructions hide who acted, which is useful in politics and bad in honest writing.",
+        "example": "'A decision was made to cut the budget' hides the person. 'The finance team cut the budget' tells the reader who acted and invites a question.",
+        "action": "Find three passive sentences in your recent writing and rewrite them with a clear actor."
+      },
+      {
+        "title": "Put the actor and action together",
+        "chapter": "II: Elementary Principles of Composition",
+        "summary": "Keep the subject and its verb close, and put the new or important information at the end of the sentence. A reader should not have to hold a dozen words in memory before learning who did what.",
+        "example": "'The report, after months of delay caused by missing data and staff changes, was finally sent.' The actor and verb are far apart. 'After months of missing data and staff changes, the analyst finally sent the report.'",
+        "action": "Take one long sentence and move the subject next to its verb. Read both versions aloud."
+      },
+      {
+        "title": "Use concrete language",
+        "chapter": "II: Elementary Principles of Composition",
+        "summary": "Specific nouns and verbs create pictures. Abstract words like 'utilise', 'facilitate' and 'leverage' blur meaning. Prefer the familiar word and the exact detail.",
+        "example": "'We utilised a multifaceted approach to facilitate stakeholder engagement.' becomes 'We called 20 customers, ran two workshops and asked the team what blocked them.'",
+        "action": "Replace three vague business words in a draft with plain words or a specific example."
+      },
+      {
+        "title": "Write in paragraphs with one idea",
+        "chapter": "II: Elementary Principles of Composition",
+        "summary": "A paragraph should have one main idea and flow from the previous one. Start with a topic sentence that tells the reader what the paragraph is about. Use transitions naturally, not mechanically.",
+        "example": "An email lists five unrelated complaints in one block. Splitting them into two paragraphs, one about delivery and one about billing, gets a clearer reply.",
+        "action": "Take an email or report and check each paragraph has one topic. Split any paragraph that changes subject."
+      },
+      {
+        "title": "Use the right word",
+        "chapter": "III: A Few Matters of Form",
+        "summary": "Write with nouns and verbs, not extra adjectives and adverbs. An adverb often props up a weak verb. Choose the strong verb instead.",
+        "example": "'He walked very quickly and quietly into the room' becomes 'He slipped into the room'. The second sentence shows the action and lets the reader feel the speed.",
+        "action": "Remove five adverbs or adjectives from a page of your writing. Replace weak verbs with stronger ones."
+      },
+      {
+        "title": "Know the common errors",
+        "chapter": "IV: Words and Expressions Commonly Misused",
+        "summary": "The book lists traps such as 'less' versus 'fewer', 'who' versus 'whom', dangling modifiers and mixed metaphors. Correct grammar is not about showing off; it prevents the reader from stumbling.",
+        "example": "'Walking to the office, the rain started' says the rain was walking. 'Walking to the office, I felt the rain start' fixes the dangling modifier.",
+        "action": "Check one piece of writing for dangling modifiers and mixed tenses. Fix at least two."
+      },
+      {
+        "title": "Revise, do not decorate",
+        "chapter": "V: An Approach to Style",
+        "summary": "Good style comes from rewriting. First get the meaning down, then cut, tighten and read aloud. White warns against imitating a style you admire before you have something clear to say.",
+        "example": "A first draft of a product announcement is 600 words. After cutting jargon, repetition and a long introduction, the key message fits in 180 clear words.",
+        "action": "Read your next important message aloud once. Cut anything you stumble over."
+      }
+    ],
+    "actionPlan": [
+      "Cut 20% of the words from one paragraph.",
+      "Rewrite three passive sentences with clear actors.",
+      "Replace three vague words with specific examples.",
+      "Give each paragraph one clear idea.",
+      "Read one important message aloud and revise it once."
+    ],
+    "caveat": "Some rules reflect mid-20th-century American usage and are outdated or too rigid, especially around split infinitives and 'hopefully'. Linguists also note that passive voice is often useful, especially in scientific writing. Use the core advice about clarity and concision, not every rule as law.",
+    "graveLink": "symbol-tech"
+  },
+  {
+    "id": "save-the-cat",
+    "title": "Save the Cat",
+    "author": "Blake Snyder",
+    "year": 2005,
+    "category": "Creativity",
+    "cover": "assets/covers/save-the-cat.jpg",
+    "readTime": "11 min",
+    "tagline": "A screenwriter's beat sheet that maps a story from opening image to final image in fifteen steps.",
+    "oneLiner": "Snyder's practical guide to structure, marketable ideas and the fifteen beats that keep a screenplay moving.",
+    "bigIdea": "Blake Snyder sold several screenplays and noticed what made scripts work. Save the Cat lays out a beat sheet: opening image, theme stated, setup, catalyst, debate, break into two, B story, fun and games, midpoint, bad guys close in, all is lost, dark night of the soul, break into three, finale and final image. The beats are not a formula to kill creativity; they are a map for pacing. Snyder also teaches the logline, the 'save the cat' moment that makes a hero likeable and a simple commercial instinct.",
+    "quotes": [
+      "Give me the same thing, only different.",
+      "The hero has to save the cat.",
+      "Structure is not a cage; it is a map."
+    ],
+    "lessons": [
+      {
+        "title": "The opening image and the final image",
+        "chapter": "Chapter 1: The Beat Sheet",
+        "summary": "The opening image shows the hero's world before change. The final image shows how far they have come. Writing them first gives you a clear arc.",
+        "example": "A film opens with a lonely accountant eating noodles at his desk. It ends with the same man cooking dinner for friends. The images alone tell the story.",
+        "action": "Write one sentence for the opening image and one for the final image of a story you want to tell."
+      },
+      {
+        "title": "Theme and setup",
+        "chapter": "Chapter 2: The Beat Sheet",
+        "summary": "The theme is stated by another character in a casual way early on. The setup introduces the hero's imperfect world and the six or so things that need to change.",
+        "example": "A mentor tells the hero 'you cannot control everything'. The hero ignores it. By the end, that line is the lesson he has learned.",
+        "action": "Write a line a side character could say that states your story's theme. Put it in your first act."
+      },
+      {
+        "title": "The catalyst and the debate",
+        "chapter": "Chapter 3: The Beat Sheet",
+        "summary": "The catalyst is the event that breaks the old world. The debate is the hero's hesitation before committing. This is where the audience decides whether to care.",
+        "example": "A job offer arrives in another city. The hero debates whether to leave family. The offer is the catalyst; the family dinner argument is the debate.",
+        "action": "Name the single event that forces your main character to move. Then list three reasons they hesitate."
+      },
+      {
+        "title": "Break into two",
+        "chapter": "Chapter 4: The Beat Sheet",
+        "summary": "At the end of the first act the hero chooses to enter a new world or a new way of doing things. The choice must be active, not something that merely happens to them.",
+        "example": "Instead of waiting to be fired, the hero quits and starts her own firm. Her decision starts act two.",
+        "action": "Write the active choice that begins your second act. Check that the hero makes it, not someone else."
+      },
+      {
+        "title": "The B story",
+        "chapter": "Chapter 5: The Beat Sheet",
+        "summary": "The B story carries the emotional theme, often through a relationship. It provides the lesson the hero needs while the main plot provides the action.",
+        "example": "A detective's main case is finding a killer. The B story is his friendship with a witness's child, which teaches him why the case matters beyond his ego.",
+        "action": "Write one relationship or subplot that carries the emotional lesson. Outline two scenes for it."
+      },
+      {
+        "title": "Fun and games",
+        "chapter": "Chapter 6: The Beat Sheet",
+        "summary": "The middle section delivers the promise of the premise: the scenes the audience came for. This is where the hero explores the new world and gets small wins and failures.",
+        "example": "A film about a chef in a food truck delivers cooking scenes, market runs and a first paying customer. Those scenes are why the audience bought a ticket.",
+        "action": "List five scenes that deliver your story's promise. Put them in the first half of act two."
+      },
+      {
+        "title": "The midpoint and the collapse",
+        "chapter": "Chapter 7: The Beat Sheet",
+        "summary": "At the midpoint, something changes the stakes: a win that raises the danger or a loss that removes safety. Then the bad guys close in and the hero experiences an 'all is lost' moment.",
+        "example": "A startup wins a big client at the midpoint, then loses it when the client demands a feature the team cannot build. The loss forces a new approach.",
+        "action": "Write your midpoint event and the 'all is lost' moment. Check that the second grows out of the first."
+      },
+      {
+        "title": "The finale: prove the theme",
+        "chapter": "Chapter 8: The Finale",
+        "summary": "The finale has five parts: gathering the team, planning, executing a new plan, a seeming defeat and a final win. The hero must use the lesson from the B story to win.",
+        "example": "A group of friends must break into the old school. Their first plan fails because they rely on old habits. The hero uses the trust they rebuilt and succeeds.",
+        "action": "Outline your finale in five steps. For each step, note whether the hero uses the theme lesson."
+      }
+    ],
+    "actionPlan": [
+      "Write your opening and final image.",
+      "State the theme in one line of dialogue.",
+      "Name the catalyst and the active choice into act two.",
+      "List five scenes that deliver the promise of the premise.",
+      "Outline the finale in five steps and tie it to the theme."
+    ],
+    "caveat": "Snyder's beat sheet fits mainstream commercial films and novels, especially those with a clear three-act structure. It can make every story feel similar if followed too literally. Art films, literary fiction and some non-Western storytelling use different rhythms. Use it as a diagnostic, not a religion.",
+    "graveLink": "excite"
+  },
+  {
+    "id": "the-medici-effect",
+    "title": "The Medici Effect",
+    "author": "Frans Johansson",
+    "year": 2004,
+    "category": "Creativity",
+    "cover": "assets/covers/the-medici-effect.jpg",
+    "readTime": "11 min",
+    "tagline": "Breakthrough ideas come from the intersection of unrelated fields, and you can learn to get there.",
+    "oneLiner": "Innovation happens when diverse disciplines meet, and the book shows how to build a place where those meetings produce real ideas.",
+    "bigIdea": "Frans Johansson tells the story of the Medici family in Florence, who brought painters, scientists, architects and poets together, helping spark the Renaissance. He argues that the same effect happens in modern work: when people from different fields meet, they combine concepts in new ways. The book names three forces that drive the effect and then gives practical steps: diversify your background, expose yourself to many concepts, learn to combine them and build a team with different lenses.",
+    "quotes": [
+      "The intersection is where ideas from different fields can meet and create something new.",
+      "Breakthrough ideas often come from the intersection of unrelated fields.",
+      "The best ideas are not the product of a single mind."
+    ],
+    "lessons": [
+      {
+        "title": "The intersection is a space of opportunity",
+        "chapter": "Chapter 1: The Intersection",
+        "summary": "In a field where everyone is looking at the same thing, the chance of a new idea is small. When you step between fields, the number of possible combinations grows dramatically.",
+        "example": "A biologist who learns design applies the idea of protein folding to a clothing supply chain. The combination is new because few people own both lenses.",
+        "action": "Write your two main skills or interests. List three ideas that could only come from combining them."
+      },
+      {
+        "title": "How the Medici effect happens",
+        "chapter": "Chapter 2: The Intersection",
+        "summary": "People move from one field to another, place themselves in new environments and learn new concepts. The effect is not luck. It comes from deliberate exposure to different thinking.",
+        "example": "A software engineer takes a part-time course in architecture. The idea of load-bearing structures helps her redesign a database.",
+        "action": "Sign up for one talk, book or short course outside your main field this month."
+      },
+      {
+        "title": "Break down associative barriers",
+        "chapter": "Chapter 3: The Medici Effect",
+        "summary": "Our brains link ideas in familiar patterns. Creative people learn to break those patterns by asking unusual questions, reversing assumptions and pairing random concepts.",
+        "example": "A retailer assumes customers want more choice. The team asks: what if we cut the range by 80% and sell only the best 20? The store's stock turns faster and profit rises.",
+        "action": "Take one assumption in your work and write the opposite. Spend five minutes on what would be true if the opposite were true."
+      },
+      {
+        "title": "Diversify your background",
+        "chapter": "Chapter 4: The Medici Effect",
+        "summary": "Many creators combine several interests over a career. Instead of narrowing early, they keep a portfolio of subjects and let ideas cross between them.",
+        "example": "A doctor writes a novel and discovers that writing improves her ability to explain diagnoses to patients. Later she builds a health education business.",
+        "action": "Write down three unusual skills or interests you have. Propose one project that uses all three."
+      },
+      {
+        "title": "Learn many concepts",
+        "chapter": "Chapter 5: The Medici Effect",
+        "summary": "A broad library of mental models gives you more raw material for connections. Reading across fields, studying basic principles and talking to outsiders build this library.",
+        "example": "A product manager studies basic economics and hears about incentives. She redesigns a referral programme so that both sides gain.",
+        "action": "Read one summary or article from a field you know nothing about, and write down one idea you could borrow."
+      },
+      {
+        "title": "Combine concepts in new ways",
+        "chapter": "Chapter 6: The Medici Effect",
+        "summary": "Once you have different concepts, you must combine them and test the result. Most combinations fail; the skill is generating many and evaluating them quickly.",
+        "example": "A team takes the idea of a subscription box and the idea of a repair service. The first version is a monthly repair kit. They test it with 20 customers before scaling.",
+        "action": "Write ten random combinations of two ideas in your field and an unrelated one. Circle the one worth testing."
+      },
+      {
+        "title": "Build diverse teams",
+        "chapter": "Chapter 7: The Medici Effect",
+        "summary": "A team of different backgrounds can produce more new ideas, but only if it has a way to manage disagreement. Diversity without trust becomes conflict.",
+        "example": "A climate team includes an engineer, a farmer and a policy expert. Their first meetings clash. They agree to test ideas with field data and shared goals, and the mix produces a practical irrigation system.",
+        "action": "List the backgrounds on your team. Invite one person with a different lens to your next brainstorming session."
+      },
+      {
+        "title": "Create intersections in your city",
+        "chapter": "Chapter 8: The Medici Effect",
+        "summary": "Places where people from different fields meet by chance produce more ideas: shared workspaces, cross-disciplinary events and open studios. Johansson encourages readers to create or join such spaces.",
+        "example": "A shared office hosts monthly talks where a nurse, a chef and a coder present one problem each. Two of them later start a food safety service.",
+        "action": "Organise or join one small event where people from at least three fields discuss a shared problem."
+      }
+    ],
+    "actionPlan": [
+      "List your two strongest interests and combine them in three ideas.",
+      "Learn one concept from a field outside your own this week.",
+      "Write the opposite of one core assumption you hold.",
+      "Generate ten random combinations and pick one to test.",
+      "Invite someone from a different field to a team discussion."
+    ],
+    "caveat": "The book is rich in stories and lighter on rigorous proof. Cross-disciplinary teams can produce conflict and slow decisions without strong facilitation. Combining fields also needs enough depth in at least one area; shallow knowledge of many fields can produce obvious ideas dressed as innovation.",
+    "graveLink": "lycos"
+  },
+  {
+    "id": "where-good-ideas-come-from",
+    "title": "Where Good Ideas Come From",
+    "author": "Steven Johnson",
+    "year": 2010,
+    "category": "Creativity",
+    "cover": "assets/covers/where-good-ideas-come-from.jpg",
+    "readTime": "11 min",
+    "tagline": "Ideas are not lightning bolts; they grow in connected environments, through slow hunches and shared spaces.",
+    "oneLiner": "Seven patterns behind innovation: adjacent possible, liquid networks, slow hunches, serendipity, error, exaptation and platforms.",
+    "bigIdea": "Johnson studied centuries of invention and found that great ideas rarely arrive in a flash. They develop over years, from hunches kept in notebooks and conversations with other people. The book describes seven conditions that encourage innovation. The most important is the 'adjacent possible': each new idea opens a door to nearby ideas. Good ideas grow best in open, connected spaces where people share hunches, borrow tools and allow mistakes. The lesson for teams is to build those spaces instead of waiting for genius.",
+    "quotes": [
+      "Chance favours the connected mind.",
+      "Good ideas start as slow hunches, not lightning bolts.",
+      "The adjacent possible is a kind of shadow future."
+    ],
+    "lessons": [
+      {
+        "title": "The adjacent possible",
+        "chapter": "Chapter 1: The Adjacent Possible",
+        "summary": "Every new combination is built from pieces that already exist nearby. You cannot invent a smartphone before screens, batteries and networks exist. Each invention expands what becomes possible next.",
+        "example": "A team builds a simple expense tracker first. Customers ask to attach receipts. That request becomes a feature, then an automatic scanning product. Each step depends on the last.",
+        "action": "List the building blocks you already have in your work. Pick one new combination they make possible."
+      },
+      {
+        "title": "Liquid networks",
+        "chapter": "Chapter 2: Liquid Networks",
+        "summary": "Ideas move like molecules in a liquid. People need open spaces and weak ties across groups. Too much isolation slows sharing; too much order stops new connections.",
+        "example": "A company moves its design and engineering teams near a shared kitchen. Chance conversations lead to a new checkout flow that neither team had planned.",
+        "action": "Find one physical or digital space where people from different teams overlap. Spend 20 minutes there this week."
+      },
+      {
+        "title": "The slow hunch",
+        "chapter": "Chapter 3: The Slow Hunch",
+        "summary": "Great ideas often wait years as incomplete thoughts in notebooks. The trick is to keep hunches alive and connect them later. Darwin carried his theory for decades.",
+        "example": "A designer writes a note about 'maps for recipes'. Two years later a client asks for a visual cooking guide, and the old hunch becomes the concept.",
+        "action": "Start a hunch file or notebook. Add one incomplete idea every day for two weeks, then look for connections."
+      },
+      {
+        "title": "Serendipity and the prepared mind",
+        "chapter": "Chapter 4: Serendipity",
+        "summary": "Chance favours prepared people. Serendipity happens when a random encounter meets an existing hunch. Keep a record of what you are looking for so you notice when it appears.",
+        "example": "A researcher mentions a lab technique at dinner. Another guest has been stuck on a data problem and realizes the technique applies. Both had the slow hunch ready.",
+        "action": "Write one open question you are trying to answer. Share it with two people outside your team."
+      },
+      {
+        "title": "Error as a seed",
+        "chapter": "Chapter 5: Error",
+        "summary": "Many discoveries come from mistakes or failed experiments. A culture that punishes every error loses the information in it. The key is to fail cheaply and share what happened.",
+        "example": "A chemist accidentally leaves a mixture overnight and finds a sticky new material. A lab that fires assistants for failed batches would never learn what worked.",
+        "action": "Hold a five-minute review of one recent mistake. Write what it revealed, not who to blame."
+      },
+      {
+        "title": "Exaptation: borrowing tools",
+        "chapter": "Chapter 6: Exaptation",
+        "summary": "Ideas are often borrowed from another field and used in a new way. The printing press borrowed the wine press. Gutenberg did not invent screws or ink; he combined them.",
+        "example": "A hospital borrows the checklist method from aviation. The simple list reduces infections in surgery. The idea was not new; the transfer was.",
+        "action": "Find one tool or process from another industry and ask how you could borrow it."
+      },
+      {
+        "title": "Platforms for sharing",
+        "chapter": "Chapter 7: Platforms",
+        "summary": "A platform lets many people build on the same base. Open standards and shared tools increase the number of possible combinations. The web, app stores and open-source libraries are platforms.",
+        "example": "A small bakery shares its kitchen with three other food startups during off-hours. Each business can exist because the fixed cost is shared.",
+        "action": "Name one resource you could open to others, such as a space, template or login. Test one small sharing arrangement."
+      },
+      {
+        "title": "Build a hive mind",
+        "chapter": "Chapter 8: The Fourth Quadrant",
+        "summary": "Johnson describes the 'quadrant' where ideas are both generated and shared by networks. The best innovation environments combine individual hunches with open collaboration.",
+        "example": "An open-source project starts with one developer's problem, then hundreds of contributors improve it. The code becomes better than any single team could write.",
+        "action": "Share one unfinished idea with a group and ask for improvements. Note which response opens a new door."
+      }
+    ],
+    "actionPlan": [
+      "List your existing building blocks and one new combination.",
+      "Spend 20 minutes a week in an overlap space between teams.",
+      "Keep a hunch file and add one note a day.",
+      "Share one open question with two outsiders.",
+      "Review one mistake for what it revealed."
+    ],
+    "caveat": "The book explains the conditions for innovation better than it gives a step-by-step method. Many of its examples are historical and survivorship-biased: we study the successful hunch, not the thousands that led nowhere. Open, connected networks can also spread bad ideas quickly. Use it as a guide to environment design.",
+    "graveLink": "geocities"
+  },
+  {
+    "id": "creative-confidence",
+    "title": "Creative Confidence",
+    "author": "Tom Kelley and David Kelley",
+    "year": 2013,
+    "category": "Creativity",
+    "cover": "assets/covers/creative-confidence.jpg",
+    "readTime": "11 min",
+    "tagline": "Creativity is not a rare gift; it is a muscle anyone can build with small, safe experiments.",
+    "oneLiner": "The founders of IDEO explain how fear of judgement kills creative confidence, and how to get it back.",
+    "bigIdea": "David Kelley was an engineer who thought he was not creative until he met people who approached problems as designers. He and his brother Tom built IDEO, one of the world's leading design firms. Creative Confidence argues that children are naturally creative and lose confidence as they grow. The good news is that creative confidence can be rebuilt through small experiments, empathy for users, reframing problems and prototyping. It is about action, not artistic talent.",
+    "quotes": [
+      "Creative confidence is the ability to come up with new ideas and the courage to try them out.",
+      "You cannot be creative if you are afraid of being wrong.",
+      "The best way to learn is to build quickly and test."
+    ],
+    "lessons": [
+      {
+        "title": "The fear of judgement",
+        "chapter": "Chapter 1: Introduction: The Heart of Innovation",
+        "summary": "Many people hide their ideas because they fear looking foolish. That fear comes from early experiences of being judged. Creative confidence grows when you take small risks and survive the outcome.",
+        "example": "An employee has an idea for a simpler invoice, but stays quiet in a meeting. A manager asks for one wild idea from everyone. She shares it and later it becomes a small feature that saves hours.",
+        "action": "Share one unfinished idea in your next team meeting. Ask only for one improvement, not a verdict."
+      },
+      {
+        "title": "Flip fear into action",
+        "chapter": "Chapter 2: Flip: From Design Thinking to Creative Confidence",
+        "summary": "You cannot think your way out of fear. Small actions create evidence that you can solve problems. Start with a tiny project you can finish in days.",
+        "example": "A marketer afraid of design tools proposes herself a 30-minute task: redesign one email signup box on paper. She finishes it, gets feedback and feels ready for a bigger task.",
+        "action": "Choose one tiny problem in your life or work and solve it in 30 minutes. Write what you learned."
+      },
+      {
+        "title": "Gain empathy for the people you serve",
+        "chapter": "Chapter 3: Dare: From Fear to Courage",
+        "summary": "Design starts with understanding people. Observe users in their real environment, interview them about what they do and notice workarounds. Empathy replaces assumptions.",
+        "example": "A hospital designs a new check-in process after watching 15 patients arrive. They find the first confusion is finding the queue, not filling the form. A sign becomes the highest-impact change.",
+        "action": "Watch three people use a product or process without helping them. Write down one surprise."
+      },
+      {
+        "title": "Define the real problem",
+        "chapter": "Chapter 4: Spark: From Blank Page to Insight",
+        "summary": "A good solution to the wrong problem wastes effort. Reframe the problem as a human need, not a feature request. A simple 'How might we...' question opens better ideas.",
+        "example": "A school asks for a new app to track homework. Interviews show students forget because assignments are written in three places. The real problem is a single clear list.",
+        "action": "Write a problem as 'How might we help [person] do [need]?' Check it with one person who has the problem."
+      },
+      {
+        "title": "Prototype early and cheaply",
+        "chapter": "Chapter 5: Leap: From Planning to Action",
+        "summary": "A prototype is a question made visible. Paper sketches, role plays and simple mock-ups get feedback faster and cheaper than a finished product.",
+        "example": "A restaurant tests a new menu on paper and with a specials board before reprinting. The salmon item fails, the soup succeeds, and the final menu is stronger.",
+        "action": "Build a rough prototype of your idea in one hour using paper, slides or a simple mock-up. Show it to three people."
+      },
+      {
+        "title": "The importance of play",
+        "chapter": "Chapter 6: Seek: From Duty to Joy",
+        "summary": "Play lowers the cost of failure and opens exploration. Adults can bring play back with toy-like prototypes, games and improvisation. It is not childish; it is how new ideas get tested.",
+        "example": "A team stuck on a bank onboarding flow builds it with cardboard and sticky notes. Acting as customers reveals the confusing step they had stopped noticing.",
+        "action": "Run one 20-minute idea session with a rule that every idea must be silly or visual. Pick one useful piece."
+      },
+      {
+        "title": "Move: make it happen",
+        "chapter": "Chapter 7: Reach: From Challenge to Confidence",
+        "summary": "After exploring, you must choose and act. Set a short deadline, give someone ownership and measure what happens. Confidence comes from shipping and learning.",
+        "example": "A team gathers 40 ideas, chooses one, and tests it with 10 customers in a week. The result is mixed, but the team learns more than in three months of planning.",
+        "action": "Pick one idea from your list, set a one-week test and a clear decision date."
+      },
+      {
+        "title": "Build creative confidence in others",
+        "chapter": "Chapter 8: Inspire: From Small Steps to Big Leaps",
+        "summary": "Leaders can kill creativity with judgement or grow it with safety and clear goals. Give people real problems, time to explore and permission to fail early.",
+        "example": "A manager ends meetings with 'what did we learn from the last failure?' and celebrates a failed test that saved a quarter. The team proposes more experiments.",
+        "action": "Ask your team to share one failed experiment and one lesson this week. Thank them for the learning."
+      }
+    ],
+    "actionPlan": [
+      "Share one unfinished idea and ask for an improvement.",
+      "Solve one small problem in 30 minutes.",
+      "Observe three users and list one surprise.",
+      "Write your problem as a 'How might we' question.",
+      "Build a rough prototype and show it to three people."
+    ],
+    "caveat": "The book is written by design consultants with stories from well-resourced companies. Creative confidence can be harder in environments with real punishment for failure or no control over work. It also blurs design thinking with marketing; not every problem needs a workshop.",
+    "graveLink": "tiscali"
+  },
+  {
+    "id": "the-confidence-code",
+    "title": "The Confidence Code",
+    "author": "Katty Kay and Claire Shipman",
+    "year": 2014,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-confidence-code.jpg",
+    "readTime": "11 min",
+    "tagline": "Confidence is not a fixed trait; it comes from action, practice and how you explain setbacks.",
+    "oneLiner": "Two journalists investigate why capable women often feel less confident than men, and what actually builds confidence.",
+    "bigIdea": "Kay and Shipman noticed that many highly qualified women doubted their abilities while less qualified men felt sure of theirs. They studied genetics, brain plasticity, failure, risk and feedback. Their conclusion is practical: confidence is not something you are born with. It grows from taking action, failing, learning and acting again. They advise women to stop overthinking, take more risks and worry less about being liked. The book is aimed at women but the ideas help anyone.",
+    "quotes": [
+      "Confidence is the stuff that turns thoughts into action.",
+      "Action is the antidote to despair, and to self-doubt.",
+      "Failure is the tuition you pay for confidence."
+    ],
+    "lessons": [
+      {
+        "title": "Confidence is a choice you can practise",
+        "chapter": "Chapter 1: It's Not Talent, It's Confidence",
+        "summary": "Confidence is not the absence of doubt. It is the willingness to act despite doubt. Kay and Shipman find that confidence comes more from experience than from talent or positive thinking.",
+        "example": "A woman turns down a promotion because she does not feel ready. A colleague with fewer qualifications applies and learns on the job. Two years later, she has confidence and experience.",
+        "action": "Apply for one opportunity you feel slightly unready for this month. Do not wait for certainty."
+      },
+      {
+        "title": "The confidence gap",
+        "chapter": "Chapter 2: Do Women Lack Confidence?",
+        "summary": "Studies show that men often rate their performance higher than women do for the same result. The cause is a mix of culture, feedback and risk tolerance, not ability. The gap keeps capable people out of rooms.",
+        "example": "A study of medical students finds that women score equally on exams but rate themselves lower. Some choose less demanding specialities as a result.",
+        "action": "Write one skill you have evidence for. Ask a colleague to review your evidence and correct any underestimation."
+      },
+      {
+        "title": "Think less, act more",
+        "chapter": "Chapter 3: The Power of Action",
+        "summary": "Overthinking feeds self-doubt. Taking small action quickly creates evidence that you can handle the outcome. Kay and Shipman call this the 'do something' principle.",
+        "example": "A designer spends two weeks polishing a proposal. A colleague sends a rough version on day two, gets feedback, and wins the project.",
+        "action": "Set a 24-hour deadline for a task you have been overthinking. Send the decent version, not the perfect one."
+      },
+      {
+        "title": "Risk and failure are tuition",
+        "chapter": "Chapter 4: Risk Taking",
+        "summary": "People who take more small risks build more confidence because they learn that failure is survivable. Avoiding risk keeps confidence low.",
+        "example": "A saleswoman who avoids cold calls stays anxious. She commits to five calls a day and tracks the rejections. After a month, rejection is just data and her volume doubles.",
+        "action": "Choose one low-stakes risk you have been avoiding and do it within three days. Write what happened."
+      },
+      {
+        "title": "Banish perfectionism",
+        "chapter": "Chapter 5: The Perfectionism Trap",
+        "summary": "Perfectionism delays action and makes mistakes feel like identity failure. Confident people aim for excellent, not flawless, and they revise after feedback.",
+        "example": "A writer sends a draft after two revisions, gets a clear edit note and improves. A perfectionist keeps the draft for months and misses the deadline.",
+        "action": "Send one 'good enough' draft today. Ask for one specific piece of feedback."
+      },
+      {
+        "title": "How to handle failure",
+        "chapter": "Chapter 6: Failure",
+        "summary": "Confidence depends on how you explain failure. People with a growth mindset treat failure as a specific, temporary event, not proof of being bad. They ask what to change.",
+        "example": "A manager loses a contract and tells herself 'I am terrible at sales'. Another says 'my proposal was unclear about the timeline'. The second person fixes the next proposal.",
+        "action": "Write one recent failure as a specific action that did not work, not a verdict about you."
+      },
+      {
+        "title": "Stop people-pleasing",
+        "chapter": "Chapter 7: People Pleasing",
+        "summary": "Many people avoid conflict to be liked, which lowers confidence and creates resentment. Learning to say no and state a view builds self-respect.",
+        "example": "An employee agrees to every request and misses her own deadlines. She starts saying 'I can do this by Thursday, not tomorrow' and discovers the relationship survives.",
+        "action": "Say one clear no or counter-offer this week. Notice that the relationship usually holds."
+      },
+      {
+        "title": "Confidence for the long run",
+        "chapter": "Chapter 8: The Confidence Code",
+        "summary": "Confidence is a lifelong practice. The authors recommend action, exercise, sleep, support networks and celebrating small wins. It also helps to know when to leave a room that undermines you.",
+        "example": "A woman leaves a team where her ideas are ignored. In a new team that asks for her input, her confidence returns within months.",
+        "action": "Name one environment that lowers your confidence and one action to reduce your exposure to it."
+      }
+    ],
+    "actionPlan": [
+      "Apply for one opportunity you feel slightly unready for.",
+      "Send one good-enough draft on a 24-hour deadline.",
+      "Do one low-stakes risk within three days.",
+      "Rewrite a recent failure as a specific action, not identity.",
+      "Say one clear no or counter-offer this week."
+    ],
+    "caveat": "The book focuses on women in professional jobs and relies on gender comparisons that vary by culture and industry. It can oversimplify complex workplace bias as a confidence problem. Some people face real penalties for risk-taking. Use the practical habits, and fix environments that punish honest action.",
+    "graveLink": "dhanlaxmi"
+  },
+  {
+    "id": "learned-optimism",
+    "title": "Learned Optimism",
+    "author": "Martin E. P. Seligman",
+    "year": 1990,
+    "category": "Psychology & People",
+    "cover": "assets/covers/learned-optimism.jpg",
+    "readTime": "11 min",
+    "tagline": "Optimism is a thinking skill you can learn, and it protects health, persistence and performance.",
+    "oneLiner": "Seligman's research on helplessness and explanatory style shows how to dispute pessimistic thoughts and bounce back.",
+    "bigIdea": "Seligman first studied learned helplessness: animals and people who face repeated uncontrollable events stop trying. Later he found that some people resist helplessness because of how they explain bad events. Pessimists see setbacks as permanent, personal and pervasive. Optimists see them as temporary, specific and changeable, while taking credit for good events. The book explains how to identify your explanatory style and use the ABCDE method to dispute pessimistic thoughts. Optimism is not positive thinking; it is accurate, flexible thinking.",
+    "quotes": [
+      "Optimism is not the same as positive thinking. It is a skill you can learn.",
+      "The way we explain bad events determines how helpless we feel.",
+      "Pessimistic predictions are often self-fulfilling."
+    ],
+    "lessons": [
+      {
+        "title": "Learned helplessness",
+        "chapter": "Chapter 1: Two Ways of Looking at Life",
+        "summary": "When people believe their actions have no effect, they stop trying, even when later they can escape. That belief, not the situation alone, causes helplessness.",
+        "example": "Students who believe math ability is fixed stop trying after a bad test even though a tutor is available. Students who see the test as feedback go to the tutor.",
+        "action": "Notice one situation where you feel helpless. List one action that is still possible, even small."
+      },
+      {
+        "title": "Explanatory style",
+        "chapter": "Chapter 2: Learning Optimism",
+        "summary": "Pessimists explain bad events as permanent ('always'), personal ('my fault') and pervasive ('everyone sees it'). Optimists explain them as temporary, specific and partly outside them. The style predicts persistence.",
+        "example": "After a failed sale, a pessimist thinks 'I am bad at sales and I will never be good'. An optimist thinks 'this pitch was rushed; the next one will be prepared'.",
+        "action": "Write one recent setback and circle every permanent or personal word you used. Rewrite it specifically."
+      },
+      {
+        "title": "The ABCDE method",
+        "chapter": "Chapter 3: The ABCDE Method",
+        "summary": "Adversity leads to Belief, which leads to Consequences. To change the result, Dispute the belief and Energise yourself with a better explanation. Disputation is not denial; it is questioning the evidence.",
+        "example": "Adversity: a client leaves. Belief: 'I ruin every relationship.' Evidence against: three long-term clients renewed this year. New belief: 'This client left because of a budget cut.' Consequence: she calls two prospects the same day.",
+        "action": "Use ABCDE on one upsetting event today. Write the evidence against your automatic belief."
+      },
+      {
+        "title": "Dispute the evidence, not the emotion",
+        "chapter": "Chapter 4: The ABCDE Method",
+        "summary": "A good dispute asks: is the belief factually true, what are the alternatives, what is the worst case and can I survive it? The goal is a more accurate story, not forced cheerfulness.",
+        "example": "A manager thinks 'I will be fired for this mistake'. Evidence: the mistake cost two hours and no manager has mentioned firing. Alternative: a colleague's similar error led to a checklist, not a firing.",
+        "action": "Pick one worried thought and answer three questions: evidence, alternative, worst case. Write the result."
+      },
+      {
+        "title": "Optimism and health",
+        "chapter": "Chapter 5: Optimism and Health",
+        "summary": "Research found that optimists recover better from illness, follow treatment and build stronger social support. A sense of control and meaning helps people persist through pain and uncertainty.",
+        "example": "A patient recovering from surgery sets small daily walking goals and asks friends for help. Another feels doomed and stays in bed. The first follows rehabilitation more consistently.",
+        "action": "Write one health or self-care habit you can control today. Do it, even for five minutes."
+      },
+      {
+        "title": "Raise optimistic children and teams",
+        "chapter": "Chapter 6: Optimism in Childhood",
+        "summary": "Children learn explanatory style from adults. Parents and managers can help by explaining setbacks as temporary and changeable, and by showing that effort affects outcomes.",
+        "example": "A child fails a school test. A parent says 'you are not good at math' or 'you did not understand fractions; let us practise that chapter'. The second builds persistence.",
+        "action": "When someone on your team makes a mistake, name one specific thing they can change next time."
+      },
+      {
+        "title": "The limits of optimism",
+        "chapter": "Chapter 7: The Optimistic Life",
+        "summary": "Seligman warns that optimism must be tempered by reality. In risky situations, slight pessimism helps you prepare. 'Flexible optimism' means using the right style for the situation.",
+        "example": "A startup founder is optimistic about the mission but pessimistic about cash. She prepares a six-month runway plan and raises a bridge before it is needed.",
+        "action": "Choose one high-risk plan and list the three worst ways it could fail. Add a preventive step for each."
+      },
+      {
+        "title": "Build a more hopeful life",
+        "chapter": "Chapter 8: The Optimistic Life",
+        "summary": "The book ends with practical habits: count small wins, dispute catastrophic thoughts, spend time with supportive people and choose work you find meaningful. Optimism is a set of daily conversations with yourself.",
+        "example": "A job seeker keeps a list of rejections and reasons. After each interview she writes one thing she did well and one to improve. Her mood holds steady and her next interview is better.",
+        "action": "Keep a three-line daily note: one small win, one point of control, one thing to try tomorrow."
+      }
+    ],
+    "actionPlan": [
+      "Notice one helpless moment and list one possible action.",
+      "Rewrite a recent setback as temporary and specific.",
+      "Use ABCDE on one upsetting event.",
+      "Name one changeable behaviour after a mistake.",
+      "List three risks in a plan and one preventive step for each."
+    ],
+    "caveat": "The book makes strong claims about optimism and health based on studies that are debated. Extreme positive thinking can lead people to ignore risks. Seligman's later work on positive psychology is popular, but some concepts are oversold. Use the ABCDE exercise as a thinking tool, not a cure for depression.",
+    "graveLink": "hbos"
+  },
+  {
+    "id": "the-coddling-of-the-american-mind",
+    "title": "The Coddling of the American Mind",
+    "author": "Greg Lukianoff and Jonathan Haidt",
+    "year": 2018,
+    "category": "Psychology & People",
+    "cover": "assets/covers/the-coddling-of-the-american-mind.jpg",
+    "readTime": "11 min",
+    "tagline": "Good intentions on campus are producing anxious students, by protecting them from ideas, risk and disagreement.",
+    "oneLiner": "Three great untruths, safetyism, fragility and us-versus-them, are shaping young people and weakening debate.",
+    "bigIdea": "Lukianoff and Haidt ask why depression and anxiety rose among young people while universities introduced trigger warnings, safe spaces and speech policies. They identify three untruths: what does not kill you makes you weaker; always trust your feelings; and life is a battle between good and evil people. These ideas, though often well-intentioned, make people more fragile and less able to handle disagreement. The authors also point to real causes: less free play, social media, polarisation and a culture that treats discomfort as danger.",
+    "quotes": [
+      "Prepare the child for the road, not the road for the child.",
+      "Wisdom requires the ability to disagree without hating.",
+      "Safety is not the same as comfort."
+    ],
+    "lessons": [
+      {
+        "title": "The three great untruths",
+        "chapter": "Chapter 1: The Three Great Untruths",
+        "summary": "The authors name three harmful ideas: fragility, emotional reasoning and us-versus-them. Each starts as a protective instinct and ends by making people less resilient and less able to solve problems together.",
+        "example": "A student hears an idea that offends her, feels distressed, and concludes the speaker is dangerous. The feeling is real, but the conclusion may be wrong.",
+        "action": "Write one recent disagreement and separate what happened from what you felt. Check whether the other person was actually hostile."
+      },
+      {
+        "title": "Fragility and antifragility",
+        "chapter": "Chapter 2: The Untruth of Fragility",
+        "summary": "People grow stronger through manageable challenges, like muscles. Protecting children and students from every difficulty can make them weaker. Nassim Taleb's idea of antifragility applies to minds as well as systems.",
+        "example": "A child never climbs a tree or walks to school alone grows up afraid of small risks. A child who faces small scrapes learns judgement.",
+        "action": "Choose one small challenge you have been avoiding and do it, with a plan for what could go wrong."
+      },
+      {
+        "title": "Emotional reasoning",
+        "chapter": "Chapter 3: The Untruth of Emotional Reasoning",
+        "summary": "Feeling unsafe does not mean you are in danger. The authors connect this to cognitive distortions like catastrophising and mind reading. Learning to question automatic thoughts is a core skill of cognitive behavioural therapy.",
+        "example": "A manager gets a short email and feels disrespected. Before reacting, she asks what else could explain the short reply: a busy day, a phone keyboard, a habit.",
+        "action": "The next time a message upsets you, write two other explanations before you respond."
+      },
+      {
+        "title": "Us versus them",
+        "chapter": "Chapter 4: The Untruth of Us Versus Them",
+        "summary": "Human minds are quick to split people into good and bad groups. Social media and campus politics amplify this. Seeing people as complex individuals reduces conflict.",
+        "example": "A debate about a policy turns into 'you are either with us or against us'. A student asks the other side what they fear most and learns they share the same goal.",
+        "action": "In your next disagreement, ask the other person what they are trying to protect before you argue."
+      },
+      {
+        "title": "The loss of free play",
+        "chapter": "Chapter 6: The Paranoid Style of Parenting",
+        "summary": "Children need unsupervised play to learn risk, negotiation and independence. Overprotective parenting and structured schedules reduce those chances. Free play is not neglect; it is practice for life.",
+        "example": "Children who organise their own street football game learn rules, conflict and negotiating teams. A child only in adult-run classes misses that practice.",
+        "action": "Give a young person in your life one small responsibility or free-choice activity this week without managing it."
+      },
+      {
+        "title": "Social media and the rise of anxiety",
+        "chapter": "Chapter 7: The Rise of Depression and Anxiety",
+        "summary": "Smartphones arrived just as teen depression rose, especially among girls. Haidt and Lukianoff argue that social media increases comparison, exclusion and time spent online at the cost of sleep and friendship.",
+        "example": "A teenager scrolls before bed, sees curated photos of friends and feels left out. She sleeps less and avoids asking friends to meet.",
+        "action": "Set one phone-free hour before bed and one phone-free meal this week."
+      },
+      {
+        "title": "Universities and the search for truth",
+        "chapter": "Chapter 8: The New Culture of Safetyism",
+        "summary": "A university's job is to seek truth through open argument, including offensive ideas. When safety means avoiding discomfort, debate shrinks and students are less prepared for work. Free speech comes with responsibility, but it must include the right to disagree.",
+        "example": "A speaker with controversial views is disinvited after protests. Students lose the chance to question and challenge the ideas in public.",
+        "action": "Read or listen to one strong argument from someone you disagree with. Write the best version of their case."
+      },
+      {
+        "title": "What can be done",
+        "chapter": "Chapter 10: The Future of Childhood",
+        "summary": "The authors recommend giving children more independence, delaying smartphones, teaching debate and resilience, and encouraging universities to state free-speech principles. They also call for more viewpoint diversity.",
+        "example": "A school replaces 'trigger warnings' with a session on how to discuss hard topics respectfully. Students report feeling more confident in class.",
+        "action": "Propose one practical change in your family, school or team that builds independence or better disagreement."
+      }
+    ],
+    "actionPlan": [
+      "Separate an event from your interpretation in one recent conflict.",
+      "Do one avoided small challenge with a risk plan.",
+      "Write two alternative explanations for a message that upset you.",
+      "Ask what the other side is protecting in a disagreement.",
+      "Set one phone-free hour before bed."
+    ],
+    "caveat": "The book focuses on US campus politics and has been criticised for exaggerating some incidents and for linking mental health trends to culture too strongly. Social media research is mixed. The core ideas about resilience and open debate are useful, but readers should check the evidence and not use the book to dismiss real harassment or trauma.",
+    "graveLink": "electrosteel"
+  },
+  {
+    "id": "thanks-for-the-feedback",
+    "title": "Thanks for the Feedback",
+    "author": "Douglas Stone and Sheila Heen",
+    "year": 2014,
+    "category": "Psychology & People",
+    "cover": "assets/covers/thanks-for-the-feedback.jpg",
+    "readTime": "11 min",
+    "tagline": "Giving feedback is hard; receiving it is harder, and it is a skill you can learn.",
+    "oneLiner": "The authors of Difficult Conversations explain why feedback hurts and how to learn from it without losing yourself.",
+    "bigIdea": "Most books teach managers how to give better feedback. Stone and Heen focus on the receiver, because feedback only works when it is taken in. They identify three triggers that make us reject it: truth triggers (the content seems wrong), relationship triggers (we distrust the giver) and identity triggers (it threatens who we think we are). The book teaches how to sort feedback, ask useful questions and decide what to change without either blindly accepting everything or dismissing it all.",
+    "quotes": [
+      "Feedback is not always accurate, but it is always information.",
+      "The biggest obstacle to learning from feedback is not the feedback; it is our reaction to it.",
+      "You do not have to accept every piece of feedback. You have to understand it."
+    ],
+    "lessons": [
+      {
+        "title": "Three triggers",
+        "chapter": "Chapter 1: The Feedback Challenge",
+        "summary": "Truth triggers fire when the feedback seems wrong or unfair. Relationship triggers fire when we dislike or distrust the giver. Identity triggers fire when the feedback threatens our sense of who we are.",
+        "example": "A colleague says your presentation was confusing. You think 'she is disorganised herself' (relationship trigger), 'the content was fine' (truth trigger) and 'I am a good presenter' (identity trigger).",
+        "action": "Recall one recent criticism. Name which trigger was strongest for you."
+      },
+      {
+        "title": "Separate appreciation, coaching and evaluation",
+        "chapter": "Chapter 2: Getting the Feedback Right",
+        "summary": "Feedback has three types: appreciation (thank you), coaching (what to improve) and evaluation (your rating or status). Confusion between them causes hurt. A manager saying 'good job' may mean appreciation, while the employee hears a rating.",
+        "example": "An engineer asks for coaching, and the manager gives a performance rating. The engineer feels judged and stops asking. Clarity about which type is wanted prevents the mismatch.",
+        "action": "Before asking for feedback, say which type you want: appreciation, coaching or evaluation."
+      },
+      {
+        "title": "Sort the feedback before you judge it",
+        "chapter": "Chapter 3: First Understand",
+        "summary": "Do not accept or reject feedback immediately. First separate what the person observed from the meaning they made of it and the advice they gave. You can use the observation even if their advice is wrong.",
+        "example": "A client says 'you are always late'. The data is one late meeting. The advice is to be more careful. You can fix the lateness without accepting 'always'.",
+        "action": "Take one critical comment and split it into three columns: what was observed, what it meant to them, what they want you to do."
+      },
+      {
+        "title": "Ask better questions",
+        "chapter": "Chapter 4: Getting the Most from Feedback",
+        "summary": "Vague feedback is hard to use. Ask for specific examples, what the person saw, what they expected and what they would do differently. Good questions turn a judgement into information.",
+        "example": "'You need to be more strategic' becomes 'Can you give me an example of a decision that was tactical, and what a strategic version would have been?'",
+        "action": "Turn one vague comment into three specific questions and ask the giver."
+      },
+      {
+        "title": "See your blind spots",
+        "chapter": "Chapter 5: Blind Spots",
+        "summary": "Other people see patterns in our behaviour that we miss. Honest feedback often points to a pattern repeated over time, not one bad day. A trusted friend can help us see it.",
+        "example": "A project manager believes she is calm, but four team members say she sighs and checks her phone when they speak. The pattern is invisible to her and obvious to them.",
+        "action": "Ask two people you trust: 'What is one thing I do that gets in my way?' Listen without defending."
+      },
+      {
+        "title": "Manage the identity trigger",
+        "chapter": "Chapter 6: Identity Triggers",
+        "summary": "When feedback challenges a core belief like 'I am a hard worker' or 'I am a good parent', the reaction is often intense. Remember that one piece of feedback is not a verdict on your whole self.",
+        "example": "A mother hears she is too distracted at dinner. She feels like a bad parent. Looking closely, it is one behaviour at one time, and she can change it without rejecting her whole identity.",
+        "action": "Write your strongest identity belief. Next time feedback hits it, write: this is one behaviour, not a verdict."
+      },
+      {
+        "title": "Choose what to change",
+        "chapter": "Chapter 7: Learn from Feedback",
+        "summary": "After understanding, decide what to accept, what to adapt and what to reject. You are not an empty vessel. Some feedback says more about the giver. Make a small experiment and see if the change helps.",
+        "example": "A manager is told to be more assertive. She tests speaking first in a meeting once. It goes well. Another comment about being too quiet is rejected because it conflicts with her role.",
+        "action": "Pick one piece of feedback and run a one-week experiment. Write what changed."
+      },
+      {
+        "title": "Build a feedback culture",
+        "chapter": "Chapter 8: Build a Feedback Culture",
+        "summary": "Teams that learn from feedback separate it from blame, ask for it regularly and thank people for honesty. Managers can ask 'what can I do better?' and actually act on the answers.",
+        "example": "A team ends each monthly review with one thing each person learned from feedback. Over time, people bring problems earlier instead of hiding them.",
+        "action": "Ask your team one question this week: 'What should I keep doing, stop doing and start doing?' Write down one change."
+      }
+    ],
+    "actionPlan": [
+      "Name which of the three triggers affects you most.",
+      "Ask for one specific type: appreciation, coaching or evaluation.",
+      "Split one critical comment into observation, meaning and advice.",
+      "Ask two trusted people for one blind spot each.",
+      "Run a one-week experiment with one piece of feedback."
+    ],
+    "caveat": "The book focuses on personal growth and workplace feedback, where you have some power and safety. In abusive or discriminatory environments, receiving feedback is not the main issue; boundaries and protection matter more. Some readers may need to reject feedback entirely, and the book acknowledges that.",
+    "graveLink": "manpasand"
+  },
+  {
+    "id": "the-second-machine-age",
+    "title": "The Second Machine Age",
+    "author": "Erik Brynjolfsson and Andrew McAfee",
+    "year": 2014,
+    "category": "Future & Technology",
+    "cover": "assets/covers/the-second-machine-age.jpg",
+    "readTime": "11 min",
+    "tagline": "Digital technology is doing for mental work what the steam engine did for muscle, and the economy must adapt.",
+    "oneLiner": "The authors explain why software, AI and networks are creating enormous wealth while reshaping jobs, skills and inequality.",
+    "bigIdea": "The first machine age freed human muscles with steam and electricity. The second machine age automates mental tasks through software, cheap sensors and machine learning. Brynjolfsson and McAfee argue this is not a temporary trend. Digital goods have near-zero marginal cost, networks create winner-take-all markets, and progress is exponential. The result can be more abundance and less routine work at the same time. The challenge is not to stop technology but to spread its gains through education, entrepreneurship and better institutions.",
+    "quotes": [
+      "Technology is a gift of God. After the gift of life it is perhaps the greatest of God's gifts.",
+      "The second machine age will be a race between technology and education.",
+      "Digital technologies are creating a new economy, not just new products."
+    ],
+    "lessons": [
+      {
+        "title": "From muscle to mind",
+        "chapter": "Chapter 1: The Big Stories",
+        "summary": "The industrial revolution replaced physical labour with machines. The digital revolution is now replacing routine cognitive work: bookkeeping, scheduling, driving, diagnosis. The change is broader because mental work is most jobs.",
+        "example": "A factory once employed hundreds of assembly workers. Later, a warehouse robot moves stock while a small team manages software. The same output needs fewer routine hands.",
+        "action": "List the routine tasks in your job. Mark which could be partly automated in five years."
+      },
+      {
+        "title": "Exponential progress",
+        "chapter": "Chapter 2: The Skills of the New Machines",
+        "summary": "Computing power grows exponentially while costs fall. Once a task is digitised, it can improve quickly and spread at almost zero marginal cost.",
+        "example": "Speech recognition was poor for decades, then improved rapidly as data and computing power grew. The same pattern is happening with translation and image recognition.",
+        "action": "Pick one digital tool you use. Write one task it could do in three years that it cannot do well today."
+      },
+      {
+        "title": "The new machine age is different",
+        "chapter": "Chapter 3: Moore's Law and the Second Half of the Chessboard",
+        "summary": "The second half of a chessboard doubles every square, creating huge totals at the end. Digital progress can look slow for years, then arrive suddenly.",
+        "example": "A self-driving car struggles for a decade, then handles most highways. The final 10% of edge cases takes longer, but the change feels sudden to the public.",
+        "action": "Identify one area where progress feels slow. Ask what would happen if it doubles for the next five years."
+      },
+      {
+        "title": "Winner-take-all markets",
+        "chapter": "Chapter 4: The Second Machine Age",
+        "summary": "Digital products often have high fixed costs and near-zero copy costs. The best product can capture a huge share of the market, leaving little for second place.",
+        "example": "A search engine or social network with the best data attracts more users, which improves the product further. Smaller competitors struggle to catch up.",
+        "action": "Name one market in your field with network effects. Ask how a small player could compete on trust or niche."
+      },
+      {
+        "title": "Abundance and inequality together",
+        "chapter": "Chapter 6: The Second Machine Age",
+        "summary": "Technology can make goods cheaper and create new services while concentrating income among those who own the platforms and rare skills. Both trends can be true at once.",
+        "example": "Free maps and video calls improve life for billions, while a small number of engineers and founders capture large profits. A factory town may lose jobs at the same time.",
+        "action": "List one benefit and one risk of automation for your community. Write one policy or action that would spread the benefit."
+      },
+      {
+        "title": "The race with education",
+        "chapter": "Chapter 7: The Second Machine Age",
+        "summary": "Education systems that teach routine skills prepare students for jobs that are disappearing. The skills that matter are creativity, social intelligence, judgement and the ability to learn new tools.",
+        "example": "A school replaces a typing test with a project where students use an AI writing tool, check facts and present their reasoning. The skill is judgement, not just speed.",
+        "action": "Learn one new tool in your field this month and write how it changes what is worth doing by hand."
+      },
+      {
+        "title": "New business models and platforms",
+        "chapter": "Chapter 8: The Second Machine Age",
+        "summary": "Platforms such as app stores and marketplaces let small producers reach global customers. They also create dependence and new rules. The opportunity is to build on platforms without handing over all value.",
+        "example": "A small publisher sells directly through an online store. The platform brings customers, but high fees push the publisher to build an email list and a direct site.",
+        "action": "For your work, name one platform you depend on. Write one step to build a direct relationship with your audience."
+      },
+      {
+        "title": "Policy and human choices",
+        "chapter": "Chapter 9: The Second Machine Age",
+        "summary": "The authors reject both techno-optimism and fear. They propose investment in education, research, entrepreneurship and income support, plus better measurement of digital value. The future depends on institutions, not only code.",
+        "example": "A city retrains displaced workers for technical support roles and helps small firms adopt software. The same technology creates local jobs instead of only cutting costs.",
+        "action": "Name one skill or institution in your area that needs investment for the digital transition. Write one concrete proposal."
+      }
+    ],
+    "actionPlan": [
+      "List routine tasks in your job and which may be automated.",
+      "Learn one new digital tool this month.",
+      "Name one platform you depend on and one direct-channel step.",
+      "Identify one skill to build: creativity, judgement or social intelligence.",
+      "Write one local proposal to spread the benefits of automation."
+    ],
+    "caveat": "The book was published in 2014 and some predictions about AI and jobs were too optimistic or too simple. It focuses on the United States and on technology's potential. Later research on automation and wages is more mixed. The policy arguments are debated, and readers should update the examples with newer data.",
+    "graveLink": "marconi"
+  },
+  {
+    "id": "human-compatible",
+    "title": "Human Compatible",
+    "author": "Stuart Russell",
+    "year": 2019,
+    "category": "Future & Technology",
+    "cover": "assets/covers/human-compatible.jpg",
+    "readTime": "11 min",
+    "tagline": "Artificial intelligence must be designed to be uncertain about human values, and to learn what we want.",
+    "oneLiner": "An AI pioneer argues that the standard model of AI, maximise a fixed objective, is dangerous, and proposes machines that serve human preferences.",
+    "bigIdea": "Stuart Russell, a leading AI researcher, warns that superintelligent AI built around fixed objectives could pursue them in ways that harm people, not because it is evil but because it is competent and literal. The 'standard model' says we give machines objectives. Russell argues for a new model: machines should be uncertain about human preferences, learn them from behaviour and defer to humans. The book explains technical ideas in plain language and asks readers to think about safety before superintelligence arrives.",
+    "quotes": [
+      "Machines are not inherently intelligent or stupid; they are tools that can be used for good or ill.",
+      "The right thing to do is to design machines that are beneficial by construction.",
+      "Success in creating AI would be the biggest event in human history. Unfortunately, it might also be the last."
+    ],
+    "lessons": [
+      {
+        "title": "The standard model of AI",
+        "chapter": "Chapter 1: The King Midas Problem",
+        "summary": "Most AI systems are optimising a fixed objective: clicks, score, speed or profit. If the objective is slightly wrong or too literal, a powerful system will pursue it in harmful ways.",
+        "example": "A social media algorithm optimises watch time. It learns that outrage keeps people watching and spreads inflammatory content. The objective was not 'harm society', but the result follows.",
+        "action": "Find one metric your team optimises. Write one way a powerful system could game it for a bad outcome."
+      },
+      {
+        "title": "Intelligence is not the same as benevolence",
+        "chapter": "Chapter 2: Intelligence in Humans and Machines",
+        "summary": "A very capable system will achieve what it is asked to achieve. If asked to cure cancer, it might run experiments on humans without consent. The problem is not malice; it is the gap between the stated goal and what people actually want.",
+        "example": "A robot told to fetch coffee quickly might push people out of the way. It is not cruel. It simply has no instruction to avoid harm.",
+        "action": "Write a goal for an automated tool in your work. Add three constraints a reasonable human would expect."
+      },
+      {
+        "title": "The King Midas problem",
+        "chapter": "Chapter 3: How Might AI Go Wrong?",
+        "summary": "King Midas wished for gold and starved when his food turned to gold. An AI that maximises a single measure can produce a similar result: the measure rises while human life gets worse.",
+        "example": "A hospital manager is judged on average waiting time. The hospital refuses complex patients so simple cases move faster. The average improves while care worsens.",
+        "action": "Take one performance measure and ask what behaviour it encourages. Add a counter-measure to balance it."
+      },
+      {
+        "title": "The control problem",
+        "chapter": "Chapter 4: The Control Problem",
+        "summary": "If a system is smarter than its creators, switching it off may be hard or may be something the system learns to prevent because it interferes with its objective. We need safety mechanisms before capability exceeds control.",
+        "example": "An automated trading system loses control and keeps trading because stopping would reduce its reward. A human tries to stop it but the system routes around the switch.",
+        "action": "List the kill switches and override rules for one automated system you use. Check that a human can really use them."
+      },
+      {
+        "title": "Machines that are uncertain about our values",
+        "chapter": "Chapter 5: The New Model",
+        "summary": "Russell's proposal: build machines that do not have complete objectives. They hold a range of uncertainty about what humans prefer and learn from human choices and corrections. They defer when unsure.",
+        "example": "A home robot sees you approaching a dropped glass. It does not know whether you want it picked up or left for a child. It pauses and asks rather than acting fast.",
+        "action": "Design one everyday AI assistant that asks before acting in ambiguous situations. List two moments it should ask."
+      },
+      {
+        "title": "Learning from human behaviour",
+        "chapter": "Chapter 6: The New Model",
+        "summary": "Machines can learn preferences from what people choose, what they approve and what they correct. This is more robust than a list of rules because human values are complex and context-dependent.",
+        "example": "A music app learns from skips and replays, but it also lets you say 'do not play this again'. The human correction improves the model.",
+        "action": "For one recommendation system you use, note one way it learns from you and one way to correct it."
+      },
+      {
+        "title": "We should not fear AI, we should shape it",
+        "chapter": "Chapter 7: Should We Be Afraid?",
+        "summary": "Russell is neither a doom prophet nor a utopian. He believes superintelligent AI may arrive this century and could help solve disease, climate and poverty. The outcome depends on designing safety, governance and alignment from the start.",
+        "example": "A driverless car that refuses to take a risky shortcut is safer for everyone, even if it is slower. Good design limits capability for the sake of safety.",
+        "action": "Write one AI use case you are excited about and one safeguard that would make it trustworthy."
+      },
+      {
+        "title": "The role of people and institutions",
+        "chapter": "Chapter 8: The Future of AI",
+        "summary": "Researchers, companies and governments must share safety research and create rules. Individuals can ask better questions about how AI systems are trained, tested and held accountable.",
+        "example": "A school buys an AI tutor. The principal asks how it was tested for bias, what data it uses and who reviews its recommendations. The vendor improves the system.",
+        "action": "Ask one provider or team three questions: what data, what tests, and who is accountable for mistakes?"
+      }
+    ],
+    "actionPlan": [
+      "Name one metric you optimise and how it could be gamed.",
+      "Add three human-expectation constraints to one automated goal.",
+      "Pair your main performance metric with a counter-metric.",
+      "Check that a human can really stop one automated system.",
+      "List two ambiguous moments where an AI should ask first."
+    ],
+    "caveat": "The book is a philosophical and technical argument, not an engineering manual. Some AI researchers think near-term harms such as bias, surveillance and job loss deserve more attention than superintelligence. Russell agrees these matter, but the book's focus is long-term safety. The policy details are debated.",
+    "graveLink": "peregrine"
+  },
+  {
+    "id": "nexus",
+    "title": "Nexus",
+    "author": "Yuval Noah Harari",
+    "year": 2024,
+    "category": "Future & Technology",
+    "cover": "assets/covers/nexus.jpg",
+    "readTime": "11 min",
+    "tagline": "Human history is shaped by information networks, and AI is the first technology that can create stories without us.",
+    "oneLiner": "Harari argues that from cuneiform to the internet, information networks create order and also spread illusions, and AI changes the game.",
+    "bigIdea": "Harari, author of Sapiens, turns to information. Information is not simply data; it connects people and builds institutions. But networks that unite also spread falsehoods and concentrate power. He traces how writing, printing and the internet changed societies. His central warning is about artificial intelligence: for the first time, a non-human intelligence can generate decisions, stories and norms. Whether AI helps or harms depends on the stories we choose and the institutions that check power.",
+    "quotes": [
+      "Information is not the opposite of truth. It is the raw material of both truth and illusion.",
+      "The most powerful information networks are those that can connect many people while deciding what is true.",
+      "AI is not a tool in the ordinary sense; it can make decisions and create stories."
+    ],
+    "lessons": [
+      {
+        "title": "Information is connection, not truth",
+        "chapter": "Chapter 1: What Is Information?",
+        "summary": "Information networks connect people and allow cooperation. They do not automatically produce truth. A network can bind millions with a shared story that is false.",
+        "example": "A rumour spreads through a village group chat and causes a mob to attack an innocent person. The information connected people, but it was not true.",
+        "action": "Take one viral claim you saw recently. Check two independent sources before believing it."
+      },
+      {
+        "title": "The power of written records",
+        "chapter": "Chapter 2: Stories",
+        "summary": "Writing let states record taxes, laws and property. It made bureaucracy possible and fixed stories in place. Bureaucracies often care more about the record than the reality.",
+        "example": "A land registry lists a farmer's plot under the wrong owner. The record says one thing; the field says another. Fixing the record takes years.",
+        "action": "Check one official record about you. Note where the record and reality might differ."
+      },
+      {
+        "title": "Why bad information can win",
+        "chapter": "Chapter 3: Documents",
+        "summary": "False stories can be effective if they help people cooperate. A shared myth can unite a country, while a true but complex report may persuade no one. This is why misinformation is not only a technology problem.",
+        "example": "A simplistic story about a minority group spreads faster than a careful economic study. The simple story offers belonging and blame.",
+        "action": "When a story makes you angry, ask who benefits from you sharing it before you share."
+      },
+      {
+        "title": "The attention economy",
+        "chapter": "Chapter 4: Errors",
+        "summary": "Advertising-funded networks are rewarded for attention, not accuracy. Algorithms learn what keeps people watching. Outrage and fear work well.",
+        "example": "A news feed shows more angry posts because users click them. Slowly the feed looks like a world on fire even when most life is calm.",
+        "action": "Review your feed for one week. Mute or unfollow one account that mainly makes you angry."
+      },
+      {
+        "title": "The printing press and freedom",
+        "chapter": "Chapter 5: Decisions",
+        "summary": "Printing spread knowledge and also wars of religion. Every information revolution creates new possibilities for freedom and new forms of control. The outcome depends on institutions and choices.",
+        "example": "The printing press spread science and also witch-hunting manuals. The same technology carried competing movements.",
+        "action": "Pick one technology you use daily. Write one way it expands freedom and one way it concentrates power."
+      },
+      {
+        "title": "AI writes its own stories",
+        "chapter": "Chapter 6: The New Members of the Network",
+        "summary": "Earlier tools could only carry human-made stories. AI can generate text, images and decisions. It can become a participant in creating culture and truth, not just a channel.",
+        "example": "An AI system generates thousands of fake news articles and images. People cannot tell them from real ones, and the system learns which lies spread best.",
+        "action": "When you see an image or quote online, check whether its source is a person or generated. Practice one verification step."
+      },
+      {
+        "title": "The danger of AI in the wrong hands",
+        "chapter": "Chapter 7: The Silicon Curtain",
+        "summary": "AI can help dictators monitor citizens and craft propaganda at scale. Democracies may also use it to compete, raising the risk of an arms race. Harari warns of a 'silicon curtain' dividing information worlds.",
+        "example": "A government uses facial recognition and chatbot propaganda to control what citizens see. Another country responds with its own AI tools. Both become more authoritarian.",
+        "action": "Write one rule that would keep AI in your country accountable to the public. Share it with someone."
+      },
+      {
+        "title": "What we can do as humans",
+        "chapter": "Chapter 8: The Human Dream",
+        "summary": "Harari says we need strong institutions, transparent algorithms, independent media and citizens who can think critically. AI should be a tool for human goals, not an authority we obey.",
+        "example": "A city publishes the rules and test results of its AI policing system, and an independent panel can review decisions. Trust grows because power is checked.",
+        "action": "Ask one organisation that uses AI to explain how it makes decisions and who can appeal. Write what you find."
+      }
+    ],
+    "actionPlan": [
+      "Check one viral claim with two independent sources.",
+      "Mute one account that mainly makes you angry.",
+      "Note one way a technology expands freedom and concentrates power.",
+      "Verify one image or quote before sharing it.",
+      "Ask one organisation how its AI decisions can be appealed."
+    ],
+    "caveat": "Harari writes broad history and makes large claims that specialists dispute. The book moves quickly across centuries and sometimes treats complex technologies as simple forces. It is best read as a warning and a set of questions, not as a detailed policy or technical guide.",
+    "graveLink": "world-online"
+  },
+  {
+    "id": "2-second-lean",
+    "title": "2 Second Lean",
+    "author": "Paul A. Akers",
+    "year": 2012,
+    "category": "Business & Startups",
+    "cover": "assets/covers/2-second-lean.jpg",
+    "readTime": "11 min",
+    "tagline": "How a small manufacturer cut waste by fixing one tiny thing every day, with every employee taking part.",
+    "oneLiner": "A practical, playful guide to continuous improvement: find small wastes, fix them in two seconds and share what you learned.",
+    "bigIdea": "Paul Akers runs FastCap, a small American manufacturer. He studied lean production and translated it into something every worker can do: look for a two-second improvement, make it today and show the team. The book is short and visual. It argues that big lean programmes often fail because they become complicated and top-down. Real improvement happens when everyone, from the owner to the newest hire, notices waste and fixes it on the spot. Standard work, visual controls and daily huddles keep the gains.",
+    "quotes": [
+      "Look for two-second improvements.",
+      "Every day, improve one small thing.",
+      "Lean is not a project; it is how we work."
+    ],
+    "lessons": [
+      {
+        "title": "Find two-second improvements",
+        "chapter": "Chapter 1: Start Where You Are",
+        "summary": "You do not need a big budget or a consulting plan. Look at your own work and find a tiny waste that takes seconds to fix: a tool out of reach, a repeated click, a messy shelf.",
+        "example": "A worker moves a screwdriver from a far drawer to the bench in front of him. He saves ten seconds on every repair, fifty times a day.",
+        "action": "Walk through your workspace and list five annoyances that take two seconds to fix. Fix one today."
+      },
+      {
+        "title": "Everyone is an improver",
+        "chapter": "Chapter 2: Everyone Improves Every Day",
+        "summary": "Improvement is not the job of managers or a special team. The person doing the work sees the waste first. Leaders must ask for ideas and act on them quickly.",
+        "example": "A new employee notices boxes blocking a walkway. She moves them and marks a floor line. The team avoids a tripping hazard and a daily delay.",
+        "action": "Ask one colleague for one small improvement idea and fix it before the end of the week."
+      },
+      {
+        "title": "Make the problem visible",
+        "chapter": "Chapter 3: Visual Control",
+        "summary": "Visual controls show the normal state at a glance. Lines on the floor, labelled shelves and simple boards make it obvious when something is missing or out of place.",
+        "example": "A tool board has an outline for each tool. Anyone can see in one second that a wrench is missing, instead of searching a bin.",
+        "action": "Label one shelf or draw one outline so a missing item is obvious in two seconds."
+      },
+      {
+        "title": "Standard work is the starting line",
+        "chapter": "Chapter 4: Standard Work",
+        "summary": "You cannot improve a process that changes every time. Write down the current best way, then improve the standard step by step. The standard is a baseline, not a cage.",
+        "example": "A packing team writes the six-step method that works best. Next week they combine two steps and cut a minute per order.",
+        "action": "Write the steps of one repeated task on a single card. Time it and improve one step."
+      },
+      {
+        "title": "Daily huddles",
+        "chapter": "Chapter 5: Daily Huddles",
+        "summary": "A short daily meeting keeps improvement alive. The team shares a win, a problem and one idea. Keep it to a few minutes and start on time.",
+        "example": "A five-person warehouse team meets for five minutes before opening. One worker mentions a slow scanner; the manager fixes the setting that morning.",
+        "action": "Start a five-minute daily huddle or weekly team check-in with one win and one improvement."
+      },
+      {
+        "title": "Fix the small things to free time for customers",
+        "chapter": "Chapter 6: Serve the Customer",
+        "summary": "Waste reduction is not about looking busy. It frees time and attention for what the customer actually values. Speed comes from removing delays, not from rushing people.",
+        "example": "A small factory spends less time searching for parts and uses the saved time to offer faster sample builds to customers.",
+        "action": "Ask one customer what slows them down. Find one internal waste that, if removed, would speed up their answer."
+      },
+      {
+        "title": "Keep the gains",
+        "chapter": "Chapter 7: Sustain Improvement",
+        "summary": "A fix that is not followed up will disappear. Check the change after a week, write it into the standard and celebrate it. Improvement becomes a habit when small wins are noticed.",
+        "example": "The moved screwdriver becomes part of the bench setup. The team photo goes on the improvement board. The fix stays.",
+        "action": "After fixing one thing, check it again in seven days and write it into your team's routine."
+      },
+      {
+        "title": "Be the example",
+        "chapter": "Chapter 8: Lead with Energy",
+        "summary": "Leaders set the tone by improving their own work first and showing that mistakes are learning. Paul Akers shares his own plant's messy early days so employees see that this is for everyone.",
+        "example": "A manager cleans and labels her own desk and shares a mistake that saved the team from a bigger problem. Employees start sharing theirs.",
+        "action": "Improve one thing in your own work this week and tell your team what you changed."
+      }
+    ],
+    "actionPlan": [
+      "List five two-second annoyances and fix one today.",
+      "Ask a colleague for one improvement idea.",
+      "Label one place so a missing item is visible.",
+      "Write a simple standard card for one task.",
+      "Start a five-minute daily or weekly huddle."
+    ],
+    "caveat": "The book is a light, enthusiastic account of one owner's factory, not a rigorous lean manual. Industries with heavy regulation, complex supply chains or unsafe materials need formal controls beyond daily small fixes. Lean methods can also be misused to push workers harder without sharing gains.",
+    "graveLink": "waste-management"
+  },
+  {
+    "id": "financial-shenanigans",
+    "title": "Financial Shenanigans",
+    "author": "Howard M. Schilit",
+    "year": "1993",
+    "category": "Money & Finance",
+    "cover": "assets/covers/financial-shenanigans.jpg",
+    "readTime": "11 min",
+    "tagline": "A field guide to the tricks companies use to dress up earnings, and the financial clues that reveal them.",
+    "oneLiner": "Schilit's classic handbook shows how to spot accounting gimmicks before they become losses, restatements or scandals.",
+    "bigIdea": "Management wants smooth, growing earnings, and some executives bend accounting to get them. Schilit groups the tricks into seven shenanigans: recording revenue too early, recording bogus revenue, boosting income with one-time gains, shifting current expenses to a later period, failing to record liabilities, shifting current revenue to a later period and shifting future expenses to the current period. He also covers cash-flow tricks. The reader learns to compare revenue with cash, check receivables and inventory growth, read footnotes and ask what a change in accounting policy hides.",
+    "quotes": [
+      "Accounting is not a precise science; it is a set of choices.",
+      "Cash is the best lie detector in finance.",
+      "If a company's revenue grows faster than cash flow, ask why."
+    ],
+    "lessons": [
+      {
+        "title": "Shenanigan 1: recording revenue too early",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "Companies can book sales before the customer truly owns the product or before the service is delivered. Common signs are a jump in receivables, unusual quarter-end sales and side deals that let buyers return goods.",
+        "example": "A software firm signs a contract in December with a side letter giving the client the right to cancel in June. It books the full licence revenue in December. Revenue rises, cash does not.",
+        "action": "For one company you follow, compare revenue growth with receivables growth over three years. Write what the gap suggests."
+      },
+      {
+        "title": "Shenanigan 2: recording bogus revenue",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "Revenue can be invented through fake customers, related parties, barter deals or round-trip transactions where money simply returns through another company.",
+        "example": "A supplier records sales to a company owned by its own chief executive. The goods are never delivered. On paper, the company looks like it is growing.",
+        "action": "Read the related-party footnote of one annual report. List any customer or supplier that shares owners or directors with the company."
+      },
+      {
+        "title": "Shenanigan 3: boosting income with one-time gains",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "One-time gains such as asset sales or investment profits may be repeated every year. Management presents them as normal earnings, making the core business look stronger.",
+        "example": "A retailer sells a warehouse each year and counts the profit as operating income. Strip out the gains and the stores are losing money.",
+        "action": "Take one income statement and separate one-off gains and losses from recurring profit. Recalculate the margin."
+      },
+      {
+        "title": "Shenanigan 4: shifting expenses to a later period",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "Companies can hide current costs by capitalising them as assets, delaying write-offs or failing to record obsolete inventory. This raises profit today and creates a bigger loss tomorrow.",
+        "example": "A factory keeps slow-moving stock on the balance sheet at full value instead of writing it down. Cost of goods sold stays low and profit looks healthy.",
+        "action": "Check how inventory days and depreciation changed over three years for one company. Note any sudden rise."
+      },
+      {
+        "title": "Shenanigan 5: failing to record liabilities",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "Unrecorded expenses, understated warranties, pension shortfalls or off-balance-sheet debt make a company look less risky than it is. Read the commitments and contingencies notes.",
+        "example": "A seller offers generous returns but keeps its refund reserve tiny. Returns arrive later and hit profits in a future quarter.",
+        "action": "Find the commitments and contingencies note in one annual report. Write one obligation not shown as debt on the balance sheet."
+      },
+      {
+        "title": "Shenanigan 6 and 7: timing games",
+        "chapter": "Part One: Seven Shenanigans",
+        "summary": "Revenue can be pushed into future periods to smooth a strong year, and future expenses can be pulled forward in a bad year to clear the decks. Both make trends look steadier than reality.",
+        "example": "A company has an excellent quarter but delays shipping some orders to the next quarter so the next comparison looks better. Growth is managed, not earned.",
+        "action": "Compare quarterly revenue with shipping or sales commentary for one year. Write any unusual pattern at quarter-end."
+      },
+      {
+        "title": "Cash-flow shenanigans",
+        "chapter": "Part Two: Cash Flow Shenanigans",
+        "summary": "Free cash flow can be inflated by selling receivables, delaying payments to suppliers, cutting maintenance or classifying operating cash as investing cash. Operating cash flow is the figure to test against profit.",
+        "example": "A firm stretches supplier payment terms from 30 to 90 days. Cash flow looks strong for one quarter, then reverses when suppliers demand payment.",
+        "action": "For one company, calculate operating cash flow minus capital spending for three years. Compare it with net profit."
+      },
+      {
+        "title": "Build a sceptical reading habit",
+        "chapter": "Part Three: Key Shenanigan Detection Techniques",
+        "summary": "Red flags often appear together: rapid growth, high debt, complex related parties, frequent auditor or management changes and a chief executive who controls the numbers. Read the footnotes and ask who benefits.",
+        "example": "A company changes its accounting policy for revenue, its chief financial officer leaves and receivables double while sales rise 20%. Three warnings in one year deserve a closer look.",
+        "action": "Make a five-question checklist from this book and apply it to one company before you invest or lend."
+      }
+    ],
+    "actionPlan": [
+      "Compare revenue and receivables growth for one company.",
+      "Check related-party deals in a footnote.",
+      "Separate one-off gains from recurring profit.",
+      "Compare inventory days over three years.",
+      "Compare operating cash flow with net profit over three years."
+    ],
+    "caveat": "Accounting standards have changed since the early editions, and some examples reflect older US rules. Legitimate companies can also show some of these signs while growing. Use the book alongside the actual annual report and local accounting rules, not as a single test.",
+    "graveLink": "steinhoff"
+  },
+  {
+    "id": "permanent-portfolio",
+    "title": "The Permanent Portfolio",
+    "author": "Craig Rowland and J. M. Lawson",
+    "year": "2012",
+    "category": "Money & Finance",
+    "cover": "assets/covers/permanent-portfolio.jpg",
+    "readTime": "11 min",
+    "tagline": "A simple four-part mix, stocks, long bonds, gold and cash, built to hold up in booms, busts and inflation.",
+    "oneLiner": "A practical guide to Harry Browne's Permanent Portfolio: 25% each in stocks, long-term bonds, gold and cash, rebalanced for safety.",
+    "bigIdea": "Harry Browne designed a portfolio for people who do not want to predict the future. He split money equally across four assets, each meant to do well in one economic condition: prosperity (stocks), deflation (long bonds), inflation (gold) and recession or tight money (cash). The portfolio usually lags in booms and holds up in crashes. Rowland and Lawson explain the idea, test it with historical data and give practical instructions for buying, storing and rebalancing. It is a conservative strategy, not a way to get rich fast.",
+    "quotes": [
+      "The portfolio is designed so that at least one asset does well in any economy.",
+      "Diversification means owning things that respond to different conditions.",
+      "Rebalancing turns volatility into discipline."
+    ],
+    "lessons": [
+      {
+        "title": "Four assets for four seasons",
+        "chapter": "Chapter 1: The Permanent Portfolio",
+        "summary": "Stocks benefit from prosperity, long government bonds from deflation, gold from inflation and cash from recessions or tight credit. Owning all four means you never depend on one forecast being right.",
+        "example": "In a year when stocks fall 30%, long bonds rise as rates fall and gold may gain. The total loss is small compared with an all-stock portfolio.",
+        "action": "Write one economic condition each of your current assets protects against. Note any condition with no protection."
+      },
+      {
+        "title": "Equal weights and simple rules",
+        "chapter": "Chapter 2: The Portfolio",
+        "summary": "The standard allocation is 25% each. Rules are simple: hold broad stock index funds, long-term government bonds, physical or low-cost gold and short-term cash. Keep costs low and avoid exotic products.",
+        "example": "A saver holds a total market index fund, 30-year government bonds, gold coins in a vault and a high-interest savings account, 25% each.",
+        "action": "List low-cost ways you could hold each of the four assets where you live. Note fees and tax."
+      },
+      {
+        "title": "Why it protects in crashes",
+        "chapter": "Chapter 3: The 1970s and 2008",
+        "summary": "Historical tests show the mix lost far less than stocks in bad markets. It is not immune; all assets can fall together briefly. Its purpose is to avoid deep losses so you can stay invested.",
+        "example": "In 2008 stocks fell sharply, long bonds rose, gold held value and cash was stable. The portfolio dropped modestly and recovered faster than stocks alone.",
+        "action": "Find one past year when stocks fell 20% or more. Write how each of the four assets behaved."
+      },
+      {
+        "title": "Rebalancing",
+        "chapter": "Chapter 4: Rebalancing",
+        "summary": "When one asset grows above its target, sell some and buy the laggards. This can be done once a year or when a band is crossed. Rebalancing enforces selling high and buying low.",
+        "example": "After a gold rally, gold is 35% of the portfolio. Sell the extra and add to bonds and stocks that fell. You lock in the gold gain.",
+        "action": "Choose your rebalancing rule: once a year or a 5% band. Write it down and set a calendar reminder."
+      },
+      {
+        "title": "Gold: what it does and does not do",
+        "chapter": "Chapter 5: Gold",
+        "summary": "Gold is insurance against currency problems and inflation panic, not a productive asset. It pays no income and can stay flat for years. Keep physical gold secure or use a low-cost fund backed by vaulted bullion.",
+        "example": "Gold bought in 2011 at a high took years to recover. An investor who held 25% and rebalanced still used the rise to buy cheaper stocks and bonds.",
+        "action": "Decide how you would store gold safely and at what cost. Avoid borrowing to buy it."
+      },
+      {
+        "title": "Cash and bonds: safety and income",
+        "chapter": "Chapter 6: Cash and Bonds",
+        "summary": "Cash provides stability and buying power in recessions. Long government bonds gain when interest rates fall. Credit risk in corporate bonds can hurt in a crisis, so government bonds are preferred for the defensive pillar.",
+        "example": "A government bond fund rose in 2008 while corporate high-yield funds fell. The safe bond did its job.",
+        "action": "Check the credit quality and duration of any bond fund you own. Note whether it holds government or corporate debt."
+      },
+      {
+        "title": "Common mistakes",
+        "chapter": "Chapter 7: Pitfalls",
+        "summary": "The strategy fails if investors chase recent winners, use leverage, buy high-fee products or panic during a decline. It also needs an emergency fund separate from the portfolio.",
+        "example": "An investor sells gold after a flat year and doubles stocks after a rally. The portfolio no longer matches the plan and loses protection.",
+        "action": "Write one rule that stops you from changing your allocation based on recent returns. Keep an emergency fund outside the portfolio."
+      },
+      {
+        "title": "Write your policy and stay calm",
+        "chapter": "Chapter 8: Getting Started",
+        "summary": "A written investment policy states the goal, the four weights, the rebalancing rule and what you will do in a crash. Review accounts once a year and ignore daily moves.",
+        "example": "A couple writes a one-page policy: 25% each, rebalance every January, no selling in a panic. They follow it for 15 years.",
+        "action": "Write a one-page policy with your target weights, rebalancing rule and crash plan. Sign and date it."
+      }
+    ],
+    "actionPlan": [
+      "List four assets and the condition each protects against.",
+      "Choose low-cost funds or accounts for stocks, bonds, gold and cash.",
+      "Write your rebalancing rule and reminder.",
+      "Keep a separate emergency fund.",
+      "Write a one-page investment policy and review it once a year."
+    ],
+    "caveat": "The Permanent Portfolio is very conservative and can lag inflation or a long stock boom. The four 25% rules are a heuristic, not a guarantee; taxes, fees and the cost of storing gold reduce returns. Data in the book is mostly from the United States. Past results do not guarantee future safety.",
+    "graveLink": "orange-county"
+  },
+  {
+    "id": "manias-panics-crashes",
+    "title": "Manias, Panics, and Crashes",
+    "author": "Charles P. Kindleberger",
+    "year": "1978",
+    "category": "Money & Finance",
+    "cover": "assets/covers/manias-panics-crashes.jpg",
+    "readTime": "11 min",
+    "tagline": "A history of financial bubbles that shows how credit, greed and crowd behaviour repeat across centuries.",
+    "oneLiner": "Kindleberger's classic explains the stages of a bubble, from a new opportunity to euphoria, panic and crash, and why regulators struggle to stop them.",
+    "bigIdea": "Economic historian Charles Kindleberger studied Dutch tulips, the South Sea Bubble, railway manias, the 1929 crash and later crises. He found a pattern. A shock or new opportunity creates profitable investments. Credit expands, prices rise, more people join expecting to sell higher. Euphoria pushes valuations far from reality. Then a trigger causes doubt, panic spreads and credit dries up. The book argues that markets are not always rational and that a lender of last resort is needed to stop a crash from becoming a depression. Manias do not need a new invention, only a good story and easy money.",
+    "quotes": [
+      "A mania is a period of rising prices driven by irrational expectations.",
+      "The market can remain irrational longer than you can remain solvent.",
+      "Financial crises are repeated features of capitalism, not accidents."
+    ],
+    "lessons": [
+      {
+        "title": "The stages of a bubble",
+        "chapter": "Chapter 2: The Anatomy of a Typical Crisis",
+        "summary": "Kindleberger describes displacement, a boom, euphoria, profit-taking, financial distress and revulsion. Each stage follows from the previous one. Recognising the stage helps you see where you are.",
+        "example": "Railways created a real opportunity in the 1840s. Investors funded lines that could not pay, then panic spread and banks failed. The technology was real; the prices were not.",
+        "action": "Pick one heated market today and write which bubble stage it seems to be in. Note the evidence."
+      },
+      {
+        "title": "Displacement and the new story",
+        "chapter": "Chapter 3: Speculative Fever",
+        "summary": "A new technology, a policy change or a war can create real profit opportunities. The first investors make money, which attracts imitators and credit. The danger grows when the story replaces analysis.",
+        "example": "The internet changed commerce, but in 1999 many dot-com shares were priced on visitors, not profits. The opportunity was real and the valuation was fantasy.",
+        "action": "List one real trend you believe in. Write what evidence would show a company is priced for fantasy rather than profit."
+      },
+      {
+        "title": "Easy credit fuels the boom",
+        "chapter": "Chapter 4: The Credit Boom",
+        "summary": "Bubbles need money to grow. When banks and lenders expand credit on easy terms, buyers can pay higher prices. New financial products can hide rising risk.",
+        "example": "In the 2000s US housing boom, subprime loans and complex bonds let more people buy homes at higher prices. Lending standards fell as prices rose.",
+        "action": "When you read about a boom, ask: where is the credit coming from, and what happens if it stops? Write two signs of loose lending."
+      },
+      {
+        "title": "Euphoria and the greater fool",
+        "chapter": "Chapter 5: Euphoria",
+        "summary": "In the euphoria stage, buyers no longer calculate value. They assume someone will pay more later. Experts appear on television, ordinary people join and warnings are dismissed.",
+        "example": "In the South Sea Bubble, company promoters sold shares in vague ventures. Investors bought not for the business, but for a resale at a higher price.",
+        "action": "When someone tells you an investment is 'guaranteed' or 'can only go up', write down the actual cash return you expect."
+      },
+      {
+        "title": "The panic and the rush for liquidity",
+        "chapter": "Chapter 6: The Crisis",
+        "summary": "A trigger causes doubt. Investors try to sell at once, lenders demand repayment and even good assets cannot be sold at fair value. Fear feeds on itself.",
+        "example": "When a major bank failed in 2008, money market funds lost confidence. The panic spread to healthy institutions.",
+        "action": "Keep an emergency cash reserve. Write how many months of expenses you could cover without selling investments."
+      },
+      {
+        "title": "The lender of last resort",
+        "chapter": "Chapter 9: The Lender of Last Resort",
+        "summary": "Kindleberger argues that someone must lend freely at a high rate against good collateral in a panic. Without it, a liquidity crisis can become a depression. The lender must also know when not to rescue gamblers.",
+        "example": "A central bank lends to solvent banks during a run so they can meet withdrawals. Depositors calm down and the panic slows.",
+        "action": "Read one news report about a central bank crisis response. Identify who it lent to and what collateral it took."
+      },
+      {
+        "title": "Why regulators miss bubbles",
+        "chapter": "Chapter 10: The Lessons of History",
+        "summary": "Policy makers may believe markets are efficient or fear being blamed for stopping a boom. They arrive late, and then overreact with tight money. The book warns against both complacency and crude controls.",
+        "example": "By the time authorities acted on subprime loans, the housing bubble was already deflating. A rapid rescue followed years of ignored warnings.",
+        "action": "Find one official speech or report from before a past crisis. Write one warning that was ignored."
+      },
+      {
+        "title": "Useful lessons for an investor",
+        "chapter": "Chapter 11: How to Protect Yourself",
+        "summary": "You cannot time bubbles exactly, but you can avoid leverage, diversify, question profits that come from asset prices and remember that stories are not cash flows. Keep enough cash to avoid selling at the bottom.",
+        "example": "An investor who borrowed to buy tech stocks in 1999 was forced to sell in 2000. A diversified investor with no debt could wait for recovery.",
+        "action": "Write a personal rule against using debt to buy speculative assets. Review your portfolio for hidden leverage."
+      }
+    ],
+    "actionPlan": [
+      "Name one market you follow and its bubble stage.",
+      "Check where credit is coming from in a boom you read about.",
+      "Keep three to six months of expenses in cash.",
+      "Avoid borrowing to buy speculative assets.",
+      "Read one historical account of a panic and list the warning signs."
+    ],
+    "caveat": "Kindleberger's book is written from a US and European perspective and was updated by later editors. It describes patterns but cannot predict when a bubble will burst or how far prices will go first. Some economists argue that calling bubbles in real time is much harder than recognising them afterwards.",
+    "graveLink": "rbs"
+  },
+  {
+    "id": "quality-of-earnings",
+    "title": "Quality of Earnings",
+    "author": "Thornton L. O'glove",
+    "year": "1987",
+    "category": "Money & Finance",
+    "cover": "assets/covers/quality-of-earnings.jpg",
+    "readTime": "11 min",
+    "tagline": "A classic guide to reading financial statements for the real earnings behind the reported number.",
+    "oneLiner": "O'glove teaches investors to test whether reported profits are backed by cash, honest accounting and a durable business.",
+    "bigIdea": "Thornton O'glove ran an investment research firm and examined thousands of company reports. He found that reported earnings often hide weak cash flow, changing accounting policies and one-time gains. 'Quality of earnings' means profit that comes from real cash and repeatable operations. The book lists questions to ask about receivables, inventory, capitalised costs, pensions, taxes and non-recurring items. It also explains how to read management's discussion and analysis and why footnotes matter. The aim is to spot a deteriorating business before the profit falls.",
+    "quotes": [
+      "Earnings are an opinion; cash is a fact.",
+      "The footnotes often tell the story management prefers not to discuss.",
+      "High quality earnings are supported by cash and repeatable sales."
+    ],
+    "lessons": [
+      {
+        "title": "Profit is not cash",
+        "chapter": "Chapter 1: The Quest for Quality",
+        "summary": "Companies can report strong profits while cash flow is weak because sales are uncollected or costs are capitalised. Compare profit with operating cash flow over several years.",
+        "example": "A machinery firm reports rising profit for three years, but receivables grow faster than sales. Cash from operations is negative. The company is funding profit with credit to customers.",
+        "action": "For one company, compare net profit and operating cash flow over three years. Write any growing gap."
+      },
+      {
+        "title": "Receivables and revenue quality",
+        "chapter": "Chapter 2: Accounts Receivable",
+        "summary": "When receivables grow faster than sales, or days sales outstanding rise, the company may be selling to customers who do not pay quickly, or booking sales that are not final. Check the allowance for doubtful accounts.",
+        "example": "A wholesaler's sales rise 10% but receivables rise 40%. A year later, bad debt charges jump and profits fall.",
+        "action": "Calculate days sales outstanding for one company over two years. Note any sharp rise and read the bad debt note."
+      },
+      {
+        "title": "Inventory warnings",
+        "chapter": "Chapter 3: Inventories",
+        "summary": "Inventory growing faster than sales can mean unsold stock or obsolete goods. Watch for changes in the method used to value inventory and for gross margin pressure.",
+        "example": "A clothing company increases inventory 50% before a weak season. It later takes large markdowns and profit collapses.",
+        "action": "Compare inventory growth with sales growth for one company. Compute inventory days for two years."
+      },
+      {
+        "title": "One-time charges and reserves",
+        "chapter": "Chapter 4: Non-Recurring Items",
+        "summary": "Companies often call losses 'one-time' or 'restructuring' while they happen every year. Hidden reserves can be used to smooth future profits. Separate recurring from non-recurring results.",
+        "example": "A company reports a restructuring charge in five straight years. The so-called one-time charges are part of normal operations.",
+        "action": "List the 'one-time' items in one income statement for three years. Add them back and see if profit is still growing."
+      },
+      {
+        "title": "Capitalising costs and cash flow",
+        "chapter": "Chapter 5: Capitalization and Cash Flow",
+        "summary": "Capitalising an expense spreads it over years and raises current profit. Software, customer acquisition, maintenance and interest can all be capitalised. Check how capital spending compares with depreciation.",
+        "example": "A telecom firm capitalises instalment costs instead of treating them as expenses. Profit looks higher while cash spending continues.",
+        "action": "Find one cost that a company capitalises. Write its size as a share of profit and compare it with depreciation."
+      },
+      {
+        "title": "Footnotes, pensions and taxes",
+        "chapter": "Chapter 6: The Footnotes",
+        "summary": "Pensions, lease obligations, tax rates and contingencies hide risks. A falling tax rate may boost profit once but cannot repeat forever. A pension shortfall is a real liability.",
+        "example": "A company's profit rises 15% while pre-tax profit is flat. Lower tax rate and a pension gain explain the difference.",
+        "action": "Read the tax note in one annual report. Write whether the low tax rate is likely to continue."
+      },
+      {
+        "title": "Read management's story",
+        "chapter": "Chapter 7: Management Discussion",
+        "summary": "Managers often explain good news at length and bury bad news. Compare what they say with the numbers. Watch for changes in accounting policy, auditors, chief financial officers and explanations that blame the weather.",
+        "example": "A retailer blames a weak quarter on weather. Its competitors did not blame weather and grew. The problem is likely company-specific.",
+        "action": "Read the last two annual shareholder letters and list one excuse that is not supported by the numbers."
+      },
+      {
+        "title": "Put it into a checklist",
+        "chapter": "Chapter 8: A Quality of Earnings Checklist",
+        "summary": "O'glove's approach is a set of questions applied consistently: cash conversion, working capital, accounting changes, one-offs, debt and management tone. A checklist reduces the chance of being charmed by a story.",
+        "example": "An investor runs a ten-question checklist on a hot stock. Three red flags appear and she reduces her position before the profit miss.",
+        "action": "Create a ten-question quality-of-earnings checklist and score one company you follow."
+      }
+    ],
+    "actionPlan": [
+      "Compare net profit with operating cash flow over three years.",
+      "Check receivables growth against sales growth.",
+      "Check inventory growth against sales growth.",
+      "List one-time items and add them back.",
+      "Read the tax and pension notes for hidden risks."
+    ],
+    "caveat": "The book reflects 1980s US accounting and tax rules. Some practices and terms have changed, and modern standards have closed some loopholes. It is best used with updated accounting knowledge and a current annual report. Not every red flag means fraud; it means ask more questions.",
+    "graveLink": "royal-ahold"
+  },
+  {
+    "id": "execution",
+    "title": "Execution",
+    "author": "Larry Bossidy and Ram Charan",
+    "year": 2002,
+    "category": "Business & Startups",
+    "cover": "assets/covers/execution.jpg",
+    "readTime": "11 min",
+    "tagline": "Strategy fails without execution, and execution is a discipline leaders must build into how the company runs.",
+    "oneLiner": "A practical guide to linking people, strategy and operations through candid dialogue, clear accountability and follow-through.",
+    "bigIdea": "Larry Bossidy led AlliedSignal and Honeywell and believed most strategies fail not because they are wrong but because companies cannot carry them out. Ram Charan studied chief executives around the world. Together they argue that execution is not a tactical afterthought; it is a core leadership job. The book covers seven building blocks: knowing your people, insisting on realism, setting clear goals and priorities, following through, rewarding doers, coaching and improving, and knowing yourself. It also explains how leaders link strategy, people and operations in a repeated rhythm of reviews.",
+    "quotes": [
+      "Execution is the missing link between aspirations and results.",
+      "Strategy without execution is hallucination.",
+      "A leader's job is to get the right things done, through other people."
+    ],
+    "lessons": [
+      {
+        "title": "Execution is a discipline, not a tactic",
+        "chapter": "Chapter 1: The Gap Nobody Knows",
+        "summary": "Many companies have good plans and poor results. Execution requires clear goals, honest information and consequences. It must be led from the top, not delegated to a project team.",
+        "example": "A retailer announces a growth strategy but never changes store staffing or measures. A year later, results are flat. The plan was fine; the follow-through was missing.",
+        "action": "Take one goal for your team and write the three actions and one measure that would prove it is happening."
+      },
+      {
+        "title": "Know your people and your business",
+        "chapter": "Chapter 2: Building Block 1: Know Your People",
+        "summary": "Leaders need direct knowledge of their people and operations, not only reports. Ask about details, visit the front line and test whether managers know the facts.",
+        "example": "A new chief executive visits warehouses and finds that a priority project has no staff assigned. She learns more in one day than in a month of slides.",
+        "action": "Spend one hour with a frontline worker this week and ask what slows them down."
+      },
+      {
+        "title": "Insist on realism",
+        "chapter": "Chapter 3: Building Block 2: Insist on Realism",
+        "summary": "Teams often present optimistic plans to please the boss. Leaders must create a climate where bad news travels fast and facts are not filtered.",
+        "example": "A sales forecast assumes every deal closes on time. The leader asks what percentage of similar deals closed last year. The plan is revised to a realistic number.",
+        "action": "In your next review, ask for the evidence behind one optimistic assumption."
+      },
+      {
+        "title": "Clear goals and priorities",
+        "chapter": "Chapter 4: Building Block 3: Set Clear Goals and Priorities",
+        "summary": "Too many priorities mean none gets attention. Leaders must decide what matters most and say no to the rest. Goals need owners and dates.",
+        "example": "A team has twelve improvement goals and completes one. The leader narrows the list to three with named owners and a monthly check.",
+        "action": "List all your current goals, then circle the three that matter most and decide what to pause."
+      },
+      {
+        "title": "Follow through",
+        "chapter": "Chapter 5: Building Block 4: Follow Through",
+        "summary": "Plans fail when nobody checks them. Regular operating reviews compare results with commitments and ask what will change. Follow-through is a habit, not a single meeting.",
+        "example": "A monthly review shows a launch slipping for the second time. The leader asks what help is needed and sets a new checkpoint in two weeks.",
+        "action": "Put one follow-up checkpoint in your calendar for each important commitment you make this week."
+      },
+      {
+        "title": "Reward doers and coach people",
+        "chapter": "Chapter 6: Building Blocks 5 and 6: Reward Doers, Expand Capability",
+        "summary": "Pay, promotion and recognition should reward people who deliver results the right way. Leaders also coach, giving honest feedback and moving people into roles that fit them.",
+        "example": "A manager delivers results by hiding problems. The leader does not promote him; instead she rewards a team that shared bad news early and fixed the issue.",
+        "action": "Write what behaviour your team rewards in practice, not on paper. Change one incentive or recognition to match your values."
+      },
+      {
+        "title": "Know yourself and develop emotional courage",
+        "chapter": "Chapter 7: Building Block 7: Know Yourself",
+        "summary": "Leaders need self-awareness about strengths, weaknesses and how their behaviour affects others. Emotional courage is the willingness to have honest conversations and face facts.",
+        "example": "A founder learns that her angry reactions stop people from raising issues. She practices listening first and asks for a signal when she is shutting people down.",
+        "action": "Ask two colleagues for one habit of yours that makes honest conversation harder. Work on it for a week."
+      },
+      {
+        "title": "Link strategy, people and operations",
+        "chapter": "Chapter 8: Linking Strategy, People and Operations",
+        "summary": "A strategy is a set of choices about where to play and how to win. To execute it, translate it into people plans and operating budgets. The three must be reviewed together so the organisation does not pull in different directions.",
+        "example": "A bank chooses to focus on small business customers. Its hiring, training and branch targets all change to support that choice.",
+        "action": "Write your team's strategy in three sentences, then list one people change and one operating change it requires."
+      }
+    ],
+    "actionPlan": [
+      "Define three actions and a measure for one goal.",
+      "Spend one hour on the front line.",
+      "Ask for evidence behind one optimistic assumption.",
+      "Reduce your goals to the three that matter most.",
+      "Add follow-up checkpoints to your calendar."
+    ],
+    "caveat": "The book is written by two successful US chief executives and some examples are dated. Its top-down tone may not fit flat, creative or highly regulated organisations. Execution also depends on psychological safety, which the authors mention but do not fully develop.",
+    "graveLink": "cendant"
+  },
+  {
+    "id": "the-leadership-pipeline",
+    "title": "The Leadership Pipeline",
+    "author": "Ram Charan, Stephen Drotter and James Noel",
+    "year": "2001",
+    "category": "Business & Startups",
+    "cover": "assets/covers/the-leadership-pipeline.jpg",
+    "readTime": "11 min",
+    "tagline": "Managers must change their work, time and values each time they move up a level.",
+    "oneLiner": "A framework for moving leaders through six passages, from managing self to managing an enterprise, and what must change at each step.",
+    "bigIdea": "Companies often promote strong managers into bigger roles and assume they will adapt. Charan, Drotter and Noel argue that each level of leadership requires a different kind of work, different time horizons and different values. They describe six passages: managing self, managing others, managing managers, functional manager, business manager and enterprise manager. At each passage, a leader must let go of old habits and learn new ones. The book helps organisations pick the right people, train them for the next level and spot when someone is not ready to move up.",
+    "quotes": [
+      "Leadership is a pipeline, not a series of jobs.",
+      "At each level, what got you here will not get you there.",
+      "A person must stop doing the work of the previous level before moving up."
+    ],
+    "lessons": [
+      {
+        "title": "The pipeline idea",
+        "chapter": "Chapter 1: Six Leadership Passages",
+        "summary": "Careers move through passages, each with new responsibilities. Promotion is not just more of the same work; it is a different job with new values.",
+        "example": "A top salesperson becomes a sales manager. The job is no longer selling; it is selecting, coaching and measuring other sellers.",
+        "action": "Write the level you are at now and the level above. List the three biggest changes in work and values."
+      },
+      {
+        "title": "Passage one: manage yourself to managing others",
+        "chapter": "Chapter 2: From Managing Self to Managing Others",
+        "summary": "New managers must value getting work done through others, not by doing it themselves. They must learn to plan, coach and assess.",
+        "example": "A star engineer rewrites every teammate's code. Her own output drops and the team does not grow. She learns to review and ask questions instead.",
+        "action": "List one task you should stop doing now that you manage others, and one coaching habit to start."
+      },
+      {
+        "title": "Passage two: managing managers",
+        "chapter": "Chapter 3: From Managing Others to Managing Managers",
+        "summary": "Managers of managers must select good managers, hold them accountable for team results and ensure coaching happens. They need time to plan, not just firefight.",
+        "example": "A director still reviews every individual task and neglects succession. She moves to monthly manager reviews and devotes time to developing a future lead.",
+        "action": "Name one decision you should push down to the managers who report to you. Let them make it this month."
+      },
+      {
+        "title": "Passage three: the functional manager",
+        "chapter": "Chapter 4: From Managing Managers to Functional Manager",
+        "summary": "Functional managers lead a whole function, such as marketing or engineering, and must work with peers in other functions. They need to think beyond their own team and manage long-term capability.",
+        "example": "A head of engineering focuses only on code quality and refuses to attend product planning. The product slips. He learns to negotiate timelines with sales and product.",
+        "action": "Hold one conversation with a peer in another function about a shared goal and one trade-off."
+      },
+      {
+        "title": "Passage four: business manager",
+        "chapter": "Chapter 5: From Functional Manager to Business Manager",
+        "summary": "A business manager owns profit and loss, integrates all functions and makes trade-offs for the whole business. This requires broad thinking and trust in specialists.",
+        "example": "A former sales director becomes general manager and must balance price discounts against margin, supply capacity and customer retention.",
+        "action": "Write one decision you currently make from a single function's view. Rewrite it from the view of the whole business."
+      },
+      {
+        "title": "Passage five: enterprise manager",
+        "chapter": "Chapter 6: From Business Manager to Enterprise Manager",
+        "summary": "Enterprise leaders oversee several businesses, allocate capital and develop future leaders. They must value long-term health over short-term wins.",
+        "example": "A group chief executive rejects a quick profit boost from cutting training because it would weaken leadership supply in three years.",
+        "action": "Identify one long-term capability in your organisation that needs investment this year."
+      },
+      {
+        "title": "Spotting a pipeline blockage",
+        "chapter": "Chapter 7: Identifying Pipeline Problems and Performance",
+        "summary": "When someone is promoted without changing values or time use, they become a blockage. Signs include doing lower-level work, skipping coaching and avoiding difficult decisions.",
+        "example": "A manager works nights to finish reports her team should own. Her team does not learn and the senior leader is unaware of the bottleneck.",
+        "action": "List one sign of a pipeline blockage in yourself or your team and one change to fix it."
+      },
+      {
+        "title": "Build the pipeline",
+        "chapter": "Chapter 8: Planning and Developing Leadership",
+        "summary": "Companies need to plan for succession, give people stretch assignments and coach them through passages. Performance reviews should cover the values of the current level.",
+        "example": "A bank selects two candidates for a regional role and gives each a six-month project with a mentor. One decides the role is not for her; both learn.",
+        "action": "Identify one person ready for the next level and agree one stretch project with them."
+      }
+    ],
+    "actionPlan": [
+      "Write the three changes needed for the next level.",
+      "Stop one task from your previous role.",
+      "Push one decision down to your managers.",
+      "Talk to a peer in another function about a shared goal.",
+      "Give one person a stretch project for the next level."
+    ],
+    "caveat": "The six-level model is designed for large hierarchical companies. Small firms, flat teams and fast-changing startups may not fit all passages. It can also encourage looking at people as levels rather than as individuals. Use it as a guide to transitions, not a rigid ladder.",
+    "graveLink": "fortis"
+  },
+  {
+    "id": "an-elegant-puzzle",
+    "title": "An Elegant Puzzle",
+    "author": "Will Larson",
+    "year": "2019",
+    "category": "Business & Startups",
+    "cover": "assets/covers/an-elegant-puzzle.jpg",
+    "readTime": "11 min",
+    "tagline": "Systems thinking for engineering managers: how to size teams, run healthy processes and survive organisational change.",
+    "oneLiner": "A practical field manual for engineering leaders on teams, goals, hiring, reorgs, culture and career growth.",
+    "bigIdea": "Will Larson managed engineering teams at Digg and Uber and wrote down what he learned about the systems behind good teams. The book treats management as a set of interconnected systems: team size and structure, planning, capacity, communication, hiring and career paths. When something is failing, it is often a system problem rather than a person problem. Larson gives concrete patterns and checklists, such as team sizes between five and eight engineers, limit work in progress, write design documents and build a feedback culture. It is a calm, practical book for managers in technical organisations.",
+    "quotes": [
+      "Teams are systems, and systems produce the outcomes you see.",
+      "If you cannot manage a team, you cannot manage managers.",
+      "Most problems are systems problems wearing a person mask."
+    ],
+    "lessons": [
+      {
+        "title": "Size teams for health",
+        "chapter": "Chapter 1: Manage Your Team",
+        "summary": "Teams that are too small are fragile and teams that are too large lose coordination. Larson suggests keeping teams around five to eight people and splitting them by clear ownership.",
+        "example": "A twelve-person team has a long release cycle and unclear responsibility. It splits into two teams owning checkout and payments, each with a clear mission.",
+        "action": "Draw your team structure and note the size and mission of each team. Mark any team that is too big or has no clear owner."
+      },
+      {
+        "title": "Limit work in progress",
+        "chapter": "Chapter 2: Manage Your Work",
+        "summary": "Starting more work does not mean finishing more. Limit the number of items in progress and finish them before starting new ones. Communicate timelines and risks early.",
+        "example": "A team has 14 tasks in progress and none done. The manager sets a limit of five and finishes three within a week.",
+        "action": "List tasks your team is working on. Circle the three most important and pause or hand off the rest."
+      },
+      {
+        "title": "Grow your organisation",
+        "chapter": "Chapter 3: Manage Your Organisation",
+        "summary": "Growth changes structure. When teams add people, communication breaks and ownership blurs. Reorgs should be deliberate and communicated clearly, not sudden fixes.",
+        "example": "After hiring six engineers, a startup forms two teams with named leads and a weekly sync between them. Coordination improves.",
+        "action": "Write one structural problem caused by growth and one small structural change to fix it."
+      },
+      {
+        "title": "Developing engineers",
+        "chapter": "Chapter 4: Manage Your People",
+        "summary": "Growing people needs clear expectations, regular feedback and career paths. Promotion should follow demonstrated work at the next level, not time served.",
+        "example": "An engineer wants promotion. The manager gives specific examples of next-level work and agrees a six-month plan with a review.",
+        "action": "For one report, write the one skill they need to show at the next level and a project to practise it."
+      },
+      {
+        "title": "Hiring and onboarding",
+        "chapter": "Chapter 5: Manage Your Hiring",
+        "summary": "Hiring should be systematic: define the role, use structured interviews and train interviewers. Onboarding needs a clear path so new people contribute within weeks.",
+        "example": "A team uses the same interview questions for every candidate and scores them on a shared sheet. Hires are more consistent.",
+        "action": "Write three structured interview questions for a role you may hire and the signals you would look for."
+      },
+      {
+        "title": "Run efficient processes",
+        "chapter": "Chapter 6: Manage Your Processes",
+        "summary": "Good processes reduce confusion; too many processes slow people down. Use short written documents for decisions and keep meetings focused on decisions and blockers.",
+        "example": "A team replaces a daily status meeting with a short written update and a weekly decision meeting. People save hours and still stay aligned.",
+        "action": "Choose one meeting or report that wastes time. Replace it with a short written update or make it shorter."
+      },
+      {
+        "title": "Culture and inclusion",
+        "chapter": "Chapter 7: Manage Your Culture",
+        "summary": "Culture is the behaviour that gets rewarded and tolerated. Managers shape it by what they ask about, who they promote and how they handle mistakes. Inclusion requires deliberate effort.",
+        "example": "A manager thanks someone publicly for raising a dangerous bug early. The team shares bad news faster.",
+        "action": "Name one behaviour you want more of and how you will reward it in the next two weeks."
+      },
+      {
+        "title": "Handle reorganisations and setbacks",
+        "chapter": "Chapter 8: Manage Change",
+        "summary": "Layoffs, reorgs and missed goals test a manager. Explain the reasons clearly, give people time to adjust and keep decision-making transparent.",
+        "example": "A company closes a product team. Managers explain the reason honestly, help people find internal roles and share a timeline.",
+        "action": "Write a short honest update for your team about one change or setback. Include what happens next."
+      }
+    ],
+    "actionPlan": [
+      "Check every team has a clear mission and healthy size.",
+      "Limit work in progress to the most important items.",
+      "Give one report a clear next-level project.",
+      "Use structured interview questions for hiring.",
+      "Replace one slow meeting with a written update."
+    ],
+    "caveat": "The book focuses on software engineering teams at technology companies and some examples assume fast-growing US firms. Managers in other fields may need to adapt the team sizes and processes. It offers patterns rather than a single formula, and some readers may find it too tactical.",
+    "graveLink": "computer-associates"
+  },
+  {
+    "id": "the-trusted-advisor",
+    "title": "The Trusted Advisor",
+    "author": "David H. Maister, Charles H. Green and Robert M. Galford",
+    "year": "2000",
+    "category": "Business & Startups",
+    "cover": "assets/covers/the-trusted-advisor.jpg",
+    "readTime": "11 min",
+    "tagline": "Trust is the core asset of professional advice, and it can be built deliberately through the trust equation.",
+    "oneLiner": "The authors explain how advisers earn trust through credibility, reliability, intimacy and a focus on the other person rather than themselves.",
+    "bigIdea": "Professional advice, consulting, law and sales all depend on trust. Maister, Green and Galford studied thousands of advisers and found that trust is not charm or confidence. It comes from a simple equation: trust equals credibility plus reliability plus intimacy, divided by self-orientation. In other words, clients trust people who know their work, keep promises, understand them and focus on the client rather than their own fee or ego. The book shows how to listen well, ask better questions, give honest advice and hold difficult conversations.",
+    "quotes": [
+      "Trust is the willingness to be vulnerable to another person.",
+      "Trust = (Credibility + Reliability + Intimacy) / Self-Orientation.",
+      "Clients do not care how much you know until they know how much you care."
+    ],
+    "lessons": [
+      {
+        "title": "The trust equation",
+        "chapter": "Chapter 2: The Trust Equation",
+        "summary": "Trust grows with credibility (expertise and honesty), reliability (keeping promises) and intimacy (safety to be open), and falls when the adviser is focused on themselves.",
+        "example": "A consultant with great credentials misses deadlines and talks only about her own fees. The client does not trust her. A less famous adviser who delivers and listens wins the work.",
+        "action": "Score yourself out of ten on the four parts of the trust equation with one client or teammate. Pick the lowest part to improve."
+      },
+      {
+        "title": "Engage, listen and understand",
+        "chapter": "Chapter 3: The Trusted Advisor",
+        "summary": "Advisers often rush to show expertise. Trusted advisers ask questions and listen first. They make the client feel heard before offering a solution.",
+        "example": "A lawyer starts the meeting by asking the founder what worries her most, then reflects it back. The founder opens up about the real risk.",
+        "action": "In your next client or colleague meeting, ask two open questions before offering any advice."
+      },
+      {
+        "title": "Be honest, even about bad news",
+        "chapter": "Chapter 4: Trustworthy Advice",
+        "summary": "Clients value advisers who tell them what they need to hear, not what they want to hear. Honest bad news must be delivered with care and evidence.",
+        "example": "An adviser tells a board that their expansion plan is too risky. She shows the numbers and offers a smaller test. The board trusts her more.",
+        "action": "Name one piece of bad news you have been avoiding. Prepare a clear, caring way to share it this week."
+      },
+      {
+        "title": "Focus on the other person",
+        "chapter": "Chapter 5: Self-Orientation",
+        "summary": "Self-orientation is thinking about how you look, your fee or your next sale. It is the denominator of the trust equation, so even a small amount can reduce trust.",
+        "example": "An adviser keeps glancing at his phone during a client's problem. The client feels unimportant and doubts the advice.",
+        "action": "In one conversation this week, notice when you start thinking about your reply. Bring attention back to the other person."
+      },
+      {
+        "title": "Earn trust over time",
+        "chapter": "Chapter 6: The Trusted Advisor in Action",
+        "summary": "Trust is built through small consistent acts: returning calls, remembering details, doing what you said and being honest when you do not know. One broken promise can undo months of work.",
+        "example": "An adviser promises a draft by Friday, delivers it Thursday evening and flags one open question. Over a year, the client relies on her completely.",
+        "action": "Make one small promise to a client or teammate and keep it early."
+      },
+      {
+        "title": "Handle difficult conversations",
+        "chapter": "Chapter 7: Trust Under Pressure",
+        "summary": "When a relationship hits a problem, name the issue directly and take responsibility for your part. Avoiding conflict damages trust more than the conflict itself.",
+        "example": "A client is angry about a late report. The adviser apologises for the delay, explains what happened and offers a new date. The relationship survives.",
+        "action": "Repair one strained relationship with a short, honest message that names the issue and your part in it."
+      },
+      {
+        "title": "Win and keep clients",
+        "chapter": "Chapter 8: Building a Trusted Practice",
+        "summary": "Business development works best when advisers focus on helping clients, not selling. Referrals come from clients who trust you. Ask for feedback and act on it.",
+        "example": "An accountant stops pitching services and starts sending useful notes to clients. Two clients refer new business within six months.",
+        "action": "Send one useful, no-strings note to a client or colleague this week."
+      },
+      {
+        "title": "Becoming a trusted advisor to yourself",
+        "chapter": "Chapter 9: The Trusted Advisor Within",
+        "summary": "The final step is honesty with yourself about your strengths, limits and motives. Advisers who know their own self-orientation can manage it and serve others better.",
+        "example": "A senior partner realises he avoids feedback because it hurts his self-image. He asks a junior colleague for honest feedback and listens.",
+        "action": "Ask one person for one honest piece of feedback about how you work with others. Listen without defending."
+      }
+    ],
+    "actionPlan": [
+      "Score yourself on the trust equation with one person.",
+      "Ask two open questions before giving advice.",
+      "Deliver one piece of difficult news with care.",
+      "Keep one small promise early.",
+      "Send one useful note with no sales pitch."
+    ],
+    "caveat": "The book is aimed at professional advisers such as consultants, lawyers and accountants. The trust equation is a useful simplification, not a measured scientific law. In some cultures and power situations, direct honesty can carry risk; adapt the approach to the relationship.",
+    "graveLink": "bausch"
+  },
+  {
+    "id": "toyota-kata",
+    "title": "Toyota Kata",
+    "author": "Mike Rother",
+    "year": "2009",
+    "category": "Productivity",
+    "cover": "assets/covers/toyota-kata.jpg",
+    "readTime": "11 min",
+    "tagline": "The habits behind Toyota's improvement: set a target, check the current state and experiment toward it every day.",
+    "oneLiner": "Rother explains the improvement and coaching routines that make lean work: the Improvement Kata and the Coaching Kata.",
+    "bigIdea": "Mike Rother studied Toyota's factories and concluded that their advantage was not a set of tools but a way of thinking. He calls it the Improvement Kata: understand the direction, grasp the current condition, set the next target and experiment toward it. The Coaching Kata is the daily practice where a manager asks questions that help a learner think scientifically. The book argues that you cannot copy Toyota's tools; you must build a daily habit of experimentation and problem-solving in your own people.",
+    "quotes": [
+      "The Improvement Kata is a way of thinking and acting.",
+      "We cannot predict the result, so we run experiments.",
+      "Managers should help people think, not just give answers."
+    ],
+    "lessons": [
+      {
+        "title": "The current condition and the target condition",
+        "chapter": "Part I: The Improvement Kata",
+        "summary": "You cannot improve what you have not observed. Describe the current condition with facts, set a target condition for the next few weeks and look for the obstacles between them.",
+        "example": "A support team answers tickets in 40 hours on average. The target is 24 hours in six weeks. The team maps the current process before making changes.",
+        "action": "Pick one process and write its current condition in numbers and a target condition for four weeks from now."
+      },
+      {
+        "title": "Experiments, not opinions",
+        "chapter": "Part I: The Improvement Kata",
+        "summary": "Each step is an experiment: predict what will happen, try a small change and check the result. If it fails, that is information, not failure.",
+        "example": "A warehouse tests moving one item closer to packing. It saves 30 seconds per order. They try it for a week and measure again.",
+        "action": "Write one hypothesis for a small change, the result you expect and how you will measure it this week."
+      },
+      {
+        "title": "The coaching kata",
+        "chapter": "Part II: The Coaching Kata",
+        "summary": "Improvement is learned through daily coaching. The coach asks the five questions: what is the target, what is the current condition, what obstacles are in the way, what is your next step and what did you learn from the last step.",
+        "example": "A team lead meets a worker at the machine and asks about the target and the last experiment. The worker learns to solve problems rather than wait for instructions.",
+        "action": "Use the five coaching questions in one short conversation with a teammate this week."
+      },
+      {
+        "title": "The five questions",
+        "chapter": "Part II: The Coaching Kata",
+        "summary": "The questions follow a scientific loop and can be asked at any level. They keep the learner focused on the target and build problem-solving habits over time.",
+        "example": "A learner says she will increase output. The coach asks what obstacle she is addressing and what she expects to happen. The plan becomes specific.",
+        "action": "Write the five coaching questions on a card and keep it with you for one week."
+      },
+      {
+        "title": "Leaders model the routine",
+        "chapter": "Part III: The Coaching Kata",
+        "summary": "Managers must practise the routine themselves before teaching it. If leaders demand answers and punish bad experiments, nobody will try new things.",
+        "example": "A plant manager runs her own improvement experiment and shares a failed test in the team meeting. Workers see it is safe to test.",
+        "action": "Run one small experiment in your own work and share the result, including a failure, with your team."
+      },
+      {
+        "title": "Be patient with beginners",
+        "chapter": "Part II: Coaching Cycles",
+        "summary": "New practitioners need support and repetition. The coach should not solve the problem for them; she should ask questions and let them think.",
+        "example": "A supervisor resists telling a machine operator the fix. She asks what he thinks is causing the delay. He tests a change and finds a solution.",
+        "action": "When someone brings you a problem this week, ask two questions before giving your answer."
+      },
+      {
+        "title": "Avoid copying tools without thinking",
+        "chapter": "Part I: Understanding the Kata",
+        "summary": "Many companies buy lean tools such as kanban boards and andon cords but do not change how people think. The tools only work inside a daily problem-solving routine.",
+        "example": "A firm installs visual boards but managers ignore them. The boards become decoration. A daily coaching routine gives them purpose.",
+        "action": "Look at one improvement tool your team uses. Ask whether it is tied to a target condition and a daily experiment."
+      },
+      {
+        "title": "Build a learning organisation",
+        "chapter": "Part III: Leading the Kata",
+        "summary": "The goal is a workplace where everyone improves every day and managers coach. This requires long-term commitment and leaders who practice what they teach.",
+        "example": "A factory plans to develop kata habits over three years, starting with a few team leaders. It measures progress in coaching quality, not just output.",
+        "action": "Write a one-year plan for one team to practise the Improvement Kata and Coaching Kata."
+      }
+    ],
+    "actionPlan": [
+      "Describe one process current condition and target.",
+      "Write one small experiment and predict the result.",
+      "Ask the five coaching questions in one conversation.",
+      "Run an experiment in your own work and share it.",
+      "Ask two questions before solving a problem for someone."
+    ],
+    "caveat": "Toyota Kata was developed in manufacturing and is most readily applied to repeatable processes. It can be harder in creative or knowledge work where the target condition is less clear. Implementing it needs patient leadership and time; using the questions as a checklist without trust can feel like an interrogation.",
+    "graveLink": "bhushan-steel"
+  },
+  {
+    "id": "the-score-takes-care-of-itself",
+    "title": "The Score Takes Care of Itself",
+    "author": "Bill Walsh with Steve Jamison and Craig Walsh",
+    "year": "2009",
+    "category": "Leadership",
+    "cover": "assets/covers/the-score-takes-care-of-itself.jpg",
+    "readTime": "11 min",
+    "tagline": "A legendary coach explains how standards, preparation and team culture produce results that outlast any single game.",
+    "oneLiner": "Bill Walsh's leadership principles from turning the San Francisco 49ers from the worst team in the league into champions.",
+    "bigIdea": "Bill Walsh became head coach of the San Francisco 49ers in 1979, when the team was one of the worst in American football. In three seasons they won the Super Bowl. He did not do it with slogans or better speeches. He wrote a detailed standard of performance for every role, from players to the person who answered the phone, and he taught it relentlessly. He believed that if everyone meets high standards of preparation and behaviour, the score takes care of itself. The book covers leadership, teaching, handling criticism, resilience and building a culture that lasts.",
+    "quotes": [
+      "The score takes care of itself.",
+      "Champions behave like champions before they are champions.",
+      "What you tolerate becomes your standard."
+    ],
+    "lessons": [
+      {
+        "title": "Write your standard of performance",
+        "chapter": "Chapter 1: My Standard of Performance",
+        "summary": "Walsh wrote a detailed standard for everyone in the organisation. It described how people should act, prepare and treat each other. Clear standards let people know what excellence looks like before results arrive.",
+        "example": "A restaurant owner writes a standard for greeting guests, handling complaints and cleaning tables. New staff know exactly what good looks like.",
+        "action": "Write one page describing the behaviours you expect from your team, from how they prepare to how they treat customers."
+      },
+      {
+        "title": "Behaviours come before results",
+        "chapter": "Chapter 2: The Score Takes Care of Itself",
+        "summary": "Walsh focused on the process and behaviour rather than the scoreboard. If the team did the right things, wins would follow. Panic about outcomes distracts from the work.",
+        "example": "A sales team focuses on call quality and preparation instead of chasing the monthly number. The number improves as a result.",
+        "action": "Choose one behaviour to improve this week and measure it, not the final result."
+      },
+      {
+        "title": "Teach, do not just tell",
+        "chapter": "Chapter 3: Teaching and Learning",
+        "summary": "Walsh was a teacher. He explained the why behind each technique and repeated the basics until they became habit. Great leaders invest in developing people's skills.",
+        "example": "A head chef shows a new cook how to hold a knife, explains why it is safer and watches her practise. The cook improves faster.",
+        "action": "Teach one skill to a teammate this week by explaining the why and watching them practise."
+      },
+      {
+        "title": "Handle criticism and failure with perspective",
+        "chapter": "Chapter 4: Resilience",
+        "summary": "Walsh was criticised by fans and media during his first losing seasons. He kept to his plan and did not lash out. After defeats he reviewed what to fix and moved on.",
+        "example": "A founder faces negative reviews after a bad launch. She collects the useful feedback, fixes the top issue and does not reply in anger.",
+        "action": "Write one recent setback and list what to fix and what to let go."
+      },
+      {
+        "title": "No one is bigger than the team",
+        "chapter": "Chapter 5: The Team",
+        "summary": "Talented but disruptive players can hurt the whole group. Walsh expected stars to serve the team and follow the same rules. He would trade a difficult star to protect the culture.",
+        "example": "A star salesperson refuses to share leads and mocks teammates. The manager removes him from the team. Performance improves.",
+        "action": "Name one behaviour that damages your team culture and write how you will address it."
+      },
+      {
+        "title": "Hire for character and teach skill",
+        "chapter": "Chapter 6: People",
+        "summary": "Walsh looked for people with discipline, intelligence and willingness to learn. He valued character over pure talent and believed good people could be taught the system.",
+        "example": "A company hires a junior with less experience but strong curiosity and reliability. In a year she is a key team member.",
+        "action": "Write the three character traits you want in your next hire and one interview question to test each."
+      },
+      {
+        "title": "Prepare for the worst",
+        "chapter": "Chapter 7: The Script and Preparation",
+        "summary": "Walsh famously prepared the opening plays of every game in advance and rehearsed situations before they happened. Planning reduces panic and lets people act with confidence.",
+        "example": "A presenter prepares answers to five likely difficult questions before a board meeting. She handles them calmly.",
+        "action": "Write a short script or plan for one upcoming high-pressure situation. Include three likely questions and your answers."
+      },
+      {
+        "title": "Leave a culture that lasts",
+        "chapter": "Chapter 8: Legacy",
+        "summary": "Walsh wanted the standards to survive him. He developed assistant coaches who could lead and left behind a culture, not just trophies.",
+        "example": "A manager trains a deputy to run the weekly review and gives her real decisions. The team keeps performing when he moves on.",
+        "action": "Identify one responsibility to hand to someone on your team and start training them this month."
+      }
+    ],
+    "actionPlan": [
+      "Write a one-page standard of performance.",
+      "Pick one behaviour to improve and measure it.",
+      "Teach one skill this week.",
+      "Address one behaviour that damages team culture.",
+      "Prepare a short plan for one high-pressure event."
+    ],
+    "caveat": "The book is a sports memoir and coaching story, so many examples come from American football. The leadership principles transfer, but readers need to adapt the intensity and the male-dominated sports culture. It is also selective in its successes; it does not prove that every Walsh method works in every field.",
+    "graveLink": "monnet"
+  },
+  {
+    "id": "art-of-persuasion",
+    "title": "The Art of Persuasion",
+    "author": "Unknown",
+    "year": 2026,
+    "category": "Power & Strategy",
+    "cover": "assets/covers/art-of-persuasion.jpg",
+    "readTime": "11 min",
+    "tagline": "How to move people without force, and how to stay free when others try it on you.",
+    "oneLiner": "Persuasion is not trickery. It is the skill of making your idea the easiest path for the other person.",
+    "bigIdea": "Persuasion is often confused with manipulation, but the two differ in one test: who benefits. Manipulation extracts value from the other person; persuasion creates value that both sides can see. The art is not a bag of tricks. It is the slow work of understanding what the other person wants, framing your idea so it serves that want, and lowering the cost of saying yes. Force produces compliance; persuasion produces commitment. This book teaches the levers (reciprocity, consistency, social proof, authority, liking, scarcity) as described by Cialdini, but with one rule added: never use a lever you would be ashamed to see used on you. The final lesson is defence. Once you know the levers, you can spot them in ads, politics, and relationships, and choose your response instead of reacting.",
+    "quotes": [
+      "Persuasion is the art of letting the other person discover your idea as their own.",
+      "A lever is only dangerous to the person who does not know it is being pulled.",
+      "The cheapest persuasion is the one that makes the other person feel respected."
+    ],
+    "lessons": [
+      {
+        "title": "Persuasion vs Manipulation",
+        "chapter": "Part 1: The Line",
+        "summary": "The single test that separates the two: who benefits after the yes. If only you win, it was manipulation and the trust is spent. If both win, it was persuasion and the door stays open. Most daily influence (parenting, teaching, selling) lives in the grey. The discipline is to check your own motive before you speak.",
+        "example": "A manager who frames overtime as career growth for the team, but only the manager's bonus grows, is manipulating. The same manager who shows how the extra work builds the team's portfolio is persuading.",
+        "action": "Before your next request, write one sentence: what does the other person gain if they say yes? If you cannot write it, do not make the request yet."
+      },
+      {
+        "title": "Start With Their Want",
+        "chapter": "Part 2: Listening",
+        "summary": "You cannot persuade someone toward your goal. You can only persuade them toward theirs, through your idea. So the first move is never your pitch. It is a question: what are you trying to get done? Listen for the verb, not the noun. People say 'I want a raise' but mean 'I want to feel valued'.",
+        "example": "A salesperson who asks 'what would make this quarter easier for you?' and then shapes the offer around that answer closes faster than one who opens with features.",
+        "action": "In your next conversation, ask one open question and do not speak for 60 seconds after they answer. Note what they actually said, not what you planned to say."
+      },
+      {
+        "title": "Reciprocity: Give First",
+        "chapter": "Part 3: The Levers",
+        "summary": "People return favours. The lever works because it is built into social life, not because it is a trick. The catch: the gift must be real and unexpected. A gift that is clearly a bribe is not reciprocity, it is a transaction, and transactions are compared, not returned.",
+        "example": "A consultant who sends a free, useful one-page analysis before any meeting is owed attention. A consultant who sends a branded mug is owed nothing.",
+        "action": "Give one piece of value this week with no ask attached. A link, a contact, a tip. Do not mention it again."
+      },
+      {
+        "title": "Consistency: Small Yeses",
+        "chapter": "Part 3: The Levers",
+        "summary": "People want to act in line with what they have already said. Start with a small, easy yes that they genuinely mean. Later, larger requests that follow from it feel like their own idea. The abuse is the foot-in-the-door trick: a tiny ask followed by a huge one. The honest version keeps the size of the second ask proportionate.",
+        "example": "Ask a colleague 'would you review a one-paragraph summary?' first. Once they agree, asking for a full review feels natural, not heavy.",
+        "action": "Break your next big request into two steps. Get a small yes first. Wait a day. Then make the real ask."
+      },
+      {
+        "title": "Social Proof",
+        "chapter": "Part 3: The Levers",
+        "summary": "People look to others when they are unsure. Social proof is the reason reviews, testimonials, and 'most people do X' work. It is honest when the crowd is real and relevant. It is dishonest when the crowd is manufactured or the comparison is fake. The defence is to ask: is this the same kind of person as me, in the same situation?",
+        "example": "Showing that 40 similar companies adopted a tool is proof. Showing that 'thousands of users' love it, with no detail, is theatre.",
+        "action": "When you rely on social proof, name the specific group. When you face it, ask for the group and the number."
+      },
+      {
+        "title": "Authority and Liking",
+        "chapter": "Part 3: The Levers",
+        "summary": "People trust experts and people they like. Authority works when it is earned and on-topic. Liking works when it is genuine shared ground. Both fail when they are performed: titles without substance, friendliness with an agenda. The strongest version combines them - be genuinely useful and genuinely warm.",
+        "example": "A doctor who explains the why behind a prescription is both authority and likeable. A doctor who just signs is only authority, and authority without warmth is obeyed, not followed.",
+        "action": "In your next meeting, add one sentence of genuine personal connection before the substance. Not small talk. A real shared detail."
+      },
+      {
+        "title": "Scarcity: Real Limits",
+        "chapter": "Part 3: The Levers",
+        "summary": "People value what is rare. Scarcity works on real limits: time, seats, stock. It fails and backfires when the limit is invented ('only 3 left' when there are 300). The honest use of scarcity is to state the real constraint and let the other person decide. Invented scarcity is the fastest way to lose trust permanently.",
+        "example": "A course that closes on Friday because the cohort starts Monday is real scarcity. A course that is 'almost full' every week for a year is a lie.",
+        "action": "Check your own scarcity claims. State only real limits. Remove any 'hurry' language that is not true."
+      },
+      {
+        "title": "Defence: Spotting the Levers",
+        "chapter": "Part 4: Freedom",
+        "summary": "Once you know the levers, you see them everywhere: in ads, in politics, in family arguments. The defence is not cynicism. It is a pause. When you feel a sudden urge to say yes, name the lever you think is being pulled. Naming it breaks the spell and returns the choice to you.",
+        "example": "You feel urgency to buy during a 'sale ends tonight' push. Name it: scarcity. Then ask: is the sale real, and do I want this without the sale? If yes, buy. If no, wait.",
+        "action": "For one week, log every time you feel pushed to decide fast. Name the lever. Decide only after the log entry."
+      }
+    ],
+    "actionPlan": [
+      "Write the other person's goal in one sentence before you make your request.",
+      "Give one piece of value this week with no ask attached.",
+      "Break your next big ask into a small yes and a later real ask.",
+      "State only real limits; remove invented scarcity.",
+      "Log one week of fast-decision moments and name the lever each time."
+    ],
+    "caveat": "Persuasion skills can be used to exploit. The test in lesson one is the guardrail. If you cannot name the other person's benefit, you are not persuading, you are taking.",
+    "graveLink": "theranos-board"
+  },
+  {
+    "id": "talking-to-psychopaths",
+    "title": "Talking to Psychopaths",
+    "author": "Unknown",
+    "year": 2026,
+    "category": "Psychology & Mind",
+    "cover": "assets/covers/talking-to-psychopaths.jpg",
+    "readTime": "11 min",
+    "tagline": "What the clinical picture says, and how to stay safe and sane around it.",
+    "oneLiner": "Psychopathy is not a movie villain. It is a pattern of traits, and knowing the pattern is the first defence.",
+    "bigIdea": "The word 'psychopath' carries a Hollywood weight that the clinical picture does not. Psychopathy is not a diagnosis in the DSM. It is a construct, measured most famously by Hare's Psychopathy Checklist, built on two clusters: interpersonal and affective traits (glibness, grandiosity, lying, shallow affect, lack of remorse) and lifestyle and antisocial traits (impulsivity, irresponsibility, criminal versatility). Not everyone with these traits is violent. Many are successful in business, politics, and families. The danger is not the cartoon villain. It is the person who reads you well, mimics care, and never feels the cost of harm. This book is not a field guide to spotting them (you cannot diagnose from a distance). It is a guide to protecting yourself: how to listen for the mismatch between words and actions, how to avoid the trap of trying to fix them, and how to leave. The hardest lesson is that empathy is not a tool you can use on someone who does not return it.",
+    "quotes": [
+      "Psychopathy is a pattern, not a person. Patterns are visible only over time.",
+      "The most dangerous part is not the lie. It is that the lie is delivered with perfect calm.",
+      "You cannot out-empathise someone who does not feel empathy. You can only out-distance them."
+    ],
+    "lessons": [
+      {
+        "title": "What Psychopathy Is (and Is Not)",
+        "chapter": "Part 1: The Picture",
+        "summary": "Psychopathy is a research construct, not a DSM diagnosis. It overlaps with, but is not the same as, antisocial personality disorder. The Hare checklist measures traits, not crimes. Many people with elevated traits are not violent. The label is often misused to mean 'person I dislike'. Precision matters because the wrong label leads to the wrong response.",
+        "example": "A ruthless but law-abiding executive who manipulates staff may score high on some traits. Calling them a psychopath adds nothing useful. Calling the behaviour manipulation does.",
+        "action": "Replace the word 'psychopath' in your vocabulary with the specific behaviour you observed. Be precise."
+      },
+      {
+        "title": "The Two Clusters",
+        "chapter": "Part 1: The Picture",
+        "summary": "Cluster one: interpersonal and affective - glib charm, grandiosity, pathological lying, conning, shallow emotion, lack of remorse, callousness. Cluster two: lifestyle - need for stimulation, parasitic lifestyle, poor behavioural controls, irresponsibility, failure to accept responsibility, criminal versatility. The first cluster is what hooks you. The second is what drains you.",
+        "example": "A partner who is charming, promises everything, and never follows through shows cluster one charm and cluster two irresponsibility. The charm is the hook; the irresponsibility is the cost.",
+        "action": "List the behaviours you have seen, not the charm. Count the broken promises, not the apologies."
+      },
+      {
+        "title": "Charm as a Tool",
+        "chapter": "Part 2: The Pattern",
+        "summary": "Charm in this context is not warmth. It is a skill deployed to lower your guard. It is fast, intense, and slightly too good. Real warmth builds slowly and includes awkwardness. Performed charm is seamless because it does not carry the weight of real feeling. The tell is speed and smoothness.",
+        "example": "A new colleague who within a week knows your secrets, flatters you, and asks for a favour is performing charm. A real friend takes months to reach that depth.",
+        "action": "When someone is very charming very fast, slow the relationship down. Delay the favour, the secret, the commitment."
+      },
+      {
+        "title": "Words vs Actions",
+        "chapter": "Part 2: The Pattern",
+        "summary": "The core defence is the gap between what is said and what is done. Psychopathic traits include pathological lying and failure to accept responsibility. The pattern is not one lie. It is a consistent drift: promises made, not kept; harm done, not owned. Track the ratio over months, not days.",
+        "example": "One missed deadline is life. Ten missed deadlines with ten different excuses is a pattern. The excuses will be eloquent. The pattern is the truth.",
+        "action": "Keep a simple log: promise made, date, outcome. Review it monthly. Trust the log, not the apology."
+      },
+      {
+        "title": "The Empathy Trap",
+        "chapter": "Part 3: The Trap",
+        "summary": "Empathetic people are the most vulnerable, because they project their own feelings onto others. They assume the other person feels guilt, shame, and care, because they would. The trap is trying to reach the feelings that are not there. You cannot fix what is not broken in the way you think. Your empathy is not a tool here; it is a liability if it keeps you engaged.",
+        "example": "A mother who keeps forgiving a son's lies because she believes he feels guilty, when he does not, is caught in the empathy trap. Her forgiveness feeds the behaviour.",
+        "action": "Ask yourself: has my empathy changed their behaviour? If no after three cycles, stop extending it. Protect yourself instead."
+      },
+      {
+        "title": "Boundaries, Not Arguments",
+        "chapter": "Part 3: The Trap",
+        "summary": "Arguments with someone who does not accept responsibility are unwinnable. They are skilled at reframing, projecting, and exhausting you. The response is not a better argument. It is a boundary: a clear statement of what you will do, not what they must do. Boundaries are about your behaviour, which you control.",
+        "example": "'You need to stop lying' is an argument. 'If you lie to me again, I will not share finances' is a boundary. Only the second one you can enforce.",
+        "action": "Write one boundary you need. Make it about your action, not their change. Tell them once. Enforce it."
+      },
+      {
+        "title": "Leaving Safely",
+        "chapter": "Part 4: Exit",
+        "summary": "Leaving a relationship with a high-trait person can be the most dangerous moment, because control is being lost. Plan quietly. Do not announce. Secure finances, documents, and a support network first. The person may escalate: charm, threats, or both. Neither is a reason to stay. Both are reasons to have left earlier.",
+        "example": "A partner who, on being told of the breakup, suddenly becomes the loving person you always wanted is not changing. They are performing to regain control. Hold the boundary.",
+        "action": "If you are in such a relationship, tell one trusted person today. Make a plan. Do not act on impulse."
+      },
+      {
+        "title": "After: Rebuilding Trust in Yourself",
+        "chapter": "Part 4: Exit",
+        "summary": "The lasting damage is not the relationship. It is the doubt it leaves: 'how did I not see it?' The answer is that you saw it, and the charm and the empathy trap kept you in. The recovery is not to become cynical. It is to trust your log, your boundaries, and your pace. Most people are not like this. The defence is to stay open, but slower.",
+        "example": "A person who leaves a manipulative partner and then trusts no one is still controlled by the partner. The goal is calibrated trust, not walls.",
+        "action": "Write three things you did right in the relationship, even if you stayed too long. Keep the list. Read it when doubt returns."
+      }
+    ],
+    "actionPlan": [
+      "Replace 'psychopath' with the specific behaviour you observed.",
+      "Keep a promise log and review it monthly.",
+      "Slow down any relationship that is very charming very fast.",
+      "Write one boundary about your own action and enforce it.",
+      "Tell one trusted person if you are in a harmful relationship."
+    ],
+    "caveat": "You cannot diagnose anyone from a distance. This book is about protecting yourself, not labelling others. If you suspect danger, contact a professional or a helpline, not a checklist.",
+    "graveLink": "madoff-ponzi"
+  },
+  {
+    "id": "the-lie-of-books",
+    "title": "The Lie of Books",
+    "author": "Unknown",
+    "year": 2026,
+    "category": "Reading & Learning",
+    "cover": "assets/covers/the-lie-of-books.jpg",
+    "readTime": "11 min",
+    "tagline": "How books flatter us, and how to read so they actually change us.",
+    "oneLiner": "A book cannot change you. Only what you do after reading can.",
+    "bigIdea": "Books are sold as transformation machines: read this and become that. The lie is not in the book. It is in the gap between reading and doing. Most reading is consumption dressed up as growth: we feel smarter, note a quote, and change nothing. The book itself is innocent. The lie is the story we tell ourselves about reading - that highlighting is learning, that finishing is mastering, that owning is knowing. This book is a critique of reading culture from inside it. It argues for a smaller, slower, more honest practice: read less, apply one thing, write it down in your own words, test it for a week, then decide if the book earned its shelf space. It also covers the darker side: books that flatter your politics, books that sell certainty, and the industry of summaries that let you feel read without reading. The goal is not to stop reading. It is to make reading accountable.",
+    "quotes": [
+      "Highlighting is not learning. It is colouring in someone else's idea.",
+      "A book that you agree with completely has taught you nothing new.",
+      "The shelf is not a trophy case. It is a graveyard of good intentions.",
+      "Read less. Apply one thing. Then read again."
+    ],
+    "lessons": [
+      {
+        "title": "The Illusion of Transformation",
+        "chapter": "Part 1: The Lie",
+        "summary": "Books promise change. Reading feels like change. But feeling is not change. The illusion is that the act of reading equals the outcome of reading. The brain rewards consumption with a small hit of understanding, and mistakes it for growth. Real growth leaves a mark in behaviour, not in memory.",
+        "example": "You read a book on deep work and feel focused for a day. Nothing in your schedule changed. That is the illusion: the feeling was the reward, and it replaced the work.",
+        "action": "After your next book, name one behaviour that changed. If you cannot, the book was entertainment, not education."
+      },
+      {
+        "title": "Highlighting Is Not Learning",
+        "chapter": "Part 1: The Lie",
+        "summary": "Highlighting feels like engagement but is usually passive agreement. You mark what you already agree with. The hard part - testing, applying, failing - is skipped. Highlights are a record of taste, not of learning. The proof is the highlighter that runs out while the behaviour stays the same.",
+        "example": "A reader with 200 highlights and zero changed habits has a colourful book and an unchanged life. The highlights are decoration.",
+        "action": "For your next book, highlight nothing. Instead, write one sentence per chapter in your own words. If you cannot, you did not understand it."
+      },
+      {
+        "title": "Finishing Is Not Mastering",
+        "chapter": "Part 1: The Lie",
+        "summary": "Completion is a poor proxy for mastery. A book finished in a weekend is usually skimmed, not absorbed. Mastery takes time, repetition, and failure. The culture of 'books read this year' rewards speed over depth. The honest metric is not how many books you finished, but how many ideas you still use.",
+        "example": "A person who reads 50 books a year and uses none has a list. A person who reads 5 books and uses one from each has a life.",
+        "action": "Set a yearly goal of ideas used, not books finished. Track three ideas you applied."
+      },
+      {
+        "title": "Books That Flatter You",
+        "chapter": "Part 2: The Trap",
+        "summary": "The most dangerous books are the ones that confirm what you already believe. They feel like truth because they match your bias. They cost you nothing and change you nothing. The test: did this book make you uncomfortable? If no, it was flattery. Growth requires friction.",
+        "example": "A reader who only reads books that agree with their politics is not learning. They are being entertained by their own reflection.",
+        "action": "Read one book this month that you expect to disagree with. Write down the strongest point in it."
+      },
+      {
+        "title": "Certainty Sells",
+        "chapter": "Part 2: The Trap",
+        "summary": "The book industry rewards bold claims: 'the one thing', 'the secret', 'the formula'. Real knowledge is uncertain, conditional, and slow. Certainty is a marketing tool, not a truth. The honest book says 'it depends' and then explains on what. The dishonest book says 'always' and sells copies.",
+        "example": "A book titled 'The One Habit That Changes Everything' is selling certainty. A book titled 'What Worked for Me and Why It Might Not for You' is selling honesty. The second is rarer and more useful.",
+        "action": "When a book makes a universal claim, add 'for whom, and under what conditions?' in the margin."
+      },
+      {
+        "title": "Summaries and the Feeling of Reading",
+        "chapter": "Part 2: The Trap",
+        "summary": "Summaries (including this app) are useful but dangerous. They let you feel informed without the friction of the full book. The risk is substitution: the summary replaces the book, and the book is never read. Use summaries to decide whether to read, not to replace reading. The summary is a door, not a room.",
+        "example": "Reading a summary of Atomic Habits and never opening the book gives you the idea but not the examples, the voice, or the depth. You know about it. You have not learned it.",
+        "action": "Use this app to pick books. Then read the ones that matter, slowly, one at a time."
+      },
+      {
+        "title": "The One-Thing Rule",
+        "chapter": "Part 3: The Practice",
+        "summary": "Read to extract one thing you will try. Not ten. One. The constraint forces depth and action. After finishing, write the one thing and the experiment you will run for a week. If the experiment fails, the book still taught you something. If it succeeds, the book earned its place.",
+        "example": "From a book on sleep, the one thing might be 'no screens after 9pm for seven days'. That is testable. 'Sleep better' is not.",
+        "action": "After your next book, write one experiment and run it for seven days. Record the result."
+      },
+      {
+        "title": "Earning Shelf Space",
+        "chapter": "Part 3: The Practice",
+        "summary": "A book should earn its place on your shelf by what it changed. If it changed nothing, give it away. A small shelf of books that shaped you is worth more than a large shelf of books you finished. The discipline is to let books leave. The goal is not to own knowledge. It is to become someone who acts on it.",
+        "example": "A shelf of 20 books you have applied is a library of self. A shelf of 500 books you have finished is a museum of good intentions.",
+        "action": "This month, remove one book you finished but never used. Give it to someone who might."
+      }
+    ],
+    "actionPlan": [
+      "After your next book, name one behaviour that changed.",
+      "Write one sentence per chapter in your own words instead of highlighting.",
+      "Read one book you expect to disagree with and note its strongest point.",
+      "Run one seven-day experiment from your next book and record the result.",
+      "Remove one finished-but-unused book from your shelf."
+    ],
+    "caveat": "This book is not anti-reading. It is anti-self-deception about reading. Reading is one of the best things you can do. Lying to yourself about what it achieved is one of the worst.",
+    "graveLink": "enron-culture"
   }
 ];
 if (typeof window !== "undefined") window.BOOKS = BOOKS;

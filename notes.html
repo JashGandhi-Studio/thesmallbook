@@ -1204,3 +1204,20 @@ setTimeout(ready,20000);
 /* v339: calm page-by-page private writing surface. Existing notes and exports remain unchanged. */
 .nt-wrap{max-width:760px!important}.nt-editor,.nt-page,.nt-sheet{background:linear-gradient(90deg,#f7f0df 0 34px,#fffdf7 34px)!important;border-radius:4px!important;box-shadow:0 14px 35px rgba(42,30,13,.10)!important}.nt-editor textarea,.nt-page textarea{font:400 18px/1.8 Georgia,serif!important;min-height:56vh}.nt-top{position:sticky;top:0;z-index:4;background:rgba(255,253,247,.9);backdrop-filter:blur(10px);padding:9px 0}
 </style>
+
+<style>
+/* v433: simple paper-first notebook. Keeps all existing IDs and JS features. */
+body{background:#f3eee3!important}
+.nt-wrap{max-width:820px!important;margin:0 auto!important}
+.nt-top{background:#f3eee3!important;box-shadow:none!important;border-bottom:1px solid rgba(0,0,0,.08)!important;padding:8px 0!important}
+.nt-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#fffdf7;border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nt-bar button,.nt-bar select{height:32px!important;padding:0 10px!important;border-radius:8px!important;font-size:12px!important}
+#ntDone{background:#111!important;color:#ffc800!important}
+.nt-cover{background:#fffdf7!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important;border-radius:12px!important}
+.nt-paper{background:#fffdf7!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important;border-radius:8px!important;position:relative!important}
+.nt-paper::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1px;background:rgba(220,80,80,.35)}
+.nt-paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(0,0,0,.05) 33px,rgba(0,0,0,.05) 34px)}
+.nt-body{font-family:'Caveat','Patrick Hand',cursive!important;font-size:20px!important;line-height:34px!important;color:#2a2416!important;padding-left:46px!important}
+.nt-footer{background:transparent!important;border-top:1px solid rgba(0,0,0,.08)!important}
+.nt-list .nt-item{background:#fffdf7!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:10px!important}
+</style>
