@@ -25,11 +25,17 @@
      see the landing page; signed-in readers pass straight through. */
   try {
     var _p = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    var _GATED = { "home.html":1,"audio.html":1,"book.html":1,"stories.html":1,"story.html":1,"write.html":1,"you.html":1,"settings.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"review.html":1,"quotes.html":1,"random.html":1,"scan.html":1,"store.html":1,"deepdive.html":1,"reader.html":1,"podcasts.html":1,"graveyard.html":1 };
+    var _GATED = { "home.html":1,"audio.html":1,"book.html":1,"stories.html":1,"story.html":1,"write.html":1,"you.html":1,"settings.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"review.html":1,"quotes.html":1,"random.html":1,"scan.html":1,"store.html":1,"deepdive.html":1,"reader.html":1,"podcasts.html":1,"graveyard.html":1,"commons.html":1 };
     if (_GATED[_p]) {
       var _s = null;
       try { _s = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); } catch (_e) {}
-      if (!(_s && (_s.user || _s.access_token))) { location.replace("index.html"); return; }
+      if (!(_s && (_s.user || _s.access_token))) {
+        /* v433: send them to the landing page, but remember the page they wanted
+           so Start free / Log in can bring them back after sign-up. */
+        var _back = _p + location.search + location.hash;
+        location.replace("index.html?next=" + encodeURIComponent(_back));
+        return;
+      }
     }
   } catch (eE) {}
   /* v423: TSB.toast was called by the audio engine and half a dozen other
@@ -248,7 +254,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "433";
+  var BUILD = "434";
 window.TSB_BUILD = BUILD;   /* v322: every page knows its era - the tutorial replays once per era */
 
   /* v400: ONE place owns the version number.

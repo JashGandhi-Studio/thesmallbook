@@ -501,7 +501,7 @@
         if (lab) { lab.textContent = "PLEASE TELL US YOUR NAME FIRST"; lab.style.color = "#B3261E"; }
         return;
       }
-      try { localStorage.setItem("tsb_reader_name", draft.name); } catch (e) {}
+      try { localStorage.setItem("tsb_reader_name", JSON.stringify(draft.name)); } catch (e) {}
     }
     if (step === 1 && !draft.mind.length) { shake(".fo-chips"); return; }
     if (step === 2) draft.picks = buildShelf();
@@ -527,7 +527,7 @@
     set("tsb_read_when", draft.when);
     set("tsb_starter_shelf", draft.picks.length ? draft.picks : buildShelf());
     if (!get("tsb_trial_start", 0)) set("tsb_trial_start", Date.now());
-    if (draft.name) try { localStorage.setItem("tsb_reader_name", draft.name); } catch (e) {}
+    if (draft.name) try { localStorage.setItem("tsb_reader_name", JSON.stringify(draft.name)); } catch (e) {}
     try { if (window.TSB_AUTH && TSB_AUTH.queueStateSync) TSB_AUTH.queueStateSync(); } catch (e) {}
   }
   function finish() {

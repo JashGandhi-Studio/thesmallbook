@@ -234,6 +234,62 @@
     return s.getAttribute("src").replace(/js\/audioplayer\.js.*$/, file);
   }
 
+  /* v434: one quiet, always-visible bar for the free listening window.
+     It replaces the black toasts that shouted "3 days left" over the player. */
+  var barEl = null, barSig = "";
+  function barCss() {
+    if (document.getElementById("lmb-css")) return;
+    var st = document.createElement("style");
+    st.id = "lmb-css";
+    st.textContent =
+      ".lmb{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);z-index:100002;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 20px));padding:8px 9px 8px 14px;border-radius:999px;background:#16130F;color:#F4EFE6;box-shadow:0 10px 26px -12px rgba(0,0,0,.45);font:600 12.5px 'Space Grotesk',system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}" +
+      ".lmb.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}" +
+      ".lmb__t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".lmb__p{flex:none;width:42px;height:5px;border-radius:99px;background:#3A332A;overflow:hidden}" +
+      ".lmb__p i{display:block;height:100%;background:#FFC800;border-radius:99px}" +
+      ".lmb button{flex:none;border:0;border-radius:999px;background:#FFC800;color:#16130F;font:700 12px 'Space Grotesk',sans-serif;padding:7px 12px;cursor:pointer}" +
+      "html.dark .lmb{background:#FBF8F1;color:#16130F}html.dark .lmb__p{background:#E3DACB}";
+    document.head.appendChild(st);
+  }
+  function paintBar() {
+    var show = signedIn() && goldState === "free";
+    var L = show ? ledger() : null;
+    if (!show) {
+      if (barEl) barEl.classList.remove("on");
+      barSig = "off";
+      return;
+    }
+    var started = !!(L && L.t0), left = trialDaysLeft(L), ended = started && left <= 0;
+    /* v434: stay quiet until the free trial has actually started, so the bar
+       never sits on pages where nobody is listening yet. */
+    if (!started) { if (barEl) barEl.classList.remove("on"); barSig = "pre"; return; }
+    var sig = goldState + "|" + (started ? 1 : 0) + "|" + left;
+    if (sig === barSig && barEl) return;
+    barSig = sig;
+    if (!barEl) {
+      barCss();
+      barEl = document.createElement("div");
+      barEl.id = "lmBar";
+      barEl.className = "lmb";
+      barEl.setAttribute("role", "status");
+      barEl.innerHTML = '<span class="lmb__t"></span><span class="lmb__p" aria-hidden="true"><i></i></span><button type="button" class="lmb__go">See Gold</button>';
+      barEl.querySelector(".lmb__go").addEventListener("click", function () { showWall("pay"); });
+      document.body.appendChild(barEl);
+      setTimeout(function () { if (barEl) barEl.classList.add("on"); }, 30);
+    }
+    var txt, pct;
+    if (!started) { txt = "Free listening: 3 days, starts on your first play"; pct = 0; }
+    else if (ended) { txt = "Free listening ended · Gold keeps every book open"; pct = 100; }
+    else {
+      txt = "Free listening: " + left + (left === 1 ? " day left" : " days left");
+      pct = Math.max(4, Math.min(100, Math.round(((TRIAL_DAYS - left) / TRIAL_DAYS) * 100)));
+    }
+    barEl.querySelector(".lmb__t").textContent = txt;
+    barEl.querySelector(".lmb__p i").style.width = pct + "%";
+    barEl.querySelector(".lmb__go").textContent = ended ? "Open Gold" : "See Gold";
+    barEl.classList.add("on");
+  }
+
   function showWall(kind) {
     if (sheet) return;
     css();
@@ -391,7 +447,7 @@
       L.t0 = Date.now();
       L.titles[key] = L.t0;
       saveLedger(L);
-      toast("Your 3 free days of listening have started. Enjoy every book and show.");
+      paintBar();
       return;
     }
     if (L.titles[key]) return;
@@ -402,8 +458,7 @@
       showWall("pay");
       return;
     }
-    var left = trialDaysLeft(L);
-    if (left === 1) toast("Last day of free listening. Gold keeps it open after today - ₹99 for 30 days.");
+    paintBar();
   }
 
   function boot() {
@@ -415,9 +470,11 @@
       if (wrapped || ++tries > 40) clearInterval(iv);
     }, 250);
     setInterval(tick, 1000);
+    setInterval(function () { paintBar(); }, 30000);
     setInterval(resolveGold, 60000);
-    try { window.addEventListener("tsb:auth", function () { pulled = false; pullRemote(); resolveGold(); }); } catch (e) {}
-    try { window.addEventListener("tsb:gold-on", function () { goldState = "gold"; }); } catch (e) {}
+    paintBar();
+    try { window.addEventListener("tsb:auth", function () { pulled = false; pullRemote(); resolveGold(); paintBar(); }); } catch (e) {}
+    try { window.addEventListener("tsb:gold-on", function () { goldState = "gold"; paintBar(); }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -436,6 +493,7 @@
     used: function () { return usedOf(ledger()); },
     allowance: function () { return capOf(ledger()); },
     claimExtension: claimExtension,
+    paintBar: paintBar,
     gate: gate,
     showWall: showWall,
     weekId: weekId,

@@ -51,10 +51,10 @@ else if(lib){s=b(20,26,140,30,"")+b(20,70,228,12,"r")+b(20,96,w,52,"c")+b(20,172
 else if(p==="stories.html"||p==="story.html"||p==="write.html"){s=b(20,22,W*0.5,34,"")+b(20,72,w,44,"r");for(var k=0;k<3;k++)s+=b(20,136+k*200,w,184,"");s+=bar()}
 else if(p==="settings.html"){s=b(16,14,42,42,"r")+b(70,24,90,10,"r")+b(70,40,W*0.5,28,"")+b(20,94,w,150,"")+b(20,272,80,10,"r")+b(20,292,w,250,"")}
 else{s=b(16,14,42,42,"r")+b(20,80,W*0.6,34,"")+b(20,128,W*0.4,12,"r")+b(20,170,w,180,"")+lines(20,374,5,w,24)+b(20,510,w,140,"")}
-var sk=document.createElement("div");sk.id="tsbSkel";sk.setAttribute("aria-hidden","true");sk.innerHTML='<div id="tsbSkelLogo" aria-hidden="true"><img src="favicon.svg" width="28" height="28" alt=""><span>The<em>Small</em>Book</span></div>'+s;d.appendChild(sk);
+var sk=document.createElement("div");sk.id="tsbSkel";sk.setAttribute("aria-hidden","true");sk.innerHTML=s;d.appendChild(sk);
 var done=false;function ready(){if(done)return;done=true;d.classList.add("tsb-rev");d.classList.remove("tsb-boot");setTimeout(function(){d.classList.remove("tsb-rev")},420);sk.classList.add("out");setTimeout(function(){if(sk.parentNode)sk.parentNode.removeChild(sk)},360)}
 window.TSB_SHELL={ready:ready,page:p};
-addEventListener("load",function(){setTimeout(ready,1200)});
+addEventListener("load",function(){setTimeout(ready,150)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
   <link rel="stylesheet" href="css/style.css?v=432"><link rel="stylesheet" href="css/lively.css?v=432">
@@ -890,13 +890,20 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       throw last;
     }
     var feedRetryT = 0, feedRetryN = 0;
-    async function load() {
+    /* v434: tabs render from cache instantly, then refresh quietly in the
+       background. No skeleton flash, no waiting on the network per tap. */
+    var feedCache = {};
+    async function load(force) {
       if (tab === "people") return renderPeople();
       clearInterval(peopleTimer); peopleTimer = 0;      /* not on People: stop polling */
-      feed.innerHTML = skeletons();
+      var myTab = tab, cacheKey = tab + "|" + (meId || "");
+      var cached = !force && feedCache[cacheKey];
+      if (cached) { feed.innerHTML = cached; try { hydrate(feed); } catch (e0) {} }
+      else feed.innerHTML = skeletons();
       try {
         if (!C.enabled) {
           feed.innerHTML = '<div class="cm-note">Reader posts are switching on soon. Meanwhile, the library\u2019s own stories:</div>' + libraryShelf(14, {});
+          feedCache[cacheKey] = feed.innerHTML;
           return;
         }
         var posts = [];
@@ -916,17 +923,22 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
           try { (await C.followingIds()).forEach(function (id) { followSet[id] = 1; }); } catch (e) {}
           posts = posts.slice().sort(function (a, b) { return score(b) - score(a); });
         }
+        if (myTab !== tab) return;
         var libPosted = {};
         try { if (tab === "all") (await officialTitles()).forEach(function (t) { libPosted[t] = 1; }); } catch (e) {}
+        if (myTab !== tab) return;
         if (!posts.length) {
           if (tab === "all") {
             /* no reader posts yet? the shelf is still a shelf, show the library */
             var alone = {};
             try { (await officialTitles()).forEach(function (t) { alone[t] = 1; }); } catch (e) {}
+            if (myTab !== tab) return;
             feed.innerHTML = libraryShelf(14, alone);
+            feedCache[cacheKey] = feed.innerHTML;
             return;
           }
           feed.innerHTML = '<div class="cm-empty">No stories yet, yours could be the first.<br><button class="cm-write" id="emptyWrite">Write the first story</button></div>';
+          feedCache[cacheKey] = feed.innerHTML;
           var ew = document.getElementById("emptyWrite");
           if (ew) ew.addEventListener("click", function () { location.href = "write.html"; });
           return;
@@ -934,9 +946,11 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         feed.innerHTML = (tab === "all" ? weeklyCard() + railHtml(posts) + '<div class="cm-sect">From readers, tuned to your shelves</div>' : "") +
           posts.map(function (p) { return card(p); }).join("") +
           (tab === "all" ? libraryShelf(10, libPosted) : "");
+        feedCache[cacheKey] = feed.innerHTML;
         try { C.protectMedia(feed); } catch (e) {}
         hydrate(feed);
       } catch (e) {
+        if (myTab !== tab) return;
         /* v432: say what really happened, and give one tap to try again,
            instead of hiding a database error behind "back online". */
         try { console.warn("Stories feed failed:", e); } catch (eL) {}
@@ -959,7 +973,7 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       if (!b) return;
       tab = b.getAttribute("data-tab");
       document.querySelectorAll("#cmTabs [data-tab]").forEach(function (x) { x.classList.toggle("on", x === b); });
-      load();
+      load(false);
     });
 
     /* ---------- double-tap a cover = like (heart burst) ---------- */

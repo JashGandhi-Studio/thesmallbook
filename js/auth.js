@@ -953,7 +953,7 @@
      lessons, shelf, resume point, plans, streak history and the journey they
      chose. It never carries appearance, action-bar layout, text size, theme,
      notification sounds or other device comfort settings. */
-  const STATE_KEYS = ["tsb_interests", "tsb_ob_lead", "tsb_mind", "tsb_read_minutes", "tsb_read_style", "tsb_read_when", "tsb_starter_shelf", "tsb_plans", "tsb_days", "tsb_birthday", "tsb_read_books", "tsb_highlights_v1", "tsb_last_book", "tsb_pack", "tsb_min_log", "tsb_taste_events", "tsb_kids_stars", "tsb_notes_v1", "tsb_served"];
+  const STATE_KEYS = ["tsb_interests", "tsb_ob_lead", "tsb_mind", "tsb_read_minutes", "tsb_read_style", "tsb_read_when", "tsb_starter_shelf", "tsb_plans", "tsb_days", "tsb_birthday", "tsb_read_books", "tsb_highlights_v1", "tsb_last_book", "tsb_pack", "tsb_min_log", "tsb_taste_events", "tsb_kids_stars", "tsb_notes_v1", "tsb_served", "tsb_reader_name", "tsb_avatar_url", "tsb_day_acts"];
   /* ================= v406: the account vault =================
      Reading and listening data used to live under global localStorage
      keys. On a shared phone, signing in as a second person inherited
@@ -1037,7 +1037,7 @@
     const u = user();
     switchAccount(u ? (u.id || "") : "");
   }
-  function rawGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function rawGet(k, d) { try { const v = localStorage.getItem(k); if (v === null) return d; try { return JSON.parse(v); } catch (e1) { return v; } } catch (e) { return d; } }
   function rawSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function union(a, b) { return [...new Set([].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : []))]; }
   function statePositions() {
@@ -1055,8 +1055,8 @@
   }
   function stateSnapshot() {
     const journey = {};
-    ["tsb_interests", "tsb_ob_lead", "tsb_mind", "tsb_read_minutes", "tsb_read_style", "tsb_read_when", "tsb_starter_shelf", "tsb_pack", "tsb_min_log", "tsb_taste_events", "tsb_kids_stars", "tsb_notes_v1", "tsb_served"].forEach((k) => { journey[k] = rawGet(k, null); });
-    return { v: 1, notif_read: notifLedger30(), progress: lsGet(PROGRESS_KEY, {}), bookmarks: lsGet(MARKS_KEY, []), streak: rawGet("tsb_streak", null), plans: rawGet("tsb_plans", {}), days: rawGet("tsb_days", []), birthday: rawGet("tsb_birthday", ""), read_books: rawGet("tsb_read_books", []), highlights: rawGet("tsb_highlights_v1", {}), last_book: rawGet("tsb_last_book", ""), reader_positions: statePositions(), journey: journey, listen: stateListen(), updated_at: +(rawGet("tsb_reading_state_updated_at", Date.now()) || Date.now()) };
+    ["tsb_interests", "tsb_ob_lead", "tsb_mind", "tsb_read_minutes", "tsb_read_style", "tsb_read_when", "tsb_starter_shelf", "tsb_pack", "tsb_min_log", "tsb_taste_events", "tsb_kids_stars", "tsb_notes_v1", "tsb_served", "tsb_reader_name", "tsb_avatar_url", "tsb_day_acts"].forEach((k) => { journey[k] = rawGet(k, null); });
+    return { v: 1, notif_read: notifLedger30(), progress: lsGet(PROGRESS_KEY, {}), bookmarks: lsGet(MARKS_KEY, []), streak: rawGet("tsb_streak", null), plans: rawGet("tsb_plans", {}), days: rawGet("tsb_days", []), birthday: rawGet("tsb_birthday", ""), read_books: rawGet("tsb_read_books", []), highlights: rawGet("tsb_highlights_v1", {}), last_book: rawGet("tsb_last_book", ""), reader_positions: statePositions(), journey: journey, listen: stateListen(), updated_at: +(rawGet("tsb_reading_state_updated_at", 0) || 0) };
   }
   /* v406: listening follows the account too. Saved episodes, per show
      and audiobook positions, the last thing in the player and the
@@ -1139,6 +1139,23 @@
     Object.keys(b || {}).forEach((d) => { out[d] = Math.max(Number(out[d] || 0), Number(b[d] || 0)); });
     return out;
   }
+  /* v434: day activity (pages, listen seconds, books) merges day by day,
+     taking the larger value per field, so two devices on one account add up
+     without double counting the same synced day. */
+  function mergeDayActs(a, b) {
+    const out = {};
+    [a || {}, b || {}].forEach((m) => {
+      Object.keys(m || {}).forEach((day) => {
+        const y = m[day];
+        if (!y || typeof y !== "object") return;
+        const x = out[day] || {};
+        const books = Object.assign({}, x.b || {});
+        Object.keys(y.b || {}).forEach((id) => { books[id] = Math.max(Number(books[id] || 0), Number(y.b[id] || 0)); });
+        out[day] = { p: Math.max(Number(x.p || 0), Number(y.p || 0)), l: Math.max(Number(x.l || 0), Number(y.l || 0)), b: books };
+      });
+    });
+    return out;
+  }
   function hasJourney(j) { return !!(j && Object.keys(j).some((k) => { const v = j[k]; return Array.isArray(v) ? v.length : v !== null && v !== undefined && v !== ""; })); }
   function mergeReadingState(local, remote) {
     remote = remote && typeof remote === "object" ? remote : {}; const newerRemote = +(remote.updated_at || 0) > +(local.updated_at || 0);
@@ -1165,7 +1182,22 @@
        never last-writer-wins. Reading five minutes on the phone
        and ten on the laptop has to add up to fifteen on both. */
     out.journey = Object.assign({}, out.journey);
+    /* v434: a device with only local reading time must never wipe the
+       account's name, picture, interests or shelves. Any field that is
+       empty on the winning side takes the other side's value. */
+    const otherJourney = newerRemote ? localJourney : remoteJourney;
+    Object.keys(otherJourney || {}).forEach((k) => {
+      const cur = out.journey[k], oth = otherJourney[k];
+      const empty = cur === null || cur === undefined || cur === "" || (Array.isArray(cur) && !cur.length);
+      const has = oth !== null && oth !== undefined && oth !== "" && (!Array.isArray(oth) || oth.length > 0);
+      if (empty && has) out.journey[k] = oth;
+    });
+    ["tsb_reader_name", "tsb_avatar_url"].forEach((k) => {
+      const v = out.journey[k] == null ? "" : String(out.journey[k]).replace(/^"|"$/g, "").trim();
+      out.journey[k] = v || null;
+    });
     out.journey.tsb_min_log = mergeMinLog(localJourney.tsb_min_log, remoteJourney.tsb_min_log);
+    out.journey.tsb_day_acts = mergeDayActs(localJourney.tsb_day_acts, remoteJourney.tsb_day_acts);
     ["tsb_taste_events"].forEach((k) => {
       out.journey[k] = unionBy(localJourney[k], remoteJourney[k], (x) => String((x && (x.i || x.t || "")) + "|" + (x && (x.d || x.v || "")))).slice(-300);
     });
@@ -1192,8 +1224,18 @@
          replace today's live minutes with an older copy, so time tracking
          looked broken. Take the larger value per day. */
       if (k === "tsb_min_log") { rawSet(k, mergeMinLog(rawGet(k, {}) || {}, st.journey[k] || {})); return; }
+      if (k === "tsb_day_acts") { rawSet(k, mergeDayActs(rawGet(k, {}) || {}, st.journey[k] || {})); return; }
+      /* v434: the picture is stored as a plain URL string on every device
+         (avatar.js expects it plain). A JSON-encoded value broke the <img>. */
+      if (k === "tsb_avatar_url") {
+        const av = String(st.journey[k] == null ? "" : st.journey[k]).replace(/^"|"$/g, "").trim();
+        if (!av) return;
+        try { if (window.TSB_AVA && typeof window.TSB_AVA.applyRemote === "function") window.TSB_AVA.applyRemote(av); else localStorage.setItem(k, av); } catch (eAv2) {}
+        return;
+      }
       rawSet(k, st.journey[k]);
     });
+    try { if (window.TSB_AVA && window.TSB_AVA.paint) window.TSB_AVA.paint(); } catch (eAv) {}
     Object.keys(st.reader_positions || {}).forEach((id) => { const p = st.reader_positions[id] || {}; if (Number.isFinite(+p.page)) { try { localStorage.setItem("tsb_reader_pos_" + id, String(+p.page)); rawSet("tsb_reader_pos_updated_" + id, +(p.updated_at || Date.now())); } catch (e) {} } });
     if (st.listen) {
       if (Array.isArray(st.listen.saved_episodes)) rawSet("tsb_ep_saved", st.listen.saved_episodes);
@@ -1236,9 +1278,17 @@
     const res = await fetch(TABLE_STATE + "?on_conflict=user_id", { method: "POST", headers: authHeaders({ "Authorization": "Bearer " + tok, "Prefer": "resolution=merge-duplicates,return=minimal" }), body: JSON.stringify({ user_id: session.user.id, state: st, updated_at: new Date().toISOString() }) });
     if (!res.ok) throw new Error("reading state push " + res.status); return true;
   }
-  async function syncReadingState() {
-    if (!ENABLED || !user()) return { ok: false, reason: "no-user" };
-    try { const local = stateSnapshot(), remote = await pullReadingState(), merged = mergeReadingState(local, remote); applyReadingState(merged); await pushReadingState(merged); return { ok: true }; } catch (e) { console.warn("TSB reading state sync failed:", e); return { ok: false, reason: "error" }; }
+  /* v434: one sync at a time. Two overlapping syncs on a fresh device used
+     to snapshot the same half-empty local state twice; the second push could
+     then overwrite the cloud choices it had just received. Queued calls run
+     one after another, so every snapshot sees the previous result. */
+  let stateSyncChain = Promise.resolve();
+  function syncReadingState() {
+    stateSyncChain = stateSyncChain.catch(() => {}).then(async () => {
+      if (!ENABLED || !user()) return { ok: false, reason: "no-user" };
+      try { const local = stateSnapshot(), remote = await pullReadingState(), merged = mergeReadingState(local, remote); applyReadingState(merged); await pushReadingState(merged); return { ok: true }; } catch (e) { console.warn("TSB reading state sync failed:", e); return { ok: false, reason: "error" }; }
+    });
+    return stateSyncChain;
   }
   let stateTimer = null;
   function queueStateSync() { if (!ENABLED || !user()) return; rawSet("tsb_reading_state_updated_at", Date.now()); clearTimeout(stateTimer); stateTimer = setTimeout(() => { syncReadingState(); }, 1400); }
@@ -1571,6 +1621,8 @@
       try { window.addEventListener("tsb:sync", () => { renderChip(); renderNav(); }); } catch (e) {}
       try { window.addEventListener("tsb:auth", () => { renderChip(); renderNav(); }); } catch (e) {}
       try { window.addEventListener("tsb:reading-change", () => { queueStateSync(); }); } catch (e) {}
+      /* v434: a new profile picture is account work too, so push it. */
+      try { window.addEventListener("tsb-avatar", () => { if (ENABLED && user()) queueStateSync(); }); } catch (e) {}
       window.TSB_AUTH = {
         enabled: true,
         user,

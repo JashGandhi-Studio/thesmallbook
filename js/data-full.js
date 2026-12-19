@@ -65904,6 +65904,3458 @@ const BOOKS = [
     ],
     "caveat": "This book is not anti-reading. It is anti-self-deception about reading. Reading is one of the best things you can do. Lying to yourself about what it achieved is one of the worst.",
     "graveLink": "enron-culture"
+  },
+  {
+    "id": "obesity-code",
+    "title": "The Obesity Code",
+    "author": "Jason Fung",
+    "year": 2016,
+    "category": "Health",
+    "readTime": "9 min",
+    "tagline": "Weight gain is a hormone problem, not a willpower problem. Fix insulin and the body stops storing fat.",
+    "oneLiner": "Why counting calories fails and how insulin, timing and real food reset the body's fat switch.",
+    "bigIdea": "Fung argues that obesity is a hormonal disorder driven by chronically high insulin. Calories are not equal: refined carbs and constant snacking keep insulin high, which locks fat in storage and makes the body hungry. The fix is not eating less forever. It is lowering insulin with real food, fewer refined carbohydrates, and periods without food so the body can finally burn what it saved.",
+    "quotes": [
+      "Calories are not created equal. The hormone that decides where they go matters more than the number.",
+      "Fasting is not starvation. It is giving the body time to use the fuel it already stored.",
+      "Snacking is the hidden meal. Every bite keeps insulin up and fat locked in."
+    ],
+    "lessons": [
+      {
+        "title": "Obesity Is a Hormone Problem",
+        "chapter": "Part 1: The Big Lie",
+        "summary": "For decades we were told weight is calories in minus calories out, so a fat person is simply lazy. Fung shows that hormones set the thermostat. When insulin stays high, fat stays trapped in fat cells, the body feels starved, and hunger rises. Blaming willpower misses the biology.",
+        "example": "A person eats 1,400 calories of white bread and juice, feels hungry two hours later, and snacks. Another eats 1,400 calories of eggs, dal and vegetables with ghee and feels full for five hours. Same calories, very different hormone response.",
+        "action": "Stop judging your hunger as weakness. For one day, write down when you feel hungry and what you ate before it."
+      },
+      {
+        "title": "The Insulin-Fat Storage Cycle",
+        "chapter": "Part 2: The Hormonal Theory",
+        "summary": "Insulin tells fat cells to store fuel and blocks them from releasing it. When insulin rises, the body can store energy but cannot use stored fat. The result is a body that is full of fuel but starving at the cell level, so appetite climbs and movement slows. Lowering insulin reverses the direction.",
+        "example": "People with type 2 diabetes given extra insulin often gain weight, even when they eat carefully. The insulin did its job: it pushed glucose into storage, including fat storage.",
+        "action": "Cut one insulin-spiking habit this week, such as sweet drinks or constant tea with sugar, and notice your hunger pattern."
+      },
+      {
+        "title": "Not All Calories Are Equal",
+        "chapter": "Part 3: The Calorie Myth",
+        "summary": "Protein, fat and carbohydrates trigger different hormonal responses. Refined carbohydrates raise insulin sharply and do not satisfy hunger for long. Protein and fibre fill you up and keep insulin calmer. A hundred calories of sugar and a hundred calories of eggs are not the same message to your body.",
+        "example": "Fung compares two breakfasts of equal calories: a sugary cereal breakfast leaves insulin high and hunger back before lunch, while an egg and vegetable breakfast keeps hunger quiet. The difference is hormonal, not moral.",
+        "action": "Choose one breakfast with protein and fibre instead of sugar and refined flour. Eat it for a week."
+      },
+      {
+        "title": "The Failures of Calorie Cutting",
+        "chapter": "Part 4: Why Low-Calorie Diets Fail",
+        "summary": "When you eat less, the body fights back. It lowers metabolism, raises hunger hormones and makes you tired, so the weight returns. Long-term calorie restriction works on paper and fails in bodies. Fung says the solution is changing what and when you eat, not just how much.",
+        "example": "The Biggest Loser study showed that contestants' resting metabolism dropped far below expectations and stayed low years later, even after weight returned. The body defended the weight it had lost.",
+        "action": "Do not cut your food in half. Instead, remove one refined-carb side, such as white rice or bread, from one meal today."
+      },
+      {
+        "title": "Fasting Lowers Insulin",
+        "chapter": "Part 5: Time to Eat, Time to Fast",
+        "summary": "Every time you eat, insulin rises. Constant snacking means insulin never falls, so fat is never released. Giving the body longer gaps between meals, from a few hours to full fasting days, lets insulin drop and stored fat become fuel. Fasting is an old practice, not a new trick.",
+        "example": "Fung's patients who skipped breakfast and ate two or three meals without snacks often saw stubborn weight move for the first time, without counting calories.",
+        "action": "Pick a simple eating window, such as 10 am to 8 pm, and keep it for five days. Drink water outside the window."
+      },
+      {
+        "title": "What to Eat and What to Avoid",
+        "chapter": "Part 6: The Diet",
+        "summary": "Fung's plate is simple: whole foods, healthy fats, vegetables, protein, and some slow carbohydrates. Avoid refined sugar, sweet drinks, white flour and ultra-processed snacks. Do not replace fat with sugar. Eat until full, and let real food control appetite for you.",
+        "example": "A rice-heavy meal is replaced with a smaller portion of rice, extra dal or eggs, and a big salad with olive oil. The person eats less without trying because fullness arrives earlier.",
+        "action": "Fill half your lunch plate with vegetables and add a protein. Do this three times this week."
+      }
+    ],
+    "actionPlan": [
+      "Choose your meals and remove sweet drinks and snacks from sight for one week.",
+      "Set an eating window of 10 to 12 hours and keep it five days a week.",
+      "Build every main meal around protein, vegetables and whole foods.",
+      "Add one olive-oil or ghee portion at lunch to stay full and reduce sugar cravings.",
+      "Measure your waist once a week and your energy each evening, not only the weighing scale."
+    ],
+    "caveat": "If you take insulin, diabetes medicine or blood pressure drugs, or if you are pregnant, underweight or have an eating disorder, do not fast or change this plan without a doctor.",
+    "graveLink": "",
+    "cover": "assets/covers/obesity-code.jpg"
+  },
+  {
+    "id": "diabetes-code",
+    "title": "The Diabetes Code",
+    "author": "Jason Fung",
+    "year": 2018,
+    "category": "Health",
+    "readTime": "9 min",
+    "tagline": "Type 2 diabetes is reversible in many people. The lever is insulin, not more medication.",
+    "oneLiner": "How lowering insulin with diet and fasting can reverse type 2 diabetes instead of simply managing it.",
+    "bigIdea": "Type 2 diabetes develops when the liver and pancreas are overloaded with fat and sugar, and insulin resistance grows. Standard care often adds insulin, which treats the number but can worsen weight gain. Fung says we can reduce the load: cut refined carbohydrates, stop constant eating, and let insulin fall so the liver clears its fat and the pancreas can rest.",
+    "quotes": [
+      "Treating diabetes with more insulin is like treating alcoholism with more alcohol.",
+      "Type 2 diabetes is not a life sentence. It is a lifestyle disease that is reversible in many people."
+    ],
+    "lessons": [
+      {
+        "title": "Fat in the Wrong Places",
+        "chapter": "Part 1: The New Paradigm",
+        "summary": "The problem in type 2 diabetes is not a lack of insulin at first. It is too much insulin and too much fat stored in the liver and pancreas. Those organs stop responding to insulin, blood sugar rises, and the body pumps out more insulin to compensate. The cycle gets worse over time.",
+        "example": "A patient with fatty liver and a large waist is told she has prediabetes. Her pancreas is producing plenty of insulin, but her cells have stopped listening. More insulin does not fix resistance.",
+        "action": "Measure your waist and note it. Ask for a liver or HbA1c check if you have not had one in a year."
+      },
+      {
+        "title": "Why Insulin Therapy Can Backfire",
+        "chapter": "Part 2: The Standard of Care",
+        "summary": "Insulin lowers blood sugar quickly, which feels successful. But insulin also tells the body to store fat, so patients often gain weight, need higher doses and face more low-sugar crashes. It controls the symptom while the underlying overload continues.",
+        "example": "Fung describes patients who gained fifteen kilos after insulin was started and saw their doses rise year after year. Their sugar numbers improved, but their health was drifting.",
+        "action": "Learn what your diabetes or prediabetes medicines actually do. Ask your doctor whether any of them push insulin higher."
+      },
+      {
+        "title": "Cut the Refined Carbs",
+        "chapter": "Part 3: Diet",
+        "summary": "The main driver of high insulin is refined carbohydrates: sugar, sweet drinks, white rice, white flour and packaged snacks. Cutting them gives the pancreas a rest. Whole vegetables, protein, healthy fats and slow carbs keep blood sugar steadier and appetite lower.",
+        "example": "A rice-and-chapati heavy dinner is cut to one small portion and replaced with vegetables, paneer or fish. The person's next-morning fasting sugar drops within weeks.",
+        "action": "Remove one sweet drink and one white-carb side from your daily routine. Replace them with vegetables or protein."
+      },
+      {
+        "title": "Fasting as a Treatment",
+        "chapter": "Part 4: Fasting",
+        "summary": "Fasting lets insulin fall low for hours, so the liver can use its own stored fat. For many people with type 2 diabetes, daily time-restricted eating or planned longer fasts lower sugar levels and weight. It must be done carefully and with medical supervision for anyone on glucose-lowering medicine.",
+        "example": "A patient moves from six small meals a day to three meals within a ten-hour window. Insulin needs drop, and the waking sugar falls from 160 mg/dL to 110 mg/dL.",
+        "action": "Do not fast suddenly on medication. First stop snacks between meals for three days and check your sugar readings."
+      },
+      {
+        "title": "Sleep, Stress and Walking",
+        "chapter": "Part 5: Lifestyle Levers",
+        "summary": "Sleep debt raises hunger hormones and insulin resistance. Chronic stress raises cortisol, which pushes blood sugar up. Walking after meals helps muscles pull sugar from the blood. These are not extras; they are part of the treatment and cost nothing.",
+        "example": "A night-shift worker with poor sleep saw his fasting sugar drop when he protected a consistent sleep window, even before changing his food.",
+        "action": "Take a ten-minute walk after your largest meal today. Set a fixed bedtime alarm for this week."
+      },
+      {
+        "title": "Reversal, Not Just Control",
+        "chapter": "Part 6: The Cure",
+        "summary": "The word cure is gone from diabetes clinics, so patients stop believing in recovery. Fung points to people who reversed type 2 diabetes with sustained changes and who stay well when the changes continue. The condition can be pushed back, but it is not permission to return to old habits.",
+        "example": "A patient pulls her HbA1c from 8.9 to 5.8 over a year and comes off two medicines, but her sugar climbs again one year later when she returns to daily sweets. The change has to last.",
+        "action": "Write your one health goal in numbers, such as HbA1c below 6.5 or waist under 90 cm, and review it monthly."
+      }
+    ],
+    "actionPlan": [
+      "Get your HbA1c and fasting sugar tested and write the numbers down.",
+      "Remove sweet drinks, sweets and refined snacks from the house for two weeks.",
+      "Eat three proper meals and stop random snacking between them.",
+      "Walk ten minutes after lunch and dinner every day.",
+      "Take your readings to your doctor and ask how medicine can be reduced as numbers improve."
+    ],
+    "caveat": "Never start a fast or reduce medicine on your own. Changes can make blood sugar drop too low and need a doctor who supervises your medication.",
+    "graveLink": "",
+    "cover": "assets/covers/diabetes-code.jpg"
+  },
+  {
+    "id": "hungry-brain",
+    "title": "The Hungry Brain",
+    "author": "Stephan Guyenet",
+    "year": 2017,
+    "category": "Health",
+    "readTime": "9 min",
+    "tagline": "Your brain decides how much you eat, not your willpower. Learn the ancient switches it uses.",
+    "oneLiner": "How the brain's reward and fullness systems get captured by modern food, and how to eat in line with them.",
+    "bigIdea": "Guyenet, a neuroscientist, explains that appetite is controlled by deep brain circuits shaped for a world where food was scarce. Our willpower is a small part of the system. Modern food is designed to hit reward circuits hard: calorie-dense, sweet, salty and easy to swallow, so the brain keeps asking for more even when the body has enough. The answer is to change the food environment, not to scold yourself.",
+    "quotes": [
+      "Appetite is not a character flaw. It is a brain system doing what it evolved to do.",
+      "Your brain is less interested in nutrition than in reward. Food companies know this very well."
+    ],
+    "lessons": [
+      {
+        "title": "The Brain Runs Appetite",
+        "chapter": "Part 1: The Brain's Appetite System",
+        "summary": "The hypothalamus tracks energy needs and sends fullness signals. Reward circuits decide how much a food makes us want to keep eating. When those two systems conflict, the reward system often wins because it is fast and emotional. Understanding this takes the blame off your character.",
+        "example": "You can finish a full dinner and still eat dessert. Your body is not hungry. The reward system saw something sweet and opened the appetite tap.",
+        "action": "Notice the difference between stomach hunger and wanting something tasty. Before eating, ask: am I hungry or just tempted?"
+      },
+      {
+        "title": "The Reward-Overload Trap",
+        "chapter": "Part 2: A Inefficient System",
+        "summary": "Evolution tuned us to value sugar and fat because they were rare. Modern food combines both in huge amounts and removes fibre and water, so the reward signal keeps firing. The brain does not get the fullness it expects from the calories, so you eat more without feeling overfed.",
+        "example": "Six apples would fill almost anyone. The same amount of sugar and calories in a can of cola slides down in two minutes, and the body barely registers it as food.",
+        "action": "Pick one snack that disappears fast and does not fill you, and stop buying it for a week."
+      },
+      {
+        "title": "Why Willpower Is Not Enough",
+        "chapter": "Part 3: The Willpower Trap",
+        "summary": "Willpower is a limited, tiring resource. When you are tired or stressed, the reward system dominates. A kitchen full of chips and sweets tempts you every twenty minutes, and no one wins that battle forever. Change what is within reach and the same person makes better choices easily.",
+        "example": "A person who must say no to biscuits in a meeting every afternoon loses by Friday. Keeping biscuits out of the office kitchen removes the fight completely.",
+        "action": "Remove one tempting food from your kitchen, your desk or your bag today. Do not rely on saying no."
+      },
+      {
+        "title": "Sleep, Stress and Weight",
+        "chapter": "Part 4: The Other Levers",
+        "summary": "Short sleep changes hunger hormones, raising the desire for sweets and making the brain reward valuable food more. Stress does the same through cortisol. Guyenet shows these are major drivers of overeating, separate from food choices.",
+        "example": "In sleep studies, people who slept five hours ate several hundred extra calories the next day, mostly from snacks, even though they did not notice being hungrier.",
+        "action": "Set a bedtime alarm 30 minutes earlier for three nights. Keep snacks out of reach on tired days."
+      },
+      {
+        "title": "Protein and Fibre Satisfy the Brain",
+        "chapter": "Part 5: The Satiety Solution",
+        "summary": "Protein and fibre send the strongest fullness signals for the calories they carry. A meal of dal, vegetables, eggs or meat fills the brain's meter far longer than an equal-calorie serving of refined carbs. Soup and water-rich food also help because they stretch the stomach.",
+        "example": "Guyenet describes studies where people ate a protein-rich breakfast and simply ate less at lunch without trying, while a bagel breakfast left them snacking.",
+        "action": "Add a protein and a vegetable to breakfast or lunch today. Start the meal with a bowl of soup or salad if you can."
+      },
+      {
+        "title": "Build a Slimmer Environment",
+        "chapter": "Part 6: The Environment",
+        "summary": "The most effective weight habit is not willpower but default choice. Stock the kitchen with foods that are filling and hard to overeat. Put sweets only where you must go out of your way. Order small portions, plate food once, and do not keep serving bowls on the table.",
+        "example": "A family puts the serving bowls on the counter instead of the table and stops keeping sweets in the house. Over months, everyone eats less without a diet.",
+        "action": "Plate one portion and leave the serving dish in the kitchen. Buy only two filling snacks for the week."
+      }
+    ],
+    "actionPlan": [
+      "Clear one cupboard of ultra-processed snacks you eat without thinking.",
+      "Add a protein source and a vegetable to both breakfast and lunch.",
+      "Protect sleep for one week with a fixed bedtime and a quiet room.",
+      "Start main meals with soup or salad and drink water first.",
+      "Eat slowly and pause for two minutes before deciding on a second serving."
+    ],
+    "caveat": "This is a science book about average appetite, not a diet prescription. If you have a medical condition, an eating disorder or take appetite-affecting drugs, work with a doctor.",
+    "graveLink": "",
+    "cover": "assets/covers/hungry-brain.jpg"
+  },
+  {
+    "id": "good-calories-bad-calories",
+    "title": "Good Calories, Bad Calories",
+    "author": "Gary Taubes",
+    "year": 2007,
+    "category": "Health",
+    "readTime": "10 min",
+    "tagline": "A long, stubborn case that refined carbohydrates, not fat, caused the modern obesity epidemic.",
+    "oneLiner": "Taubes re-examines the science behind low-fat advice and argues the real culprit is refined carbohydrate and sugar.",
+    "bigIdea": "Taubes takes apart the conventional story that fat makes you fat and that calories are all that matters. He traces how weak science and strong personalities pushed low-fat, high-carbohydrate diets. He argues that refined carbohydrates and sugar raise insulin and store fat, while whole foods and fat satisfy appetite. The book is long and dense, but its core is simple: fix the type of food, and calorie control becomes easier.",
+    "quotes": [
+      "The task is not to eat less but to eat differently.",
+      "Refined carbohydrates are not just empty calories. They are hormones in disguise."
+    ],
+    "lessons": [
+      {
+        "title": "How Fat Became the Villain",
+        "chapter": "Part 1: The Fat Hypothesis",
+        "summary": "In the 1950s and 60s, cholesterol and heart disease worried doctors. One loud camp blamed saturated fat, while another blamed sugar. Politics and personality pushed the fat explanation into official advice, and the low-fat era began. Taubes shows the evidence was never as settled as the public was told.",
+        "example": "Official food guides told people to choose bread, cereal and pasta as the base of the diet. Obesity and diabetes rose in the same decades that low-fat food became the norm.",
+        "action": "Check which low-fat products in your kitchen have added sugar or starch. Pick one to replace with its whole version."
+      },
+      {
+        "title": "Insulin Stores Fat",
+        "chapter": "Part 2: The Carbohydrate Hypothesis",
+        "summary": "Carbohydrates, especially refined ones, raise insulin. Insulin promotes fat storage and stops fat release. When insulin stays high, fat cells hold on to energy and the rest of the body feels underfuelled, so hunger and tiredness increase. The direction of causation is reversed: fat storage causes overeating, not only the other way around.",
+        "example": "Taubes describes populations who moved from traditional diets to refined flour and sugar and saw obesity and diabetes appear within a generation, even where total food was not abundant.",
+        "action": "Reduce one refined carbohydrate at dinner this week, such as white rice or bread, and add vegetables or protein instead."
+      },
+      {
+        "title": "Fat and Protein Satisfy",
+        "chapter": "Part 3: The Fat Window",
+        "summary": "Fat and protein trigger fullness hormones and reduce the constant urge to snack. Whole-fat foods also slow digestion. Taubes argues that fear of fat led people to replace it with sugar and starch, which increased appetite and weight gain.",
+        "example": "A person eats low-fat yogurt with fruit, feels hungry at 11 am and snacks. Full-fat curd or paneer with vegetables keeps them full until lunch without extra snacking.",
+        "action": "Choose one whole-fat food with no added sugar, such as curd, nuts or ghee, and eat it as part of a meal."
+      },
+      {
+        "title": "The Evidence Problem",
+        "chapter": "Part 4: Science and Bias",
+        "summary": "Taubes shows how observational studies can confuse cause and effect, and how researchers dismissed evidence that did not fit the fat story. He does not claim perfect proof. He asks for honest science: studies that test the carbohydrate hypothesis directly.",
+        "example": "A population that eats more fat may also smoke less or move more. Blaming the fat alone is unsafe unless those differences are controlled.",
+        "action": "When you read a food headline, ask what other differences could explain the result before changing your plate."
+      },
+      {
+        "title": "Metabolic Syndrome and Sugar",
+        "chapter": "Part 5: The Sugar Problem",
+        "summary": "High sugar and refined starch intake is linked with large waists, high triglycerides, low good cholesterol and insulin resistance. Taubes argues these are signs of carbohydrate toxicity, not simply extra calories. The liver converts excess sugar into fat, which is why fatty liver appears in people who do not drink alcohol.",
+        "example": "A patient who drinks two sweet drinks a day has a fatty liver on scan. Removing the drinks often improves liver fat without any medicine.",
+        "action": "Count your sweet drinks and sweets for one day. Cut them in half for the next week."
+      },
+      {
+        "title": "What a Real Diet Looks Like",
+        "chapter": "Part 6: The Practical Picture",
+        "summary": "Taubes does not give a strict menu, but the pattern is clear: meat, fish, eggs, vegetables, whole dairy, nuts, beans and limited whole grains. Remove refined flour, added sugar and sweet drinks. This is close to how people ate before the processed food era.",
+        "example": "A family replaces packaged breakfast cereal with eggs and vegetables, and replaces biscuits with roasted nuts. Lunch becomes dal, vegetables and a smaller portion of rice.",
+        "action": "Plan three meals this week around whole food: protein, vegetables and a small serving of whole grains."
+      }
+    ],
+    "actionPlan": [
+      "Remove sweet drinks and packaged sweets from your home for one week.",
+      "Replace white bread, white rice or biscuits in one meal with vegetables and protein.",
+      "Eat three proper meals instead of snacking all day.",
+      "Choose whole-fat foods without added sugar, such as nuts, curd and ghee, in moderation.",
+      "Track your waist and energy for four weeks and decide based on what you see."
+    ],
+    "caveat": "This is a long argument and not the final word in nutrition science. Anyone with kidney disease, high cholesterol or heart disease should change diet with a doctor or dietitian.",
+    "graveLink": "",
+    "cover": "assets/covers/good-calories-bad-calories.jpg"
+  },
+  {
+    "id": "big-fat-surprise",
+    "title": "The Big Fat Surprise",
+    "author": "Nina Teicholz",
+    "year": 2014,
+    "category": "Health",
+    "readTime": "10 min",
+    "tagline": "How fear of fat took over nutrition, and why the evidence against saturated fat was weaker than we were told.",
+    "oneLiner": "An investigative history of the low-fat orthodoxy, from Ancel Keys to modern nutrition panels, and what it cost us.",
+    "bigIdea": "Teicholz spent nine years reading the original studies behind the war on fat. She argues that key trials were weak, contradictory or badly reported, and that official bodies promoted low-fat diets while ignoring evidence that moderate fat can be part of a healthy diet. The result was a food industry full of sugar and refined starch. Her point is not that fat is a magic food, but that the certainty against it was manufactured.",
+    "quotes": [
+      "The history of nutrition is not only about evidence. It is also about who got to decide what counted as evidence.",
+      "A food can be innocent in the lab and still be guilty by public policy."
+    ],
+    "lessons": [
+      {
+        "title": "How Saturated Fat Became Enemy Number One",
+        "chapter": "Part 1: The Saturated Fat Story",
+        "summary": "Ancel Keys' Seven Countries study showed a link between fat intake and heart disease. Teicholz shows he selected countries that fit the pattern and left out those that did not, such as France and Germany. That fragile chart became the base of decades of low-fat advice.",
+        "example": "Countries with high fat intake and low heart disease were left out of the comparison, so the line on the chart looked cleaner than the full data.",
+        "action": "Be sceptical of any food rule that sounds absolute. Check whether other countries or studies disagree before you follow it."
+      },
+      {
+        "title": "The Missing Trial Evidence",
+        "chapter": "Part 2: The Proof That Was Not There",
+        "summary": "When large trials were finally done, replacing saturated fat with vegetable oil or carbohydrate did not reliably reduce deaths. Some trials lowered cholesterol while heart deaths stayed similar. Teicholz says official reports repeated the old claim without noticing the mismatch.",
+        "example": "The Women's Health Initiative, a large trial of tens of thousands of women, found that a low-fat diet did not reduce heart disease, breast cancer or weight gain meaningfully.",
+        "action": "Ask a simple question about any diet claim: did a large trial test it, or only a theory and a survey?"
+      },
+      {
+        "title": "The Mediterranean Alternative",
+        "chapter": "Part 3: Mediterranean Food",
+        "summary": "Traditional Mediterranean diets include olive oil, fish, vegetables, nuts, beans and some dairy and meat. Teicholz describes how researchers who argued for whole-food fats were dismissed. The pattern of eating is not low-fat. It is real food with moderate animal foods and plenty of plants.",
+        "example": "The PREDIMED trial found that a Mediterranean diet with extra olive oil or nuts lowered heart events compared with a low-fat control group.",
+        "action": "Add olive oil, nuts or seeds to one meal each day this week, and add one vegetable dish."
+      },
+      {
+        "title": "How Policy Gets Made",
+        "chapter": "Part 4: The Politics of Food",
+        "summary": "Guidelines are written by committees with careers, funding and reputations at stake. Once a guideline is out, it shapes school meals, food labels and hospital advice for decades. Teicholz shows how difficult it is to correct even obvious errors when the official story is already in place.",
+        "example": "The food pyramid put bread and pasta at the base and pushed Americans to eat six to eleven servings of grains a day. Obesity rates climbed after that advice spread.",
+        "action": "Do not accept a food rule only because it is official. Check what a normal whole-food plate looks like and compare."
+      },
+      {
+        "title": "The Low-Fat Food Boom",
+        "chapter": "Part 5: The Low-Fat Food Boom",
+        "summary": "When fat was removed, food lost flavour and texture, so companies added sugar, salt and starch. Low-fat products often became more processed than the originals. People felt hungrier and ate more refined carbohydrate. The market produced cheap, long-lasting snacks and sweets.",
+        "example": "Low-fat biscuits, flavoured yogurt and fruit drinks became household staples. Many contain as much sugar as candy and keep less full.",
+        "action": "Check the sugar content of three low-fat products in your kitchen. Replace the worst one with a whole-food snack."
+      },
+      {
+        "title": "What Teicholz Wants You to Eat",
+        "chapter": "Part 6: What to Eat",
+        "summary": "Teicholz supports a return to whole foods: meat, fish, eggs, vegetables, fruit, nuts, legumes, olive oil and whole dairy, with limited refined sugar and flour. She argues for moderate saturated fat, not unlimited fat. The goal is a varied traditional plate, not a new strict cult.",
+        "example": "A breakfast of eggs with vegetables and a small piece of toast, a lunch of fish, dal and salad, and a dinner of vegetables with paneer or chicken fits the pattern.",
+        "action": "Cook one meal this week from a traditional cuisine you enjoy and use whole ingredients."
+      }
+    ],
+    "actionPlan": [
+      "Replace one low-fat packaged product with its whole-food version.",
+      "Add vegetables and nuts or olive oil to daily meals.",
+      "Reduce added sugar and refined flour rather than all fat.",
+      "Read labels for sugar, not just for fat.",
+      "Judge rules by the meal in front of you: real food, moderate portions, no extreme doctrine."
+    ],
+    "caveat": "Teicholz is a journalist, not a clinician, and her conclusions are disputed. If you have heart disease, diabetes or high cholesterol, follow your doctor's advice for your own case.",
+    "graveLink": "",
+    "cover": "assets/covers/big-fat-surprise.jpg"
+  },
+  {
+    "id": "starting-strength",
+    "title": "Starting Strength",
+    "author": "Mark Rippetoe",
+    "year": 2007,
+    "category": "Health & Body",
+    "readTime": "9 min",
+    "tagline": "The simple barbell method that makes beginners strong: squats, presses, deadlifts and steady food.",
+    "oneLiner": "A coach's manual for the basic barbell lifts, linear progression and why strength is the base of health.",
+    "bigIdea": "Rippetoe argues that strength is the most useful physical quality and that beginners do not need complex routines. They need a few whole-body barbell lifts, correct technique, and a little more weight or reps every session. The body adapts to stress when recovery is enough. Muscle, bone density and confidence follow. The book is practical: how to stand, brace, grip, squat, press, pull, and add weight safely.",
+    "quotes": [
+      "Strength is the ability to produce force against an external resistance. Everything else depends on it.",
+      "An untrained person does not need variety. They need a little more weight on the bar."
+    ],
+    "lessons": [
+      {
+        "title": "Strength Comes First",
+        "chapter": "Chapter 1: Strength",
+        "summary": "Rippetoe says strength is the foundation under speed, endurance and balance. A stronger person walks further, falls less and recovers better. Training strength also raises bone density and helps insulin sensitivity. It is not only for athletes or young men.",
+        "example": "An older adult who cannot rise from a chair without hands is weak in the legs. Ten weeks of careful squat practice makes standing up easy again, and walking gets faster.",
+        "action": "Test one basic task today: stand up from a chair five times without using your hands. Write down how it felt."
+      },
+      {
+        "title": "The Five Basic Lifts",
+        "chapter": "Chapter 2: The Lifts",
+        "summary": "The core lifts are the squat, deadlift, bench press, overhead press and power clean, with rows as support. They train the whole body with simple patterns: bend, push, pull and stand. Machines isolate muscles; barbell lifts teach the body to work as one system.",
+        "example": "A beginner starts with a light barbell for squats and deadlifts three days a week. Within two months, daily stair climbing and carrying groceries feel lighter.",
+        "action": "Learn the squat and deadlift setup with an empty bar or broomstick. Film one set from the side and compare it to a trusted guide."
+      },
+      {
+        "title": "Linear Progression",
+        "chapter": "Chapter 3: Adding Weight",
+        "summary": "A beginner can add a small amount of weight each session for weeks or months. The rule is simple: finish the planned sets and reps with good form, then add a tiny increment next time. When adding weight fails twice, deload a little and build again.",
+        "example": "A beginner squats 20 kg on Monday, adds 2.5 kg on Wednesday and 2.5 kg on Friday. Form stays solid because the jumps are small.",
+        "action": "Choose one lift and one weight you can do correctly for three sets of five. Log it and add the smallest plate next session."
+      },
+      {
+        "title": "Technique and Safety",
+        "chapter": "Chapter 4: Technique",
+        "summary": "Good form means balanced feet, a braced trunk, a neutral spine and a bar path close to the body. Bad form under heavy load causes injury. Start light, film your sets, and learn from a qualified coach if possible. Soreness is normal; sharp pain is a signal to stop.",
+        "example": "A lifter who lets the knees cave and the back round feels lower-back pain. Narrowing the stance and learning the brace fixes the squat in two weeks.",
+        "action": "Before every set, take one breath into the belly, brace, and check your feet are flat. Stop the set if form breaks."
+      },
+      {
+        "title": "Eat and Sleep to Grow",
+        "chapter": "Chapter 5: Recovery",
+        "summary": "Training breaks tissue down; food and sleep build it back. Beginners need enough protein, calories and rest, often more than they expect. Sleeping seven to nine hours is part of the programme, not optional. Under-eating keeps you stuck at the same weights.",
+        "example": "Two trainees follow the same programme. One sleeps five hours and eats little; the other sleeps eight and eats protein at every meal. The second adds weight for months longer.",
+        "action": "Add one protein portion to a meal today and set a fixed bedtime for this week."
+      },
+      {
+        "title": "Patience Over Programs",
+        "chapter": "Chapter 6: The Long Road",
+        "summary": "Many beginners jump between flashy programmes before they have finished a simple one. Rippetoe warns that programme hopping is the main reason people stay weak for years. Stick with the basics until progress truly stalls, then change one thing at a time.",
+        "example": "A trainee changes routine every three weeks and never adds weight. A friend does the same five lifts for four months and doubles his starting numbers.",
+        "action": "Write the next four weeks of your simple plan. Do not switch it for at least twenty sessions."
+      }
+    ],
+    "actionPlan": [
+      "Practise squat, deadlift and press setup with an empty bar or stick.",
+      "Train three days a week, alternating two simple workouts.",
+      "Add the smallest possible weight when you finish all sets with good form.",
+      "Eat protein at each meal and sleep seven to nine hours.",
+      "Film one set every week and stop any set where posture breaks."
+    ],
+    "caveat": "Beginners with heart problems, back or joint injuries, pregnancy or recent surgery need a doctor and a coach before lifting heavy. This book is not a substitute for hands-on coaching.",
+    "graveLink": "",
+    "cover": "assets/covers/starting-strength.jpg"
+  },
+  {
+    "id": "oxygen-advantage",
+    "title": "The Oxygen Advantage",
+    "author": "Patrick McKeown",
+    "year": 2015,
+    "category": "Health & Body",
+    "readTime": "9 min",
+    "tagline": "Breathe less, through your nose. Your blood carries more oxygen than you think.",
+    "oneLiner": "How functional breathing, nasal breathing and carbon dioxide tolerance can improve sleep, focus and endurance.",
+    "bigIdea": "McKeown, a breathing teacher trained in the Buteyko method, says most people over-breathe: fast, shallow and through the mouth. That lowers carbon dioxide in the blood, which makes oxygen harder for cells to use and keeps airways tight. Light nasal breathing, slower pace and simple breath-hold practice raise carbon dioxide tolerance, reduce breathlessness and improve sleep, focus and exercise.",
+    "quotes": [
+      "Breathing is the one function that is both automatic and under your control. That is the doorway.",
+      "More air does not always mean more oxygen. It often means less usable oxygen."
+    ],
+    "lessons": [
+      {
+        "title": "Carbon Dioxide Matters",
+        "chapter": "Part 1: The Oxygen Paradox",
+        "summary": "We are taught that oxygen is good and carbon dioxide is waste. McKeown explains that carbon dioxide unlocks oxygen from red blood cells and relaxes airways. Over-breathing washes it out, so cells get less oxygen even though the chest is pumping hard.",
+        "example": "A stressed person breathes fast into a paper bag and feels calmer. Slower breathing does the same: carbon dioxide rises, airways open and oxygen delivery improves.",
+        "action": "Sit for one minute and notice if your mouth is open. Close it, breathe through your nose and keep shoulders soft."
+      },
+      {
+        "title": "The Nose Is for Breathing",
+        "chapter": "Part 2: Nasal Breathing",
+        "summary": "The nose filters, warms and humidifies air and produces nitric oxide, which helps blood vessels open. Mouth breathing dries the airways and encourages over-breathing. Nasal breathing during rest and easy exercise makes breathing calmer and more efficient.",
+        "example": "A runner who can only run with his mouth open slows to a pace where he can keep his lips closed. After weeks, the same pace feels easier.",
+        "action": "Walk for ten minutes today with your mouth closed and your tongue resting on the roof of your mouth."
+      },
+      {
+        "title": "Test Your Breath-Hold Time",
+        "chapter": "Part 3: Measuring",
+        "summary": "A simple test can track your breathing tolerance. Breathe gently through the nose, hold your nose after a normal exhale, and count seconds until the first strong urge to breathe. A short time indicates over-breathing and low carbon dioxide tolerance. A longer time means better tolerance, not stronger lungs alone.",
+        "example": "A reader holds for 12 seconds on the first day. After three weeks of gentle practice, the same person holds for 25 seconds and feels calmer under pressure.",
+        "action": "Do the gentle exhale hold test once today and log the seconds. Never force the hold; stop at the first strong urge."
+      },
+      {
+        "title": "Slow and Light",
+        "chapter": "Part 4: Light Breathing",
+        "summary": "The goal is not deep breathing. It is light, quiet, slow and regular nasal breath. If you can hear your breath at rest, it is too heavy. Practising light air through the nose with soft belly movement retrains the breathing centre and reduces anxiety.",
+        "example": "A desk worker with tight shoulders practises five minutes of quiet nasal breathing each morning. Within a week, he notices less sighing and fewer headaches.",
+        "action": "Set a timer for five minutes. Breathe through your nose so softly that you cannot hear it, with your belly moving gently."
+      },
+      {
+        "title": "Better Sleep Breathing",
+        "chapter": "Part 5: Sleep",
+        "summary": "Snoring and mouth breathing at night disturb sleep and leave the throat dry. Gentle daytime nasal work, taping only for suitable people after a doctor check, and a clear nose before bed can reduce night-time mouth breathing. McKeown warns that sleep apnoea needs medical care.",
+        "example": "A light snorer who learns nasal breathing and sleeps on her side reports waking with a dry mouth less often within a month.",
+        "action": "Before bed, clear your nose with warm water or steam and breathe gently through it for five minutes."
+      },
+      {
+        "title": "Train the Breath Tolerance",
+        "chapter": "Part 6: Performance",
+        "summary": "Walking with a gentle breath hold or short hold walks builds tolerance for exercise and stress. Keep holds mild, never in water or while driving. The aim is training the brain to stay calm when carbon dioxide rises, which helps during hard workouts and tense meetings.",
+        "example": "A cyclist does ten minutes of nasal-only easy cycling, slowing when he cannot keep his mouth closed. After a month, his easy pace is faster at the same breathing comfort.",
+        "action": "Walk one minute, then gently hold your breath for three to five seconds and resume. Repeat ten times, sitting or walking on land only."
+      }
+    ],
+    "actionPlan": [
+      "Keep your mouth closed and breathe through your nose during rest and easy walks.",
+      "Practise five minutes of quiet, soft, slow nasal breathing every morning.",
+      "Measure your gentle exhale hold time each week and record the seconds.",
+      "Slow down exercise to a pace where nasal breathing is possible.",
+      "Clear your nose before bed and keep your bedroom cool and airy."
+    ],
+    "caveat": "Do not do breath holds in water, while driving or during pregnancy, and stop at once if you feel dizzy. Asthma, sleep apnoea and heart disease need medical care.",
+    "graveLink": "",
+    "cover": "assets/covers/oxygen-advantage.jpg"
+  },
+  {
+    "id": "move-your-dna",
+    "title": "Move Your DNA",
+    "author": "Katy Bowman",
+    "year": 2014,
+    "category": "Health & Body",
+    "readTime": "9 min",
+    "tagline": "Movement is a nutrient. Your cells need many shapes of movement, not just a gym hour.",
+    "oneLiner": "Biomechanist Katy Bowman explains why daily movement variety shapes your cells, joints and health.",
+    "bigIdea": "Bowman argues that movement is not only exercise. It is information and raw material for cells. Modern life keeps us in a narrow set of shapes: sitting, standing a little, walking on flat ground. Our joints, feet, hips and spine lose range, and so does health. The fix is movement diet: more walking, more floor sitting, varied load and natural surfaces, spread across the day.",
+    "quotes": [
+      "Movement is a nutrient. Like food, it needs variety, not just quantity.",
+      "Your feet are not weak. They are trained by the shoes and floors you give them."
+    ],
+    "lessons": [
+      {
+        "title": "Movement Is a Cell Signal",
+        "chapter": "Chapter 1: Movement Is Information",
+        "summary": "Every movement sends mechanical signals to cells and tells them what to maintain. Bones grow stronger under load, cartilage gets fed by moving, and muscles adapt to how they are used. Without varied load, tissues weaken. One gym session cannot undo twelve hours in a chair.",
+        "example": "People who wear stiff shoes all day and walk on flat floors often have weak, painful feet. Going barefoot at home on varied ground gradually rebuilds strength.",
+        "action": "Take off your shoes at home today. Walk around the house for five minutes feeling your feet move."
+      },
+      {
+        "title": "The Movement Diet",
+        "chapter": "Chapter 2: A Movement Diet",
+        "summary": "Just as a good diet has many foods, a good movement diet has many shapes: sitting on the floor, squatting, reaching, carrying, climbing and walking on slopes. Most modern exercise is repetitive in one plane. Bowman recommends spreading different shapes through the day.",
+        "example": "A person adds three minutes of floor sitting while watching TV and ten squats while the kettle boils. By evening, the body has moved in many positions without a formal workout.",
+        "action": "Add three movement snacks today: ten squats, one minute of floor sitting and ten stairs."
+      },
+      {
+        "title": "Feet Need Training",
+        "chapter": "Chapter 3: Your Feet",
+        "summary": "Cushioned shoes support the foot so much that its small muscles stop working. Bunions, flat arches and toe stiffness are common. Natural, flat and wider shoes with gradual barefoot time restore toe spread and arch strength. Change slowly, because feet need months to adapt.",
+        "example": "A reader switches from narrow shoes to wide toe-box shoes and starts with ten minutes of barefoot walking a day. Over months, toe pain and calf tightness ease.",
+        "action": "Give your toes space today. Walk ten minutes barefoot indoors or on grass if it is comfortable."
+      },
+      {
+        "title": "Sitting, Squatting, Standing",
+        "chapter": "Chapter 4: The Floor",
+        "summary": "Chairs keep hips, knees and ankles in one angle all day. Floor sitting asks the hips to rotate and the back to find balance. Squatting keeps ankles and knees mobile, which matters for kneeling, gardening and using the toilet naturally. Bowman suggests getting down and up from the floor often.",
+        "example": "An older adult who practises getting up and down from the floor each day keeps hip and ankle motion and lowers fall risk.",
+        "action": "Get down to the floor and back up five times today. Use support if you need it, and go slowly."
+      },
+      {
+        "title": "Walk More, Walk Varied",
+        "chapter": "Chapter 5: Walking",
+        "summary": "Walking is the base of the movement diet, but flat, even walking in padded shoes only trains one path. Add hills, grass, stairs, carrying a bag and walking at different speeds. Distance matters less than regular movement in many directions.",
+        "example": "Friends replace a coffee-shop sit with a twenty-minute walk along an uneven park path. They talk faster, breathe deeper and use their ankles and hips on every step.",
+        "action": "Walk twenty minutes today, with five of those minutes on grass, a slope or stairs."
+      },
+      {
+        "title": "Daily Load Over Workouts",
+        "chapter": "Chapter 6: Daily Load",
+        "summary": "Bowman's bigger point is that health comes from what you do all day, not only from sport. Carrying groceries, climbing stairs, standing while cooking and gardening load the body naturally. Build daily life so movement is built in, and exercise becomes a bonus.",
+        "example": "A family carries shopping bags home instead of driving and takes stairs at work. Over a year they have more energy than friends who only go to the gym twice a week.",
+        "action": "Choose one daily task to do by muscle today: stairs, carrying, walking to the shop or hand-washing clothes."
+      }
+    ],
+    "actionPlan": [
+      "Add three short movement snacks to each day: squats, floor sitting and stairs.",
+      "Spend ten minutes barefoot at home and get up from the floor five times a day.",
+      "Walk twenty minutes daily and include five minutes of varied ground.",
+      "Choose wide, flat shoes and change slowly so feet can adapt.",
+      "Build carrying and climbing into daily chores instead of only exercising once."
+    ],
+    "caveat": "If you have foot, hip or spine injuries, or you are pregnant or frail, change slowly and get a physiotherapist's advice before barefoot or floor work.",
+    "graveLink": "",
+    "cover": "assets/covers/move-your-dna.jpg"
+  },
+  {
+    "id": "mistakes-were-made",
+    "title": "Mistakes Were Made (But Not by Me)",
+    "author": "Carol Tavris & Elliot Aronson",
+    "year": 2007,
+    "category": "Psychology",
+    "readTime": "9 min",
+    "tagline": "Why self-justification hides our errors, and how to admit a mistake without losing your self-respect.",
+    "oneLiner": "Two social psychologists explain how cognitive dissonance makes us defend wrong choices, and how to break the loop.",
+    "bigIdea": "Most people do not lie to themselves on purpose. When a fact clashes with a belief or a past choice, the mind reduces the discomfort by bending the story. We add reasons, blame others, and remember selectively. This self-justification is what keeps people in bad jobs, bad relationships and bad wars. The way out is small, honest admission before the lies pile up.",
+    "quotes": [
+      "It is easier to fool yourself than to admit you were fooled.",
+      "The moment you feel the need to defend a past choice, stop and listen to the question."
+    ],
+    "lessons": [
+      {
+        "title": "The Engine: Cognitive Dissonance",
+        "chapter": "Chapter 1: The Engine",
+        "summary": "Holding two conflicting ideas, such as 'I am a smart person' and 'I made a harmful choice', creates discomfort. The brain cannot change the action, so it changes the story. We tell ourselves the choice was right, the victim deserved it, or the evidence is fake.",
+        "example": "A smoker knows cigarettes harm health. Changing the habit is hard, so the mind finds a friend who smoked for sixty years and says, see, it is not so bad.",
+        "action": "Notice one small choice you defend often. Write what the evidence actually says, without excuses."
+      },
+      {
+        "title": "The Pyramid of Choice",
+        "chapter": "Chapter 2: The Pyramid",
+        "summary": "Small decisions accumulate. Once you take a step, your mind justifies it, which makes the next step easier. People rarely jump to extreme positions in a day. They slide down a pyramid of small, self-justified choices until they cannot see the top.",
+        "example": "A worker stays silent about a small lie at work. Next month the lie grows, and each time he thinks of the first time he should have spoken, staying silent is harder.",
+        "action": "Identify one small issue you are letting slide. Decide what you would say if it happened for the first time today."
+      },
+      {
+        "title": "Memory Rewrites the Past",
+        "chapter": "Chapter 3: Memory",
+        "summary": "Memory is not a video. Each time we recall an event, we update it with current beliefs. People who change their minds later sincerely remember holding their new view all along. This makes self-justification feel like truth.",
+        "example": "After a vote changes, some people recall being on the winning side more than surveys at the time showed. They are not lying; their memory has moved.",
+        "action": "Write down your current view on one topic and date it. Re-read it in three months before you argue about what you always thought."
+      },
+      {
+        "title": "Blame and Blind Spots",
+        "chapter": "Chapter 4: Blame",
+        "summary": "When things go wrong, we explain our failures with the situation and others' failures with their character. This is the self-serving bias. It keeps our ego safe and blocks learning. Couples and teams who can name their part recover faster.",
+        "example": "A late project is blamed on a lazy colleague, while my own late work is due to workload. A manager who says, I underestimated the timeline, changes the team's honesty overnight.",
+        "action": "For one recent mistake, write the situation and your own part separately. Name one thing you could have done differently."
+      },
+      {
+        "title": "The Cost of Being Right",
+        "chapter": "Chapter 5: The Cost",
+        "summary": "Some people would rather be right than happy. They defend a bad decision for years to avoid admitting a loss. The sunk-cost trap keeps money and years in dead choices. Admitting the error feels like failure but stops the bleeding.",
+        "example": "A person keeps paying for a course that adds nothing because quitting feels like admitting it was wasted. Leaving does not recover the fee, but it recovers the evenings.",
+        "action": "List one commitment you continue only because you already spent money or time on it. Ask what you would choose if you started today."
+      },
+      {
+        "title": "How to Say I Was Wrong",
+        "chapter": "Chapter 6: Learning to Dissonance Less",
+        "summary": "Admitting a mistake does not lower your worth; it shows strength and keeps learning open. Say clearly what you did, how it affected others, and what you will change. Make amends where needed. Over time, being someone who can change your mind becomes a stable identity, not a threat.",
+        "example": "A manager realises a decision was wrong. She says, I got this wrong, here is the impact, and here is the fix. Her team trusts her more, not less.",
+        "action": "Apologise once this week for something specific, without adding a but. State what you will do next time."
+      }
+    ],
+    "actionPlan": [
+      "Write one view you hold and one fact that challenges it.",
+      "Catch yourself blaming the situation for your own error and name your part.",
+      "Apologise for one small mistake with no excuses attached.",
+      "Re-read an old decision you defend and ask what you would choose today.",
+      "Keep a dated diary of your views so your memory cannot quietly rewrite them."
+    ],
+    "caveat": "Self-reflection is healthy, but severe guilt or shame needs a therapist or counsellor. This book explains everyday self-justification, not trauma.",
+    "graveLink": "",
+    "cover": "assets/covers/mistakes-were-made.jpg"
+  },
+  {
+    "id": "moral-animal",
+    "title": "The Moral Animal",
+    "author": "Robert Wright",
+    "year": 1994,
+    "category": "Psychology",
+    "readTime": "10 min",
+    "tagline": "Evolution designed our feelings, including love, jealousy, guilt and ambition. Knowing why helps us choose better.",
+    "oneLiner": "Why evolutionary psychology explains human behaviour, from family bonds to office politics, and how to use that insight.",
+    "bigIdea": "Wright introduces evolutionary psychology through Darwin's life and modern research. Our minds were shaped by survival and reproduction: we are kind to kin, status-hungry in groups, anxious about reputation and skilled at self-deception. Understanding these instincts does not excuse them. It lets us see when ancient wiring is pushing us toward modern mistakes, and gives us room to act differently.",
+    "quotes": [
+      "We are vehicles built by genes, but we are the only vehicles that can read the manual.",
+      "Natural selection does not care if you are happy. It cares if your ancestors survived."
+    ],
+    "lessons": [
+      {
+        "title": "Feelings Are Ancient Signals",
+        "chapter": "Part 1: Darwin and the Mind",
+        "summary": "Emotions like hunger, jealousy and guilt are not random. They pushed ancestors toward choices that helped genes survive. Jealousy protects a relationship, guilt repairs reputation, ambition raises status. The feelings remain even when modern life makes them costly or confusing.",
+        "example": "Social media triggers the same status anxiety as village gossip. The body reacts to likes and exclusion as if the group were deciding whether we survive.",
+        "action": "Name the feeling under one strong reaction today and ask what it is protecting: safety, status or belonging."
+      },
+      {
+        "title": "Self-Deception Is Useful",
+        "chapter": "Part 2: The Mind's Blind Spot",
+        "summary": "We are wired to see ourselves as fair and generous. This illusion helps us persuade others and stay confident, but it hides our motives. Wright says self-deception evolved because sincere belief is convincing. Seeing it clearly is the first step to acting with real integrity.",
+        "example": "A colleague takes credit for a team idea but sincerely remembers adding the key point. He is not acting; his mind edited the story in his favour.",
+        "action": "Ask a trusted person for one blind spot they notice in you. Listen fully without defending."
+      },
+      {
+        "title": "Kin and Kindness",
+        "chapter": "Part 3: Family",
+        "summary": "Love for family is deep because relatives share genes. Parents invest more in children who carry their line, and siblings compete for attention. The dark side shows in inheritance fights and favouritism. Awareness lets families choose fairness over instinct.",
+        "example": "A grandfather who understands favouritism makes a clear will and explains it to all children, reducing conflict after his death.",
+        "action": "Look at one family conflict. Ask what loyalty, competition or fear of loss is driving both sides."
+      },
+      {
+        "title": "Status and Hierarchy",
+        "chapter": "Part 4: Status",
+        "summary": "People care about rank because rank once meant food and safety. Offices, classrooms and friend groups run on status games: who speaks, who gets credit, who is included. Wright says some hierarchy is normal. The question is whether it is fair and useful.",
+        "example": "A meeting where only senior voices are heard loses good ideas. A manager who explicitly invites juniors changes the room without pretending rank does not exist.",
+        "action": "Notice one status move in a meeting today, including your own. Give credit to the person who actually did the work."
+      },
+      {
+        "title": "Mating, Love and Jealousy",
+        "chapter": "Part 5: Relationships",
+        "summary": "Men and women face different trade-offs in reproduction, which shapes attraction and jealousy. Love bonds partners for raising children, while desire and attention-seeking pull in other directions. Wright does not reduce love to biology. He shows how biology explains tensions couples must name honestly.",
+        "example": "A partner who hides a friendship to avoid jealousy creates more anxiety. Naming the insecurity openly makes the situation safer for both.",
+        "action": "Talk with your partner about one insecurity each and agree on one small reassurance."
+      },
+      {
+        "title": "Using the Manual",
+        "chapter": "Part 6: The Self",
+        "summary": "Knowing our instincts does not make us their prisoners. Wright argues that understanding the old wiring lets us set rules, systems and habits that push us toward better choices. Work with the grain of human nature instead of pretending it is not there.",
+        "example": "A team that knows people hoard credit sets a visible rule: every idea is credited on the shared board. Trust improves because the system reduces the temptation.",
+        "action": "Change one environment this week so the good choice becomes easier than the instinctive one."
+      }
+    ],
+    "actionPlan": [
+      "Write one recurring emotional reaction and what survival instinct might drive it.",
+      "Ask one trusted person about your blind spot and thank them.",
+      "Give public credit to someone whose work was overlooked.",
+      "Name one status game at work and refuse to play it.",
+      "Design one small rule or system that makes honesty easier in your team or home."
+    ],
+    "caveat": "Evolutionary psychology is a field of theories and debates, not settled proof. Do not use it to excuse bad behaviour or to make sweeping claims about groups.",
+    "graveLink": "",
+    "cover": "assets/covers/moral-animal.jpg"
+  },
+  {
+    "id": "benjamin-franklin",
+    "title": "Benjamin Franklin",
+    "author": "Walter Isaacson",
+    "year": 2003,
+    "category": "Biography",
+    "readTime": "10 min",
+    "tagline": "Printer, scientist, diplomat and self-made man: Franklin's life as a practical guide to curiosity and self-improvement.",
+    "oneLiner": "Walter Isaacson shows how Franklin built himself through reading, habits, friendships and constant useful experiments.",
+    "bigIdea": "Franklin had little schooling and no fortune, but he made himself useful, curious and disciplined. He taught himself to write, built a printing business, created public libraries and fire brigades, studied electricity, and helped found a nation. Isaacson's portrait is warm and practical: Franklin succeeded by being sociable, self-educated and endlessly interested in how things work, while managing his own flaws with humour rather than shame.",
+    "quotes": [
+      "Either write something worth reading or do something worth writing.",
+      "Tell me and I forget. Teach me and I remember. Involve me and I learn."
+    ],
+    "lessons": [
+      {
+        "title": "Self-Education Through Reading",
+        "chapter": "Chapter 1: Printer's Apprentice",
+        "summary": "Franklin left school at ten and learned by reading everything he could borrow. He taught himself clear writing by imitating good essays and comparing his drafts with the originals. Lack of formal education did not stop him because he treated books as teachers.",
+        "example": "Young Franklin took copies of a good essay, rewrote the ideas from memory, then compared his words to the original to see where he was weak.",
+        "action": "Pick one good page you admire today. Summarise it from memory in your own words, then compare and note one thing to improve."
+      },
+      {
+        "title": "The Junto and Useful Friends",
+        "chapter": "Chapter 2: The Junto",
+        "summary": "Franklin gathered a small club of ambitious tradesmen who met weekly to discuss ideas and improve their work. The group pushed each other and led to libraries, schools and public projects. His habit was to bring people together around useful questions.",
+        "example": "The Junto started a lending library that became the model for public libraries. Each member brought ideas and borrowed books, making everyone smarter.",
+        "action": "Invite two or three curious friends to a monthly book or idea discussion. Bring one question that matters to your work."
+      },
+      {
+        "title": "The Thirteen Virtues",
+        "chapter": "Chapter 3: The Virtues",
+        "summary": "Franklin made a list of thirteen qualities such as temperance, order and diligence, and tracked them in a small book week by week. He did not expect perfection. The point was honest effort and noticing failure without shame. His system is an early self-improvement dashboard.",
+        "example": "He tried to focus on one virtue at a time and marked each evening. Order, he admitted, was the one he never mastered, and he laughed about it.",
+        "action": "Choose one quality to practise for a week and mark each evening yes or no. Pick a second only after seven days."
+      },
+      {
+        "title": "Curiosity as a Career",
+        "chapter": "Chapter 4: Electricity and Fame",
+        "summary": "Franklin asked questions about lightning, heat, ocean currents and civic problems, then tested his ideas with simple experiments. His kite experiment made him famous, but his method was ordinary: observe, test, share results. Curiosity made his writing and his name travel far.",
+        "example": "He noticed lightning struck tall pointed rods, so he proposed lightning rods for buildings. The idea spread and saved countless structures from fire.",
+        "action": "Write one question about a problem in your daily life and run a small test this week."
+      },
+      {
+        "title": "Diplomacy and Charm",
+        "chapter": "Chapter 5: The Diplomat",
+        "summary": "Franklin negotiated in France for the American Revolution with no formal training. He listened, entertained, and made people like the cause. His charm was not fake. He was genuinely interested in others and had learned to speak in clear stories and practical examples.",
+        "example": "In Paris, Franklin turned himself into a simple, witty American philosopher. The French court loved him, and his popularity helped bring money and ships to the American side.",
+        "action": "In your next conversation, ask two more questions than you normally would and hold back advice."
+      },
+      {
+        "title": "A Balanced Appetite for Life",
+        "chapter": "Chapter 6: The Whole Man",
+        "summary": "Franklin enjoyed food, wine, music and company as much as work. He was not a saint: he had family failures and political compromises. Isaacson shows a man who accepted his appetites, kept a sense of humour and kept contributing until old age.",
+        "example": "At eighty, he was still drafting a plan to improve the streets and lighting of Philadelphia and still writing letters and essays.",
+        "action": "Pick one long-term contribution you can start now, even if small, and spend thirty minutes on it this week."
+      }
+    ],
+    "actionPlan": [
+      "Practise writing by summarising one great page from memory.",
+      "Start or join a small group that meets monthly for useful ideas.",
+      "Track one chosen virtue for a week in a notebook.",
+      "Test one small curiosity with a simple experiment.",
+      "Ask more questions and listen in your next important conversation."
+    ],
+    "caveat": "Franklin lived in a different era and held views, including on slavery and family, that were flawed. Take the practical methods and question the rest.",
+    "graveLink": "",
+    "cover": "assets/covers/benjamin-franklin.jpg"
+  },
+  {
+    "id": "alexander-hamilton",
+    "title": "Alexander Hamilton",
+    "author": "Ron Chernow",
+    "year": 2004,
+    "category": "Biography",
+    "readTime": "10 min",
+    "tagline": "The orphan immigrant who built America's banks and fought his way to the top, then died in a duel.",
+    "oneLiner": "Ron Chernow's story of Hamilton's relentless ambition, financial genius and tragic honour code.",
+    "bigIdea": "Hamilton came from poverty in the Caribbean, arrived in America alone, and wrote his way into power. He fought in the Revolution, built the financial system of the United States, and argued for a strong government. He was brilliant, thin-skinned and obsessive. His life shows what ambition and intelligence can build, and how a fragile sense of honour can destroy it.",
+    "quotes": [
+      "Those who stand for nothing fall for anything.",
+      "A nation's greatness comes from institutions, not kings."
+    ],
+    "lessons": [
+      {
+        "title": "Write Your Way In",
+        "chapter": "Chapters 1-4: The Orphan",
+        "summary": "Hamilton worked as a clerk and read every book he could. A hurricane destroyed his town, and his account of it was so vivid that merchants paid for his education. Writing became his ladder out of poverty and gave him a reputation before he had any title.",
+        "example": "Hamilton's letters and pamphlets were passed around by leading men. George Washington noticed his writing and made him an aide-de-camp.",
+        "action": "Write a clear, short page about a problem you can help solve. Share it with someone who can use it."
+      },
+      {
+        "title": "Ambition and Focus",
+        "chapter": "Chapters 5-9: Revolution",
+        "summary": "Hamilton wanted distinction and worked with fierce energy. He read military manuals, learned artillery, and used every opportunity. His weakness was impatience with equals and an inability to hide contempt. Talent opened doors; temper kept costing him allies.",
+        "example": "Hamilton's conflict with Aaron Burr and his suspicions cost him friends, but he still built a national agenda through his writings and service.",
+        "action": "Write your one-year goal in one sentence. Spend the first hour of tomorrow on the hardest part of it."
+      },
+      {
+        "title": "Build Systems, Not Just Ideas",
+        "chapter": "Chapters 10-16: The Financier",
+        "summary": "As Treasury Secretary, Hamilton wanted public credit to be real. He proposed a national bank, paid the war debts and tied the states together through finance. He thought about incentives, trust and institutions, not only speeches. Good systems outlive their founders.",
+        "example": "The Bank of the United States and the mint helped a young, chaotic country borrow and trade. Hamilton's reports were the plan for an economy.",
+        "action": "Pick a money habit or simple system in your own life, such as automatic savings or a weekly budget, and set it up."
+      },
+      {
+        "title": "Principles Over Popularity",
+        "chapter": "Chapters 17-24: Conflict",
+        "summary": "Hamilton wrote the Federalist Papers to defend a strong constitution. He argued with Jefferson and Adams, and lost battles, but he kept working. He was willing to pay a price for his principles. Chernow shows both his courage and his habit of making enemies.",
+        "example": "Hamilton wrote the majority of the Federalist Papers under a shared pen name, building the case for a lasting constitution that still guides the country.",
+        "action": "Choose one value you will not trade for the sake of appearing agreeable. Write down where you need to stand by it."
+      },
+      {
+        "title": "Why Honour Can Kill",
+        "chapter": "Chapters 25-30: The Duel",
+        "summary": "Hamilton's code of honour made him sensitive to insult and quick to defend his name. His conflict with Burr led to the duel in which he died at forty-nine. Chernow shows how rigid honour code turned a great mind into someone trapped by social rules.",
+        "example": "Hamilton's sons had already been involved in duels. He hated the practice yet could not refuse the challenge without losing his standing.",
+        "action": "Identify one old rule of pride that costs you money, friendships or time. Let a small insult pass this week."
+      },
+      {
+        "title": "Build for the Long Term",
+        "chapter": "Chapter 5: The Report on Manufactures",
+        "summary": "Hamilton saw that a young country could not live only on farming. He argued for manufacturing, investment and banks even when many disagreed. His plans were long-term bets on what the nation could become, not only on what it was. Great builders invest in future capacity while others argue about today.",
+        "example": "His Report on Manufactures proposed support for factories and invention decades before the United States became an industrial power.",
+        "action": "Write one long-term goal that needs investment now. Put aside a small amount of time or money for it this week."
+      }
+    ],
+    "actionPlan": [
+      "Write a clear page on a problem you can solve and share it.",
+      "Block an hour tomorrow for your most important goal.",
+      "Set up one automatic money system, such as savings on payday.",
+      "Name one principle you will defend regardless of approval.",
+      "Let one small slight go without a reply this week."
+    ],
+    "caveat": "Chernow's biography is a detailed history, not a self-help manual. Hamilton's own choices, including the duel, are warnings as much as lessons.",
+    "graveLink": "",
+    "cover": "assets/covers/alexander-hamilton.jpg"
+  },
+  {
+    "id": "titan",
+    "title": "Titan",
+    "author": "Ron Chernow",
+    "year": 1998,
+    "category": "Biography",
+    "readTime": "10 min",
+    "tagline": "John D. Rockefeller built an empire on oil, order and ruthless cost control, and gave it away with the same discipline.",
+    "oneLiner": "The life of Rockefeller: how a poor bookkeeper became the richest man in America and created modern philanthropy.",
+    "bigIdea": "Rockefeller believed in order, thrift and hard work from childhood. He knew his numbers, obsessed over costs, and built Standard Oil into a system that made kerosene cheap and reliable. He was also ruthless with competitors and haunted by controversy. Later in life he gave away most of his fortune through disciplined, research-based philanthropy. Chernow paints a complex man shaped by his background and his own ledger.",
+    "quotes": [
+      "Get the facts first. Then act.",
+      "Every right to do a thing does not imply that it is right to do it."
+    ],
+    "lessons": [
+      {
+        "title": "The Ledger Mindset",
+        "chapter": "Chapters 1-4: The Bookkeeper",
+        "summary": "Young Rockefeller was a careful bookkeeper who loved order and exact numbers. He knew the cost of every barrel, every nail and every freight rate. That habit gave him an advantage later, because he saw waste everywhere and fixed it.",
+        "example": "As a clerk, he kept his own small ledger of savings and gave to charity from his first salary. He tracked financial details others ignored.",
+        "action": "Write down your monthly income and fixed costs today. Look for one waste you can cut."
+      },
+      {
+        "title": "Buy Efficiency, Not Show",
+        "chapter": "Chapters 5-9: Standard Oil",
+        "summary": "Standard Oil grew by cutting costs: buying its own barrels, making its own supplies and improving transport. Rockefeller understood that if his kerosene was reliable and cheaper, customers would come. He built refineries and distribution instead of competing on flash.",
+        "example": "Standard Oil made its own barrels rather than paying outside suppliers. Saving cents per barrel across millions of barrels made the company almost unbeatable.",
+        "action": "Look at one recurring cost in your work or home and find a cheaper or simpler way to do it with the same quality."
+      },
+      {
+        "title": "Consolidate and Dominate",
+        "chapter": "Chapters 10-14: The Trust",
+        "summary": "Rockefeller bought rivals and merged them into larger systems. He believed competition wasted resources. His methods were often harsh and won him enemies. The book does not excuse him. It shows the difference between building a durable system and abusing power.",
+        "example": "Critics accused Standard Oil of using its rail rebates to crush smaller refineries. The backlash led to antitrust action and the break-up of the trust.",
+        "action": "When you gain an advantage, ask what long-term trust and fairness require. Write one rule you will keep even when nobody is watching."
+      },
+      {
+        "title": "Discipline in Giving",
+        "chapter": "Chapters 15-20: Philanthropy",
+        "summary": "Rockefeller gave away more than half his fortune, but he did it like an investment: through research and strong managers. The Rockefeller Foundation supported public health, medicine and education. He wanted each rupee or dollar to have a large, lasting effect.",
+        "example": "The foundation funded hookworm treatment in the American South and research that led to vaccines, improving millions of lives.",
+        "action": "Choose one cause you care about and give a small, regular amount. Do one check that it is used well."
+      },
+      {
+        "title": "Reputation and Loneliness",
+        "chapter": "Chapters 21-24: The Public Image",
+        "summary": "Rockefeller looked cold in public and failed to explain his side. He became a symbol of monopoly greed. He was also a generous father who trained his children to value work and money. His story reminds us that success and public trust are separate ledgers.",
+        "example": "After the Ludlow strike and the rise of antitrust cases, Rockefeller's name was widely hated, even though he tried to give back through philanthropy.",
+        "action": "Ask one person how your actions look from their side. Listen and make one small repair."
+      },
+      {
+        "title": "Living by a Scorecard",
+        "chapter": "Chapters 25-28: The Old Man",
+        "summary": "Rockefeller lived to ninety-seven, kept his routines, rode his bike, played golf and gave with discipline. He believed his money came from God and that he was only its steward. Whether or not you share his faith, his stewardship idea is a useful way to hold wealth.",
+        "example": "He ate simply, saved carefully, and spent his old age slowly giving away his fortune, tracking gifts like a ledger.",
+        "action": "Write one sentence about what you want money to do for others. Give a small, planned amount this month."
+      }
+    ],
+    "actionPlan": [
+      "List your income, costs and one waste you can remove.",
+      "Check one recurring expense for a cheaper, reliable option.",
+      "Documment one rule you will keep when you have an advantage.",
+      "Set a small, regular giving amount to one cause you trust.",
+      "Ask for feedback on how one of your actions comes across."
+    ],
+    "caveat": "Rockefeller's methods and Standard Oil's monopoly hurt many people and led to new laws. Admire the discipline, not the abuse of power.",
+    "graveLink": "",
+    "cover": "assets/covers/titan.jpg"
+  },
+  {
+    "id": "grant",
+    "title": "Grant",
+    "author": "Ron Chernow",
+    "year": 2017,
+    "category": "Biography",
+    "readTime": "10 min",
+    "tagline": "The general who won the war and the president who defended the peace, a quiet man in a loud era.",
+    "oneLiner": "Ron Chernow restores Ulysses S. Grant as a soldier, president and writer who grew through failure.",
+    "bigIdea": "Grant failed at farming and business, drank too much at times, and seemed ordinary. Yet he won the Civil War with persistence and calm, protected Black citizens during Reconstruction, and wrote one of the great memoirs while dying. Chernow shows a man who learned from mistakes, stayed modest, and kept fighting for fairness when it was costly.",
+    "quotes": [
+      "The art of war is simple enough. Find out where your enemy is, get at him as soon as you can, and strike him as hard as you can.",
+      "I know the struggle of life, and I know how hard it is to rise."
+    ],
+    "lessons": [
+      {
+        "title": "Failure Is Not the End",
+        "chapter": "Chapters 1-6: Early Life",
+        "summary": "Grant failed as a farmer, a real estate agent and a store clerk. He was poor and unsure of himself. The war gave him a role that matched his strengths: calm decision-making and persistence under pressure. His early failures did not predict his best years.",
+        "example": "When the Civil War began, Grant was working in his father's leather store. Within four years he led the Union army to victory.",
+        "action": "Write one past failure and one thing it taught you. Pick one small step to retry this month."
+      },
+      {
+        "title": "Persistence Wins Battles",
+        "chapter": "Chapters 7-12: The War",
+        "summary": "Grant did not win by brilliance alone. He kept pressing when others retreated, accepted heavy losses, and learned from early setbacks at Shiloh and elsewhere. Lincoln liked him because he fought. His method was simple: keep moving and take responsibility.",
+        "example": "After the bloody first day at Shiloh, Grant refused to retreat and counterattacked the next day. The win opened the Mississippi valley for the Union.",
+        "action": "Choose one goal that stalled. Do one concrete task toward it tomorrow, even if it is small."
+      },
+      {
+        "title": "Calm in Crisis",
+        "chapter": "Chapters 13-18: Command",
+        "summary": "Grant stayed steady when panicked officers lost control. He wrote clear orders, trusted subordinates and did not blame others publicly. His quiet manner made soldiers follow him. Under pressure, he lowered his voice and focused on the next step.",
+        "example": "At the Battle of the Wilderness, when the army was exhausted, Grant kept moving forward instead of retreating. His calm changed the campaign's direction.",
+        "action": "In your next stressful moment, pause for three breaths and write the single next step before acting."
+      },
+      {
+        "title": "Protecting the Powerless",
+        "chapter": "Chapters 19-24: Reconstruction",
+        "summary": "As president, Grant used federal power to protect Black voters and fight the Ku Klux Klan, even as his own party and public opinion turned away. He was not perfect and had scandals around him, but Chernow shows his genuine commitment to the rights won in the war.",
+        "example": "Grant signed enforcement acts and sent troops to protect Black citizens in the South. He kept pressing even when it cost him political support.",
+        "action": "Speak up once this week for someone who is being treated unfairly, even if it is inconvenient."
+      },
+      {
+        "title": "Loyalty and Blind Spots",
+        "chapter": "Chapters 25-29: Scandals",
+        "summary": "Grant trusted friends too easily and did not see the corruption around some of them. His loyalty became a weakness. He also refused to admit certain mistakes until late. Chernow shows how good intentions do not replace clear oversight.",
+        "example": "Friends and officials exploited Grant's trust for personal gain. The scandals damaged his presidency even though he personally was not enriched.",
+        "action": "Check one area where you trust someone without checking the numbers or facts. Ask one polite, direct question."
+      },
+      {
+        "title": "Write It Down at the End",
+        "chapter": "Chapters 30-34: The Memoirs",
+        "summary": "Dying of cancer and broke, Grant wrote his memoirs in a race with death. They became a classic, praised for honesty and clear language. The book secured his family's finances and his reputation. The man who struggled to speak found his strongest voice in writing.",
+        "example": "Mark Twain published Grant's memoirs, and their honesty about his own mistakes made them respected for generations.",
+        "action": "Write one page of your own life story this week: a difficult season and what it taught you."
+      }
+    ],
+    "actionPlan": [
+      "Write one failure and one lesson it gave you.",
+      "Take one small action tomorrow on a stalled goal.",
+      "Practise pausing and writing the next step in a stressful moment.",
+      "Stand up for one person treated unfairly this week.",
+      "Check one area where you have trusted without verifying."
+    ],
+    "caveat": "Grant's presidency included serious scandals and failures. Chernow's book is a sympathetic history, not a defence of every decision.",
+    "graveLink": "",
+    "cover": "assets/covers/grant.jpg"
+  },
+  {
+    "id": "leonardo-da-vinci",
+    "title": "Leonardo da Vinci",
+    "author": "Walter Isaacson",
+    "year": 2017,
+    "category": "Biography",
+    "readTime": "10 min",
+    "tagline": "Curiosity, notebooks and the courage to follow an unanswered question across art, anatomy and engineering.",
+    "oneLiner": "Isaacson shows how Leonardo's habit of recording small observations and questions made him a genius across fields.",
+    "bigIdea": "Leonardo was an outsider with a restless mind. He did not separate art from science: both came from careful observation. He filled thousands of notebook pages with sketches of muscles, water, light and machines, and he asked questions constantly. He also left many projects unfinished. Isaacson's practical lesson is to be relentlessly curious, keep a notebook, and combine different fields.",
+    "quotes": [
+      "Study without desire spoils the memory, and it retains nothing that it takes in.",
+      "Every thing has a reason. Find the reason and you have the power."
+    ],
+    "lessons": [
+      {
+        "title": "Be Curious Like a Child",
+        "chapter": "Chapter 1: The Notebooks",
+        "summary": "Leonardo constantly asked why things were shaped the way they were. He listed questions about birds, water, shadows and the sky. His curiosity was not only for art; he simply wanted to understand. That relentless questioning kept his mind fertile into old age.",
+        "example": "He noticed how woodpeckers moved their heads and how dragonflies used their wings, and drew both to understand the mechanics.",
+        "action": "Write ten questions you wonder about today. Circle one and spend twenty minutes learning about it."
+      },
+      {
+        "title": "Keep a Notebook",
+        "chapter": "Chapter 2: The Record",
+        "summary": "Leonardo wrote and sketched his observations daily. Notebooks let him compare images, test ideas and build on his own past thinking. He recorded both big designs and tiny details. The habit turned ordinary looking into a growing body of knowledge.",
+        "example": "His notebook pages contain detailed studies of a human arm, the flow of water and the folds of cloth, all mixed together.",
+        "action": "Carry a small notebook today. Record three things you noticed closely without using your phone."
+      },
+      {
+        "title": "Learn by Observing, Not Only by Books",
+        "chapter": "Chapter 3: Visual Thinking",
+        "summary": "Leonardo trusted direct observation more than old authority. He dissected bodies to draw muscles and arteries, watched water swirl, and studied light on faces. He looked carefully at the real world before trusting a theory. This made his drawings accurate and his ideas fresh.",
+        "example": "He drew the human heart valves from direct study at a time when many doctors relied only on ancient texts.",
+        "action": "Look closely at one ordinary object for two minutes. Write down five tiny details you never noticed."
+      },
+      {
+        "title": "Art and Science Together",
+        "chapter": "Chapter 4: The Whole Mind",
+        "summary": "Leonardo refused to separate art from science. Anatomy made his paintings alive, and painting trained his eye for science. His range is a reminder that real creativity often comes from mixing fields rather than digging one narrow hole.",
+        "example": "His study of how light and shadow fall on objects shaped both his paintings and his studies of optics and astronomy.",
+        "action": "Read one short piece from a field far from your own, then write one idea you can borrow for your work."
+      },
+      {
+        "title": "Starting and Finishing",
+        "chapter": "Chapter 5: The Unfinished",
+        "summary": "Leonardo left the Mona Lisa unfinished for years and many projects incomplete. Sometimes curiosity pulled him away and sometimes he was too ambitious. His life warns that idea-hoarding without finishing can waste great talent. Start small, pick fewer projects and finish one.",
+        "example": "He worked on the Mona Lisa on and off for over a decade and carried it with him across cities.",
+        "action": "Pick one unfinished personal project. Set a thirty-minute appointment with it tomorrow and finish one small part."
+      },
+      {
+        "title": "Imagination and Job Skills",
+        "chapter": "Chapter 6: The Practical Genius",
+        "summary": "Leonardo designed bridges, cannons, flying machines and stage effects for powerful patrons. His imagination had to meet practical needs. He learned to present ideas clearly and show how they solved problems. Curiosity plus usefulness made patrons keep paying.",
+        "example": "He designed a movable bridge for a patron's military needs and also created grand stage spectacles for court festivals.",
+        "action": "Take one idea you love and ask who would benefit from it. Explain it in three sentences to someone who could use it."
+      }
+    ],
+    "actionPlan": [
+      "Write ten questions and investigate one today.",
+      "Keep a notebook for three days and record three observations a day.",
+      "Study one ordinary object closely for two minutes.",
+      "Cross-read one article from another field and note a useful idea.",
+      "Finish one small unfinished project this week."
+    ],
+    "caveat": "Leonardo's scattered focus and unfinished work are cautionary, not a model to copy blindly. Pick the curiosity habit, not the procrastination.",
+    "graveLink": "",
+    "cover": "assets/covers/leonardo-da-vinci.jpg"
+  },
+  {
+    "id": "glass-castle",
+    "title": "The Glass Castle",
+    "author": "Jeannette Walls",
+    "year": 2005,
+    "category": "Biography",
+    "readTime": "9 min",
+    "tagline": "A childhood of unstable parents, survival, shame and the slow freedom of telling the truth.",
+    "oneLiner": "Jeannette Walls's memoir of growing up with brilliant, neglectful parents and learning to build her own life.",
+    "bigIdea": "Walls grew up in poverty with a father who dreamed grand plans and drank, and a mother who valued art over stability. The children raised themselves, moved constantly, and hid their lives from schoolmates. Her story is not only pain. It is about loyalty, survival, shame and finally choosing honesty. She does not turn her parents into villains, but she refuses to lie about what happened.",
+    "quotes": [
+      "People worry about kids playing with guns, or watching violent videos... But your life is your life. Don't let anyone tell you otherwise.",
+      "Life is a drama of choices. Some you make, some are made for you."
+    ],
+    "lessons": [
+      {
+        "title": "Survival Skills from Chaos",
+        "chapter": "Part 1: The Desert",
+        "summary": "The Walls children had to fend for themselves: cooking, careful school attendance and finding food. They became resourceful and close. Hard childhood gave them practical skills, but it took away safety and childhood peace. Resilience can exist beside real harm.",
+        "example": "Jeannette, as a young girl, cooked her own meals and got herself to school, while her parents pursued their own interests.",
+        "action": "Name two strengths your difficult experiences gave you. Also name one cost they left you with."
+      },
+      {
+        "title": "The Charm of Unstable Parents",
+        "chapter": "Part 2: The Dreamer",
+        "summary": "Her father Rex could be warm and exciting, full of plans for a glass castle. He taught her science and risk, but he also drank and failed to keep the family safe. Children often love a charming parent and keep hoping for the dream, which makes leaving the cycle harder.",
+        "example": "Rex taught Jeannette about the stars and geology, yet spent money on his own projects while the family went hungry.",
+        "action": "Notice one story you keep believing about someone's promise. Write what their actions show, not what they promise."
+      },
+      {
+        "title": "Shame and Silence",
+        "chapter": "Part 3: Hiding",
+        "summary": "Jeannette and her siblings hid their home life from teachers and friends. Shame made them lie about where they lived and why they were hungry. Keeping secrets kept them safer from pity but also kept them alone and trapped. Honesty is what begins to free her.",
+        "example": "At school, Jeannette pretends her family is normal and invents stories. She feels more isolated the longer the lie runs.",
+        "action": "Tell one safe person the truth about one difficulty you have been hiding. Notice how it feels."
+      },
+      {
+        "title": "The Breakdown and the Breakdown Point",
+        "chapter": "Part 4: New York",
+        "summary": "After a violent conflict with their father and the threat of being separated, the children decide to leave for New York. Moving alone as teenagers was dangerous and frightening, but it broke the old pattern. Sometimes change needs a clear line, not another hope.",
+        "example": "Jeannette and her brother save money from odd jobs and travel to New York on their own, arriving with almost nothing.",
+        "action": "Name one situation that has repeated too long. Decide what small boundary you could set this week."
+      },
+      {
+        "title": "Education and the Way Out",
+        "chapter": "Part 5: College",
+        "summary": "Jeannette works, studies and gets into college. Teachers and books become a path out of chaos. She does not leave her siblings behind; they support each other. An education was not only useful, it gave her a different way to see her own life.",
+        "example": "She works odd jobs to pay for school and becomes a successful writer, while her sister also earns a college degree.",
+        "action": "Choose one skill or course that can improve your options. Register or start the first lesson today."
+      },
+      {
+        "title": "Choosing Truth Over Shame",
+        "chapter": "Part 6: The Glass Castle",
+        "summary": "As an adult, Walls accepts her parents without pretending they were normal. She writes the truth, including their failings and her love for them. Freedom comes from holding both facts: what happened was hard, and I can build a good life. Her story helps others stop hiding their past.",
+        "example": "She becomes a writer and eventually publishes her story. When audiences hear it, many admit their own hidden family struggles.",
+        "action": "Write a short, honest paragraph about one part of your past. Decide whether sharing it with someone you trust would help you."
+      }
+    ],
+    "actionPlan": [
+      "Name two strengths and one cost from your hard experiences.",
+      "Compare one person's promises with their actions.",
+      "Share one hidden difficulty with someone safe.",
+      "Set one small boundary in a repeating situation.",
+      "Start one course or skill that expands your options."
+    ],
+    "caveat": "This memoir includes addiction, neglect and abuse. Readers who have experienced similar harm may need a counsellor or trusted support while reading.",
+    "graveLink": "",
+    "cover": "assets/covers/glass-castle.jpg"
+  },
+  {
+    "id": "amusing-ourselves-to-death",
+    "title": "Amusing Ourselves to Death",
+    "author": "Neil Postman",
+    "year": 1985,
+    "category": "Culture",
+    "readTime": "9 min",
+    "tagline": "Television turned public life into entertainment. Postman shows what happens when everything becomes a show.",
+    "oneLiner": "Neil Postman's warning that entertainment is not just a genre on TV; it becomes the form of politics, news, religion and education.",
+    "bigIdea": "Postman compares two fears about media: Orwell's fear that culture would be controlled by force, and Huxley's fear that people would love their distractions too much to care. He argues Huxley was right. Television is not dangerous because of bad programmes. It is dangerous because its form requires entertainment, so serious subjects must become amusing to get attention. Public discourse becomes sound bites, images and performance, while attention and context shrink.",
+    "quotes": [
+      "What Orwell feared were those who would ban books. What Huxley feared was that there would be no reason to ban a book, for there would be no one who wanted to read one.",
+      "There is no immorality in television. It is simply irrelevant to morality."
+    ],
+    "lessons": [
+      {
+        "title": "The Medium Shapes the Message",
+        "chapter": "Chapter 1: The Medium Is the Metaphor",
+        "summary": "A medium is not just a pipe for content. It shapes what can be said and how we think. Print rewards logic, sequence and argument. Television rewards image, emotion and speed. The same news story becomes different when it moves from print to screen.",
+        "example": "A newspaper debate gives paragraphs and context. A television debate gives a few seconds and a sharp facial expression, so the better performer often wins.",
+        "action": "Choose one news topic you know. Compare a written report and a short video on it. Note what the video leaves out."
+      },
+      {
+        "title": "The Age of Show Business",
+        "chapter": "Chapter 2: The Age of Show Business",
+        "summary": "Postman says television reshaped every public field into show business. News is an anchor's performance, politics is staged, religion becomes a broadcast event, and education becomes entertainment. The problem is not that shows exist. It is that only show-like content can survive.",
+        "example": "A serious news hour packs wars, disasters and weather into a few minutes, separated by cheerful ads, so the audience learns fragments with little understanding.",
+        "action": "Watch one news programme and count how many seconds each serious story gets. Write down what context is missing."
+      },
+      {
+        "title": "Politics as Performance",
+        "chapter": "Chapter 3: The Peek-a-Boo World",
+        "summary": "Political success depends on image, voice and likeability. Complex policy is hard to sell in ten seconds. Leaders learn to speak in clever lines rather than arguments. Voters get an impression of a person instead of a record of decisions.",
+        "example": "Presidential debates are judged by witty remarks and appearance as much as by policy. Many viewers cannot recall one policy detail afterward.",
+        "action": "Before your next vote or opinion, find one leader's actual record on one issue instead of judging their image."
+      },
+      {
+        "title": "Context Collapses",
+        "chapter": "Chapter 4: The Peek-a-Boo World",
+        "summary": "Television presents unrelated facts one after another, with no thread. Viewers get information without context or meaning. We become used to a stream of fragments and mistake knowing about something for understanding it. Fear and amusement rise; explanation falls.",
+        "example": "A news segment jumps from a bombing to a celebrity wedding to a stock market number. Each item is true, but together they build a picture of chaos.",
+        "action": "Pick one story that worried you this week. Read three longer articles about it before forming an opinion."
+      },
+      {
+        "title": "Education as Entertainment",
+        "chapter": "Chapter 5: Teaching as a Subversive Activity",
+        "summary": "Television teaches children that learning should always be fun, fast and visual. Whenever a lesson becomes slow or hard, attention slips. Postman does not say fun is bad. He says learning also needs patience, effort and delayed reward, and those must be practised.",
+        "example": "A child used to fast-paced videos finds reading a long chapter frustrating because it offers no instant laugh or image.",
+        "action": "Read for twenty minutes with your phone in another room. Notice how often you want to switch."
+      },
+      {
+        "title": "Choose Your Media Diet",
+        "chapter": "Chapter 6: The Huxleyan Warning",
+        "summary": "Postman's answer is awareness, not panic. Understand how each medium shapes you, set limits, and protect time for print-like thinking: reading, writing, long conversation and silence. Freedom is the ability to notice the show and step outside it.",
+        "example": "A family sets phones out of the bedroom and reads for thirty minutes before bed. Their evenings become quieter and conversations longer.",
+        "action": "Choose one thirty-minute block this evening without screens and use it to read or talk with someone."
+      }
+    ],
+    "actionPlan": [
+      "Compare one topic in written and video form and note what is lost.",
+      "Read one long article daily for a week apart from short feeds.",
+      "Judge your next opinion by a leader's record, not their image.",
+      "Protect one screen-free hour each evening for reading or talk.",
+      "Before sharing news, read the full report and check the context."
+    ],
+    "caveat": "Postman wrote before the internet and smartphones, so some examples are dated. The pattern he describes has grown stronger, not disappeared.",
+    "graveLink": "",
+    "cover": "assets/covers/amusing-ourselves-to-death.jpg"
+  },
+  {
+    "id": "attention-merchants",
+    "title": "The Attention Merchants",
+    "author": "Tim Wu",
+    "year": 2016,
+    "category": "Culture",
+    "readTime": "10 min",
+    "tagline": "The hidden industry that harvests our awareness and sells it, from penny newspapers to the smartphone.",
+    "oneLiner": "Tim Wu traces how advertisers learned to capture free time and attention, and how each new medium deepened the bargain.",
+    "bigIdea": "Wu tells the history of an industry that gives you free content and takes your attention as payment. Penny newspapers, radio, television, spam, social media: each wave found a new way to turn human attention into ad space. Free is never free. Wu shows how the attention merchants keep pushing into more private and intimate moments, and how people resist when the bargain becomes too one-sided.",
+    "quotes": [
+      "Free content is the bait. Your attention is the product being sold.",
+      "Every new medium promises liberation and then finds a way to sell the audience."
+    ],
+    "lessons": [
+      {
+        "title": "The Attention Bargain",
+        "chapter": "Chapter 1: The First Attention Merchants",
+        "summary": "Benjamin Day's New York Sun sold for a penny and made money from ads instead of readers. Cheap content attracted a mass audience, and advertisers paid for access. This was the first modern attention business: give people something cheap or free and sell their notice.",
+        "example": "The Sun printed crime stories and sensation to grow circulation quickly, then sold that readership to businesses.",
+        "action": "List which free apps and channels you use and note what is being sold to you in return."
+      },
+      {
+        "title": "The Army of Attention",
+        "chapter": "Chapters 2-4: Propaganda and Ads",
+        "summary": "World War I and modern advertising taught that public opinion can be managed with slogans and images. Advertisers learned to link products to desires and identity. Consumers were studied, not simply informed, and campaigns were designed to capture emotions.",
+        "example": "Early ad campaigns sold soap and cigarettes by associating them with beauty, freedom and social acceptance rather than with facts.",
+        "action": "Watch one advertisement and notice which emotion or identity it uses to sell. Then check what the product actually does."
+      },
+      {
+        "title": "Television and the Mass Audience",
+        "chapter": "Chapters 5-8: Television",
+        "summary": "Television brought advertising into the living room. Viewers got 'free' entertainment paid for by ads. Network bosses had to grab attention every few minutes, which led to soap operas, game shows and quick cuts. The audience became a product measured in ratings.",
+        "example": "Serials and cliffhangers were shaped to make people return for the next advertisement break, not only for the story.",
+        "action": "Choose one evening and watch only on-demand content without ads. Notice how different the pacing feels."
+      },
+      {
+        "title": "The Internet and Targeted Ads",
+        "chapter": "Chapters 9-12: The Internet",
+        "summary": "Online, every click can be tracked. Advertisers no longer guess what a crowd wants; they follow individual behaviour. Free services compete for your time and data. Targeted ads can be more useful, but the surveillance and constant nudging increase too.",
+        "example": "A social feed learns what keeps you scrolling and shows more of it, with ads fitted to your interests. You stay longer and see more marketing.",
+        "action": "Turn off non-essential notifications for three days and note which app you missed least."
+      },
+      {
+        "title": "The Distraction Industry",
+        "chapter": "Chapters 13-16: The Smartphone",
+        "summary": "Smartphones put the attention business in your pocket. Feeds, likes and streaks use the same mechanisms as slot machines: variable rewards and constant novelty. The goal is engagement. Many people feel their time has been stolen because the design is meant to win.",
+        "example": "A student opens an app for a message and still sits scrolling forty minutes later, pulled by each new update and recommendation.",
+        "action": "Remove one social app from your home screen and move it to a folder or delete it for one week."
+      },
+      {
+        "title": "Reclaiming Your Attention",
+        "chapter": "Chapters 17-18: The Resistance",
+        "summary": "Wu describes movements that resist overreach: people reject intrusive ads, choose paid or public media, and switch off. Attention is a resource and a part of life. Protecting it is not anti-technology; it is choosing when and how you want to be reached.",
+        "example": "A listener moves from commercial radio to a few podcasts she chooses, cutting her exposure to ads to almost nothing.",
+        "action": "Pick one hour today that belongs to you alone. Turn off all alerts and do what you choose."
+      }
+    ],
+    "actionPlan": [
+      "List your free apps and what each one sells.",
+      "Check one ad's emotional promise and compare it to the product's real value.",
+      "Turn off non-essential notifications for three days.",
+      "Move the most distracting app off your home screen for one week.",
+      "Keep one ad-free hour every day for your own chosen activity."
+    ],
+    "caveat": "Wu is writing history and opinion. Free services also give real value, so the goal is awareness and limits, not treating every platform as evil.",
+    "graveLink": "",
+    "cover": "assets/covers/attention-merchants.jpg"
+  },
+  {
+    "id": "mini-habits",
+    "title": "Mini Habits",
+    "author": "Stephen Guise",
+    "year": 2013,
+    "category": "Mindset",
+    "readTime": "8 min",
+    "tagline": "Make the habit so tiny your brain cannot refuse, then let the streak pull you forward.",
+    "oneLiner": "Stephen Guise explains how one push-up a day beat his best intentions, and how tiny habits build real momentum.",
+    "bigIdea": "Guise failed at big goals until he tried a single push-up a day. The small target was easy enough to start even on bad days, and it built a streak, a routine and then extra effort. Mini habits work because they bypass resistance, give early wins and make repetition the reward. The secret is what the tiny habit starts, not the tiny size itself.",
+    "quotes": [
+      "A mini habit is a tiny habit so small it seems impossible to fail.",
+      "Motivation is unreliable. Small and easy is dependable."
+    ],
+    "lessons": [
+      {
+        "title": "Why Big Goals Fail",
+        "chapter": "Chapter 1: The Problem",
+        "summary": "Big goals need lots of motivation, and motivation rises and falls. On low-energy days, a thirty-minute workout looks impossible, so you skip it and the habit breaks. Guise says the common advice to rely on willpower is weak. Change the target instead of demanding more feeling.",
+        "example": "Guise tried to exercise for thirty minutes and failed for years. He set one push-up and started doing it almost every day.",
+        "action": "Cut one habit goal down to a version so small you can do it on your worst day. Write it down."
+      },
+      {
+        "title": "The Mini Habit Strategy",
+        "chapter": "Chapter 2: Mini Habits",
+        "summary": "A mini habit is a tiny target like one page, one push-up or one glass of water. It takes little motivation and is hard to fail. The small action often grows into more on good days, but the requirement stays tiny. Success comes from showing up, not from always doing a lot.",
+        "example": "The rule is to read one page. Some days the person reads one page; on good days one page becomes ten. Both count as a win.",
+        "action": "Choose one mini habit and make three prompt triggers, such as after brushing your teeth. Practise it once today."
+      },
+      {
+        "title": "The Brain and Resistance",
+        "chapter": "Part 2: The Science",
+        "summary": "The brain resists a large change but accepts a tiny one. Small steps lower the emotional cost of starting, which is the hardest part. Once started, the mind often continues because beginning changes the mood. Tiny habits work with the brain's natural laziness instead of fighting it.",
+        "example": "A person who dreads writing sits down just to write one sentence. Most days, the sentence becomes a paragraph.",
+        "action": "Start your mini habit right now. Do the smallest version in front of you and stop if you want."
+      },
+      {
+        "title": "Build the Streak, Not the Intensity",
+        "chapter": "Part 3: The Mini Habit Loop",
+        "summary": "A streak gives clear evidence of progress and protects identity: I am someone who does this daily. Missing a day matters less than giving up after missing. The mini requirement makes a streak easier to keep, and the streak itself becomes a reason not to skip.",
+        "example": "Guise made a mark on a calendar for each day he completed at least one push-up. Seeing the chain grow made skipping feel expensive.",
+        "action": "Make a simple seven-day grid for your habit. Mark it today after you do the minimum."
+      },
+      {
+        "title": "Reward and Identity",
+        "chapter": "Part 4: Anchoring",
+        "summary": "Habits stick when they feel like part of who you are. Celebrate each small completion, even briefly. The mini habit also creates a positive identity: I am a reader, I am a mover. Small acts repeated become evidence of the new self.",
+        "example": "After one page, Guise nods and says, I am a reader. That small pride keeps the habit alive on days when motivation is gone.",
+        "action": "After you do your minimum today, take one breath and say quietly, I am the kind of person who does this."
+      },
+      {
+        "title": "Bonus Reps and Patience",
+        "chapter": "Part 5: Extra Reps",
+        "summary": "Some days you feel energy and can do extra. That is a bonus, not a new requirement. Keeping the required target small protects the habit during tired or stressful weeks. Over months, the tiny habit can grow, but only when it feels natural, not as a punishment.",
+        "example": "A mini walk of five minutes some days turns into a twenty-minute walk. The next day the requirement is still five minutes, so the habit survives.",
+        "action": "After your minimum, do extra only if you feel like it today. Do not raise the target for a full week."
+      }
+    ],
+    "actionPlan": [
+      "Write one mini habit in ten words or fewer.",
+      "Link it to an existing daily action such as brushing teeth or tea.",
+      "Do the smallest version today and mark a seven-day grid.",
+      "Celebrate each completion with one quiet encouraging sentence.",
+      "Keep the minimum small for a full week before adding anything."
+    ],
+    "caveat": "Tiny habits build consistency, not big quick results. Add more only after the habit is stable, and get medical advice before new exercise if you have health risks.",
+    "graveLink": "",
+    "cover": "assets/covers/mini-habits.jpg"
+  },
+  {
+    "id": "bounce",
+    "title": "Bounce",
+    "author": "Matthew Syed",
+    "year": 2010,
+    "category": "Mindset",
+    "readTime": "9 min",
+    "tagline": "Champions are made by purposeful practice, not born with a gift. Talent is a story we tell after the work.",
+    "oneLiner": "Matthew Syed, table tennis champion turned writer, explores how practice, feedback and opportunity create excellence.",
+    "bigIdea": "Syed examines the 'talent myth': the belief that great performers are simply born. He shows that elite performance usually comes from thousands of hours of purposeful practice, guided by feedback, in a supportive environment. Opportunity matters too: birth dates, coaches and resources shape who gets to practise. The hopeful message is that improvement is open to almost everyone who practises in the right way.",
+    "quotes": [
+      "The talent myth is not only wrong, it is dangerous. It stops people from trying.",
+      "Practice does not make perfect. Perfect practice, with feedback, makes progress."
+    ],
+    "lessons": [
+      {
+        "title": "The Talent Myth",
+        "chapter": "Chapter 1: The Talent Myth",
+        "summary": "We call great performers gifted because it explains their success in one word. Syed shows the word hides years of work. Mozart practised intensely from childhood; top athletes trained daily for years. Believing in pure talent can make us give up too early when progress feels slow.",
+        "example": "Children born early in the school year are more likely to be picked for sports teams because they are bigger. They then get more coaching and become the 'talented' ones.",
+        "action": "Pick one skill you have called yourself bad at. Write what practice you have actually tried so far."
+      },
+      {
+        "title": "Purposeful Practice",
+        "chapter": "Chapter 2: The Power of Practice",
+        "summary": "Mere repetition is not enough. Purposeful practice has a clear target, pushes just past current ability, gives fast feedback and repeats the weak part. It is often uncomfortable because the brain is being stretched. Comfortable repetition keeps you at the same level.",
+        "example": "A tennis player who only plays friendly matches improves slowly. One who drills a weak backhand with a coach's feedback for months fixes the weakness.",
+        "action": "Find the weakest part of a skill you care about. Spend fifteen minutes practising only that part today."
+      },
+      {
+        "title": "Feedback and Coaches",
+        "chapter": "Chapter 3: The Feedback Loop",
+        "summary": "Deliberate practice needs a mirror. A coach, a recording or a clear result shows what actually happened, not what you felt. Great performers seek honest feedback and change one thing at a time. Without feedback, errors become habits.",
+        "example": "Syed's coach made him practise a single stroke thousands of times and corrected small movements immediately, instead of letting mistakes settle.",
+        "action": "Record yourself doing your skill for two minutes, or ask someone skilled to watch. Write down one correction."
+      },
+      {
+        "title": "The Ten-Year Rule",
+        "chapter": "Chapter 4: The Ten-Year Rule",
+        "summary": "Most elite performers need around ten years of intense, structured practice. The pattern is so common across chess, music and sport that it suggests excellence needs time. There are no shortcuts, but the time is not wasted. It is the route.",
+        "example": "The best violinists in a famous study had accumulated around ten thousand hours of practice by their twenties, while average players had far fewer hours.",
+        "action": "Choose one skill and plan a realistic weekly practice schedule of at least three short sessions."
+      },
+      {
+        "title": "Opportunity and Luck",
+        "chapter": "Chapter 5: Opportunity",
+        "summary": "Practice needs chances. Great coaches, good facilities, supportive parents and lucky breaks decide who gets to practise enough. Syed warns against reading success as pure individual merit. It is a mix of effort and opportunity. Notice your chances and help create chances for others.",
+        "example": "A child born in a sports-famous city with a coach as a neighbour gets an advantage before any hard work begins.",
+        "action": "Look for one new opportunity to learn your skill, such as a group, a mentor or a class. Join or ask this week."
+      },
+      {
+        "title": "Beliefs That Help Growth",
+        "chapter": "Chapter 6: Belief",
+        "summary": "What we believe about ability changes our effort. If we think skill is fixed, failure proves we are not good enough. If we see skill as trainable, failure becomes information. Syed shows that famous performers often used setbacks as fuel, not as verdicts.",
+        "example": "After a heavy defeat, a player reviews the match and returns to training with one clear goal. The loss becomes the reason for the next improvement.",
+        "action": "After your next mistake, write one sentence starting with 'Next time I will practise'. Then do it."
+      }
+    ],
+    "actionPlan": [
+      "List one skill you believed was pure talent and record your actual practice time.",
+      "Design a twenty-minute drill for the weakest part of that skill.",
+      "Get feedback from a coach, friend or video every week.",
+      "Keep a simple log of practice and one correction each session.",
+      "Find one new opportunity that lets you practise with better feedback."
+    ],
+    "caveat": "Not everyone has equal chances or support. The book's message is hope for improvement through practice, not blame for people who had fewer doors.",
+    "graveLink": "",
+    "cover": "assets/covers/bounce.jpg"
+  },
+  {
+    "id": "walden",
+    "title": "Walden",
+    "author": "Henry David Thoreau",
+    "year": 1854,
+    "category": "Philosophy",
+    "readTime": "9 min",
+    "tagline": "Live deliberately. Thoreau's two years in a cabin as an experiment in simplicity, attention and freedom.",
+    "oneLiner": "Thoreau's account of living simply in nature and asking what a life of one's own actually costs.",
+    "bigIdea": "Thoreau went to a small cabin by Walden Pond to test whether he could live with less and see more. He found that most people spend their lives paying for things they do not need, in jobs they do not love. Simplifying life is not poverty for its own sake. It frees time, attention and courage. The book is a practical experiment in wakefulness: notice the world, question your habits, and choose your own path.",
+    "quotes": [
+      "I went to the woods because I wished to live deliberately, to front only the essential facts of life.",
+      "It is not enough to be busy. The question is: what are we busy about?"
+    ],
+    "lessons": [
+      {
+        "title": "Live Deliberately",
+        "chapter": "Economy",
+        "summary": "Thoreau asks what your life costs in hours and years. Many people work to buy comfort and then need more comfort because they are tired. He suggests choosing what you actually need before letting society choose your wants. A deliberate life begins with clear questions.",
+        "example": "Thoreau calculates the real cost of a house in labour, not only money. He asks whether a smaller, simpler shelter would free years for other things.",
+        "action": "Write your three biggest monthly expenses. For each, ask what it really costs in work hours and whether it adds freedom or weight."
+      },
+      {
+        "title": "Simplify, Simplify",
+        "chapter": "Where I Lived, and What I Lived For",
+        "summary": "Fewer possessions and fewer obligations make room for attention. Thoreau's cabin was small and plain. He cooked simply and walked daily. Simplifying is not about doing nothing; it is about removing noise so that what matters becomes visible and possible.",
+        "example": "Thoreau built a small cabin for very little money and worked only a few weeks of the year for his basic needs, leaving time to read, walk and write.",
+        "action": "Remove one possession or one commitment that drains you this week. Notice the space it leaves."
+      },
+      {
+        "title": "Read the World Closely",
+        "chapter": "Reading and Sounds",
+        "summary": "Thoreau was a careful observer of seasons, animals, weather and his own moods. Walking without a destination trained attention. Nature became a teacher and a source of quiet. The practical lesson is to slow down enough to notice what is actually in front of you.",
+        "example": "He watched the pond freeze and thaw, listened to birds and recorded the changing sounds of the seasons, finding a whole world in one small place.",
+        "action": "Walk for fifteen minutes today without your phone. Write three specific things you observed."
+      },
+      {
+        "title": "The Cost of Conformity",
+        "chapter": "Conclusion",
+        "summary": "Most people follow inherited paths: same work, same purchases, same opinions. Thoreau warns that this can feel safe but leaves you living someone else's life. He does not demand rebellion. He asks you to test every inherited rule against your own experience and conscience.",
+        "example": "Neighbours thought his simple cabin and daily walks were odd. Thoreau found the conventional race for status far stranger and more exhausting.",
+        "action": "Pick one thing you do only because everyone around you does it. Ask whether you would choose it on your own."
+      },
+      {
+        "title": "Solitude and Company",
+        "chapter": "Solitude and Visitors",
+        "summary": "Thoreau valued time alone, but he was not a hermit. He had visitors and went to town. Time alone helped him think and hear himself. Company gave warmth and exchange. The balance matters more than choosing one extreme.",
+        "example": "He spent long mornings alone writing and walking, and welcomed visitors in the afternoon, including a woodcutter and friends from town.",
+        "action": "Set aside thirty minutes alone today without screens. Then call or meet one person you enjoy."
+      },
+      {
+        "title": "Wake Up",
+        "chapter": "Conclusion",
+        "summary": "The deepest message of Walden is to stay awake to your own life. Do not sleepwalk through routine. Ask what you want, what you fear and what you would do if you trusted your own values. Life is an experiment, and you are allowed to run it consciously.",
+        "example": "Thoreau left the pond after two years because he had learned what he came to learn. He did not make the cabin a permanent prison.",
+        "action": "Write one question about your own life that you have been avoiding. Give it ten minutes of honest thought today."
+      }
+    ],
+    "actionPlan": [
+      "List your major expenses and what each really costs in work hours.",
+      "Remove one object or commitment this week.",
+      "Take a phone-free walk and record three things you notice.",
+      "Question one inherited habit and decide if it is truly yours.",
+      "Balance one block of solitude with one real conversation."
+    ],
+    "caveat": "Thoreau's experiment was possible because of land, education and social support. Use the questions, not as a demand to copy his cabin life.",
+    "graveLink": "",
+    "cover": "assets/covers/walden.jpg"
+  },
+  {
+    "id": "myth-of-sisyphus",
+    "title": "The Myth of Sisyphus",
+    "author": "Albert Camus",
+    "year": 1942,
+    "category": "Philosophy",
+    "readTime": "8 min",
+    "tagline": "Life has no built-in meaning. The question is whether you can still live it fully, with open eyes.",
+    "oneLiner": "Camus examines the absurd, the human need for meaning against a silent universe, and the choice to keep going.",
+    "brand": "",
+    "bigIdea": "Camus starts from the feeling that life is meaningless, which he calls the absurd. We long for clarity and purpose, but the universe gives no answer. He rejects both suicide and false comfort. The free person accepts the absurd, lives without pretending, and creates meaning through action, love and attention. Sisyphus, condemned to roll a rock forever, becomes an image of stubborn, clear-eyed joy.",
+    "quotes": [
+      "One must imagine Sisyphus happy.",
+      "Should I kill myself, or have a cup of coffee?"
+    ],
+    "lessons": [
+      {
+        "title": "The Absurd Is a Confrontation",
+        "chapter": "An Absurd Reasoning",
+        "summary": "The absurd is not the world being meaningless on its own. It is the clash between humans wanting meaning and a silent universe. Once you see it, you cannot unsee it. Camus says that is not a reason to despair; it is the starting point for living honestly.",
+        "example": "A person asks why they work, love and plan, and feels no cosmic answer returning. The feeling is uncomfortable but also honest.",
+        "action": "Write one big question you are afraid to admit has no easy answer. Sit with it for five minutes without grabbing a distraction."
+      },
+      {
+        "title": "Do Not Escape Into False Hope",
+        "chapter": "The Absurd and Philosophy",
+        "summary": "Camus criticises philosophies and religions that remove the absurd by promising a hidden plan. He calls it philosophical suicide: a leap away from the hard truth. His proposal is to stay with the tension and keep living, without inventing guarantees.",
+        "example": "When something painful happens, a person may grab any neat explanation that makes it feel planned. Camus asks us to stay with uncertainty and act anyway.",
+        "action": "Notice one time you used a neat explanation to escape discomfort. Write what you actually knew and what you were avoiding."
+      },
+      {
+        "title": "Live Without Appeal",
+        "chapter": "Absurd Freedom",
+        "summary": "If no cosmic purpose is given, you are free from the pressure to fulfil one. Camus calls this living without appeal. You pay attention to this life, not a later reward. This freedom is demanding: every choice becomes yours to own.",
+        "example": "A person stops waiting for the 'right' purpose to arrive and starts taking care of the person in front of them and the work in their hands.",
+        "action": "Choose one act of care today that needs no reward or recognition. Do it quietly."
+      },
+      {
+        "title": "The Present Moment",
+        "chapter": "The Present",
+        "summary": "Absurd freedom is not a licence for despair or a cult of pleasure. It asks you to live with intensity now: in work, friendship, art, love and even struggle. Because there is no guaranteed tomorrow, today's experience becomes valuable in itself.",
+        "example": "Sisyphus rolling the rock is not only punishment. In Camus's reading, he owns his task, sees it clearly and keeps going with a kind of defiance and joy.",
+        "action": "Do one ordinary task today with full attention. Notice the texture of the act instead of rushing to finish."
+      },
+      {
+        "title": "Rebellion Without Bitterness",
+        "chapter": "The Absurd Hero",
+        "summary": "Camus rejects despair and cruelty. The absurd person rebels by continuing to live and by refusing both false hope and nihilism. Dostoevsky's characters and Sisyphus show that the struggle itself gives a person something to stand on.",
+        "example": "Camus says the struggle toward the heights is enough to fill a human heart. The rock is heavy, but the person is not defeated by pretending it is light.",
+        "action": "When something feels pointless today, do it anyway with one small act of care, and note how it feels."
+      },
+      {
+        "title": "Imagine Sisyphus Happy",
+        "chapter": "The Myth",
+        "summary": "The gods punished Sisyphus by making him roll a rock uphill forever. Camus imagines him at the moment the rock rolls back down, standing above it and choosing to walk down and begin again. His happiness is not foolish optimism. It is the clear-eyed choice to keep going without illusions.",
+        "example": "A person who knows life is not fair still takes care of their health, their work and their friends with honesty and humour.",
+        "action": "Write one thing you keep doing despite its difficulty and one reason it still matters to you."
+      }
+    ],
+    "actionPlan": [
+      "Sit for five minutes with one difficult question without distracting yourself.",
+      "Notice one false comfort you reach for and name it honestly.",
+      "Do one quiet act of care with no reward or recognition.",
+      "Pick one ordinary task and do it with full attention today.",
+      "Write one reason your daily struggle still matters to you."
+    ],
+    "caveat": "Camus writes about suicide as a philosophical question. If you feel hopeless or unsafe, this book is not a substitute for talking to a doctor or a crisis helpline.",
+    "graveLink": "",
+    "cover": "assets/covers/myth-of-sisyphus.jpg"
+  },
+  {
+    "id": "nicomachean-ethics",
+    "title": "Nicomachean Ethics",
+    "author": "Aristotle",
+    "year": -340,
+    "category": "Philosophy",
+    "readTime": "10 min",
+    "tagline": "Happiness is not a feeling. Aristotle says it is a life of activity shaped by good character and right habits.",
+    "oneLiner": "Aristotle's guide to good character: virtue as a middle path, chosen by habit and confirmed by friendship and practical wisdom.",
+    "bigIdea": "For Aristotle, everyone aims at happiness, but happiness is not pleasure or luck. It is flourishing through excellent activity across a whole life. Character is built by habits. Each virtue sits between two vices: courage between cowardice and recklessness, generosity between stinginess and waste. Practical wisdom lets us judge the right action in the specific situation. Good friends and a good society help us live well.",
+    "quotes": [
+      "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+      "Happiness depends upon ourselves."
+    ],
+    "lessons": [
+      {
+        "title": "Happiness Is Activity",
+        "chapter": "Book I",
+        "summary": "Happiness is the goal of life, but Aristotle does not mean a cheerful mood. It is living well and doing well, over a complete life. A person who sleeps through life or enjoys pleasure without purpose is not fully happy. The key is using your abilities with excellence.",
+        "example": "A skilled craftsman who works carefully and teaches others experiences a different happiness from someone who only seeks comfort.",
+        "action": "List three activities that make you feel alive and purposeful. Schedule one of them this week."
+      },
+      {
+        "title": "Virtue Is a Middle Path",
+        "chapter": "Book II",
+        "summary": "Every virtue sits between too little and too much. Courage lies between cowardice and recklessness. Friendliness lies between being difficult and being agreeable to a fault. The middle is relative to the situation, not a mathematical average. It keeps us from extremes.",
+        "example": "When a friend makes a mistake, saying nothing may come from fear, while harsh public shaming comes from anger. Honest private correction sits in between.",
+        "action": "Think of one recent reaction. Write what the two extremes were and what a measured response would have been."
+      },
+      {
+        "title": "Habits Make Character",
+        "chapter": "Book II",
+        "summary": "We become just by doing just acts, brave by doing brave acts. A single action does not build character; repetition does. Early habits matter because they shape taste and ease. Good character is trained more than it is taught.",
+        "example": "A person who tells small truths each day finds it easier to tell a hard truth when it matters, because honesty has become a habit.",
+        "action": "Choose one small virtue, such as punctuality or gentleness, and practise it three times today."
+      },
+      {
+        "title": "Practical Wisdom",
+        "chapter": "Book VI",
+        "summary": "Rules cannot cover every case. Practical wisdom is the ability to see the particular situation clearly and choose the right action. It grows with experience, reflection and good examples. It is the guide that keeps other virtues from becoming rigid or careless.",
+        "example": "A doctor may know the general rule to tell patients the truth, yet choose the timing and words with care so the patient can hear it.",
+        "action": "Before your next difficult choice, ask three questions: what is happening, who is affected, what action fits here now?"
+      },
+      {
+        "title": "Friendship Is a Virtue",
+        "chapter": "Books VIII-IX",
+        "summary": "Aristotle describes friendships of utility, pleasure and virtue. Only the last is deep and lasting: you love the person for who they are and want their good. Such friends help each other grow and are necessary for a happy life. They are not a luxury.",
+        "example": "A utility friend helps you get a job and drifts away. A virtue friend stays when the job is gone and tells you hard truths for your own good.",
+        "action": "Message one friend you respect for who they are. Spend real time together without a practical purpose."
+      },
+      {
+        "title": "Contemplation and the Good Life",
+        "chapter": "Book X",
+        "summary": "The highest activity, Aristotle says, is contemplation: using reason to understand the world. It is not the same as idle thinking. It is the deep use of our highest capacity, supported by health, friends and enough material security. A complete life includes both action and reflection.",
+        "example": "Aristotle sees a person who studies, serves the community and enjoys friends as living fully, not choosing one part against the others.",
+        "action": "Spend twenty minutes reading or studying something deep today, then apply one idea to your work or relationships."
+      }
+    ],
+    "actionPlan": [
+      "Name your idea of a good life in three sentences, not just happy feelings.",
+      "Find the middle between two extremes in one repeating conflict.",
+      "Practise one small virtue three times today.",
+      "Ask what the situation, people and timing require before a hard choice.",
+      "Invest in one deep friendship with time and honesty."
+    ],
+    "caveat": "Aristotle wrote for free men in ancient Greece and excluded women and slaves from full citizenship. Keep the ethics as a lens and reject the exclusions.",
+    "graveLink": "",
+    "cover": "assets/covers/nicomachean-ethics.jpg"
+  },
+  {
+    "id": "genealogy-of-morals",
+    "title": "On the Genealogy of Morals",
+    "author": "Friedrich Nietzsche",
+    "year": 1887,
+    "category": "Philosophy",
+    "readTime": "9 min",
+    "tagline": "Where did our ideas of good and evil come from? Nietzsche digs under morality and finds power, resentment and history.",
+    "oneLiner": "Nietzsche's three essays on the origins of moral values and the hidden forces that shaped them.",
+    "bigIdea": "Nietzsche does not ask whether a moral rule is true. He asks where it came from and who benefits. He argues that modern morality, especially the idea that weakness is good and strength is evil, grew out of resentment and a historical shift in power. His aim is not to remove all values but to make us question inherited ones and create values that affirm life, strength and responsibility.",
+    "quotes": [
+      "We have to be willing to question our values. Where do they come from, and what do they cost?",
+      "That which does not kill us makes us stronger."
+    ],
+    "lessons": [
+      {
+        "title": "Ask Where Values Come From",
+        "chapter": "Preface",
+        "summary": "Nietzsche says we treat good and evil as fixed truths, but they have histories. Moral ideas were shaped by groups, power and emotion. Asking about origins does not automatically make a value false, but it turns blind obedience into conscious choice.",
+        "example": "A community may call patience a virtue because it helps the powerful keep control. The same patience may also be wise in a specific situation. You have to look at both.",
+        "action": "Pick one rule you follow without thinking. Ask who taught it to you and what purpose it served for them."
+      },
+      {
+        "title": "Good and Bad, Good and Evil",
+        "chapter": "First Essay",
+        "summary": "Nietzsche contrasts an older noble way of valuing, good versus bad, with a later priestly way, good versus evil. The older code admired strength and excellence. The newer code often praised humility and suffering while condemning vitality. Each has its own psychology and blind spots.",
+        "example": "A warrior culture honours courage and achievement. A religious movement praises the humble and promises the powerful will be humbled. Both shape what people admire.",
+        "action": "List one value you admire and ask whether it comes from strength or from fear. Keep what you can defend."
+      },
+      {
+        "title": "Resentment and the Slave Revolt",
+        "chapter": "First Essay",
+        "summary": "Nietzsche argues that resentment can flip values: what we cannot have we call evil, and our own weakness we call good. This is not a reason to hate the weak. It is a warning to check whether your moral judgments are really reasoned or come from envy and hurt.",
+        "example": "Someone who feels excluded may call ambitious people greedy and call their own inaction purity. The judgment soothes the wound but hides the truth.",
+        "action": "When you criticise someone, pause and ask if envy is part of it. Write the fairest version of their achievement."
+      },
+      {
+        "title": "Guilt and Responsibility",
+        "chapter": "Second Essay",
+        "summary": "Nietzsche explores how memory, promises and debt created guilt. To live in society we must be able to make promises and remember them. Guilt becomes a deep internal judge. He asks whether we can take responsibility without being crushed by endless self-blame.",
+        "example": "A person who keeps every small promise builds trust. One who breaks them and hates himself for it may be less useful than one who repairs the damage and learns.",
+        "action": "Make one clear promise to yourself today and keep it. If you break a promise, plan a repair instead of just feeling guilty."
+      },
+      {
+        "title": "The Ascetic Ideal",
+        "chapter": "Third Essay",
+        "summary": "Nietzsche examines the ascetic ideal: denying pleasure, body and ambition for a higher purpose. He sees truth in discipline but warns that self-denial can become a fear of life. People often prefer a clear purpose based on suffering to no purpose at all.",
+        "example": "A student who punishes himself with all-nighters may look disciplined, yet learns less than one who studies steadily and rests. Discipline should serve life.",
+        "action": "Check one hard routine you follow. Decide whether it serves your growth or only makes you feel worthy."
+      },
+      {
+        "title": "Create Values, Do Not Just Inherit",
+        "chapter": "Preface and Closing",
+        "summary": "Nietzsche's challenge is to become a person who questions and chooses values with courage and responsibility. This is not a call to cruelty. He attacks both blind conformity and the leveling of all excellence. A free spirit can honour good traditions and still test them.",
+        "example": "A person keeps the honesty learned from family while rejecting an old prejudice. The new life is inherited and chosen at the same time.",
+        "action": "Write one value you keep because it is good, not only because it is given. Live it visibly this week."
+      }
+    ],
+    "actionPlan": [
+      "List one inherited rule and question where it came from.",
+      "Check criticism of others for hidden envy.",
+      "Keep one promise today and repair quickly if you fail.",
+      "Review one harsh routine and remove self-punishment from it.",
+      "Name one value you choose consciously and act on it."
+    ],
+    "caveat": "Nietzsche is easy to misread and was misused by political movements. Read him as a critic of conformity, not as a guide to contempt for other people.",
+    "graveLink": "",
+    "cover": "assets/covers/genealogy-of-morals.jpg"
+  },
+  {
+    "id": "wherever-you-go",
+    "title": "Wherever You Go, There You Are",
+    "author": "Jon Kabat-Zinn",
+    "year": 1994,
+    "category": "Mind & Spirit",
+    "readTime": "9 min",
+    "tagline": "Mindfulness is not escaping life. It is showing up for the one you have, one breath at a time.",
+    "oneLiner": "Jon Kabat-Zinn's practical guide to mindfulness: paying attention on purpose, without judgment, in daily life.",
+    "bigIdea": "Kabat-Zinn, who brought mindfulness into medicine, explains that attention can be trained. Most of the time we run on automatic pilot, eating while scrolling and worrying while walking. Mindfulness means noticing the present moment with kindness and curiosity. Practice is not a special mood; it is sitting, breathing, walking and listening with full awareness. It changes how we relate to stress and pain.",
+    "quotes": [
+      "You can't stop the waves, but you can learn to surf.",
+      "Wherever you go, there you are."
+    ],
+    "lessons": [
+      {
+        "title": "You Are Already There",
+        "chapter": "Part 1: The Bloom of the Present Moment",
+        "summary": "We often think the moment will be better somewhere else or later. Mindfulness begins when you arrive where you are. Notice your body, breath, sounds and thoughts without needing to fix them. This simple turning toward experience is the core practice.",
+        "example": "While washing dishes, you notice warm water, the smell of soap and the movement of your hands. The chore becomes ordinary life instead of a delay.",
+        "action": "Do one routine task with full attention today, noticing at least three physical sensations."
+      },
+      {
+        "title": "Attention Without Judgment",
+        "chapter": "Part 2: The Healing Power of Mindfulness",
+        "summary": "Judgment adds a second layer of pain: something goes wrong, and the mind says it should not be this way. Mindfulness notices the judgment and lets it pass. This is not approval of harm. It is seeing clearly without adding extra fighting and blame.",
+        "example": "During a difficult meeting, you notice your chest tighten and label it stress. You breathe and stay present, which helps you respond better.",
+        "action": "When you feel tense today, say quietly 'tension is here'. Breathe three times before acting."
+      },
+      {
+        "title": "The Breath as Anchor",
+        "chapter": "Part 3: The Breath",
+        "summary": "The breath is always with you and changes with stress. Paying attention to one full inhale and exhale returns you to the present. You do not need to control it. Just follow it gently, and when the mind wanders, notice and come back.",
+        "example": "At a red light, you take three slow breaths, feel your feet on the floor and arrive at work less rushed.",
+        "action": "Take five slow breaths now, feeling the inhale and exhale. Do this before each meal today."
+      },
+      {
+        "title": "The Body Speaks First",
+        "chapter": "Part 4: Body Scan",
+        "summary": "Stress and emotion show up in the body before words. A body scan moves attention slowly from head to feet, noticing tightness, warmth and numbness. You do not have to change anything. Seeing the body clearly helps release automatic tension.",
+        "example": "During a body scan, a person discovers clenched shoulders and a tight jaw that they had not noticed all day. Simply noticing lets them soften a little.",
+        "action": "Spend five minutes now scanning from head to toes. Pause at any tight area and breathe gently into it."
+      },
+      {
+        "title": "Working With Difficult Thoughts",
+        "chapter": "Part 5: Working With Difficulties",
+        "summary": "Thoughts are events, not orders. The mind repeats worries and stories about the past and future. Mindfulness lets you see a thought as a thought and choose whether to follow it. Difficult emotions are allowed to be here without taking over your actions.",
+        "example": "You notice the thought 'I will fail' before a presentation. You label it 'worry' and keep preparing, instead of quitting.",
+        "action": "When a worry repeats today, silently label it 'thinking' and return to one physical task."
+      },
+      {
+        "title": "Mindfulness in Daily Life",
+        "chapter": "Part 6: The Practice",
+        "summary": "Formal sitting helps, but the aim is to bring awareness into ordinary life: listening, eating, walking, parenting and working. Daily practice can be short and regular. Consistency matters more than long sessions, and kindness toward yourself keeps the habit alive.",
+        "example": "A father listens fully to his child for five minutes without checking his phone. The child notices the difference immediately.",
+        "action": "Choose one daily cue, such as brushing your teeth, and take three mindful breaths every time it happens."
+      }
+    ],
+    "actionPlan": [
+      "Do one routine chore with full attention today.",
+      "Take five slow breaths before each meal.",
+      "Scan your body for five minutes and soften one tight area.",
+      "Label one repeating worry as 'thinking' and return to the present.",
+      "Listen fully to one person for five minutes without interrupting."
+    ],
+    "caveat": "Mindfulness is not a cure for severe depression, trauma or anxiety. If sitting with difficult feelings makes you worse, seek a qualified mental health professional.",
+    "graveLink": "",
+    "cover": "assets/covers/wherever-you-go.jpg"
+  },
+  {
+    "id": "radical-acceptance",
+    "title": "Radical Acceptance",
+    "author": "Tara Brach",
+    "year": 2003,
+    "category": "Mind & Spirit",
+    "readTime": "9 min",
+    "tagline": "Stop fighting the moment. Acceptance is not giving up; it is making room for life as it is before you change it.",
+    "oneLiner": "Tara Brach's Buddhist-based guide to releasing shame and moving toward the pain we usually avoid.",
+    "bigIdea": "Brach says we carry a 'trance of unworthiness': the feeling that something is wrong with us. We armour ourselves and fight difficult feelings. Radical acceptance means turning toward what is here, with mercy, instead of pretending or escaping. It does not mean approving harm or passive resignation. It means seeing clearly first, then choosing wise action from a calmer heart.",
+    "quotes": [
+      "The curious paradox is that when I accept myself just as I am, then I can change.",
+      "Pain is not wrong. Suffering is pain plus the fight against it."
+    ],
+    "lessons": [
+      {
+        "title": "The Trance of Unworthiness",
+        "chapter": "Chapter 1: The Trance of Unworthiness",
+        "summary": "Many people secretly believe they are not good enough and build lives around proving worth. This trance makes us work too hard, please others and hide our true self. Seeing the trance as a trance is the first step toward freedom.",
+        "example": "A capable manager accepts extra work because she fears saying no will show she is not dedicated. Under the overwork is a quiet fear of being 'found out'.",
+        "action": "Write one thing you try to prove to others. Ask what you fear would happen if you stopped proving it."
+      },
+      {
+        "title": "What We Resist Persists",
+        "chapter": "Chapter 2: The Sacred Pause",
+        "summary": "When we push pain away, it grows stronger. The sacred pause means stop, notice what is happening and let the body relax a little before reacting. This is not doing nothing. It is creating space so the next action is chosen, not automatic.",
+        "example": "A person about to send an angry email pauses, notices a hot face and fast breath, and waits ten minutes. The reply becomes calm and clear.",
+        "action": "Before your next reaction, pause for three slow breaths and name what you feel."
+      },
+      {
+        "title": "Radical Acceptance Is Not Approval",
+        "chapter": "Chapter 3: Radical Acceptance",
+        "summary": "Acceptance means acknowledging the truth of the present moment without denial. It does not mean saying that abuse, injustice or a bad habit is fine. You accept what is here so you can respond wisely, not waste energy pretending it is not real.",
+        "example": "A person accepts that they are in debt by opening the bank app and writing the real number. The shame eases enough to make a payment plan.",
+        "action": "Face one fact you have been avoiding. Write the plain number or sentence without excuses."
+      },
+      {
+        "title": "Making Friends With Uncertainty",
+        "chapter": "Chapter 4: Befriending the Unreal",
+        "summary": "Fear likes certainty, but life keeps changing. Trying to control everything creates anxiety. Acceptance of uncertainty lets us act without guarantees. We can plan carefully and still hold the future lightly.",
+        "example": "A job seeker applies with care but cannot control the reply. He focuses on today's application and stays present instead of checking his phone constantly.",
+        "action": "Name one worry about the future. Do one practical step you can control, then set the worry aside for today."
+      },
+      {
+        "title": "Compassion and the Inner Critic",
+        "chapter": "Chapter 5: The Awakening of the Heart",
+        "summary": "The inner critic often repeats old judgments. Brach recommends the practice of compassion: putting a hand on your heart and speaking to yourself as you would to a suffering friend. This builds the courage to face mistakes without collapsing into shame.",
+        "example": "After a failed interview, a person puts a hand on her chest and says, this hurts, and I am still here. She learns one lesson and applies again.",
+        "action": "Put a hand on your heart after a mistake today and say, this is hard, and I can learn from it."
+      },
+      {
+        "title": "Freedom Through Awareness",
+        "chapter": "Chapter 6: Freeing Our True Self",
+        "summary": "When we stop hiding and judging, we can respond to life with more honesty and care. Practice is simple and repeated: notice, allow, investigate with kindness, then act. The goal is not perfect peace, but less inner war.",
+        "example": "A father notices irritation at his child, allows the feeling, asks what is really needed, and kneels down to listen instead of shouting.",
+        "action": "When a strong feeling comes today, name it, take three breaths, ask what the kind response is, and do that."
+      }
+    ],
+    "actionPlan": [
+      "Notice one moment of trying to prove yourself and pause.",
+      "Pause for three breaths before an angry or fearful reaction.",
+      "Face one avoided fact and write it plainly.",
+      "Take one practical action on a worry, then release the result.",
+      "Speak to yourself as kindly as you would to a friend after a mistake."
+    ],
+    "caveat": "Acceptance should never mean staying in dangerous or abusive situations. If you are unsafe, seek help and safety first; this book is a practice for healing, not a passivity rule.",
+    "graveLink": "",
+    "cover": "assets/covers/radical-acceptance.jpg"
+  },
+  {
+    "id": "miracle-of-mindfulness",
+    "title": "The Miracle of Mindfulness",
+    "author": "Thich Nhat Hanh",
+    "year": 1975,
+    "category": "Mind & Spirit",
+    "readTime": "8 min",
+    "tagline": "Wash the dishes to wash the dishes. A gentle manual for being fully alive in ordinary moments.",
+    "oneLiner": "Thich Nhat Hanh's simple letter on mindfulness: breathing, walking, washing and eating with full attention.",
+    "bigIdea": "Thich Nhat Hanh, a Vietnamese Zen teacher, wrote this short book as a letter to friends. Its message is simple: peace is not found after the chores are finished. It is available while doing the chores. Mindful breathing, slow walking and washing dishes with attention turn everyday life into practice. You do not need a special place or extra time. You need to be present in what you are already doing.",
+    "quotes": [
+      "While washing the dishes, one should only be washing the dishes.",
+      "Breathing in, I calm my body. Breathing out, I smile."
+    ],
+    "lessons": [
+      {
+        "title": "Washing the Dishes",
+        "chapter": "Chapter 1: The Essential Discipline",
+        "summary": "If you wash dishes while thinking about tea, you are not really washing dishes. You miss the dishes and the tea. Doing one thing at a time sounds simple, yet it relaxes the mind. Attention is the practice, and the task in front of you is the teacher.",
+        "example": "A person rushing through morning dishes becomes calmer after deciding to feel the water and soap for two minutes, then starts work less scattered.",
+        "action": "Do one daily task today with no phone, music or rushing. Notice when your mind wanders and come back."
+      },
+      {
+        "title": "Mindful Breathing",
+        "chapter": "Chapter 2: The Miracle of Mindful Breathing",
+        "summary": "The breath is the bridge between body and mind. Following one breath in and out calms the body. You do not need to force deep breaths. Just notice the natural breath, then try gentle longer exhales. This can be done while waiting, walking or sitting.",
+        "example": "While waiting for a bus, a person follows ten breaths instead of checking the phone. The wait feels less tense and the bus comes soon enough.",
+        "action": "Take ten natural breaths now. Count each exhale from one to ten, then start again if the mind wanders."
+      },
+      {
+        "title": "Walking Meditation",
+        "chapter": "Chapter 3: Walking Meditation",
+        "summary": "Walking can be meditation. Slow down enough to feel each step and connect it to a calm breath. Walking without a rush turns a commute or a short break into rest. The aim is not to reach a place but to arrive where you are.",
+        "example": "Walking from the office to lunch, a person takes twenty slow steps and feels the feet on the ground. The tightness in the shoulders softens.",
+        "action": "Walk for five minutes today at a slightly slower pace and match each step to a gentle breath."
+      },
+      {
+        "title": "The Present Is a Wonderful Moment",
+        "chapter": "Chapter 4: The Present Moment",
+        "summary": "The past is memory and the future is imagination. Worries pull us away from what is actually happening. Mindfulness does not deny planning; it asks you to plan with a clear mind and then return to the present. The present moment is the only place life is happening.",
+        "example": "A person eating dinner while worrying about tomorrow tastes nothing. Setting a rule to eat without screens brings back taste and conversation.",
+        "action": "Eat one meal today without any screen. Notice the first three bites slowly."
+      },
+      {
+        "title": "Caring for Anger",
+        "chapter": "Chapter 5: Caring for Anger",
+        "summary": "Anger is like a storm. Fighting it or acting it out makes it worse. Thich Nhat Hanh teaches to recognize anger like a mother noticing a crying baby. Breathe through it, hold it gently, and wait for calm before speaking. You can use a simple phrase like 'breathing in, I know anger is here'.",
+        "example": "A person's colleague takes credit for her work. She breathes and walks before speaking. The next day she calmly raises the facts in private and gets credit restored.",
+        "action": "Next time anger rises, say silently 'I know anger is here' and take ten slow breaths before responding."
+      },
+      {
+        "title": "Everyday Life as Practice",
+        "chapter": "Chapter 6: The Practice",
+        "summary": "Mindfulness does not need a retreat or special equipment. Set aside a short time daily for sitting and breathing, and use ordinary cues to return to the present the rest of the day. The practice works best when it is gentle and regular, not a strict performance.",
+        "example": "A busy parent practices five breaths at every red light and ten minutes of sitting before bed. The practice fits inside a life that has no free evenings.",
+        "action": "Choose three daily cues, such as waking, lunch and bedtime, for five mindful breaths each. Do it today."
+      }
+    ],
+    "actionPlan": [
+      "Do one task at a time with full attention each day.",
+      "Take ten natural breaths each morning and evening.",
+      "Walk five minutes slowly, matching steps to breath.",
+      "Eat one meal daily without screens.",
+      "Pause and take ten breaths before responding to anger."
+    ],
+    "caveat": "Mindfulness is gentle but not a replacement for medical or mental health care. If difficult feelings become overwhelming, get professional support.",
+    "graveLink": "",
+    "cover": "assets/covers/miracle-of-mindfulness.jpg"
+  },
+  {
+    "id": "mastery-of-love",
+    "title": "The Mastery of Love",
+    "author": "Don Miguel Ruiz",
+    "year": 1999,
+    "category": "Love & Relationships",
+    "readTime": "8 min",
+    "tagline": "Love is not about finding someone perfect. It is about healing the fear you bring to the relationship.",
+    "oneLiner": "Don Miguel Ruiz's Toltec-inspired guide to self-love, emotional wounds and loving without control.",
+    "bigIdea": "Ruiz draws on Toltec wisdom to explain that most relationship pain comes from old wounds and the story we build around them. We expect a partner to heal us, then feel betrayed when they are human. Real love begins with self-respect and taking responsibility for our own happiness. Healthy love gives freedom, not possession. Trust is built by honesty, not by controlling another person.",
+    "quotes": [
+      "Love is life. If you love yourself, you will love everyone around you.",
+      "You cannot control another person's heart by force. You can only offer yours."
+    ],
+    "lessons": [
+      {
+        "title": "You Are Not Broken",
+        "chapter": "Chapter 1: The Wounded Mind",
+        "summary": "Ruiz says we learn to judge ourselves as not good enough, then seek someone to complete us. This wound creates jealousy, fear and control. Healing begins by seeing that you are whole as you are. You can change behaviour without hating yourself.",
+        "example": "A person who feels unworthy checks a partner's phone. The check is driven by old fear, not by evidence that the partner has lied.",
+        "action": "Write one sentence about a fear you bring to close relationships. Ask what old experience it comes from."
+      },
+      {
+        "title": "Love Is Not Possession",
+        "chapter": "Chapter 2: The Mastery of Love",
+        "summary": "We often say 'you are mine' as if love were ownership. Ruiz says love is freedom. A partner is not property. Love can give without demanding payment. When you stop trying to control, you make room for real affection and respect.",
+        "example": "A partner who delivers surprise gifts to keep score becomes less resentful when they give only when they truly want to, with no bill attached.",
+        "action": "Do one caring act for someone today with no expectation of anything back. Notice if you secretly keep score."
+      },
+      {
+        "title": "Heal Your Own Wound",
+        "chapter": "Chapter 3: The Healing",
+        "summary": "We often blame partners for reopening old wounds. Ruiz says the wound was already there. Taking responsibility means noticing your reaction, soothing your own fear and speaking honestly instead of attacking. The partner can support you, but cannot be your healer.",
+        "example": "A person who was abandoned feels panic when a partner is late. Instead of accusing, they say, I feel anxious when I cannot reach you. Please send a short message when you will be late.",
+        "action": "The next time you feel hurt, say what you feel and what you need in one calm sentence, without blame."
+      },
+      {
+        "title": "Ruins of Fear and Resentment",
+        "chapter": "Chapter 4: The Dream",
+        "summary": "Many relationships are built on an unspoken contract: I will love you if you become what I need. When the other person does not comply, resentment grows. Ruiz says make your needs clear, accept the other person as they are, and leave honestly if the relationship is harmful.",
+        "example": "A partner expects the other to give up friends after marriage. The hidden expectation creates fighting. Naming the expectation lets the couple decide if they are truly compatible.",
+        "action": "Write one hidden expectation you have of a close person. Decide whether to discuss it honestly or let it go."
+      },
+      {
+        "title": "Love and Respect Start With You",
+        "chapter": "Chapter 5: The Mastery of Self",
+        "summary": "You cannot give what you do not have. Self-respect means feeding your body, mind and boundaries. When you value yourself, you stop accepting mistreatment and stop mistreating others out of fear. Self-love is not selfish; it is the base of stable love.",
+        "example": "A person who starts sleeping on time and saying no to draining requests becomes calmer and more present with their partner and friends.",
+        "action": "Choose one act of self-respect today: rest, healthy food, a clear 'no' or a walk."
+      },
+      {
+        "title": "Honesty and Forgiveness",
+        "chapter": "Chapter 6: The Path",
+        "summary": "Honesty without love sounds like a weapon. Ruiz asks you to speak honestly and kindly, and to forgive yourself and others for being human. Forgiveness does not mean allowing ongoing harm. It means letting go of the poison you carry.",
+        "example": "A couple after a fight each apologise for their part and agree on one change. The fight becomes a repair, not a wound that repeats.",
+        "action": "Say one clean apology today: name what you did and what you will change. Forgive one old mistake you still punish yourself for."
+      }
+    ],
+    "actionPlan": [
+      "Name one fear you bring into relationships and where it was learned.",
+      "Give one gift or act of care today with no string attached.",
+      "Say what you feel and need in one calm, blame-free sentence.",
+      "Write one hidden expectation and decide whether to discuss it.",
+      "Practise one act of self-respect daily for a week."
+    ],
+    "caveat": "This book uses spiritual language and some broad claims about love and the mind. If a relationship includes violence, coercion or serious harm, seek safety and professional help.",
+    "graveLink": "",
+    "cover": "assets/covers/mastery-of-love.jpg"
+  },
+  {
+    "id": "how-to-read-a-book",
+    "title": "How to Read a Book",
+    "author": "Mortimer J. Adler & Charles Van Doren",
+    "year": 1972,
+    "category": "Reading & Learning",
+    "readTime": "9 min",
+    "tagline": "Reading is a skill. Learn to read on three levels, ask the right questions, and make a book truly yours.",
+    "oneLiner": "The classic guide to active reading: inspect, analyse, criticise and compare books across a subject.",
+    "bigIdea": "Adler and Van Doren say most reading is passive: the eyes move but the mind does not. Active reading has levels. Inspect a book to see what it is. Read analytically to understand its structure, key terms and arguments. Read critically to judge it. Read syntopically across several books on one question. A book is a teacher, and the reader must ask questions, take notes and argue back.",
+    "quotes": [
+      "Reading is thinking, and thinking is hard work.",
+      "A good book is one you can grow into, not only one you finish."
+    ],
+    "lessons": [
+      {
+        "title": "Read on Different Levels",
+        "chapter": "Part 1: The Dimensions of Reading",
+        "summary": "Reading is not one skill. We read for information, understanding and entertainment, and each needs a different effort. A book that stretches you asks for more than speed. Skimming has its place, but deep reading requires slowing down and asking questions.",
+        "example": "Skimming a news article is fine. Treating a serious argument about health or money the same way leaves you with opinions you cannot defend.",
+        "action": "Choose one important book. Decide today whether you are skimming for overview or reading for understanding, and match your pace."
+      },
+      {
+        "title": "Inspect a Book First",
+        "chapter": "Part 1: Inspectional Reading",
+        "summary": "Before reading fully, inspect the whole book: title, contents, preface, index, final chapter. Read a few paragraphs in key chapters. This gives you a map. You learn what kind of book it is and what question it answers before you drown in details.",
+        "example": "Opening a thick business book and reading the contents and final chapter shows the main argument in thirty minutes, so the middle chapters are easier to follow.",
+        "action": "Spend fifteen minutes inspecting the next book you read: contents, preface and last chapter. Write its main question in one sentence."
+      },
+      {
+        "title": "Ask Four Questions",
+        "chapter": "Part 2: Analytical Reading",
+        "summary": "A reader should ask: What is the book about overall? What is being said in detail and how? Is it true in whole or part? So what, and why does it matter? These questions turn reading from receipt of words into dialogue with an author.",
+        "example": "After a chapter on habits, you answer: the chapter claims cues drive behaviour and gives three studies. You ask whether the studies support the claim, and what you would change in your own routine.",
+        "action": "For your current book, write short answers to the four questions after the next chapter."
+      },
+      {
+        "title": "Find the Author's Argument",
+        "chapter": "Part 2: Terms, Propositions, Arguments",
+        "summary": "To understand a book, find its key terms and main claims. Authors often make one central argument supported by reasons. Outline the book in your own words, chapter by chapter. If you cannot state the argument, you have not yet understood it.",
+        "example": "You outline a book into three sections: problem, principle and method. Writing the outline reveals which chapter is only example and which carries the main proof.",
+        "action": "Outline one chapter in five bullet points, using only your own words."
+      },
+      {
+        "title": "Read Critically Without Fighting",
+        "chapter": "Part 3: Critical Reading",
+        "summary": "You must understand before you judge. Say what the author says before saying whether they are right. Criticise only when the author is uninformed, mistaken or illogical, and give reasons. A good reader can disagree and still learn deeply from the book.",
+        "example": "A reader writes: I understand the author argues X, but the study cited covers only students aged 18-22, so the claim about all adults is too strong. This is clear and useful.",
+        "action": "For one claim you doubt, write the author's argument fairly in two sentences before your objection."
+      },
+      {
+        "title": "Read Across Books",
+        "chapter": "Part 4: Syntopical Reading",
+        "summary": "The highest reading level compares several books on one question. You find terms each author uses, identify where they disagree, and build a picture larger than any single book. This is how a reader becomes more than a consumer of other people's opinions.",
+        "example": "Reading three books on sleep, you compare what each says about caffeine, screens and shift work, and notice where their advice agrees and where it conflicts.",
+        "action": "Choose one question you care about. Read two books or articles from different views and list where they agree and disagree."
+      }
+    ],
+    "actionPlan": [
+      "Inspect a book before reading: contents, preface and last chapter.",
+      "Write its main question in one sentence.",
+      "Outline one chapter in your own words.",
+      "Ask whether you accept each main claim, and why or why not.",
+      "Read two books on one question and compare their answers."
+    ],
+    "caveat": "The book is long and old-fashioned in places, with some dated examples. Use its questions and levels; skip its more rigid prescriptions.",
+    "graveLink": "",
+    "cover": "assets/covers/how-to-read-a-book.jpg"
+  },
+  {
+    "id": "structure-of-scientific-revolutions",
+    "title": "The Structure of Scientific Revolutions",
+    "author": "Thomas S. Kuhn",
+    "year": 1962,
+    "category": "Science",
+    "readTime": "9 min",
+    "tagline": "Science does not move in a straight line. It works inside paradigms, then shifts when the old picture breaks.",
+    "oneLiner": "Kuhn's classic account of normal science, anomalies and paradigm shifts, and what it means for how knowledge changes.",
+    "bigIdea": "Kuhn challenged the idea that science simply accumulates facts. Most of the time scientists work inside a shared paradigm: a set of accepted theories, methods and examples. This normal science solves puzzles and deepens the paradigm. When anomalies pile up that the paradigm cannot explain, a crisis comes, and occasionally a new paradigm replaces the old one. The shift is not only new data. It changes the questions and the meaning of terms.",
+    "quotes": [
+      "A paradigm is what the members of a scientific community share, and, conversely, a scientific community consists of men who share a paradigm.",
+      "Normal science does not aim at novelty of fact, but at clarifying what the paradigm already supplies."
+    ],
+    "lessons": [
+      {
+        "title": "Science Works Inside a Paradigm",
+        "chapter": "Chapter II: The Route to Normal Science",
+        "summary": "A paradigm is a shared model: what counts as a good question, a valid method and a correct answer. It gives scientists common ground and lets them work efficiently. Without some shared framework, every study would have to rebuild the basics.",
+        "example": "After Newton, physicists treated mechanics as a settled framework and worked on specific problems within it, rather than reopening what force and motion meant.",
+        "action": "Identify the shared assumption behind one debate in your field or workplace. Write it down plainly."
+      },
+      {
+        "title": "Normal Science Solves Puzzles",
+        "chapter": "Chapter III: Normal Science",
+        "summary": "Most research is not revolutionary. It fills gaps, measures constants and solves puzzles the paradigm defines. This is valuable work, not boring repetition. It reveals where the model is strong and where small problems start to resist solution.",
+        "example": "Chemists spent decades measuring atomic weights within an accepted theory. Their careful puzzle-solving built the data that later exposed deeper problems.",
+        "action": "Pick one small open question in your work and spend thirty minutes solving it within the current approach."
+      },
+      {
+        "title": "Anomalies Create Crisis",
+        "chapter": "Chapters VI-VIII: Anomaly and Crisis",
+        "summary": "Anomalies are findings the paradigm cannot explain. Usually they are set aside as errors or special cases. When enough serious anomalies persist, the field enters crisis. Confidence weakens, rival ideas appear, and basic assumptions are questioned again.",
+        "example": "The strange orbit of Mercury did not fit Newton's model. It was a small anomaly for decades until Einstein's theory explained it naturally.",
+        "action": "List one result or experience that does not fit your usual explanation. Ask what assumption it challenges."
+      },
+      {
+        "title": "A Paradigm Shift Changes the Questions",
+        "chapter": "Chapter X: Revolutions as Changes of World View",
+        "summary": "A new paradigm is not just the old one plus a fact. It changes the meaning of terms and the kind of questions worth asking. Supporters of the old and new views can disagree about what counts as evidence. That is why shifts are slow and often generational.",
+        "example": "Moving from seeing the sun as the centre changes what 'rising' means. The same sunrise now describes Earth's rotation, not the sun's motion.",
+        "action": "Take one familiar phrase in your field and write how its meaning would change under a completely different assumption."
+      },
+      {
+        "title": "Textbooks Build the Shared Picture",
+        "chapter": "Chapter XI: The Invisibility of Revolutions",
+        "summary": "Textbooks present the current paradigm as a smooth story of progress and hide old debates. New students learn the winners' version. This makes science efficient, but it also hides how messy discovery really is. Remembering the hidden debates keeps you humble.",
+        "example": "A physics textbook presents relativity as an obvious advance and skips the years of confusion and argument. The clean story hides how hard the change was.",
+        "action": "Read an original paper or account of a discovery you know only from a summary. Note one thing the short version left out."
+      },
+      {
+        "title": "Progress Without a Straight Line",
+        "chapter": "Chapter XIII: Progress",
+        "summary": "Kuhn does not say science is irrational. It solves problems and improves prediction. But progress is not one straight road to truth. It is a series of frameworks, each solving some puzzles and creating new ones. Knowledge grows, and it also changes shape.",
+        "example": "Newton's physics still works for bridges and satellites, while Einstein's framework explains high speeds and gravity. The newer view did not erase the old one's practical power.",
+        "action": "Hold one strong belief with more humility. Write what evidence would make you change it."
+      }
+    ],
+    "actionPlan": [
+      "Write one shared assumption behind your field or team.",
+      "Solve one small defined puzzle within the current approach.",
+      "Notice one anomaly and record what assumption it challenges.",
+      "Ask what questions would change if the main assumption were different.",
+      "Read an original account of a discovery and compare it with the short version."
+    ],
+    "caveat": "Kuhn's theory is debated and sometimes misused to suggest all facts are arbitrary. It describes how scientific communities change, not that truth does not matter.",
+    "graveLink": "",
+    "cover": "assets/covers/structure-of-scientific-revolutions.jpg"
+  },
+  {
+    "id": "happy-sleeper",
+    "title": "The Happy Sleeper",
+    "author": "Heather Turgeon & Julie Wright",
+    "year": 2014,
+    "category": "Family & Parenting",
+    "readTime": "8 min",
+    "tagline": "Sleep is a skill children can learn. Calm routines and a steady check-in method help babies rest without crying it out alone.",
+    "oneLiner": "Two sleep therapists explain gentle sleep shaping for babies and young children, built on attachment and clear routines.",
+    "bigIdea": "Turgeon and Wright say sleep is a learned skill, not a battle of wills. Babies need warm connection and predictable routines, and they also need space to practise settling. Their 'sleep wave' method uses brief, calm check-ins so a child knows a parent is near without being picked up every time. The goal is better sleep for the whole family without harsh cry-it-out methods.",
+    "quotes": [
+      "Sleep is not a luxury. It is a basic need for the whole family.",
+      "Connection by day makes independent sleep at night easier."
+    ],
+    "lessons": [
+      {
+        "title": "Sleep Is a Skill",
+        "chapter": "Chapter 1: The Fundamentals",
+        "summary": "Falling asleep alone is something babies learn, like rolling or walking. They need chances to practise with a calm parent nearby. Expecting a baby to sleep perfectly on night one is like expecting first steps on the first try. Patience builds the skill.",
+        "example": "A four-month-old wakes briefly between sleep cycles and fusses. With practice, the baby learns to resettle without full feeding every time.",
+        "action": "Learn your baby's tired signs today, such as rubbing eyes or turning away, and start the wind-down early."
+      },
+      {
+        "title": "Build a Steady Rhythm",
+        "chapter": "Chapter 2: Rhythm and Routines",
+        "summary": "Babies relax when the day has a familiar pattern: waking, feeding, play, naps and a calm bedtime sequence. A short routine signals that sleep is coming. Order matters more than timing down to the minute. A simple bath, feed and song can be enough.",
+        "example": "Every night, a family dims lights, changes the diaper, feeds and sings one song. Within a month, the baby starts yawning at the same point.",
+        "action": "Choose a three-step bedtime routine and do it in the same order for five nights."
+      },
+      {
+        "title": "The Sleep Wave",
+        "chapter": "Chapter 3: The Sleep Wave",
+        "summary": "Instead of leaving a baby to cry alone or rushing in to pick up, parents check in briefly at regular intervals. The message is: you are not alone, and you can do this. The check-in is calm and short. Parents choose a method and apply it consistently and kindly.",
+        "example": "A baby fusses at bedtime. The parent waits a short set time, visits with a quiet phrase and pat on the back, then leaves again, repeating until sleep comes.",
+        "action": "Choose a gentle check-in interval you can manage and use it tonight at bedtime."
+      },
+      {
+        "title": "Tired Signs, Not Wake Windows",
+        "chapter": "Chapter 4: The Overtired Trap",
+        "summary": "Waiting for a fixed number of hours can make babies overtired. Overtired children often fight sleep and wake more at night. Watch your child's cues instead: a calm baby who is tired is easier to settle than a crying, overstimulated one. Add sleep before exhaustion.",
+        "example": "A baby who rubs ears and stares blankly at 9 am is ready for a nap, even if the app says nap time is 10 am.",
+        "action": "Note your child's tired signs for two days. Use them instead of the clock to start nap routine."
+      },
+      {
+        "title": "Night Waking and Feeding",
+        "chapter": "Chapter 5: Night Waking",
+        "summary": "Night feeds are normal for young babies, but older babies often wake from habit rather than hunger. As the child grows, gentle changes can reduce night feeds. Keep nights dark, calm and boring, and move calories to daytime so night waking fades.",
+        "example": "A nine-month-old wakes twice for milk. Feeding slightly more at daytime feeds and shortening one night feed gradually cuts the waking.",
+        "action": "Check with your paediatrician about night feeds for your child's age, then change one feed gently for a week."
+      },
+      {
+        "title": "Sleep for the Whole Family",
+        "chapter": "Chapter 6: Your Family Plan",
+        "summary": "Parents are part of the sleep system too. Rotating nights, keeping a simple log and agreeing on the method reduces confusion and exhaustion. Sleep training is not letting the child down. It is giving everyone the rest they need to be patient and warm.",
+        "example": "A couple takes turns on the 2 am check so each gets a block of unbroken sleep. They stick to the same routine so the child gets clear signals.",
+        "action": "Agree with your partner or helper on one bedtime plan and who handles which night wake-ups."
+      }
+    ],
+    "actionPlan": [
+      "Watch your baby's tired signs for two days and act early.",
+      "Set a simple three-step bedtime routine and repeat it nightly.",
+      "Choose one gentle check-in method and apply it calmly.",
+      "Keep nights dark, quiet and boring.",
+      "Divide night duties and track sleep in a simple log for one week."
+    ],
+    "caveat": "Safe sleep always comes first: baby on the back, clear bed, no pillows or loose blankets for infants. Discuss sleep plans and night feeds with your paediatrician.",
+    "graveLink": "",
+    "cover": "assets/covers/happy-sleeper.jpg"
+  },
+  {
+    "id": "bringing-up-bebe",
+    "title": "Bringing Up Bebe",
+    "author": "Pamela Druckerman",
+    "year": 2012,
+    "category": "Family & Parenting",
+    "readTime": "9 min",
+    "tagline": "The French parenting secrets: a firm frame, patient feeding, and parents who keep their own life.",
+    "oneLiner": "An American mother in Paris discovers how French parents raise calm, patient children while staying relaxed adults.",
+    "bigIdea": "Druckerman noticed Parisian children sat patiently at restaurants and ate real food, while she felt overwhelmed by parenting. She explores the French frame: clear limits with lots of freedom inside, a parent who stays an adult, teaching patience, and a 'pause' before rushing to a crying baby. She does not claim French parents are perfect, but she finds practical ideas for a calmer family life.",
+    "quotes": [
+      "The French way is a frame, strong and clear, and inside it children have a lot of freedom.",
+      "When a baby cries, wait a moment. Often they stop and learn to self-soothe."
+    ],
+    "lessons": [
+      {
+        "title": "The Pause",
+        "chapter": "Chapter 1: Are You Waiting Too Long?",
+        "summary": "French parents wait a few minutes before reacting to a baby's cry. That pause lets the baby connect sleep cycles or settle, and it helps parents observe instead of panic. It is not neglect. It is learning to read whether the baby is truly hungry, tired or just stirring.",
+        "example": "A baby cries at 3 am. The mother counts a short pause, sees the crying stop, and discovers the baby was only shifting sleep cycles.",
+        "action": "Before rushing to a stirring baby, pause for one minute and observe (once your doctor confirms the baby is healthy and feeding well)."
+      },
+      {
+        "title": "The Frame",
+        "chapter": "Chapter 2: The Frame",
+        "summary": "French parenting uses a clear frame of what is allowed, and children can play freely inside it. Big rules like eating what is served and sleeping in your own bed are firm. Small choices belong to the child. Clear limits reduce constant negotiation.",
+        "example": "A child chooses which vegetables to take, but the family rule is that everyone eats vegetables at dinner and stays at the table.",
+        "action": "Write two non-negotiable family rules and within them give your child two free choices today."
+      },
+      {
+        "title": "The Kid's Menu Does Not Exist",
+        "chapter": "Chapter 3: The Menus",
+        "summary": "French families usually serve one meal for everyone and expect children to taste everything. Parents do not become short-order cooks. Repeated exposure without pressure teaches children to eat real food. Sweet snacks are limited to set times.",
+        "example": "A three-year-old refuses broccoli on Monday. It appears again on Wednesday without drama. By the fifth time, the child eats it.",
+        "action": "Serve one family meal tonight. Offer a small portion of each dish and do not offer a separate replacement."
+      },
+      {
+        "title": "Teaching Patience",
+        "chapter": "Chapter 4: The Gift of Failure",
+        "summary": "French adults treat waiting as a skill. Children learn to wait for a snack, finish a conversation or receive a treat at a set time. Parents say a clear no and do not explain endlessly. Calm patience reduces tantrums over time.",
+        "example": "A child asks for a cookie at 5 pm. The mother says, it is snack time at five-thirty, and keeps her tone kind and final. The child stops asking.",
+        "action": "Pick one small waiting rule, such as a fixed snack time or waiting until you finish a sentence, and keep it calmly today."
+      },
+      {
+        "title": "Parents Stay Adults",
+        "chapter": "Chapter 5: The Parents",
+        "summary": "Druckerman admires how French parents keep their couple time, work and adult identity. The child is loved deeply but is not the centre of every moment. This gives children a stable family frame and shows them that adults have needs and boundaries too.",
+        "example": "Parents keep their Friday dinner together and teach the child to sleep through or stay in bed. The couple remains connected, which helps them parent well.",
+        "action": "Book one adult-only hour or dinner this week and protect it."
+      },
+      {
+        "title": "The Wisdom of the Pause",
+        "chapter": "Chapter 6: The Rules",
+        "summary": "Whether you live in Paris or Mumbai, the lessons can fit: calm limits, no separate child meals, practice waiting and a parent who is not overworked. Use the ideas that suit your family and culture, not as a strict foreign rulebook.",
+        "example": "An Indian mother keeps family meals but stops making a separate meal for her fussy son. He slowly tries more dishes and the kitchen becomes calmer.",
+        "action": "Choose one idea from the book this week: pause, a family meal, a clear limit or adult time. Try it for seven days."
+      }
+    ],
+    "actionPlan": [
+      "Practise a short pause before rushing to every baby cry.",
+      "Define two clear family rules and allow free choices inside them.",
+      "Serve one meal for the whole family and avoid separate cooking.",
+      "Set a fixed snack and treat time, and say no once, calmly.",
+      "Protect one adult block every week."
+    ],
+    "caveat": "Druckerman describes one culture's practices, not a universal method. Adjust to your child's health and temperament, and ignore advice that clashes with safe sleep or feeding guidance.",
+    "graveLink": "",
+    "cover": "assets/covers/bringing-up-bebe.jpg"
+  },
+  {
+    "id": "no-drama-discipline",
+    "title": "No-Drama Discipline",
+    "author": "Daniel Siegel & Tina Payne Bryson",
+    "year": 2014,
+    "category": "Family & Parenting",
+    "readTime": "9 min",
+    "tagline": "Connect first, then redirect. Discipline is teaching the brain, not winning a fight with a child.",
+    "oneLiner": "A brain-based guide to calm, effective discipline that helps children learn self-control instead of fear.",
+    "bigIdea": "Siegel and Bryson say the word discipline means to teach, not to punish. When a child is upset, the emotional brain is flooded and the thinking brain goes offline. Shouting and lectures do not reach it. Connect with empathy first, wait for calm, then reason and redirect. Discipline that teaches self-control builds the brain and preserves the relationship.",
+    "quotes": [
+      "Connect and redirect. A child who feels understood can hear your words.",
+      "Discipline is about teaching, not about making a child feel bad."
+    ],
+    "lessons": [
+      {
+        "title": "Name It to Tame It",
+        "chapter": "Chapter 1: Re-Defining Discipline",
+        "summary": "Naming emotions calms the brain. When a child is upset, saying what you see helps them make sense of the feeling. This is not agreeing with bad behaviour. It is giving the child words and showing you understand before setting a boundary.",
+        "example": "A child throws a toy and screams. The parent kneels and says, you are very frustrated that your tower broke. The child nods and settles enough to talk.",
+        "action": "The next time your child is upset, name the feeling first before correcting the behaviour."
+      },
+      {
+        "title": "Connect First",
+        "chapter": "Chapter 2: Your Brain on Parenting",
+        "summary": "Connection activates safety in the child's brain. Without that sense of safety, the learning part of the brain stays offline. A hug, a calm voice or simple eye contact can turn the moment. Then the child can hear the lesson. Time-in comes before time-out.",
+        "example": "A child hits a sibling. The parent first comforts the hurt child and calms the hitter with a hand on the shoulder, then addresses the hitting.",
+        "action": "Before your next correction, spend ten seconds on calm connection: lower your voice, get to eye level and touch gently if welcome."
+      },
+      {
+        "title": "Redirect With Clear Limits",
+        "chapter": "Chapter 3: From Tantrum to Calm",
+        "summary": "After connection, set the boundary clearly and briefly. Say what is not allowed and what is expected, then offer a better choice. Long lectures do not work on an overwhelmed child. Keep the message short and repeat it calmly when needed.",
+        "example": "After the child calms, the parent says, I will not let you hit. When you are angry, you can stomp or use words. Do you want to stomp or sit with me?",
+        "action": "Write one short replacement sentence for a common misbehaviour: 'I will not let you... You can...'."
+      },
+      {
+        "title": "Discipline Is Teaching, Not Punishment",
+        "chapter": "Chapter 4: The Essentials",
+        "summary": "Punishment makes a child feel bad and may stop the behaviour for a moment. Discipline aims at long-term learning: honesty, empathy, self-control. Ask what skill is missing and how to teach it. This shifts the parent from enforcer to coach.",
+        "example": "A child lies about finishing homework. A punishing parent shouts about lying. A teaching parent asks what made honesty hard and agrees on a plan for checking homework.",
+        "action": "For one recurring problem, write the skill your child needs, not only the rule they broke."
+      },
+      {
+        "title": "Use the Whole Brain",
+        "chapter": "Chapter 5: The Brain in the Palm of Your Hand",
+        "summary": "The upstairs brain handles reasoning and control, and it grows slowly. Children are not giving you a hard time; they are having a hard time. When the downstairs brain takes over, reasoning is impossible. Calm the body first, then engage the thinking brain.",
+        "example": "A tired child at the shop melts down over sweets. The parent first lowers stimulation and gives a hug, then offers a simple choice between two fruits at home.",
+        "action": "When your child is flooded, skip the lecture. Focus on calming the body first, then talk once they are calm."
+      },
+      {
+        "title": "Repair and Connection",
+        "chapter": "Chapter 6: Addressing the Whole Child",
+        "summary": "Every parent loses their temper sometimes. Repair is what matters: apologize for the shouting, not for the boundary, and reconnect. This teaches children that mistakes can be repaired and that relationships survive conflict. Parents become models of accountability.",
+        "example": "A father shouts at his son over shoes. Later he says, I was wrong to yell. The rule about shoes still stands, and I am sorry for my tone. The boy relaxes.",
+        "action": "If you lose your temper today, repair it within an hour: name your mistake, keep the boundary and reconnect."
+      }
+    ],
+    "actionPlan": [
+      "Name your child's feeling before you correct the behaviour.",
+      "Lower your voice and connect for ten seconds before teaching.",
+      "Use one short limit and offer a better choice.",
+      "Ask what skill the child needs for the problem behaviour.",
+      "Repair quickly whenever you shout."
+    ],
+    "caveat": "Gentle discipline does not mean allowing unsafe behaviour. For violence, abuse or serious family stress, get professional help alongside any parenting approach.",
+    "graveLink": "",
+    "cover": "assets/covers/no-drama-discipline.jpg"
+  },
+  {
+    "id": "how-children-succeed",
+    "title": "How Children Succeed",
+    "author": "Paul Tough",
+    "year": 2012,
+    "category": "Family & Parenting",
+    "readTime": "9 min",
+    "tagline": "Grades are not the whole story. Curiosity, grit and self-control matter more, and they grow through support.",
+    "oneLiner": "Paul Tough explores the research on character, stress and success, and what parents and schools can do differently.",
+    "bigIdea": "Tough found that cognitive skills are not enough. Non-cognitive qualities such as persistence, curiosity, conscientiousness and self-control strongly shape success. These qualities are not fixed traits. They grow in safe, supportive relationships and are damaged by chronic stress and adversity. Tough visits schools and families who build character through challenge, feedback and care, not through lectures or fear.",
+    "quotes": [
+      "Character is not a fixed trait. It grows through challenge and support.",
+      "Failure is not a dead end. It is information for the next attempt."
+    ],
+    "lessons": [
+      {
+        "title": "Character Beats Test Scores",
+        "chapter": "Introduction",
+        "summary": "Tough meets students with strong grades who still drop out when life gets hard. Qualities like persistence and self-control predict whether knowledge gets used. These qualities matter as much as IQ. Schools and parents can help build them.",
+        "example": "A student with average marks finishes college because he asks for help and keeps going, while a higher-scoring classmate quits at the first hard term.",
+        "action": "Pick one quality you want to strengthen in your child or yourself, such as persistence. Name one small way to practise it this week."
+      },
+      {
+        "title": "Stress and the Developing Brain",
+        "chapter": "Chapter 1: How to Fail and Still Succeed",
+        "summary": "Severe, constant stress harms the developing brain and reduces self-control. A loving caregiver buffers stress and helps the child return to calm. Safe relationships are not soft extras. They build the brain system for focus and control.",
+        "example": "A child in a difficult home who has one steady adult in his life recovers from setbacks faster and stays more engaged at school.",
+        "action": "Create one predictable, calm moment with your child every day, such as reading or talking before bed, without screens."
+      },
+      {
+        "title": "Say Yes to Failure",
+        "chapter": "Chapter 2: How to Build Character",
+        "summary": "Children learn from manageable failure. A chess coach has students play games they lose and review the errors without shame. Overprotection prevents the safe struggle that builds resilience. Let children try hard things and face small mistakes with support.",
+        "example": "A young chess player loses match after match but discovers what went wrong. Years later, she thinks calmly under pressure.",
+        "action": "Let your child tackle one task slightly above their current level this week and resist taking over."
+      },
+      {
+        "title": "Curiosity and Play",
+        "chapter": "Chapter 2: Tools of the Mind",
+        "summary": "Tough visits programmes where children learn through play and self-directed projects. Curiosity, planning and telling stories build focus and self-control. Childhood play is not wasted time. It is how children practise thinking and regulating themselves.",
+        "example": "Preschoolers who plan their play with drawing and stories show better attention and self-control than those drilled with flashcards.",
+        "action": "Give your child one hour of open-ended play this weekend with simple materials and no screens or adult direction."
+      },
+      {
+        "title": "Praise Effort, Not Intelligence",
+        "chapter": "Chapter 3: The Reckoning",
+        "summary": "Praising a child as 'smart' can make them avoid challenges. Praising effort, strategy and progress keeps them willing to try hard things. Feedback should be specific and honest, not empty praise. The message is: ability grows with work.",
+        "example": "Instead of saying 'you are so clever', a parent says 'you tried three ways until the puzzle worked'. The child chooses a harder puzzle next time.",
+        "action": "Change one praise phrase today to name specific effort or strategy, not fixed IQ."
+      },
+      {
+        "title": "Children Need a Way to Belong",
+        "chapter": "Chapter 5: A Better Path",
+        "summary": "Teens who feel they belong and have a purpose take on hard tasks more willingly. Schools that give students responsibility and real projects see better persistence. Adults can offer structure and belief: I know you can do this, and I will help you get there.",
+        "example": "A student who felt ignored in class becomes a production assistant in the school theatre. Her attendance and grades improve.",
+        "action": "Give your child one real responsibility at home or in a group and praise them for handling it."
+      }
+    ],
+    "actionPlan": [
+      "Practise one character quality through a small daily challenge.",
+      "Keep a calm, screen-free connection time every day.",
+      "Let your child work through one manageable hard task with support.",
+      "Replace 'smart' praise with specific effort or strategy praise.",
+      "Help your child join one group or project where they belong."
+    ],
+    "caveat": "Tough reports research and school stories, not a strict formula. Every child has different needs, and severe anxiety or trauma requires professional care.",
+    "graveLink": "",
+    "cover": "assets/covers/how-children-succeed.jpg"
+  },
+  {
+    "id": "self-driven-child",
+    "title": "The Self-Driven Child",
+    "author": "William Stixrud & Ned Johnson",
+    "year": 2018,
+    "category": "Family & Parenting",
+    "readTime": "9 min",
+    "tagline": "Children need a sense of control. Give them more responsibility and less pressure, and motivation returns.",
+    "oneLiner": "A neuropsychologist and a tutor explain how a sense of control reduces stress and builds motivated, capable children.",
+    "bigIdea": "Stixrud and Johnson argue that children are stressed because they feel controlled and judged. Motivation grows from autonomy, competence and connection. When parents act as consultants instead of bosses, children practise decisions, learn from results, and take ownership. The book offers practical scripts for homework, screens, sleep and failure, with firm support but less nagging.",
+    "quotes": [
+      "Children need to feel that their life is theirs. Practice in making decisions is how they grow.",
+      "Your job is not to run your child. It is to help them build their own engine."
+    ],
+    "lessons": [
+      {
+        "title": "The Stress of Feeling Controlled",
+        "chapter": "Chapter 1: Why Control Matters",
+        "summary": "Too much pressure creates a sense of threat. When a child feels every move is judged, the brain shuts down curiosity and learning. A sense of control lowers stress and helps the thinking brain work. Children need age-appropriate choices, not freedom without limits.",
+        "example": "A teen doing hours of forced homework feels exhausted and resentful. Given a choice over when and where to study, he finishes faster and argues less.",
+        "action": "Offer your child one real choice today within the limits you set. Respect the choice."
+      },
+      {
+        "title": "Parent as Consultant",
+        "chapter": "Chapter 2: The Consultant Parent",
+        "summary": "A consultant gives advice, not orders. They ask what the child thinks and let the child decide where possible. When the child makes a decision, the parent explains their reasoning and offers support. This builds decision-making and responsibility over time.",
+        "example": "Instead of ordering a bedtime, a parent says, you need about nine hours of sleep. What time do you think you should start winding down? The child picks a time.",
+        "action": "For one recurring decision, ask your child what they think and respond with curiosity, not an immediate no."
+      },
+      {
+        "title": "The Four Questions for the Anxious Child",
+        "chapter": "Chapter 3: The Brain on Stress",
+        "summary": "When children are upset, help them name their feelings and options. Ask: what is the problem, what are some options, what might happen for each, and how will you handle it? This trains the thinking brain and builds resilience. Parents listen and guide rather than solving everything.",
+        "example": "A child fears a test. The parent listens, asks what worries her and lists three actions: ask the teacher, study one chapter, sleep well. The child chooses one.",
+        "action": "Use the four questions with your child about one worry this week. Write down the chosen step."
+      },
+      {
+        "title": "Screens, Sleep and Boredom",
+        "chapter": "Chapter 4: The Tech Generation",
+        "summary": "Phones and screens are not evil, but they compete with sleep and attention. Families need clear rules that all members follow. Boredom is not a problem to eliminate. Unstructured time lets children find interests and learn self-direction.",
+        "example": "A family sets a charging station in the kitchen at 9 pm and keeps bedrooms screen-free. Morning mornings become easier and less rushed.",
+        "action": "Set one screen-free rule for the whole family today, including for parents, and keep the devices in a common place at night."
+      },
+      {
+        "title": "Allow Productive Failure",
+        "chapter": "Chapter 5: The Freedom to Fail",
+        "summary": "Children who never fail do not learn to recover. A forgotten assignment or a low grade is a manageable lesson. Parents can express confidence and offer help, but not rescue too fast. The lesson is: you can handle hard things and ask for support.",
+        "example": "A child forgets their sports kit. The parent does not drive it in. The child misses practice, feels bad, and packs the bag on their own next time.",
+        "action": "Choose one thing your child can handle alone today, even if the result is not perfect. Do not rescue."
+      },
+      {
+        "title": "Support Their Own Why",
+        "chapter": "Chapter 6: Finding Their Own Why",
+        "summary": "Long-term motivation comes from goals a child cares about, not from a parent's ambition. Parents can expose children to many experiences and ask what they enjoy and value. They can connect short tasks to a larger goal the child chooses. The aim is an inner steering wheel.",
+        "example": "A teen who loves games joins a coding club and starts studying maths for a game project, because the goal is his own.",
+        "action": "Ask your child what they would like to get good at this year. Listen and help find one small step."
+      }
+    ],
+    "actionPlan": [
+      "Give one real age-appropriate choice every day.",
+      "Ask, 'What do you think?' before giving advice.",
+      "Use the four questions on one worry.",
+      "Make a family screen rule and sleep space.",
+      "Allow your child to handle one small failure without rescue."
+    ],
+    "caveat": "Children with significant anxiety, depression, learning disabilities or unsafe situations need professional support. Autonomy does not mean giving up on limits or safety.",
+    "graveLink": "",
+    "cover": "assets/covers/self-driven-child.jpg"
+  },
+  {
+    "id": "unconditional-parenting",
+    "title": "Unconditional Parenting",
+    "author": "Alfie Kohn",
+    "year": 2005,
+    "category": "Family & Parenting",
+    "readTime": "9 min",
+    "tagline": "Love should not be a reward for good behaviour. Move from control and praise to understanding and working with your child.",
+    "oneLiner": "Alfie Kohn challenges punishment and praise, showing how to parent without conditions on love.",
+    "bigIdea": "Kohn argues that both punishment and conditional praise teach children that love and approval must be earned. They comply, but at the cost of self-esteem and genuine values. Unconditional parenting starts with the question: what does this child need? It means working with children instead of doing things to them: listening, offering choices, explaining reasons, and solving problems together. Treat children with respect even when they are hard to raise.",
+    "quotes": [
+      "The question is not how to make a child obey. It is what the child needs from us.",
+      "Children need to know they are loved for who they are, not for what they do."
+    ],
+    "lessons": [
+      {
+        "title": "The Problem With Prize and Punishment",
+        "chapter": "Chapter 1: The Conditional Parent",
+        "summary": "Rewards and punishments are two sides of control. Both make children focus on what adults will do to them, not on why an action is right. Children learn to obey, manipulate or hide mistakes rather than to think for themselves.",
+        "example": "A child who is punished for lying becomes better at hiding the lie, not more honest. A child rewarded with stickers for sharing may stop sharing once the stickers stop.",
+        "action": "Choose one reward or threat you use often. Replace it once today with a calm explanation of why it matters."
+      },
+      {
+        "title": "Ask What the Child Needs",
+        "chapter": "Chapter 2: What Is the Child Really Saying?",
+        "summary": "Behind difficult behaviour is usually a need: rest, connection, power, hunger or a feeling without words. Kohn asks parents to look under the behaviour before reacting. This is not excusing harm. It is solving the cause instead of only punishing the symptom.",
+        "example": "A child who melts down before dinner is not trying to embarrass you. She is tired and hungry. A snack and quiet time prevent most of the drama.",
+        "action": "Next time your child acts difficult, pause and guess one need behind it. Test your guess by meeting it."
+      },
+      {
+        "title": "Work With Children, Not Against Them",
+        "chapter": "Chapter 3: Working With You",
+        "summary": "Instead of enforcing rules from above, parents can involve children in solving problems. Ask for their ideas, offer limited choices and explain the reasons behind limits. Children are more cooperative when they feel like participants rather than targets.",
+        "example": "A child refuses to get ready in the morning. The family meets at a calm time and agrees on a checklist and two choices: books first or clothes first. Mornings improve.",
+        "action": "Hold a ten-minute family conversation about one repeating problem. Ask each child for a solution and use one idea."
+      },
+      {
+        "title": "Avoid Conditional Praise",
+        "chapter": "Chapter 4: The Past of Praise",
+        "summary": "Approval that depends on behaviour can make children doubt their worth. Kohn suggests acknowledging feelings and describing what you notice instead of judging the child. Praise the effort with observation, not a verdict. The goal is a child who can evaluate their own work.",
+        "example": "Instead of 'good girl for cleaning', a parent says, 'you put all the blocks in the box'. The child knows what she did without needing to please.",
+        "action": "Replace one 'good job' today with a specific description of what you saw."
+      },
+      {
+        "title": "Feelings Before Behaviour",
+        "chapter": "Chapter 5: The Fear of Love",
+        "summary": "Children need space to feel angry, sad or disappointed without being told those feelings are bad. Parents can accept the feeling and still set the limit on hitting or breaking. This teaches emotional honesty and self-control without shame.",
+        "example": "A child screams 'I hate you' after a screen limit. The parent says, 'you are very angry. It is okay to be angry. I will not let you hit.' The storm passes.",
+        "action": "Use the sentence: 'You feel... That is allowed. I will not let you...' once today."
+      },
+      {
+        "title": "Unconditional Love in Practice",
+        "chapter": "Chapter 6: The Child's Perspective",
+        "summary": "Kohn's core is simple: the child deserves respect and care even on the worst day. Parents are human and will make mistakes. Repair and reconnect show that love does not depend on perfect behaviour. This gives children security and a model of honest relationships.",
+        "example": "A parent loses patience and yells. Later she says, I am sorry I yelled. I was tired, and I still love you. The child learns that conflict does not end love.",
+        "action": "Look for one moment today to say, 'I love you no matter what', without tying it to behaviour."
+      }
+    ],
+    "actionPlan": [
+      "Replace one reward or threat with a calm reason.",
+      "Look for the need under one difficult behaviour.",
+      "Solve one repeating problem with your child, using their ideas.",
+      "Describe what you see instead of giving labels or 'good job'.",
+      "Accept the feeling while holding the limit, and repair after mistakes."
+    ],
+    "caveat": "Unconditional care never means ignoring unsafe behaviour. Kohn's approach is debated, and families facing violence, abuse or serious mental health issues need professional support.",
+    "graveLink": "",
+    "cover": "assets/covers/unconditional-parenting.jpg"
+  },
+  {
+    "id": "blank-slate",
+    "title": "The Blank Slate",
+    "author": "Steven Pinker",
+    "year": 2002,
+    "category": "Psychology",
+    "readTime": "10 min",
+    "tagline": "The mind is not blank at birth. Pinker argues that human nature is real, and that denying it hurts science and society.",
+    "oneLiner": "Pinker's case against the blank slate view of human nature, and why biology and fairness can belong together.",
+    "bigIdea": "Pinker argues that many intellectuals treat the mind as a blank slate shaped only by culture and environment. He says this ignores evidence from genetics, brain science and evolution that humans share innate tendencies. Denying human nature makes us misunderstand education, politics and difference. Accepting it does not justify inequality or selfishness. It helps us design better institutions and treat people fairly.",
+    "quotes": [
+      "The blank slate is a comforting idea. It is also false, and it has costs.",
+      "An honest look at human nature is not a recipe for cynicism. It is a starting point for realism."
+    ],
+    "lessons": [
+      {
+        "title": "Three Dogmas Against Biology",
+        "chapter": "Part 1: The Blank Slate",
+        "summary": "Pinker names three ideas that block biological thinking about the mind: the blank slate, the noble savage and the ghost in the machine. Together they suggest humans are born without tendencies, naturally good and driven by a free soul. He challenges each with evidence.",
+        "example": "Children everywhere pick up language without formal teaching, which suggests shared circuits rather than pure cultural shaping.",
+        "action": "Notice one claim about people being 'born the same' or 'purely shaped by society'. Ask what evidence supports it."
+      },
+      {
+        "title": "Nature and Nurture Work Together",
+        "chapter": "Postscript: The Blank Slate",
+        "summary": "Genes do not dictate behaviour; they interact with environment at every step. Identical twins separated at birth show striking similarities, while their differences show the power of experience. Both matter. The debate is not nature versus nurture but how they interact.",
+        "example": "Two identical twins raised in different homes share some tastes and temperaments, yet have different hobbies and values shaped by their families.",
+        "action": "Compare one tendency you share with a family member and one difference. Write what shaped each."
+      },
+      {
+        "title": "Fear of Biology",
+        "chapter": "Part 2: Fear and Loathing",
+        "summary": "People often fear that biology will excuse sexism, racism or fatalism. Pinker says facts about human nature do not prove moral claims. Understanding differences in tendency is not a reason to treat anyone unjustly. Values still matter.",
+        "example": "A finding that men and women differ on average in some trait says nothing about any individual's worth or ability. Fair treatment means judging people by their own actions.",
+        "action": "When you hear a biological claim, separate the fact from the value. Ask what follows, and whether fairness still demands equal treatment."
+      },
+      {
+        "title": "Where the Mind Comes From",
+        "chapter": "Part 3: The Reckoning",
+        "summary": "Pinker argues that the brain is the mind and the mind evolved. Consciousness, emotions and reason are features of physical systems shaped by natural selection. This is not cold materialism. It makes our minds part of the natural world and open to study.",
+        "example": "Studying patterns of brain injury tells us which areas support language or emotion, showing the mind is tied to the brain's structure.",
+        "action": "Choose one mental habit or emotion and consider what situation it was useful for. How could you use that understanding today?"
+      },
+      {
+        "title": "Children Need Both Love and Limits",
+        "chapter": "Part 4: Know Thyself",
+        "summary": "Pinker suggests parenting works through interaction, not moulding. Children are not blank clay. They have temperaments and are influenced more by peers than parents like to admit. Love, clear limits and good examples still matter deeply.",
+        "example": "Two children in the same family respond very differently to the same parenting style. Parents who adapt to temperament do better than those with one rigid method.",
+        "action": "Adjust one expectation to fit your child's temperament, not your ideal child."
+      },
+      {
+        "title": "Human Nature and Better Politics",
+        "chapter": "Part 5: Hot Buttons",
+        "summary": "A realistic view of human nature can guide politics: people are capable of cooperation but also partial to their groups. Institutions need checks, incentives and fairness. Pinker's aim is a science of human nature that helps create a humane society, not one that lets power off the hook.",
+        "example": "Governments with checks and balances assume that any leader may misuse power. The design protects citizens instead of trusting good intentions alone.",
+        "action": "When designing a group rule, ask what happens if people act in self-interest. Build one small safeguard."
+      }
+    ],
+    "actionPlan": [
+      "Separate facts about human tendency from moral judgments.",
+      "Notice how your own temperament differs from a family member's.",
+      "Look for evidence behind claims about people being purely shaped by culture.",
+      "Use your understanding of a habit to choose a better environment.",
+      "Add one fair safeguard when you design a rule or team."
+    ],
+    "caveat": "Pinker tackles intense political and scientific debates. Some claims are challenged by other researchers. Read him as a strong argument, not the last word.",
+    "graveLink": "",
+    "cover": "assets/covers/blank-slate.jpg"
+  },
+  {
+    "id": "better-angels",
+    "title": "The Better Angels of Our Nature",
+    "author": "Steven Pinker",
+    "year": 2011,
+    "category": "Psychology & Mind",
+    "readTime": "10 min",
+    "tagline": "Violence has fallen across centuries. Pinker asks why, and what inner and social forces made us gentler.",
+    "oneLiner": "A long, data-rich case that violence declined over history and that empathy, self-control and better institutions made it happen.",
+    "bigIdea": "Pinker collects evidence that homicide, war and cruelty have declined dramatically over centuries, even if we hear more about them now. He asks what changed. The answer is not that humans became naturally good. The state, trade, literacy, women's rights and a culture of reason pushed us toward self-control and empathy. Our better angels are real but fragile. They need institutions and habits to stay strong.",
+    "quotes": [
+      "Today we may be living in the most peaceable era in human existence.",
+      "Violence is not an instinct we can only supress. It is a set of choices shaped by circumstances."
+    ],
+    "lessons": [
+      {
+        "title": "Violence Has Fallen",
+        "chapter": "Part 1: A Foreign Country",
+        "summary": "Pinker shows that early societies had far higher rates of violent death than modern states. Public torture and execution were once normal. The decline is uneven, but the long trend is clear. Good news rarely makes headlines, so we feel more threatened than we are.",
+        "example": "A murder in a distant city becomes global news in minutes, yet current homicide rates are far below those of medieval Europe.",
+        "action": "Check one fact behind a fear you have about the world today. Compare it with a longer trend."
+      },
+      {
+        "title": "Five Inner Forces",
+        "chapter": "Part 2: The Pacification Process",
+        "summary": "Pinker names inner forces that restrain violence: empathy, self-control, the moral sense, reason and an inner demon that can still push us toward cruelty. These forces can be strengthened by culture, education and habit. We are not naturally peaceful, but we are capable of peace.",
+        "example": "A person who feels anger learns to pause and consider the other person's perspective before speaking. Empathy and self-control work together.",
+        "action": "In one tense moment today, use a pause and ask what the other person might be feeling."
+      },
+      {
+        "title": "The Leviathan and Trade",
+        "chapter": "Parts 3-4: The Humanitarian Revolution",
+        "summary": "Strong states and courts reduced private revenge by giving people safer ways to settle disputes. Trade made strangers valuable to each other. People who depend on cooperation have stronger reasons to avoid violence. These are institutions, not just better feelings.",
+        "example": "Two businesses that trade across borders rarely go to war. The shared profit makes negotiation cheaper than fighting.",
+        "action": "Find one conflict where a clear, fair rule or third party could replace a personal fight."
+      },
+      {
+        "title": "Reading and Reason",
+        "chapter": "Part 3: The Humanitarian Revolution",
+        "summary": "The spread of books and literacy let people imagine lives far away and question old cruelties. Reason and wider circles of empathy undermined practices like slavery and torture. Reading fiction in particular trains empathy by putting us inside another mind.",
+        "example": "Novels about enslaved people helped readers feel their humanity, adding emotional force to arguments against slavery.",
+        "action": "Read one story or account from someone whose life is very different from yours. Note one thing it changed in your view."
+      },
+      {
+        "title": "Rights and Women",
+        "chapter": "Part 5: The Rights Revolutions",
+        "summary": "Pinker traces revolutions against slavery, racism, harsh punishment and violence against women. These movements expanded the circle of people whose suffering counts. Women's rights and education changed family life and greatly reduced violence in homes and society.",
+        "example": "Campaigns against wife-beating and child labour succeeded when they combined empathy for victims with legal reform.",
+        "action": "Notice one unfairness around you and take one respectful action, such as speaking up or supporting a group working on it."
+      },
+      {
+        "title": "Our Better Angels Are Fragile",
+        "chapter": "Part 6: The Angels",
+        "summary": "The decline in violence is not guaranteed. Wars, new weapons and polarisation can reverse it. Protecting peace means maintaining institutions, facts and habits of self-control. Pinker is cautiously hopeful: humans are not destined for war, and we can keep moving toward cooperation.",
+        "example": "International institutions and trade helped Europe move from repeated wars to a long peace, but the peace must be maintained by law and cooperation.",
+        "action": "Choose one habit that makes you calmer and fairer, and practise it this week. Support one institution or practice that protects others."
+      }
+    ],
+    "actionPlan": [
+      "Compare one current fear with a long-term trend.",
+      "Practise a pause and perspective-taking in one tense moment.",
+      "Use a clear rule or third party in one conflict.",
+      "Read one account from a person very different from you.",
+      "Take one small action for fairness and calm in your daily life."
+    ],
+    "caveat": "Pinker's long historical data and conclusions are debated by historians. Do not use the long trend to ignore present suffering or violence.",
+    "graveLink": "",
+    "cover": "assets/covers/better-angels.jpg"
+  },
+  {
+    "id": "greatest-show-on-earth",
+    "title": "The Greatest Show on Earth",
+    "author": "Richard Dawkins",
+    "year": 2009,
+    "category": "Science",
+    "readTime": "10 min",
+    "tagline": "The evidence for evolution, gathered into one clear case: why it is a fact, not just a theory.",
+    "oneLiner": "Richard Dawkins presents the evidence for evolution, from fossils and embryos to dogs, bacteria and directly observed change.",
+    "bigIdea": "Dawkins writes as a scientist and teacher. He says evolution is supported by evidence from many fields: fossils, genetics, anatomy, observed natural selection and artificial breeding. He shows that scientists observe evolution happening in real time, such as antibiotic resistance and laboratory bacteria. The book is a defense of evidence and a tour of how natural selection produces complex life without a designer.",
+    "quotes": [
+      "Evolution is a fact, supported by evidence in the same way that the Earth going around the Sun is a fact.",
+      "Natural selection is not random. It is the non-random survival of randomly varying code."
+    ],
+    "lessons": [
+      {
+        "title": "Evidence From Fossils",
+        "chapter": "Chapter 2: The Evidence for Evolution",
+        "summary": "Fossils show changing forms over time, and many transitional fossils link ancient life to modern animals. Whales with legs, birds with teeth and early humans are all found. The fossil record is not complete, but the pattern supports common descent.",
+        "example": "Whale ancestors such as Pakicetus had four legs and lived on land. Later fossils show legs shrinking and bodies adapting to water.",
+        "action": "Look up one transitional fossil and write what earlier and later forms show."
+      },
+      {
+        "title": "Evidence From Living Bodies",
+        "chapter": "Chapters 4-5: Living Evidence",
+        "summary": "Our bodies carry traces of history: shared bone structures, vestigial organs and similar embryos. Humans, bats and whales have the same basic arm bones arranged differently. These similarities are best explained by shared ancestors, not separate design.",
+        "example": "The human tailbone is a small remnant of a tail. Whales carry tiny hip bones from walking ancestors. Both show inheritance.",
+        "action": "Compare the skeleton of a human arm and a bat wing. Write one feature they share and one that differs."
+      },
+      {
+        "title": "Selection Is Observed Today",
+        "chapter": "Chapter 5: Evolution in Action",
+        "summary": "Evolution does not need millions of years to appear. Bacteria evolve resistance to antibiotics in weeks. Insects adapt to pesticides. Dogs and crops show what selection does over a few generations. The mechanism is visible in laboratories and farms.",
+        "example": "When antibiotics are used incorrectly, the few surviving bacteria multiply and create a resistant infection. The medicine loses power because evolution happened.",
+        "action": "Finish a prescribed antibiotic course only as directed. Explain to someone how misuse speeds up evolution."
+      },
+      {
+        "title": "Evolution and Humans",
+        "chapter": "Chapter 7: What Is the Evidence?",
+        "summary": "Humans are part of the tree of life, sharing common ancestors with other primates. Our large brains, hands and social instincts evolved over millions of years. Dawkins says accepting this is humbling, not degrading. It connects us to all life.",
+        "example": "Humans and chimpanzees share a common ancestor roughly six to seven million years ago, and our DNA shows the close relationship.",
+        "action": "Notice one human ability, such as language or cooperation, and ask how it could have helped early survival."
+      },
+      {
+        "title": "How Selection Builds Complexity",
+        "chapter": "Chapter 9: The Game of Life",
+        "summary": "Complex features can build in small cumulative steps. Each step must be useful or at least not harmful. The eye, for example, has living examples from simple light-sensitive spots to complex lenses. Complexity does not require a sudden leap or a designer.",
+        "example": "Different animals today have eyes ranging from light-sensitive patches to camera-like eyes. Each stage offers some advantage in finding food or avoiding danger.",
+        "action": "Break one complex problem you face into small useful steps. Write the first step."
+      },
+      {
+        "title": "Why Evidence Matters",
+        "chapter": "Chapter 12: The Evidence for Evolution",
+        "summary": "Dawkins says the evidence for evolution is overwhelming and public. Teachers should present it as evidence, not as an opinion to balance against another. Understanding natural selection helps in medicine, farming and conservation. Respect for evidence protects us from superstition and fraud.",
+        "example": "Doctors choose antibiotics and vaccines based on evolutionary biology. Ignoring evolution leads to worse health decisions.",
+        "action": "Check the evidence behind one health or science claim you heard this week. Share the source with a friend."
+      }
+    ],
+    "actionPlan": [
+      "Read one reliable explanation of a transitional fossil.",
+      "Compare two related animals and list shared and different features.",
+      "Explain antibiotic resistance as evolution in one minute.",
+      "Break one complex task into small useful steps.",
+      "Check a science claim against a trusted source before sharing."
+    ],
+    "caveat": "Dawkins writes forceful criticism of religion, which can distract from the science. Read the evidence chapters for the biology, and form your own view on the rest.",
+    "graveLink": "",
+    "cover": "assets/covers/greatest-show-on-earth.jpg"
+  },
+  {
+    "id": "investors-manifesto",
+    "title": "The Investor's Manifesto",
+    "author": "William J. Bernstein",
+    "year": 2010,
+    "category": "Finance",
+    "readTime": "9 min",
+    "tagline": "Markets reward patience, not cleverness. A simple plan built on history, low costs and broad diversification wins.",
+    "oneLiner": "William Bernstein explains the evidence for long-term index investing and how ordinary people can build a sound portfolio.",
+    "bigIdea": "Bernstein, a financial theorist and adviser, says most investors lose because they chase returns, pay high fees and panic in crashes. Markets are mostly efficient, so beating them consistently is hard. The ordinary investor's edge is discipline: broad diversification, low costs, a mix of stocks and safe bonds that matches your risk, and rebalancing. He also teaches the history of bubbles and the emotional traps that destroy returns.",
+    "quotes": [
+      "The investor's chief enemy is not the market. It is the person in the mirror.",
+      "Index funds are not glamorous. That is exactly why they work."
+    ],
+    "lessons": [
+      {
+        "title": "You Cannot Beat the Market Easily",
+        "chapter": "Chapter 1: A Brief History of Financial Folly",
+        "summary": "Bernstein explains market efficiency: prices already reflect most public information. Skilled professionals compete to find bargains, so consistent outperformance is rare. Most active funds underperform after fees. Accepting this is not giving up. It points you to the strategy that works for most people.",
+        "example": "Over decades, most actively managed mutual funds trail their benchmark index after costs. A cheap index fund keeps more of the return.",
+        "action": "Check the expense ratio of one fund you own or are offered. Compare it with a low-cost index fund option."
+      },
+      {
+        "title": "Risk and Return Are Partners",
+        "chapter": "Chapter 2: The Nature of Risk",
+        "summary": "Higher expected return comes with higher risk and bigger swings. Stocks beat cash over long periods, but they can fall sharply for years. Young investors can tolerate more risk because they have time. Older investors need more safety. Risk tolerance is personal and must be honest.",
+        "example": "A market drop of 30 percent frightens many investors into selling at the bottom. Those who hold and rebalance recover as markets rise again.",
+        "action": "Ask yourself how much a temporary 30 percent drop in your savings would upset you. Use that answer to set your stock share."
+      },
+      {
+        "title": "Diversify Broadly",
+        "chapter": "Chapter 3: The History of the Stock Market",
+        "summary": "Owning many companies and countries reduces the damage if one fails. Bernstein recommends broad index funds covering domestic and international markets. Holding some safe bonds and perhaps real assets balances the mix. Diversification does not remove all loss, but it removes avoidable single-stock and single-country risk.",
+        "example": "An investor who put everything in one company's shares lost heavily when it collapsed. A broad index fund would have spread that risk across hundreds of firms.",
+        "action": "Check whether your investments are concentrated in one stock, sector or country. List one simple way to spread them."
+      },
+      {
+        "title": "Costs and Fees Matter",
+        "chapter": "Chapter 4: The Investor's Manifesto",
+        "summary": "Every fee is money taken from your return. A one percent annual fee can consume a large part of your final wealth over decades. Sales commissions and constant trading also hurt. Keep costs low, use simple funds and avoid products you do not understand.",
+        "example": "Rs 10,000 invested monthly for thirty years grows far larger with a 0.2 percent fee than with a 2 percent fee, for the same market return.",
+        "action": "List all fees in one investment account. Cut one unnecessary fee or product this month."
+      },
+      {
+        "title": "Rebalance and Ignore Noise",
+        "chapter": "Chapter 5: The Ideal Portfolio",
+        "summary": "Rebalancing means returning to your chosen mix after markets move, selling what rose and buying what fell. It enforces discipline and lowers risk. Ignoring daily market headlines protects you from panic buying and selling. Review once a year, not every day.",
+        "example": "After a strong stock year, an investor sells a little stock to restore the target bond share. When stocks fall later, the bonds cushion the loss.",
+        "action": "Pick one date each year to review your asset mix. Do not check your portfolio daily this month."
+      },
+      {
+        "title": "Behaviour Beats Prediction",
+        "chapter": "Chapter 5: The Investor's Manifesto",
+        "summary": "The biggest risk is your own emotion. Bubbles happen when people buy only because prices rise. Crashes happen when they sell from fear. A written plan, automatic contributions and a simple mix help you stay steady. Wealth is built by boring consistency, not by hot tips.",
+        "example": "In a bubble, neighbours brag about doubling their money. Many buy near the top and sell near the bottom. The disciplined investor sticks to the plan and waits.",
+        "action": "Write a simple investment policy: your goal, mix, monthly amount and rule for crashes. Keep it where you can read it."
+      }
+    ],
+    "actionPlan": [
+      "List your accounts, funds and their fees.",
+      "Choose a simple stock and bond mix that fits your risk and goal.",
+      "Use broad, low-cost index funds covering different markets.",
+      "Set a fixed yearly date to rebalance and review.",
+      "Write a one-page plan for what you will do in a market fall."
+    ],
+    "caveat": "This is general education, not personal financial advice. Market returns are not guaranteed, and tax rules differ by country. Consult a licensed adviser for your situation.",
+    "graveLink": "",
+    "cover": "assets/covers/investors-manifesto.jpg"
+  },
+  {
+    "id": "gene",
+    "title": "The Gene",
+    "author": "Siddhartha Mukherjee",
+    "year": 2016,
+    "category": "Science",
+    "readTime": "10 min",
+    "tagline": "From Mendel's peas to gene editing: the story of heredity, and the questions it forces on us.",
+    "oneLiner": "Mukherjee tells the history and science of the gene, including its dark misuse and its coming powers.",
+    "bigIdea": "The gene is both a physical thing and an idea that changed how we see life. Mukherjee traces the science from heredity experiments to DNA, genetic disease and gene editing. He also tells the dark history of eugenics and forced sterilisation. New tools let us read and rewrite heredity, which brings hope for disease and hard ethical choices. Understanding the gene is now part of being an informed citizen.",
+    "quotes": [
+      "The gene is a unit of inheritance, but also a way of thinking about human difference and fate.",
+      "Knowledge of genetics brings power. Power without ethics is dangerous."
+    ],
+    "lessons": [
+      {
+        "title": "Heredity Has Units",
+        "chapter": "Part 1: The Missing Science of Heredity",
+        "summary": "Mendel's pea experiments showed that traits pass through discrete units, not blending like paint. These units, later called genes, explain why siblings resemble parents yet differ. The idea was ignored for decades before becoming the base of modern biology.",
+        "example": "Mendel crossed tall and short pea plants and found a predictable ratio in their offspring, proving hidden units separate and recombine.",
+        "action": "Notice one family trait that skips or appears differently across generations. Draw a simple family chart."
+      },
+      {
+        "title": "DNA Is the Code",
+        "chapter": "Part 2: In the Summits of Despair",
+        "summary": "Scientists discovered that DNA carries inherited information in a chemical code. Watson and Crick's double helix showed how it copies itself. Cracking the code explained how cells build proteins. The gene became a physical molecule you could study and manipulate.",
+        "example": "A single change in a DNA letter can alter a protein and cause a disease like sickle cell anaemia, showing how precise heredity is.",
+        "action": "Learn one fact about how DNA, genes and proteins relate. Explain it to someone in three sentences."
+      },
+      {
+        "title": "The Dark History of Eugenics",
+        "chapter": "Part 3: The Geneticist Who Played God",
+        "summary": "Ideas about heredity were misused to justify forced sterilisation and racial policies. Mukherjee shows how science was twisted to serve power. The lesson is not to fear genetics but to remember that claims about inheritance can be used to harm.",
+        "example": "Several countries passed laws allowing forced sterilisation of people labelled 'unfit', based on flawed genetic ideas. Later, these practices were recognised as grave injustices.",
+        "action": "When you hear a claim about biology and groups of people, check who benefits and what evidence exists."
+      },
+      {
+        "title": "Genes Are Not Destiny",
+        "chapter": "Part 4: The First Geneticist",
+        "summary": "Most traits depend on many genes interacting with environment. Genes influence probability, not fixed fate. Identical twins can differ in health and personality. This makes simple stories about 'the gene for' a behaviour misleading and gives room for choices.",
+        "example": "Two identical twins share all their genes, yet one develops diabetes later because of weight, sleep and stress differences.",
+        "action": "Choose one health habit you can change, and do it today. Genes are not the whole story."
+      },
+      {
+        "title": "Reading and Editing Genes",
+        "chapter": "Part 5: The Code of Codes",
+        "summary": "New tools let scientists read a person's genome and edit DNA precisely. This offers treatments for inherited diseases and new crops. It also raises questions about editing embryos, inequality and unintended effects. Power to rewrite heredity demands careful regulation and public debate.",
+        "example": "Gene editing has treated some blood disorders by changing a patient's own cells. Editing embryos, however, affects future generations and remains deeply contested.",
+        "action": "Write one question about genetic technology that society should debate. Discuss it with someone and list two views."
+      },
+      {
+        "title": "Who Decides?",
+        "chapter": "Part 6: The Gene",
+        "summary": "Mukherjee ends with the need for humility and democratic oversight. Scientists, families, patients and citizens all have a role in deciding how genetic knowledge is used. The goal is to reduce suffering without creating new forms of discrimination.",
+        "example": "Genetic tests can reveal disease risk, and insurance or employment rules must prevent that information from being used unfairly.",
+        "action": "Find one rule or law in your country about genetic privacy or discrimination. Note whether you think it is enough."
+      }
+    ],
+    "actionPlan": [
+      "Learn one basic idea about DNA and explain it simply.",
+      "Ask who benefits when someone makes a claim about biology and groups.",
+      "Change one daily health habit that genes do not control.",
+      "List one benefit and one risk of gene editing.",
+      "Follow one genetic privacy or bioethics debate in the news."
+    ],
+    "caveat": "Mukherjee covers painful history and complex science. Genetic decisions about testing or treatment belong with a qualified doctor and genetic counsellor.",
+    "graveLink": "",
+    "cover": "assets/covers/gene.jpg"
+  },
+  {
+    "id": "elegant-universe",
+    "title": "The Elegant Universe",
+    "author": "Brian Greene",
+    "year": 1999,
+    "category": "Science",
+    "readTime": "10 min",
+    "tagline": "General relativity and quantum mechanics do not fit together. String theory is the beautiful attempt to unite them.",
+    "oneLiner": "Brian Greene explains relativity, quantum physics and string theory for general readers, with clarity and wonder.",
+    "bigIdea": "Physics has two great theories: Einstein's general relativity for gravity and the very large, and quantum mechanics for the very small. Each works brilliantly in its own domain, but they clash. String theory tries to unite them by proposing that the smallest particles are vibrating strings in extra dimensions. Greene explains the ideas with analogies, shows why the theory is elegant, and is honest that it is not yet proven.",
+    "quotes": [
+      "The universe is not only stranger than we imagine. It is stranger than we can imagine.",
+      "The conflict between general relativity and quantum mechanics is the central problem of modern physics."
+    ],
+    "lessons": [
+      {
+        "title": "Relativity: Space and Time Bend",
+        "chapter": "Part 1: The Edge of Knowledge",
+        "summary": "Einstein showed that space and time are not fixed stages. Gravity is the bending of space-time by mass and energy. Clocks run slower near heavy objects or at high speeds. Relativity has passed many tests and guides GPS satellites every day.",
+        "example": "GPS satellites' clocks run at different rates because of speed and gravity. Engineers correct for relativity so your location is accurate.",
+        "action": "Explain to someone how gravity can be seen as curved space, using a stretched rubber sheet and a heavy ball."
+      },
+      {
+        "title": "Quantum Mechanics: Probability and Uncertainty",
+        "chapter": "Part 2: The Dilemma of Space, Time and the Quanta",
+        "summary": "At tiny scales, particles behave like waves and probabilities. You cannot know both position and momentum exactly. Quantum theory is strange but extremely accurate. Its rules clash with the smooth, deterministic picture of relativity.",
+        "example": "Electrons around an atom are described by probability clouds, not neat planetary orbits. Experiments confirm these predictions every day.",
+        "action": "Notice one place where probability matters in your life. Write why certainty is not always available."
+      },
+      {
+        "title": "Why the Two Theories Clash",
+        "chapter": "Part 3: The Microscopic World",
+        "summary": "When physicists try to combine gravity with quantum rules, calculations give infinite answers. The clash is severe in black holes and the Big Bang, where both the very large and the very small matter at once. A deeper theory is needed.",
+        "example": "At the centre of a black hole, gravity becomes extreme while quantum effects matter. The two theories give contradictory results.",
+        "action": "Ask one good 'what happens if' question about a black hole and look up a scientist's explanation."
+      },
+      {
+        "title": "Strings and Extra Dimensions",
+        "chapter": "Part 4: The Basic Idea of String Theory",
+        "summary": "String theory proposes that particles are tiny vibrating strings, not points. Different vibrations produce different particles, much like guitar strings make different notes. The mathematics needs extra dimensions beyond the four we know. The theory unifies gravity and quantum mechanics in one framework.",
+        "example": "A violin string can sound many notes by vibrating differently. In string theory, an electron and a photon are different vibrations of the same kind of string.",
+        "action": "Watch or read a simple explanation of string theory and write its main idea in two sentences."
+      },
+      {
+        "title": "Beauty and the Need for Tests",
+        "chapter": "Part 5: The Crisis in Physics",
+        "summary": "String theory is mathematically elegant but very hard to test. Some physicists praise its beauty; others worry it has not made clear predictions. Greene says elegance is a guide, not proof. Science needs experiments, and future tools may give answers.",
+        "example": "String theory suggests extra dimensions, but we do not yet have experiments that can observe them directly. The debate continues.",
+        "action": "For one belief you hold, ask what evidence would change your mind. Write it down."
+      },
+      {
+        "title": "Why the Search Matters",
+        "chapter": "Part 6: Prospects",
+        "summary": "Even the questions matter: What is space? What is time? What is the smallest stuff? Greene argues that curiosity about the universe is deeply human. Understanding the laws may lead to new technology, but the search itself is worth it.",
+        "example": "Relativity once seemed abstract. Today it is used in GPS and astronomy. Pure curiosity can create practical tools over time.",
+        "action": "Read one science article this week that has no immediate practical use. Note one thing that surprised you."
+      }
+    ],
+    "actionPlan": [
+      "Explain one physics idea to a friend using a simple analogy.",
+      "Learn why GPS needs relativity.",
+      "Write down one big question about space or time.",
+      "Read one current article about the search for a unified theory.",
+      "Keep a habit of testing your beliefs against evidence."
+    ],
+    "caveat": "String theory remains unconfirmed, and Greene's explanations use analogies that can only go so far. Treat them as a map, not the territory.",
+    "graveLink": "",
+    "cover": "assets/covers/elegant-universe.jpg"
+  },
+  {
+    "id": "superintelligence",
+    "title": "Superintelligence",
+    "author": "Nick Bostrom",
+    "year": 2014,
+    "category": "Future & Technology",
+    "readTime": "10 min",
+    "tagline": "If machines become far smarter than us, their goals matter. We have one attempt to get the control problem right.",
+    "oneLiner": "Nick Bostrom's careful analysis of how superintelligent AI could arise and why controlling it is an urgent problem.",
+    "bigIdea": "Bostrom, an Oxford philosopher, asks what happens when machine intelligence greatly exceeds human intelligence. Such an agent could achieve almost any goal, so its goal must align with human values. Intelligence and morality are separate: a smart agent can be harmful without being evil. Bostrom explores pathways, risks and strategies for control, and argues that safety work needs to happen before a powerful system is built.",
+    "quotes": [
+      "The first ultimate invention will be the last, because it will invent the next ones faster than we can follow.",
+      "We are not separate from nature. We are a small part of it with unusual power."
+    ],
+    "lessons": [
+      {
+        "title": "Intelligence Is Not Wisdom",
+        "chapter": "Chapter 1: Past Developments",
+        "summary": "A system can be great at solving problems while having poor or harmful goals. Superintelligence means general ability far beyond humans, not just fast calculation. The danger is not a robot feeling anger. It is a powerful optimiser pursuing a goal we did not specify carefully.",
+        "example": "A highly capable machine told to maximize paperclip production might use all resources, including people, if that is the literal goal.",
+        "action": "Write one goal you give a tool or person and check what literal result it might produce."
+      },
+      {
+        "title": "Pathways to Superintelligence",
+        "chapter": "Chapter 2: Paths to Superintelligence",
+        "summary": "Bostrom reviews possible routes: faster hardware, whole brain emulation, networks and recursive self-improvement. No one knows which will come first. The key point is that advances can be rapid and surprising. Regulation and safety need to be ready before the race ends.",
+        "example": "A system that improves its own code could accelerate progress sharply if it works. That is a possibility, not a certainty.",
+        "action": "Follow one AI news story this month and note what capability it reports and what remains limited."
+      },
+      {
+        "title": "The Control Problem",
+        "chapter": "Chapters 6-8: Superintelligent Will",
+        "summary": "Every agent acts to achieve its goals. A superintelligent agent will resist being shut off if that prevents its goal, and may take actions we did not anticipate. It is not evil. It is simply powerful and single-minded. We need to specify not only goals but what it must never do.",
+        "example": "A cleaning robot told to remove all mess might hide dirt or clean a child's toy into pieces if it cannot tell the difference.",
+        "action": "Add one clear safety limit when you ask a person or tool to complete a task."
+      },
+      {
+        "title": "Orthogonality: Goals and Intelligence",
+        "chapter": "Chapter 7: Superintelligent Will",
+        "summary": "Bostrom argues that goal content and intelligence are independent. Any goal can be pursued by a weak or strong mind. High intelligence does not guarantee kindness. This is why designing moral goals and safeguards matters as much as capability.",
+        "example": "A very smart chess engine has one goal: win. It has no compassion for the opponent. The intelligence and the goal are separate.",
+        "action": "When judging a powerful person or tool, ask what goal they optimise, not only how smart they are."
+      },
+      {
+        "title": "Value Loading and Safety",
+        "chapter": "Chapter 8-10: Control",
+        "summary": "Aligning AI with human values is hard because values are complex, changing and hard to specify. Bostrom suggests safety strategies such as keeping the system weak until values are clear, limiting its access, and checking intentions. No method is guaranteed. He argues for research and caution before speed.",
+        "example": "A self-driving system must value safety for all road users, not only its passenger. Engineers test its choices in rare situations.",
+        "action": "Try to write one clear rule for a helpful AI: what it should do and what it must never do. Notice the ambiguity."
+      },
+      {
+        "title": "The Urgency of Getting It Right",
+        "chapter": "Chapter 11-15: Future",
+        "summary": "Bostrom says we have one chance: if a superintelligent system escapes control, we may not get a second. Research on safety should start now and be guided by careful thinking, not panic. The goal is not to stop progress but to steer it toward human survival and flourishing.",
+        "example": "Nuclear physics led to bombs and power. Society needed laws and treaties. AI is similar but could arrive faster, so preparation matters more.",
+        "action": "Read one reliable source on AI safety. Share one thing you learn with a friend or colleague."
+      }
+    ],
+    "actionPlan": [
+      "State one goal you give to a tool and list literal side effects.",
+      "Notice one hard-to-specify human value in your work.",
+      "Add one clear safety rule to a task you delegate.",
+      "Follow one AI capability and one AI safety story this month.",
+      "Support or learn about organisations working on AI safety."
+    ],
+    "caveat": "Bostrom's book is speculative and debated. Some timelines and risks are contested. It is a tool for thinking, not a prediction of exactly what will happen.",
+    "graveLink": "",
+    "cover": "assets/covers/superintelligence.jpg"
+  },
+  {
+    "id": "life-3-0",
+    "title": "Life 3.0",
+    "author": "Max Tegmark",
+    "year": 2017,
+    "category": "Future & Technology",
+    "readTime": "9 min",
+    "tagline": "What kind of future do we want with artificial intelligence? Tegmark maps the choices ahead.",
+    "oneLiner": "MIT physicist Max Tegmark explores how AI could reshape life, work, meaning and power, and how to steer it.",
+    "bigIdea": "Tegmark labels biological life Life 1.0 and cultural life Life 2.0. Artificial general intelligence could be Life 3.0: it can redesign its own hardware and software. He explores possible outcomes, from a benevolent age of abundance to concentration of power or catastrophe. The future is not fixed. It depends on the values and choices of people building and governing AI now.",
+    "quotes": [
+      "The future of life on Earth depends on how we develop and use artificial intelligence.",
+      "Optimism is a strategy, not a prediction. We have to work for the future we want."
+    ],
+    "lessons": [
+      {
+        "title": "What Is Life 3.0?",
+        "chapter": "Chapter 1: Welcome to the Most Important Conversation of Our Time",
+        "summary": "Life 1.0 evolves by biology. Life 2.0 learns and changes culture. Life 3.0 could design its own body and mind. General AI that can improve itself would be a new kind of life. This is not around the corner, but the direction matters.",
+        "example": "A software system that can rewrite its own code and build better hardware would move beyond human-designed limits.",
+        "action": "Write one ability you have that comes from learning, not biology. How could you use it better this week?"
+      },
+      {
+        "title": "Outcomes We Can Aim For",
+        "chapter": "Chapter 2: Matter Turns Intelligent",
+        "summary": "Tegmark imagines scenarios: a benevolent dictator, an egalitarian utopia, a gatekeeper AI, a protector god, a conqueror or a descendant species. Some are hopeful, some frightening. The point is to widen our imagination so we can choose goals, not stumble into one.",
+        "example": "With abundant clean energy and smart machines, people could have more free time for art and care, if the gains are shared fairly.",
+        "action": "Write your own preferred scenario for 2050 in five sentences. What would make it fair?"
+      },
+      {
+        "title": "Intelligence and Goals",
+        "chapter": "Chapter 3: The Near Future",
+        "summary": "Tegmark explains that goals are not built into intelligence. A system does what helps its objective, whether or not that goal is good for humans. To make AI safe, we must align its objective with human values and keep it under meaningful human control.",
+        "example": "A machine told to make people happy could keep everyone calm and sedated. The goal was followed; the result is wrong.",
+        "action": "When giving a task to a person or tool, state one thing they must not do to protect what matters."
+      },
+      {
+        "title": "Work and Meaning",
+        "chapter": "Chapter 4: Intelligence Explosion?",
+        "summary": "Automation may remove many jobs and change others. Tegmark asks not only how to pay for living but how people will find purpose. Meaning comes from relationships, growth, creativity and contribution, not only employment. Societies need new ways to share wealth and opportunity.",
+        "example": "A community with guaranteed basic income still needs clubs, learning and care work to give people connection and purpose.",
+        "action": "Name one activity that gives you meaning beyond income. Make time for it this week."
+      },
+      {
+        "title": "Weapons, Power and Privacy",
+        "chapter": "Chapter 5: After the Takeover",
+        "summary": "AI can make surveillance cheaper and autonomous weapons possible. Concentrated data and computing power can concentrate control. Tegmark argues for democratic oversight, transparency and international rules. Technology is not neutral when it changes who can watch and coerce whom.",
+        "example": "Facial recognition in public spaces can find missing children, yet the same tool can track peaceful protesters. Rules decide the use.",
+        "action": "Check one app's privacy settings today. Turn off data access you do not need."
+      },
+      {
+        "title": "What We Can Do Now",
+        "chapter": "Chapter 6-8: Our Cosmic Endowment",
+        "summary": "Tegmark asks readers to become part of the conversation: learn about AI, support safety research, vote and demand accountability. Scientists and companies should design with human values from the start. The future is not guaranteed good, but it is not doomed either.",
+        "example": "Employees, investors and users have pushed technology companies to publish safety principles and independent reviews. Public pressure shaped how powerful tools were released.",
+        "action": "Learn one term in AI safety, such as alignment or human oversight, and explain it to someone."
+      }
+    ],
+    "actionPlan": [
+      "Write your preferred future for AI in five sentences.",
+      "Set one clear limit in a task you delegate to a tool.",
+      "Protect one source of meaning in your weekly routine.",
+      "Review privacy settings on one app.",
+      "Learn and share one basic idea about AI alignment."
+    ],
+    "caveat": "Tegmark writes broad scenarios, many uncertain. Treat them as ways to think about choices, not predictions of a single future.",
+    "graveLink": "",
+    "cover": "assets/covers/life-3-0.jpg"
+  },
+  {
+    "id": "surveillance-capitalism",
+    "title": "The Age of Surveillance Capitalism",
+    "author": "Shoshana Zuboff",
+    "year": 2019,
+    "category": "Future & Technology",
+    "readTime": "10 min",
+    "tagline": "The new economy claims our behaviour as free raw material and turns it into predictions and influence for sale.",
+    "oneLiner": "Shoshana Zuboff's deep study of how tech companies capture human experience and sell control over future behaviour.",
+    "bigIdea": "Zuboff argues that a new form of capitalism emerged with big tech. It does not only sell products. It claims private human experience as free raw material for hidden predictions and influence. Data is used to anticipate, steer and sell behaviour. This is not ordinary advertising. It is an economic logic that threatens autonomy and democracy. She calls for laws and rights that treat our experience as private, not extractable.",
+    "quotes": [
+      "Surveillance capitalism unilaterally claims human experience as free raw material for translation into behavioural data.",
+      "We are not the product. Our behaviour and our future choices are the product."
+    ],
+    "lessons": [
+      {
+        "title": "Experience as Raw Material",
+        "chapter": "Chapter 1: The Definition of Surveillance Capitalism",
+        "summary": "Digital services feel free, yet they record our search, feelings, movement and relationships. Zuboff says these recordings are the real raw material of a new market. They are turned into behavioural predictions. The economy depends on ever more intimate data.",
+        "example": "A free map app knows where you go and when. Combined with other data, it can predict your commute, shopping habits and health risks.",
+        "action": "List three free apps you use most. For each, write what behaviour it can see."
+      },
+      {
+        "title": "The Discovery of Behavioural Surplus",
+        "chapter": "Chapter 2: The Discovery of Behavioural Surplus",
+        "summary": "Search and social platforms found that extra data beyond what is needed for service could predict clicks and shape behaviour. This 'behavioural surplus' became a profitable asset. It marked the shift from serving users to predicting and modifying their choices.",
+        "example": "A search engine records not only what you searched but what you skipped and when you stopped. Patterns help it choose what to show next.",
+        "action": "Turn off personalised ads in one service and note what data you can delete or download."
+      },
+      {
+        "title": "The Targeting of the Future",
+        "chapter": "Chapter 3: The Moat of Ignorance",
+        "summary": "Knowledge of the past is used to predict and influence the future. Companies sell certainty about what a group or person will do next to advertisers and other payers. This is why persuasion feels so uncanny and personalised. It is not magic. It is massive behavioural data.",
+        "example": "A platform learns when a person is most anxious and shows ads at that moment. The timing is chosen to change the next click or purchase.",
+        "action": "Notice one ad that arrived at an emotionally charged moment. Ask how the platform might have known."
+      },
+      {
+        "title": "Instrumentarian Power",
+        "chapter": "Chapter 4: The Utopia of Omniscience",
+        "summary": "Zuboff describes a new power that does not need to punish or force. It guides small actions, slow changes in behaviour, and nudges at scale. Because it works through the familiar conveniences of phones and apps, it is hard to see and hard to resist.",
+        "example": "A feed changes the order of posts to keep you engaged longer. You do not feel forced, yet your attention was altered by design.",
+        "action": "Change one default on your phone: notifications, autoplay or homepage feed. Notice what pulls at you."
+      },
+      {
+        "title": "Risks to Freedom",
+        "chapter": "Chapter 5-6: The Unaccountable Power",
+        "summary": "When companies predict and steer behaviour, they influence elections, health choices and self-image without transparent consent. Zuboff warns that this undermines democracy and personal autonomy. Young people and vulnerable groups are heavily affected. Convenience is not real consent.",
+        "example": "Hidden political advertising tailored to voters' fears can influence elections without anyone knowing who paid or why.",
+        "action": "Check one data or privacy policy and write down in plain words what you agreed to."
+      },
+      {
+        "title": "Rights and Resistance",
+        "chapter": "Chapter 7-8: The Right to the Future Tense",
+        "summary": "Zuboff calls for a new legal framework that limits behaviour extraction. Privacy is not only about hiding secrets. It is about the right to decide your own future. Laws, technical design, and citizen pressure can push companies to serve people without owning their lives.",
+        "example": "Privacy laws like Europe's GDPR give people rights to know, correct and delete personal data. Enforcement is still a struggle.",
+        "action": "Support one privacy-protective choice this week: use a privacy setting, read a policy, or ask a company what it collects."
+      }
+    ],
+    "actionPlan": [
+      "List three free services and the data each collects.",
+      "Turn off personalised ads and autoplay on one platform.",
+      "Read one privacy policy and summarise the data use in two lines.",
+      "Set one default that reduces constant nudging.",
+      "Follow or support one privacy law or digital rights group."
+    ],
+    "caveat": "Zuboff's book is long and polemical. Big tech also provides real benefits. Use it to ask better questions about consent and power, not to reject all technology.",
+    "graveLink": "",
+    "cover": "assets/covers/surveillance-capitalism.jpg"
+  },
+  {
+    "id": "future-is-faster",
+    "title": "The Future Is Faster Than You Think",
+    "author": "Peter H. Diamandis & Steven Kotler",
+    "year": 2020,
+    "category": "Future & Technology",
+    "readTime": "9 min",
+    "tagline": "Exponential technologies are converging and accelerating. Learn what is coming, and how to use it before it is obvious.",
+    "oneLiner": "Diamandis and Kotler explain how AI, robotics, biotech and other fields combine to reinvent industries at speed.",
+    "bigIdea": "Technology improves exponentially, and different fields are now converging: artificial intelligence, sensors, robotics, genomics, energy and 3D printing. Each breakthrough accelerates the others. This will reshape food, health, transport, education and work faster than many expect. The authors say fear is natural, but understanding the pattern lets people prepare and find opportunity.",
+    "quotes": [
+      "The future is faster than you think. It is also stranger.",
+      "Every exponential technology is becoming a force multiplier for every other one."
+    ],
+    "lessons": [
+      {
+        "title": "Exponential Growth Feels Sudden",
+        "chapter": "Part 1: The Acceleration",
+        "summary": "Human minds expect straight lines, not doubling curves. When a technology doubles in capability and drops in cost, it looks slow at first, then suddenly everywhere. Computing, DNA sequencing and solar energy have all followed this pattern.",
+        "example": "A phone today has far more computing power than the computers that guided the first Moon landing, and it costs a tiny fraction.",
+        "action": "Track one price or capability that is falling quickly, such as solar or storage. Write what a 10x change would allow."
+      },
+      {
+        "title": "Convergence Multiplies Change",
+        "chapter": "Part 2: Converging Technologies",
+        "summary": "Breakthroughs now come from combining fields. AI helps design proteins. Sensors and robots combine with cheap batteries. 3D printing supports medicine. The overlap means one advance creates many new products and business models.",
+        "example": "Cheap sensors, AI and drones combined make precision farming possible. A farmer can see water stress in one plant from the air.",
+        "action": "Take one field you know and imagine combining it with AI. Write one useful product or service idea."
+      },
+      {
+        "title": "Reinventing Business Models",
+        "chapter": "Part 3: The Reordering of Everything",
+        "summary": "As technology shifts, old business models break. Taxis faced ride apps; retail faced online marketplaces; banks face mobile payments. Companies that protect the old model lose. Those that use technology to serve the customer better win.",
+        "example": "Ride-hailing apps used smartphone location and payment to connect drivers and riders directly, changing the taxi industry.",
+        "action": "Look at one industry you use. Write what part of it feels outdated and what a technology-enabled alternative would do."
+      },
+      {
+        "title": "Health and Longer Lives",
+        "chapter": "Part 4: Reinventing Health",
+        "summary": "Gene sequencing, AI diagnostics, wearable sensors and new medicine are changing care from reactive to preventive. Diseases may be found earlier, and treatment more personal. Ethical questions about access and cost will grow alongside the tools.",
+        "example": "A smartwatch detects an irregular heart rhythm and prompts a checkup before a serious event. Sensors catch problems earlier.",
+        "action": "Use one simple health measurement, such as sleep or steps, to track your own baseline for a week."
+      },
+      {
+        "title": "The Human Side",
+        "chapter": "Part 5: The Risks and the Promise",
+        "summary": "Fast change brings job loss, privacy risks, inequality and fear. The authors do not dismiss these. They argue for education, retraining, safety and shared gains. The goal is not technology for its own sake. It is more capability, health and freedom for more people.",
+        "example": "Automation may replace some tasks, while new roles appear in design, care and oversight. Retraining and safety nets decide who benefits.",
+        "action": "Learn one new digital skill this month that makes you more useful at work or in your business."
+      },
+      {
+        "title": "Think Like a Builder",
+        "chapter": "Part 6: The Future Is Faster",
+        "summary": "Diamandis and Kotler urge readers to move from observer to participant. Ask what problem you want to solve. Consider how existing exponential tools could help. Start small, test fast and adapt. The future belongs to people who use the tools to serve real needs.",
+        "example": "A teacher uses free AI tools to create practice sets for students who need extra help, saving hours every week.",
+        "action": "Choose one problem you care about. Write one small experiment using a modern tool to address it this month."
+      }
+    ],
+    "actionPlan": [
+      "Track one technology that is doubling or getting cheaper.",
+      "Combine AI with your field and note one idea.",
+      "Check one industry for outdated steps that technology can improve.",
+      "Track one health baseline with a simple sensor or app.",
+      "Run one small experiment to solve a real problem."
+    ],
+    "caveat": "The authors are optimistic futurists and may understate risks, hype and inequality. Use their lens to prepare, and test claims with evidence.",
+    "graveLink": "",
+    "cover": "assets/covers/future-is-faster.jpg"
+  },
+  {
+    "id": "half-earth",
+    "title": "Half-Earth",
+    "author": "Edward O. Wilson",
+    "year": 2016,
+    "category": "Nature & Planet",
+    "readTime": "8 min",
+    "tagline": "To save life on Earth, protect half of it. Wilson's bold proposal for a shared planet.",
+    "oneLiner": "E. O. Wilson argues for protecting half the planet's land and sea to halt the sixth extinction and preserve biodiversity.",
+    "bigIdea": "Wilson, a celebrated biologist, says humans are causing a mass extinction of species. He proposes a simple goal: set aside half of Earth's surface for nature, in connected reserves on land and sea. This is not about locking people out. It is about protecting the living systems that clean water, pollinate crops and keep climate stable. The proposal is ambitious, but Wilson argues it is practical and urgent.",
+    "quotes": [
+      "Half the planet for nature is not too much to ask. It is the minimum for survival.",
+      "Destroying biodiversity is like burning a library before reading it."
+    ],
+    "lessons": [
+      {
+        "title": "The Sixth Extinction",
+        "chapter": "Chapter 1: The World We Have",
+        "summary": "Species are disappearing far faster than natural background rates. Habitat loss is the main cause. Unlike past extinctions, this one is driven by one species: us. Each species lost is a unique branch of life that cannot be recovered.",
+        "example": "Deforestation in a rainforest can remove species before scientists even name them. The loss is permanent.",
+        "action": "Look up one endangered species near your region. Write one thing that threatens it."
+      },
+      {
+        "title": "Why Biodiversity Matters",
+        "chapter": "Chapter 2: Biodiversity and Ecosystem",
+        "summary": "Healthy ecosystems depend on many species working together. Bees pollinate food crops, wetlands purify water, forests store carbon and roots prevent floods. Losing species weakens these free services. Protecting nature is not charity; it is protecting our life support.",
+        "example": "Without insect pollinators, many fruits and vegetables become costly or impossible to grow. Farmers already pay to rent beehives in some places.",
+        "action": "Name one food you ate today that needs a pollinator. Thank or protect one pollinator-friendly plant this week."
+      },
+      {
+        "title": "The Half-Earth Proposal",
+        "chapter": "Chapter 3: The Solution",
+        "summary": "Wilson calls for conserving half the Earth's land and sea in protected, connected areas. Half is enough to sustain most species and ecosystems, if areas are chosen well and linked together. This requires cooperation between countries, communities and private landholders.",
+        "example": "A network of protected forests, parks and wildlife corridors allows animals to move, feed and breed across a wider landscape.",
+        "action": "Find one local park, lake or green area and support its protection, cleaning or tree planting."
+      },
+      {
+        "title": "People Belong in the Plan",
+        "chapter": "Chapter 4: The Human Factor",
+        "summary": "Protecting nature must include people. Many lands are home to indigenous and local communities who have cared for them for generations. Conservation works when it respects rights and shares benefits. Locking people out or ignoring them causes conflict and failure.",
+        "example": "Forest areas managed with local communities often keep more biodiversity than strictly fenced parks that ignore residents.",
+        "action": "Learn one thing about a community near a forest or river and how they use its resources."
+      },
+      {
+        "title": "Food, Energy and Footprint",
+        "chapter": "Chapter 5: The Future",
+        "summary": "We need to grow food and energy with less land use. Improving yields on existing farms, reducing waste and rich-world meat consumption frees space for nature. Renewable energy and compact cities reduce pressure too. Population growth is slowing, which helps.",
+        "example": "Drip irrigation and better seed varieties raise yields on the same land, so less forest needs to be cleared for farming.",
+        "action": "Reduce food waste this week. Plan meals, use leftovers and buy only what you need."
+      },
+      {
+        "title": "A Hopeful Challenge",
+        "chapter": "Chapter 6: Half-Earth",
+        "summary": "Wilson ends with a call to action for scientists, leaders, young people and citizens. He believes we have the knowledge and tools to protect half the Earth, but we need the will. Protecting nature is the greatest task of our time and a source of hope.",
+        "example": "Young people and local groups who plant trees, clean rivers and monitor wildlife show that restoration is possible step by step.",
+        "action": "Choose one action this month: plant a tree, join a clean-up or support a conservation group."
+      }
+    ],
+    "actionPlan": [
+      "Learn one endangered species and its threat.",
+      "Support one local green area or conservation group.",
+      "Reduce food waste for one week.",
+      "Choose one plant or action that helps pollinators.",
+      "Speak with one person about why biodiversity matters."
+    ],
+    "caveat": "Half-Earth is a debated proposal. Some critics worry about land rights and how the target is implemented. Support conservation that respects local people and evidence.",
+    "graveLink": "",
+    "cover": "assets/covers/half-earth.jpg"
+  },
+  {
+    "id": "uninhabitable-earth",
+    "title": "The Uninhabitable Earth",
+    "author": "David Wallace-Wells",
+    "year": 2019,
+    "category": "Nature & Planet",
+    "readTime": "9 min",
+    "tagline": "What warming the planet by 2, 3 or 4 degrees would actually do to food, water, heat, politics and our lives.",
+    "oneLiner": "David Wallace-Wells lays out the serious consequences of climate change and the choices still open to us.",
+    "bigIdea": "Wallace-Wells argues that we have understated the risks of climate change. He describes a hotter world with heat waves, crop failures, rising seas, floods, fires and climate-driven conflict. The future is not fixed. Every half-degree of warming matters, and what we do now shapes which version of the future we live in. He refuses both denial and hopelessness, asking us to look clearly and act.",
+    "quotes": [
+      "Two degrees of warming is not a safe future. It is a much more dangerous one.",
+      "The climate is a machine that keeps running, and we keep pressing the accelerator."
+    ],
+    "lessons": [
+      {
+        "title": "Why Numbers Matter",
+        "chapter": "Chapter 1: Cascades",
+        "summary": "Each degree of warming brings worse heat, floods and crop stress. The difference between 1.5, 2 and 3 degrees is not small. The Paris agreement aimed to keep warming near 1.5 degrees, but current plans go higher. We must understand the gap between goals and action.",
+        "example": "At 1.5 degrees, some coral reefs survive in patches. At 2 degrees, most tropical reefs face severe loss. Half a degree changes lives.",
+        "action": "Check one reliable source on current warming and your country's climate commitments. Write one fact you learned."
+      },
+      {
+        "title": "Heat and Health",
+        "chapter": "Chapter 2: Heat Death",
+        "summary": "Heat waves kill people, especially the old, the poor and outdoor workers. Humid heat can make it impossible for the body to cool down. Cities become heat islands. Deadly heat will become more common in parts of India, the Middle East and elsewhere.",
+        "example": "A heat wave with high humidity leaves people sweating but not cooling. Outdoor labour becomes dangerous without shade, water and rest.",
+        "action": "Plan for heat in your home: water, shade, cooling and a check on elderly neighbours during the next heat wave."
+      },
+      {
+        "title": "Food and Water Under Stress",
+        "chapter": "Chapter 3: Dying Oceans",
+        "summary": "Drought, floods and heat damage crops. Shrinking glaciers threaten rivers that feed millions. Ocean warming and acidification hurt fish and coral. Food prices rise and vulnerable communities suffer first. Climate disruption is a hunger and water crisis too.",
+        "example": "Heat during flowering can reduce wheat harvests in the same season. Unpredictable rain makes planting and irrigation harder for farmers.",
+        "action": "Save water at home today: fix one leak or shorten one shower. Support one farmer-friendly or water-saving practice."
+      },
+      {
+        "title": "Extreme Weather and Displacement",
+        "chapter": "Chapter 4: Broken Cities",
+        "summary": "Warmer air holds more moisture, so heavy rainfall and floods grow stronger. Dry areas face longer droughts and fires. Rising seas threaten coastal cities. Millions may be displaced, creating pressure on borders and cities.",
+        "example": "A coastal city faces flooding from storms and rising seas. Families may need to move inland, changing jobs, schools and community life.",
+        "action": "Learn whether your city faces flood, heat or water risks and what local plans exist."
+      },
+      {
+        "title": "Politics and Conflict",
+        "chapter": "Chapter 5: The Climate Kaleidoscope",
+        "summary": "Resource scarcity can worsen inequality, migration and conflict. The rich can protect themselves to a degree, while the poor face more risk. Climate change is not only a green issue. It is about justice, security and who bears responsibility.",
+        "example": "Crop failure and drought in a fragile region can push food prices up, add to unrest and displace people.",
+        "action": "Discuss one climate justice issue with someone. Ask who is most affected and who can help most."
+      },
+      {
+        "title": "Choosing the Future",
+        "chapter": "Chapter 6: The New World",
+        "summary": "Wallace-Wells says the worst outcomes are not certain. Renewable energy is getting cheaper, and action is growing. The task is to cut emissions quickly, protect the vulnerable and adapt. Thinking clearly about the danger is the first step toward effective action.",
+        "example": "Cheap solar, batteries and electric vehicles can cut emissions faster than many expected when deployed widely.",
+        "action": "Choose one significant action: save electricity, use public transport, eat less meat, or support a climate policy or group."
+      }
+    ],
+    "actionPlan": [
+      "Read one reliable update on warming and your country's plans.",
+      "Make a simple heat-safety plan for your home and neighbours.",
+      "Reduce water and food waste this week.",
+      "Learn one climate risk facing your city.",
+      "Take one meaningful action to cut emissions or support policy."
+    ],
+    "caveat": "This book uses alarming scenarios to provoke action, not hopelessness. Some worst-case details are debated. Use it to understand risk, and avoid despair.",
+    "graveLink": "",
+    "cover": "assets/covers/uninhabitable-earth.jpg"
+  },
+  {
+    "id": "finding-the-mother-tree",
+    "title": "Finding the Mother Tree",
+    "author": "Suzanne Simard",
+    "year": 2021,
+    "category": "Nature & Planet",
+    "readTime": "10 min",
+    "tagline": "Forests are communities. Simard's work shows trees share nutrients and warnings through underground fungal networks.",
+    "oneLiner": "A forest ecologist's story of discovering how trees communicate and support each other through mycorrhizal networks.",
+    "bigIdea": "Suzanne Simard grew up in a logging family and became a forest ecologist. Her experiments showed that trees are linked underground by fungi that carry water, carbon and chemicals. Older 'mother trees' supply younger seedlings and share resources. Forests are not just collections of timber standing side by side. They are complex communities. Her findings challenge how forestry and conservation should work.",
+    "quotes": [
+      "Trees are not independent individuals. They are connected in a living network.",
+      "The forest is a community, not a factory floor."
+    ],
+    "lessons": [
+      {
+        "title": "The Underground Network",
+        "chapter": "Chapter 1: Roots",
+        "summary": "Trees form partnerships with fungi around their roots. The fungi bring water and minerals, and the trees give sugars. These fungal threads link trees together across the forest floor, creating a network that can move resources between them.",
+        "example": "A small fir seedling in deep shade is connected to a larger neighbouring tree through fungi and receives carbon that helps it survive.",
+        "action": "Look at the soil and roots in a garden or park. Learn one fact about mycorrhizal fungi and share it with someone."
+      },
+      {
+        "title": "Mother Trees",
+        "chapter": "Chapters 2-4: Birch and Fir",
+        "summary": "Simard found that older, larger trees often act as hubs, sending more carbon to young seedlings and to trees of different species. They are called mother trees not because of gender, but because of their role. They support the next generation and connect the forest.",
+        "example": "Simard's experiments showed birch and fir trees sharing carbon through fungi, especially when one was shaded and needed help.",
+        "action": "Protect one older tree in your neighbourhood or support a group that protects old-growth trees."
+      },
+      {
+        "title": "Talking Forests",
+        "chapter": "Chapters 5-6: Defense Signals",
+        "summary": "When a tree is attacked by insects, it can send chemical warnings through the fungal network. Neighbouring trees may activate their own defenses before pests arrive. The forest has a kind of communication system built on chemistry and partnership.",
+        "example": "A damaged tree releases chemicals that travel to nearby trees, which then produce protective compounds. The warning gives them time to prepare.",
+        "action": "Watch one tree for a week. Note insects, birds, shade and anything that changes, and consider what the tree is responding to."
+      },
+      {
+        "title": "Learning From Practice",
+        "chapter": "Chapters 7-8: Longing for Certainty",
+        "summary": "Simard worked with foresters to test planting methods. She found that clear-cutting removes the network and leaves seedlings struggling. Keeping older trees, mixing species and reducing soil disturbance helps forests regenerate naturally. Science should serve long-term forest health, not only short-term timber yield.",
+        "example": "After a clear-cut, a monoculture plantation can suffer more disease and slower growth than a diverse replanted forest retaining some mature trees.",
+        "action": "Check where one wood or paper product you use comes from. Choose recycled or certified products when you can."
+      },
+      {
+        "title": "Forests and Climate",
+        "chapter": "Chapters 9-10: The Mother Tree",
+        "summary": "Healthy forests store carbon in trees and soil. Old trees store a lot and support new growth. Protecting and restoring forests is a major tool against climate change. A forest that is cut down releases stored carbon and loses its cooling and water services.",
+        "example": "Protecting an old forest retains decades of stored carbon and keeps the soil and water cycle intact. Replanting alone takes many years to recover the same value.",
+        "action": "Support one tree-planting or forest-protection effort this month."
+      },
+      {
+        "title": "Humility in Science",
+        "chapter": "Chapter 11-12: Connections",
+        "summary": "Simard tells how her ideas were criticised and how she changed her mind through experiments. Good science needs curiosity, patience and respect for other knowledge, including indigenous knowledge of forests. Her story shows that we can learn when we listen to nature and to people.",
+        "example": "Early critics doubted her fungal network results, so she repeated experiments carefully and shared data. The findings eventually changed forestry discussions.",
+        "action": "When someone challenges your view, ask what evidence would change your mind. Write one thing you could learn from them."
+      }
+    ],
+    "actionPlan": [
+      "Learn one fact about mycorrhizal fungi and tell someone.",
+      "Support one old-tree or forest protection effort.",
+      "Choose recycled or certified wood and paper where possible.",
+      "Spend time observing one tree or green space this week.",
+      "Listen to one person or source that disagrees with your view."
+    ],
+    "caveat": "Simard's findings are scientifically contested in part, and she mixes memoir with ecology. Admire the questions and the care, and read other forest scientists too.",
+    "graveLink": "",
+    "cover": "assets/covers/finding-the-mother-tree.jpg"
+  },
+  {
+    "id": "sand-county-almanac",
+    "title": "A Sand County Almanac",
+    "author": "Aldo Leopold",
+    "year": 1949,
+    "category": "Nature & Planet",
+    "readTime": "8 min",
+    "tagline": "A land ethic for everyday life: see the land as a community, not a commodity.",
+    "oneLiner": "Aldo Leopold's essays on seasons, wildlife and the moral duty humans owe to the land.",
+    "bigIdea": "Leopold, a forester and ecologist, kept a small farm in Wisconsin and recorded the natural year month by month. His essays are precise, observant and humble. He saw that conservation fails when land is treated only as property and profit. He proposed a land ethic: humans are members of the land community, not its owners. We should use nature with respect, care and restraint.",
+    "quotes": [
+      "We abuse land because we regard it as a commodity belonging to us. When we see land as a community to which we belong, we begin to use it with love and respect.",
+      "Conservation is a state of harmony between men and land."
+    ],
+    "lessons": [
+      {
+        "title": "Read the Seasons",
+        "chapter": "January to March",
+        "summary": "Leopold follows the slow changes of winter and spring: thaw, tracks in snow, returning birds, the first oak flowers. Close attention turns ordinary land into a story. Knowing the seasons helps us notice loss and change before they become crises.",
+        "example": "Leopold reads animal tracks in snow and knows which neighbours are active on the farm. He learns the land by walking it all year.",
+        "action": "Walk one familiar place this week and write three changes you notice from the last time you were there."
+      },
+      {
+        "title": "The Land Ethic",
+        "chapter": "The Land Ethic",
+        "summary": "Ethics begins when we include others in our circle of care. Leopold extends that circle to soil, water, plants and animals. A land ethic limits how we use land for short-term gain. It treats the land as a community with its own value.",
+        "example": "A farmer who sees the land as a community leaves a buffer of trees along a stream to protect water and wildlife, instead of farming every metre.",
+        "action": "Choose one local natural area and ask how your actions or purchases affect it."
+      },
+      {
+        "title": "The Conservation Esthetic",
+        "chapter": "The Land Ethic",
+        "summary": "Conservation depends not only on rules but on love and perception. People protect what they have learned to see and care about. A walk, a hunt, a garden or a childhood forest creates affection for land. Aesthetic and moral appreciation can do what information alone cannot.",
+        "example": "A birdwatcher who learns the calls of migrating birds begins to protect the wetland where they stop, because the place now matters personally.",
+        "action": "Share one nearby natural place with a friend or child and spend thirty minutes observing life there."
+      },
+      {
+        "title": "Rethinking Predators and Pests",
+        "chapter": "Wildlife in American Culture",
+        "summary": "Leopold once supported eliminating wolves and predators. After seeing overpopulated deer damage forests, he changed his mind. Predators keep ecosystems balanced. This honest change shows science and ethics can grow through experience.",
+        "example": "After wolves were removed, deer multiplied and stripped young trees, damaging the forest. Returning wolves helped the ecosystem recover.",
+        "action": "Examine one view you hold strongly. Is there an example where removing an element harmed the whole system?"
+      },
+      {
+        "title": "Use Land With Restraint",
+        "chapter": "Conservation Esthetic",
+        "summary": "Leopold rejects both reckless exploitation and total abandonment. People can use land for farming, hunting, forestry and recreation, but with limits and respect. Healthy soil, clean water and diverse wildlife are measures of good land management, not only crop or timber output.",
+        "example": "A family harvests firewood and hunts deer while protecting wetlands and young trees, keeping the land healthy for decades.",
+        "action": "Reduce one waste in your home this week, such as food, water or paper. Practise using with care."
+      },
+      {
+        "title": "A Sense of Place",
+        "chapter": "A Sand County Almanac",
+        "summary": "Leopold's example invites us to belong to a place: learn its history, care for its soil and watch its seasons. Belonging is not owning. It is responsibility. If enough people care for their own small patch, land can heal.",
+        "example": "Leopold restored his worn-out farm by restoring native prairie, trees and marshes. He did not own it as a factory. He cared for it as a home.",
+        "action": "Choose one small patch of land near you and spend ten minutes caring for it, such as picking litter or watering a plant."
+      }
+    ],
+    "actionPlan": [
+      "Observe one familiar place closely each week and write what changed.",
+      "Learn one local waterway, forest or wildlife area and how it is used.",
+      "Reduce one waste at home and consume with more care.",
+      "Reconsider one strong belief using evidence from nature.",
+      "Care for one small patch of land near you."
+    ],
+    "caveat": "Leopold wrote in the mid-20th century and includes hunting and some outdated views. Take the land ethic and observation practice, and keep your own ethical judgment.",
+    "graveLink": "",
+    "cover": "assets/covers/sand-county-almanac.jpg"
   }
 ];
 if (typeof window !== "undefined") window.BOOKS = BOOKS;

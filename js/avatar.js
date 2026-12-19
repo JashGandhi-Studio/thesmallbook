@@ -13,15 +13,26 @@
   var EVT = "tsb-avatar";
   var mem = "";
 
+  function clean(u) {
+    return String(u == null ? "" : u).replace(/^"|"$/g, "").trim();
+  }
   function read() {
     if (mem) return mem;
-    try { mem = localStorage.getItem(KEY) || ""; } catch (e) { mem = ""; }
+    try { mem = clean(localStorage.getItem(KEY) || ""); } catch (e) { mem = ""; }
     return mem;
   }  function write(u) {
-    mem = u || "";
+    mem = clean(u);
     try { if (mem) localStorage.setItem(KEY, mem); else localStorage.removeItem(KEY); } catch (e) {}
     paint();
     try { window.dispatchEvent(new CustomEvent(EVT, { detail: mem })); } catch (e) {}
+  }
+  /* v434: a picture that arrived from another device through account sync.
+     Store it plain like every other write, paint, and do not echo the event
+     back (which would start another sync). */
+  function applyRemote(u) {
+    mem = clean(u);
+    try { if (mem) localStorage.setItem(KEY, mem); } catch (e) {}
+    paint();
   }
 
   function name() {
@@ -89,6 +100,7 @@
   window.TSB_AVA = {
     url: read,
     remember: write,
+    applyRemote: applyRemote,
     markup: markup,
     paint: paint,
     sync: function () { pulled = false; sync(); }

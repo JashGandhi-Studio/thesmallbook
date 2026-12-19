@@ -1,0 +1,79 @@
+/* Build 434 · deep dive reader, editorial look (loads after deepdive.css) */
+.ddpage { background: #FAF7F2 !important; color: #121A2B; }
+.ddpage .dd-progress { height: 3px; background: transparent; }
+.ddpage .dd-progress i { background: #E8A33D; border-right: 0; }
+.ddpage .dd-main { max-width: 760px; padding: 30px 20px 56px; }
+.ddpage .dd-paper {
+  background: #FFFDF8; border: 1px solid rgba(18,26,43,.12); border-radius: 18px;
+  box-shadow: 0 24px 60px -42px rgba(18,26,43,.4); padding: 40px 38px 34px;
+}
+.ddpage .dd-crumb {
+  font: 600 12px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .04em;
+  color: #121A2B; background: #F3EDE2; border: 0; border-radius: 999px; padding: 8px 13px;
+}
+.ddpage .dd-chip {
+  font: 700 10px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .1em;
+  text-transform: uppercase; border: 0; background: #F3EDE2; color: #4C5566; padding: 7px 10px;
+}
+.ddpage .dd-chip--free { background: #DDEFE2; color: #23553A; }
+.ddpage .dd-chip--gold { background: #E8A33D; color: #121A2B; }
+.ddpage .dd-h1 {
+  font: 600 clamp(30px, 5.4vw, 46px)/1.1 "Newsreader", Georgia, serif;
+  letter-spacing: -.02em; color: #121A2B; margin: 14px 0 16px;
+}
+.ddpage .dd-hook {
+  font: 400 19px/1.55 "Newsreader", Georgia, serif; color: #3D4658;
+  border-left: 3px solid #E8A33D; padding-left: 16px; margin: 0 0 30px;
+}
+.ddpage .dd-h2 {
+  font: 600 26px/1.22 "Newsreader", Georgia, serif; letter-spacing: -.01em;
+  color: #121A2B; margin: 36px 0 12px;
+}
+.ddpage .dd-p {
+  font: 400 17.5px/1.78 "Space Grotesk", system-ui, sans-serif; color: #263043; margin: 0 0 16px;
+}
+.ddpage .dd-take {
+  margin: 34px 0 6px; background: #121A2B; border: 0; border-radius: 16px;
+  box-shadow: none; padding: 22px 22px 20px;
+}
+.ddpage .dd-take b {
+  font: 700 11px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .12em;
+  color: #E8A33D; margin-bottom: 10px;
+}
+.ddpage .dd-take p { font: 400 17px/1.65 "Newsreader", Georgia, serif; color: #F6F1E7; }
+.ddpage .dd-foot { border-top: 1px solid rgba(18,26,43,.14); margin-top: 30px; padding-top: 18px; }
+.ddpage .dd-note { font: 400 13px/1.65 "Space Grotesk", system-ui, sans-serif; color: #6B7385; opacity: 1; }
+.ddpage .dd-note a { color: #121A2B; font-weight: 600; }
+.ddpage .dd-btn {
+  font: 700 12.5px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .06em;
+  text-transform: uppercase; border: 0; box-shadow: none; border-radius: 999px;
+  padding: 13px 18px; background: #E8A33D; color: #121A2B;
+}
+.ddpage .dd-btn--ghost { background: #F3EDE2; color: #121A2B; }
+.ddpage .dd-index {
+  margin-top: 30px; background: transparent; border: 0; border-top: 1px solid rgba(18,26,43,.14);
+  border-radius: 0; box-shadow: none; padding: 22px 0 0;
+}
+.ddpage .dd-index h3 {
+  font: 600 22px/1.2 "Newsreader", Georgia, serif; color: #121A2B; margin: 0 0 12px;
+  text-transform: none;
+}
+.ddpage .dd-idx { border-bottom: 1px solid rgba(18,26,43,.1); padding: 13px 2px; }
+.ddpage .dd-idx__t { font: 600 15px/1.4 "Space Grotesk", system-ui, sans-serif; color: #121A2B; }
+.ddpage .dd-idx__m { font: 400 12px/1.4 "Space Grotesk", system-ui, sans-serif; color: #6B7385; opacity: 1; margin-top: 4px; }
+.ddpage .dd-gate {
+  background: #FFFDF8; border: 1px solid rgba(18,26,43,.12); border-radius: 18px;
+  box-shadow: 0 24px 60px -42px rgba(18,26,43,.4); padding: 38px 26px;
+}
+.ddpage .dd-gate h2 { font: 600 28px/1.2 "Newsreader", Georgia, serif; text-transform: none; }
+.ddpage .dd-gate__p { font: 400 15.5px/1.6 "Space Grotesk", system-ui, sans-serif; color: #4C5566; opacity: 1; }
+.ddpage .dd-gate__go {
+  font: 700 13px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .05em;
+  text-transform: uppercase; background: #E8A33D; border: 0; box-shadow: none; padding: 14px 20px;
+  color: #121A2B;
+}
+@media (max-width: 560px) {
+  .ddpage .dd-paper { padding: 26px 18px 24px; }
+  .ddpage .dd-main { padding: 18px 14px 44px; }
+  .ddpage .dd-p { font-size: 16.5px; line-height: 1.72; }
+}

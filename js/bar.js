@@ -74,7 +74,8 @@
     scan:      { id: "scan", url: "scan.html", lbl: "Scan", ico: ICO.scan, cls: "tsb-bar__item--scan" },
     notes:     { id: "notes", url: "notes.html", lbl: "Notebook", ico: ICO.notes, cls: "tsb-bar__item--notes" },
     random:    { id: "random", url: "random.html", lbl: "3D Discovery", ico: ICO.random, cls: "tsb-bar__item--random" },
-    graveyard: { id: "graveyard", url: "graveyard.html", lbl: "Graveyard", ico: ICO.graveyard, cls: "tsb-bar__item--graveyard" }
+    graveyard: { id: "graveyard", url: "graveyard.html", lbl: "Graveyard", ico: ICO.graveyard, cls: "tsb-bar__item--graveyard" },
+    commons:   { id: "commons", url: "commons.html", lbl: "Commons", ico: ICO.messages, cls: "tsb-bar__item--commons" }
   };
 
   /* ---------- active tab for this page (follows your selection) ---------- */
@@ -92,6 +93,7 @@
     if (p === "notes.html") return "notes";
     if (p === "scan.html") return "scan";
     if (p === "graveyard.html") return "graveyard";
+    if (p === "commons.html") return "commons";
     return "";
   }
   var active = currentActive();

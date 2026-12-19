@@ -93,67 +93,76 @@
     var isFinal = !(opts && opts.interim);
     var hadSpokenPunct = false;
     var repl = [
-      [/\b(new paragraph|next paragraph|naya paragraph)\b/gi, "\n\n"],
-      [/\b(new line|next line|nayi line)\b/gi, "\n"],
+      [/\b(new paragraph|next paragraph|naya paragraph|naya para)\b/gi, "\n\n"],
+      [/\b(new line|next line|nayi line|agli line)\b/gi, "\n"],
       [/\b(open quote|quote start|start quote|open double quote)\b/gi, "\u201C"],
       [/\b(close quote|quote end|end quote|close double quote)\b/gi, "\u201D"],
       [/\b(question mark|prashn chinha|prashna chinha)\b/gi, "?"],
       [/\b(exclamation mark|exclamation point)\b/gi, "!"],
-      [/\b(full stop|period|purn viram|purnaviram|point)\b/gi, "."],
+      [/\b(full stop|fullstop|purn viram|purnaviram)\b/gi, "."],
       [/\b(comma|alpviram|alp viram)\b/gi, ","],
       [/\b(colon)\b/gi, ":"],
-      [/\b(semicolon)\b/gi, ";"],
-      [/\b(dash|hyphen)\b/gi, "\u2014"],
+      [/\b(semicolon|semi colon)\b/gi, ";"],
+      [/\b(em dash|dash|hyphen)\b/gi, "\u2014"],
       [/\b(open bracket|open parenthesis|khula bracket)\b/gi, "("],
       [/\b(close bracket|close parenthesis|band bracket)\b/gi, ")"]
     ];
-    var lowerRaw = t.toLowerCase();
-    if (/\b(full stop|period|purn viram|comma|question mark|new line|new paragraph|open quote|close quote)\b/i.test(lowerRaw)) hadSpokenPunct = true;
+    /* "point" and "period" are ordinary words; only clear commands count */
+    if (/\b(full stop|fullstop|purn viram|comma|question mark|exclamation mark|new line|new paragraph|open quote|close quote|semicolon|colon)\b/i.test(t)) hadSpokenPunct = true;
     for (var i=0;i<repl.length;i++) t = t.replace(repl[i][0], repl[i][1]);
     t = t.replace(/\s+([.,?!:;])/g, "$1");
     t = t.replace(/([.,?!:;])(?=[A-Za-z0-9\u0900-\u097F\u0A80-\u0AFF\u0980-\u09FF\u201C])/g, "$1 ");
     t = t.replace(/\u2014/g, " \u2014 ");
-    t = t.replace(/\s*\(\s*/g, " (");
-    t = t.replace(/\s*\)\s*/g, ") ");
+    t = t.replace(/\s*\(\s*/g, " (").replace(/\s*\)\s*/g, ") ");
+    t = t.replace(/([.!?,;:])\1+/g, "$1");
+    t = t.replace(/\s*([,;:])\s*([.!?])/g, "$2");
     t = t.replace(/[ ]{2,}/g, " ");
-    if (!hadSpokenPunct && /^(hi|hello|hey)\b/i.test(t.trim()) && !/^\s*(hi|hello|hey),/i.test(t)) {
+    if (!hadSpokenPunct && /^(hi|hello|hey)\b/i.test(t.trim()) && !/^\s*(hi|hello|hey)[,!]/i.test(t)) {
       t = t.replace(/^\s*(hi|hello|hey)\b/i, function(m){ return m + ","; });
     }
-    t = t.replace(/(^\s*[a-z]|[.!?]\s+[a-z]|\n\s*[a-z])/g, function(c){ return c.toUpperCase(); });
+    if (isFinal) {
+      /* spoken fillers that hurt written prose */
+      t = t.replace(/\b(um+|uh+|erm+)\b[,]?\s*/gi, "");
+      t = t.replace(/(?:\bbasically|\bhonestly|\bactually|\bliterally)\b,?\s+/gi, function(m){
+        return m.replace(/,?\s+$/, ", ");
+      });
+      /* discourse starters take a comma when a sentence follows */
+      t = t.replace(/(^|\n|[.!?]\s+)(so|well|okay|ok|look|now|first|firstly|second|secondly|finally|however|therefore|instead|meanwhile|after that|at the end|in the end|for me|for most people|in my experience|you know|i think|i feel like)(\s+)(?!,)(?=[a-zA-Z\u0900-\u097F])/g, "$1$2,$3");
+      if (!hadSpokenPunct) {
+        /* a long run-on clause break: "... and then I ..." becomes a new sentence */
+        t = t.replace(/\s+(and then|but then|so then|and so|that's why|which is why|that is why)\s+(i|we|you|he|she|they|it|this|that|there|my|our|the|a|an)\b/gi, function(m, c, p1, off, s){
+          var before = s.slice(0, off).trim();
+          var words = before ? before.split(/\s+/).length : 0;
+          if (words >= 5 && !/[.!?,;:]$/.test(before)) return ". " + p1.charAt(0).toUpperCase() + p1.slice(1);
+          if (/[.!?,;:]\s*$/.test(before)) return " " + p1;
+          return ", " + c.toLowerCase() + " " + p1;
+        });
+        /* commas before a joining word in a longer sentence */
+        t = t.replace(/\s+(and|but|so|because|which|although|though|while)\s+(i|we|you|he|she|they|it|my|our|the|this|that)\b/gi, function(m, c, p1, off, s){
+          var before = s.slice(Math.max(0, off - 48), off);
+          if (/[,;:.!?]\s*$/.test(before)) return m;
+          if (before.split(/\s+/).length >= 3) return ", " + c.toLowerCase() + " " + p1;
+          return m;
+        });
+      }
+    }
+    t = t.replace(/(^|[.!?]\s+|\n\s*)([a-z])/g, function(m, p1, p2){ return p1 + p2.toUpperCase(); });
     t = t.replace(/(^|[\s\u201C\(])i([\s.,?!:;\)\u201D\n]|$)/g, "$1I$2");
-    t = t.replace(/\u201C\s+/g, "\u201C");
-    t = t.replace(/\s+\u201D/g, "\u201D");
+    t = t.replace(/\bi'm\b/g, "I'm").replace(/\bi've\b/g, "I've").replace(/\bi'll\b/g, "I'll").replace(/\bi'd\b/g, "I'd");
+    t = t.replace(/\u201C\s+/g, "\u201C").replace(/\s+\u201D/g, "\u201D");
     t = t.replace(/ +\n/g, "\n").replace(/\n +/g, "\n");
+    t = t.replace(/ +$/gm, "").replace(/^ +/gm, "");
     t = t.trim();
     if (isFinal && t) {
-      var endsWithPunct = /[.!?\u0964\u201D]$/.test(t.trim());
-      var hasInternalPunct = /[.!?]/.test(t);
+      var endsWithPunct = /[.!?\u0964\u201D]$/.test(t);
       if (!endsWithPunct) {
-        var trimmed = t.trim();
-        var lower = trimmed.toLowerCase();
-        var isQuestion = /^(what|when|where|who|whom|why|how|is|are|am|was|were|do|does|did|can|could|will|would|should|have|has|had|may|might|shall|kya|kaise|kab|kahan|kaun)\b/i.test(lower);
-        if (isQuestion && trimmed.split(/\s+/).length <= 14 && !hadSpokenPunct) {
-          t = trimmed + "?";
-        } else {
-          if (trimmed.length >= 2) {
-            if (/[,;:]$/.test(trimmed)) t = trimmed.slice(0,-1) + ".";
-            else t = trimmed + ".";
-          }
-        }
+        var isQuestion = /^(what|when|where|who|whom|whose|why|how|is|are|am|was|were|do|does|did|can|could|will|would|should|shall|have|has|had|may|might|kya|kaise|kab|kahan|kaun|kitna|kitne)\b/i.test(t);
+        if (isQuestion && !hadSpokenPunct && t.split(/\s+/).length <= 16) t += "?";
+        else if (t.length >= 2) t = t.replace(/[,;:]$/, "") + ".";
       }
-      if (!hasInternalPunct && !hadSpokenPunct && t.length > 42 && isFinal) {
-        var m = t.match(/^(.{18,}?)\s+(i am|i\u2019m|i love|it is|it\u2019s|this is|we are|you are|he is|she is|they are)\b/i);
-        if (m) {
-          var idx = m[1].length;
-          if (m[1].split(/\s+/).length >= 4) {
-            var before = m[1].trim();
-            var after = t.slice(idx).trim();
-            if (!/[.!?]$/.test(before)) before += ".";
-            after = after.charAt(0).toUpperCase() + after.slice(1);
-            t = before + " " + after;
-          }
-        }
-      }
+      t = t.replace(/(^|[.!?]\s+|\n\s*)([a-z])/g, function(m, p1, p2){ return p1 + p2.toUpperCase(); });
+      t = t.replace(/\bi\b/g, "I");
+      t = t.replace(/[ ]{2,}/g, " ");
     }
     return t;
   }

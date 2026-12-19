@@ -3,441 +3,735 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TheSmallBook · Read the world's best books in 8 minutes</title>
-  <meta name="description" content="Free book summaries with 6,000+ lessons and hundreds of real failure stories. Read or listen in simple English, Hindi, Hinglish and more languages.">
+  <title>TheSmallBook — Read the world's best books in 8 minutes</title>
+  <meta name="description" content="8-minute summaries of best-selling books, a 5-step action plan on every book, Listen Mode, Ask the Library, and a community of readers. Free to read in English, Hindi, Hinglish and 26 languages.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://thesmallbook.in/">
-  <meta property="og:title" content="TheSmallBook · Read the world's best books in 8 minutes">
-  <meta property="og:description" content="6,000+ lessons from the books that matter, plus hundreds of real failure stories. Free to read and listen.">
+  <meta property="og:title" content="TheSmallBook — Read the world's best books in 8 minutes">
+  <meta property="og:description" content="Summaries, 5-step action plans, Listen Mode, Ask the Library and a community of readers. Free to read.">
   <meta property="og:url" content="https://thesmallbook.in/">
   <meta property="og:site_name" content="TheSmallBook">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TheSmallBook · Big books. Small reads.">
+  <meta property="og:image:alt" content="TheSmallBook — big books, small reads.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TheSmallBook · Read the world's best books in 8 minutes">
-  <meta name="twitter:description" content="6,000+ lessons from the books that matter, plus hundreds of real failure stories. Free to read and listen.">
+  <meta name="twitter:title" content="TheSmallBook — Read the world's best books in 8 minutes">
+  <meta name="twitter:description" content="Summaries, 5-step action plans, Listen Mode, Ask the Library and a community of readers. Free to read.">
   <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png">
-  <meta name="theme-color" content="#FBF7EF">
+  <meta name="theme-color" content="#FAF7F2">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    /* Theme before first paint. No splash, no second loading screen on the landing page. */
-    try {
-      var rawTh = localStorage.getItem("tsb_theme");
-      var hr = new Date().getHours();
-      var isNight = (hr < 6 || hr >= 18);
-      var isExplicitDark = rawTh === '"dark"' || rawTh === 'dark';
-      var isExplicitLight = rawTh === '"light"' || rawTh === 'light';
-      var tsbDark = isExplicitDark || (!isExplicitLight && isNight);
-      if (tsbDark) document.documentElement.classList.add("dark");
-      var tc = document.querySelector('meta[name="theme-color"]');
-      if (tc) tc.content = tsbDark ? "#14110E" : "#FBF7EF";
-    } catch (e) {}
-    /* Old bookmarks and links like index.html#library or index.html?q=... still open the app. */
+    /* Keep the app's routing rules: signed-in readers go to the app; old
+       bookmarks and #hash links still open the right screen. */
     try {
       var h = location.hash || "", s = location.search || "";
       if (/^#(library|grid|filters|searchWrap|shelf|continue|today|guide)/.test(h) || /[?&](q|cat|shelf|home)=/.test(s)) {
         location.replace("home.html" + s + h);
       }
-    } catch (e2) {}
-    /* v433: the landing page is for visitors who are not signed in. A signed-in
-       reader goes straight to the app home. Signing out brings the landing page
-       back. ?landing=1 lets a signed-in reader look at it again. */
+    } catch (e) {}
+    function tsbSafeNext(v) {
+      return !!v && /^[\w/.?=&#%+-]+$/.test(v) && !/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^\/\//.test(v) && !/^index\.html/i.test(v);
+    }
     try {
-      var ldS = location.search || "";
-      if (!/[?&]landing=1/.test(ldS)) {
-        var ldSess = null;
-        try { ldSess = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); } catch (eS) {}
-        var ldSigned = !!(ldSess && (ldSess.user || ldSess.access_token));
-        if (ldSigned) location.replace("home.html");
+      if (!/[?&]landing=1/.test(location.search || "")) {
+        var sess = null;
+        try { sess = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); } catch (eS) {}
+        if (sess && (sess.user || sess.access_token)) {
+          var np = new URLSearchParams(location.search || "").get("next") || "";
+          location.replace(tsbSafeNext(np) ? np : "home.html");
+        }
+      }
+    } catch (e2) {}
+    /* A reader who came from a summary (index.html?next=book.html?id=...) keeps that
+       destination on the Start free / Log in buttons. Other links keep their own. */
+    try {
+      var inc = new URLSearchParams(location.search || "").get("next") || "";
+      if (tsbSafeNext(inc)) {
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll('a[href="login.html?next=home.html"]').forEach(function (a) {
+            a.setAttribute("href", "login.html?next=" + encodeURIComponent(inc));
+          });
+        });
       }
     } catch (e3) {}
   </script>
-  <link rel="stylesheet" href="css/landing.css?v=432">
-  <script type="application/ld+json">
-  [
-    {"@context":"https://schema.org","@type":"WebSite","@id":"https://thesmallbook.in/#site","name":"TheSmallBook","alternateName":"The Small Book","url":"https://thesmallbook.in/","inLanguage":"en-IN","description":"Free book summaries with 6,000+ lessons, real examples and action plans, plus hundreds of real failure stories.","publisher":{"@id":"https://thesmallbook.in/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thesmallbook.in/home.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},
-    {"@context":"https://schema.org","@type":"Organization","@id":"https://thesmallbook.in/#org","name":"TheSmallBook","url":"https://thesmallbook.in/","logo":"https://thesmallbook.in/favicon.png","founder":{"@type":"Person","@id":"https://thesmallbook.in/about.html#jash","name":"Jash Gandhi"},"sameAs":["https://github.com/JashGandhi-Studio/thesmallbook","https://www.linkedin.com/in/meetjashgandhi"]},
-    {"@context":"https://schema.org","@type":"WebApplication","name":"TheSmallBook","url":"https://thesmallbook.in/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, installable)","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","name":"Free"},{"@type":"Offer","price":"99","priceCurrency":"INR","name":"Gold, 30 days"}]}
-  ]
-  </script>
+  <style>
+    :root{
+      --cream:#FAF7F2;
+      --paper:#FFFDF9;
+      --ink:#121A2B;
+      --ink-soft:#2B3448;
+      --muted:#59616F;
+      --amber:#E8A33D;
+      --amber-deep:#C9821F;
+      --line:rgba(18,26,43,.14);
+      --line-soft:rgba(18,26,43,.08);
+      --serif:"Fraunces",Georgia,"Times New Roman",serif;
+      --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --maxw:1180px;
+      --pad:clamp(20px,5vw,64px);
+      --e:cubic-bezier(.16,1,.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;background:var(--cream);color:var(--ink);
+      font-family:var(--sans);font-size:17px;line-height:1.6;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    :focus-visible{outline:3px solid var(--amber-deep);outline-offset:3px;border-radius:4px}
+    h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:0}
+    h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--amber-deep)}
+    p{margin:0}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--ink-soft);
+    }
+    .eyebrow::before{content:"";width:26px;height:2px;background:var(--amber);display:inline-block}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      font-weight:600;font-size:15.5px;line-height:1;
+      padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+      transition:transform .18s var(--e),background .18s var(--e),color .18s var(--e),border-color .18s var(--e);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn--ink{background:var(--ink);color:var(--cream)}
+    .btn--ink:hover{background:#000}
+    .btn--amber{background:var(--amber);color:var(--ink)}
+    .btn--amber:hover{background:var(--amber-deep);color:var(--cream)}
+    .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+    .btn--ghost:hover{border-color:var(--ink)}
+    .btn--sm{padding:12px 18px;font-size:14px}
+    /* reveal base */
+    .rv{opacity:0;transform:translateY(22px)}
+    .no-motion .rv,.reduced .rv{opacity:1!important;transform:none!important}
+
+    /* ---------- header ---------- */
+    .site-head{
+      position:absolute;top:0;left:0;right:0;z-index:40;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:22px var(--pad);
+    }
+    .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+    .brand img{width:30px;height:30px;border-radius:8px}
+    .brand i{font-style:italic;color:var(--amber-deep)}
+    .head-nav{display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
+    .head-nav a:hover{color:var(--ink)}
+    .head-nav .nav-cta{color:var(--ink);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600}
+    .head-nav .nav-cta:hover{border-color:var(--ink)}
+    @media(max-width:860px){.head-nav a:not(.nav-cta){display:none}}
+
+    /* ---------- hero ---------- */
+    .hero{position:relative;padding:clamp(120px,15vw,180px) 0 clamp(60px,8vw,100px);overflow:hidden}
+    .hero-grid{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center;
+    }
+    .hero h1{
+      font-size:clamp(44px,7.2vw,96px);margin:22px 0 0;max-width:12ch;
+    }
+    .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+    .hero h1 .line>span{display:block;will-change:transform}
+    .hero-sub{
+      margin-top:26px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink-soft);max-width:46ch;
+    }
+    .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+    .hero-stats{display:flex;gap:clamp(22px,3vw,44px);margin-top:42px;padding-top:26px;border-top:1px solid var(--line-soft)}
+    .hero-stats dl{margin:0}
+    .hero-stats dt{font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.02em}
+    .hero-stats dd{margin:2px 0 0;font-size:13px;color:var(--muted)}
+    /* cover stack */
+    .hero-stack{position:relative;height:clamp(360px,44vw,500px);perspective:1200px}
+    .stack{
+      position:absolute;border-radius:10px;overflow:hidden;
+      box-shadow:0 26px 50px -22px rgba(18,26,43,.5),0 3px 8px rgba(18,26,43,.12);
+      will-change:transform;
+    }
+    .stack img{width:100%;height:100%;object-fit:cover}
+    .stack--1{width:40%;left:6%;top:12%;transform:rotate(-7deg);z-index:2}
+    .stack--2{width:44%;left:30%;top:2%;transform:rotate(2deg);z-index:3}
+    .stack--3{width:38%;left:58%;top:16%;transform:rotate(8deg);z-index:2}
+    .stack--4{width:34%;left:22%;top:44%;transform:rotate(-3deg);z-index:4}
+    .hero-badge{
+      position:absolute;right:4%;bottom:8%;z-index:6;background:var(--paper);
+      border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+      box-shadow:0 18px 40px -20px rgba(18,26,43,.4);font-size:13px;font-weight:600;
+      display:flex;align-items:center;gap:10px;
+    }
+    .hero-badge b{font-family:var(--serif);font-size:22px;color:var(--amber-deep)}
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero-stack{height:330px;order:-1;margin-bottom:8px}
+    }
+
+    /* ---------- problem band ---------- */
+    .problem{background:var(--ink);color:var(--cream);padding:clamp(70px,9vw,120px) 0}
+    .problem .eyebrow{color:#c9cfda}
+    .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start;margin-top:30px}
+    .problem-old{font-family:var(--serif);font-size:clamp(30px,4.4vw,58px);line-height:1.05;color:#8d95a3;font-weight:400}
+    .problem-old s{text-decoration-color:var(--amber);text-decoration-thickness:3px}
+    .problem-new{font-family:var(--serif);font-size:clamp(30px,4.4vw,58px);line-height:1.05;font-weight:600}
+    .problem-new em{font-style:italic;color:var(--amber)}
+    .problem-copy{margin-top:22px;color:#c9cfda;font-size:17px;max-width:44ch}
+    @media(max-width:820px){.problem-grid{grid-template-columns:1fr;gap:22px}}
+
+    /* ---------- pinned 5-step plan ---------- */
+    .plan{background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+    .plan-inner{display:grid;grid-template-columns:minmax(280px,.85fr) 1fr;gap:clamp(36px,6vw,90px);align-items:start}
+    .plan-media{position:sticky;top:clamp(20px,8vh,90px);align-self:start;padding:clamp(50px,7vw,90px) 0}
+    .plan-media h2{font-size:clamp(32px,4vw,54px);margin:18px 0 16px}
+    .plan-media p{color:var(--muted);max-width:34ch;font-size:16px}
+    .plan-book{display:flex;align-items:center;gap:14px;margin-top:28px}
+    .plan-book img{width:64px;height:96px;object-fit:cover;border-radius:6px;box-shadow:0 16px 30px -16px rgba(18,26,43,.5)}
+    .plan-book b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+    .plan-book span{font-size:13.5px;color:var(--muted)}
+    .plan-steps{display:flex;flex-direction:column;gap:18px;padding:clamp(50px,7vw,90px) 0}
+    .step{
+      display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;
+      padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--cream);
+      transition:border-color .25s var(--e),background .25s var(--e);
+    }
+    .step-num{
+      width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+      font-family:var(--serif);font-size:18px;font-weight:600;
+      border:1px solid var(--line);color:var(--ink);background:var(--paper);
+      transition:background .25s var(--e),border-color .25s var(--e),color .25s var(--e);
+    }
+    .step h3{font-size:19px;margin-bottom:5px}
+    .step p{font-size:15px;color:var(--muted);line-height:1.5}
+    .step.is-on{border-color:var(--ink);background:var(--paper)}
+    .step.is-on .step-num{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+    .plan-progress{height:3px;background:var(--line-soft);border-radius:3px;overflow:hidden;margin-top:8px}
+    .plan-progress i{display:block;height:100%;width:0;background:var(--amber)}
+    @media(min-width:861px){
+      /* tall track so the media column stays sticky while steps scroll past */
+      .plan-inner{min-height:175vh;align-items:start}
+      .plan-media{top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vh 0}
+      .plan-steps{padding:12vh 0;gap:4vh}
+      .step{min-height:150px;align-content:center}
+    }
+    @media(max-width:860px){
+      .plan-inner{grid-template-columns:1fr}
+      .plan-media{position:static;padding:56px 0 0}
+      .plan-steps{padding:28px 0 60px}
+      .plan-progress{display:none}
+    }
+
+    /* ---------- library + graveyard ---------- */
+    .library{padding:clamp(70px,9vw,120px) 0}
+    .sec-head{max-width:640px;margin-bottom:clamp(34px,4vw,54px)}
+    .sec-head h2{font-size:clamp(34px,4.6vw,60px);margin:16px 0 14px}
+    .sec-head p{color:var(--muted);font-size:17px;max-width:52ch}
+    .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
+    .lib-card{display:flex;flex-direction:column;gap:12px}
+    .lib-card img{
+      width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;
+      box-shadow:0 20px 36px -20px rgba(18,26,43,.5);
+      transition:transform .3s var(--e);
+    }
+    .lib-card:hover img{transform:translateY(-6px)}
+    .lib-card b{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.2}
+    .lib-card span{font-size:13px;color:var(--muted)}
+    @media(max-width:760px){.lib-grid{grid-template-columns:repeat(2,1fr)}}
+    .duo{
+      display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(40px,5vw,64px);
+      border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);
+    }
+    .duo-item{padding:clamp(24px,3vw,40px)}
+    .duo-item+.duo-item{border-left:1px solid var(--line)}
+    .duo-item h3{font-size:22px;margin-bottom:8px}
+    .duo-item p{font-size:15px;color:var(--muted);line-height:1.55}
+    .duo-tag{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-deep)}
+    @media(max-width:700px){.duo{grid-template-columns:1fr}.duo-item+.duo-item{border-left:0;border-top:1px solid var(--line)}}
+
+    /* ---------- community ---------- */
+    .community{background:var(--ink);color:var(--cream);padding:clamp(70px,9vw,120px) 0}
+    .community .sec-head p{color:#c9cfda}
+    .community .eyebrow{color:#c9cfda}
+    .comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,34px);align-items:start}
+    .mock{background:var(--paper);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+    .mock-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--muted)}
+    .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#f0c98a);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:14px}
+    .post{font-size:15px;line-height:1.55}
+    .post b{font-weight:600}
+    .post-quote{border-left:3px solid var(--amber);padding-left:12px;margin:12px 0;color:var(--ink-soft);font-family:var(--serif);font-style:italic;font-size:16px}
+    .reply{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:14px;color:var(--ink-soft)}
+    .reply .avatar{width:26px;height:26px;font-size:11px;flex:0 0 auto}
+    .bubble{background:var(--cream);border:1px solid var(--line-soft);border-radius:16px 16px 16px 4px;padding:12px 15px;font-size:14.5px;margin-top:10px;max-width:88%}
+    .bubble.me{margin-left:auto;background:var(--ink);color:var(--cream);border-radius:16px 16px 4px 16px;border-color:transparent}
+    @media(max-width:780px){.comm-grid{grid-template-columns:1fr}}
+
+    /* ---------- OS + Ask ---------- */
+    .os{padding:clamp(70px,9vw,120px) 0}
+    .os-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,70px);align-items:center}
+    .os-grid h2{font-size:clamp(34px,4.6vw,56px);margin:16px 0 14px}
+    .os-grid p{color:var(--muted);font-size:16.5px;max-width:46ch}
+    .os-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+    .os-list li{display:flex;gap:12px;font-size:15.5px;color:var(--ink-soft)}
+    .os-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 auto;margin-top:8px}
+    .os-list b{font-weight:600}
+    .askcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 60px -34px rgba(18,26,43,.45)}
+    .ask-q{background:var(--ink);color:var(--cream);border-radius:14px 14px 14px 4px;padding:13px 16px;font-size:15px;max-width:86%}
+    .ask-a{margin-top:14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px 14px 4px 14px;padding:16px;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+    .ask-src{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .chip{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--ink-soft)}
+    .ask-limit{margin-top:16px;font-size:12.5px;color:var(--muted)}
+    @media(max-width:820px){.os-grid{grid-template-columns:1fr}}
+
+    /* ---------- language strip ---------- */
+    .lang-strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--paper)}
+    .lang-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding-top:26px;padding-bottom:26px}
+    .lang-strip b{font-family:var(--serif);font-size:18px;font-weight:600}
+    .lang-strip span{font-size:14px;color:var(--muted)}
+    .lang-flags{display:flex;flex-wrap:wrap;gap:8px}
+    .lang-flags i{font-style:normal;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft)}
+
+    /* ---------- pricing ---------- */
+    .pricing{padding:clamp(70px,9vw,120px) 0}
+    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px);align-items:stretch}
+    .price-card{
+      border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,42px);
+      background:var(--paper);display:flex;flex-direction:column;
+    }
+    .price-card--gold{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+    .price-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+    .price-card--gold .price-top{color:#c9cfda}
+    .price-pill{background:var(--amber);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:11.5px;letter-spacing:.04em}
+    .price-amt{font-family:var(--serif);font-size:clamp(42px,5vw,64px);font-weight:600;letter-spacing:-.02em;margin:18px 0 4px;line-height:1}
+    .price-amt small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+    .price-card--gold .price-amt small{color:#c9cfda}
+    .price-note{font-size:14.5px;color:var(--muted);margin-bottom:20px}
+    .price-card--gold .price-note{color:#c9cfda}
+    .price-card ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;font-size:15px}
+    .price-card li{display:flex;gap:11px;align-items:flex-start;line-height:1.45}
+    .price-card li::before{content:"";width:18px;height:18px;flex:0 0 auto;margin-top:2px;border-radius:50%;background:var(--amber);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z'/%3E%3C/svg%3E") center/cover no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z'/%3E%3C/svg%3E") center/cover no-repeat}
+    .price-card .btn{margin-top:auto;width:100%}
+    .price-extra{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#c9cfda}
+    .price-extra b{color:var(--cream)}
+    @media(max-width:760px){.price-grid{grid-template-columns:1fr}}
+
+    /* ---------- numbers ---------- */
+    .numbers{background:var(--ink);color:var(--cream);padding:clamp(60px,7vw,90px) 0}
+    .numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px)}
+    .num b{font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);font-weight:600;display:block;letter-spacing:-.02em}
+    .num span{font-size:13.5px;color:#c9cfda}
+    .numbers-note{margin-top:30px;font-size:12.5px;color:#8d95a3}
+    @media(max-width:680px){.numbers-grid{grid-template-columns:1fr 1fr;gap:26px}}
+
+    /* ---------- final cta ---------- */
+    .final{padding:clamp(80px,10vw,140px) 0;text-align:center}
+    .final h2{font-size:clamp(38px,5.6vw,72px);max-width:15ch;margin:18px auto 0}
+    .final p{margin:18px auto 0;color:var(--muted);max-width:46ch;font-size:17px}
+    .final .hero-cta{justify-content:center}
+
+    /* ---------- footer ---------- */
+    .site-foot{border-top:1px solid var(--line-soft);padding:40px 0 56px}
+    .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+    .foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+    .foot-nav a:hover{color:var(--ink)}
+    .site-foot small{font-size:12.5px;color:var(--muted)}
+
+    /* reduced motion: show everything, no transforms */
+    @media (prefers-reduced-motion: reduce){
+      .rv{opacity:1!important;transform:none!important}
+      .btn{transition:none}
+      .plan-media{position:static}
+    }
+  </style>
 </head>
-<body class="ld-body">
-<div id="tsbLanding">
-  <div class="ld-progress" aria-hidden="true"><i id="ldProgress"></i></div>
+<body>
 
-  <header class="ld-top">
-    <a class="ld-brand" href="index.html" aria-label="TheSmallBook home">
-      <img src="favicon.svg" width="36" height="36" alt="TheSmallBook logo">
-      <span>The<i>Small</i>Book</span>
-    </a>
-    <nav class="ld-links" aria-label="Explore">
-      <a href="#features">Features</a>
-      <a href="#plan">5-step plan</a>
-      <a href="#shelf">Shelf</a>
-      <a href="#cases">Case Files</a>
-      <a href="#graveyard">Graveyard</a>
-      <a href="#kit">The Kit</a>
-      <a href="#plans">Plans</a>
-    </nav>
-    <div class="ld-topact">
-      <a class="ld-login" href="login.html">Log in</a>
-      <a class="ld-enter" href="login.html?next=home.html">Open the app</a>
-    </div>
-  </header>
+<header class="site-head">
+  <a class="brand" href="index.html" aria-label="TheSmallBook home">
+    <img src="favicon.svg" width="30" height="30" alt="">
+    <span>The<i>Small</i>Book</span>
+  </a>
+  <nav class="head-nav" aria-label="Primary">
+    <a href="#library">Library</a>
+    <a href="#community">Stories</a>
+    <a href="#plans">Pricing</a>
+    <a class="nav-cta" href="login.html?next=home.html">Start free</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="ld-hero" id="ld-hero">
-      <div class="ld-spot" aria-hidden="true"></div>
-      <div class="ld-hero__copy">
-        <span class="ld-kicker"><i></i>Big books · Small reads</span>
-        <h1>Read the world's best books in <em>8 minutes</em>.</h1>
-        <p class="ld-hero__sub">6,000+ lessons from the books that matter, plus hundreds of real failure stories. Read or listen, free, in simple English, Hindi, Hinglish and more.</p>
-        <div class="ld-cta">
-          <a class="ld-btn" href="login.html?next=home.html">Start reading free <span aria-hidden="true">→</span></a>
-          <a class="ld-btn ld-btn--ghost" href="#how">See how it works</a>
+<main>
+  <!-- 1. HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Big books, small reads</span>
+        <h1 id="hero-title">
+          <span class="line"><span>Read the world's</span></span>
+          <span class="line"><span>best books in</span></span>
+          <span class="line"><span><em>8 minutes</em>.</span></span>
+        </h1>
+        <p class="hero-sub">Summaries, a 5-step action plan on every book, Listen Mode, and a community of readers who share what they are learning.</p>
+        <div class="hero-cta">
+          <a class="btn btn--ink" href="login.html?next=home.html">Start reading free <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#library">Browse the library</a>
         </div>
-        <p class="ld-cta-note">Free to read · No card needed · Works on phone and laptop</p>
-        <dl class="ld-stats">
-          <div class="ld-stat"><dt data-count="6180" data-suffix="+">6,180+</dt><dd>Lessons that stick</dd></div>
-          <div class="ld-stat"><dt data-count="803" data-suffix="">803</dt><dd>Books in the library</dd></div>
-          <div class="ld-stat"><dt>8 min</dt><dd>Per book</dd></div>
-          <div class="ld-stat"><dt>Your language</dt><dd>Read or listen</dd></div>
-        </dl>
-      </div>
-
-      <div class="ld-art" id="ldArt" aria-label="Preview of TheSmallBook app">
-        <div class="ld-art__glow" aria-hidden="true"></div>
-        <span class="ld-orb ld-orb--1" data-depth="12" aria-hidden="true"><i></i>5-step action plan</span>
-        <span class="ld-orb ld-orb--2" data-depth="22" aria-hidden="true"><i></i>GPS kit price</span>
-        <span class="ld-orb ld-orb--3" data-depth="16" aria-hidden="true"><i></i>3 free days of listening</span>
-        <a class="ld-bk ld-bk--left" href="book.html?id=psychology-of-money" data-depth="18" aria-label="The Psychology of Money">
-          <img src="assets/covers/psychology-of-money.jpg" alt="The Psychology of Money cover" width="300" height="450">
-        </a>
-        <a class="ld-bk ld-bk--right" href="book.html?id=deep-work" data-depth="24" aria-label="Deep Work">
-          <img src="assets/covers/deep-work.jpg" alt="Deep Work cover" width="300" height="450">
-        </a>
-        <div class="ld-today" data-depth="8">
-          <div class="ld-today__top"><span>Today's pick</span><span>8 min</span></div>
-          <div class="ld-today__body">
-            <img src="assets/covers/atomic-habits.jpg" alt="Atomic Habits cover" width="108" height="162">
-            <div>
-              <b>Atomic Habits</b>
-              <span>James Clear</span>
-              <p>You do not rise to the level of your goals. You fall to the level of your systems.</p>
-            </div>
-          </div>
-          <div class="ld-today__rows"><span>Big idea</span><span>8 lessons</span><span>5-step plan</span></div>
-          <a class="ld-today__cta" href="login.html?next=home.html">Open today's shelf <span aria-hidden="true">→</span></a>
+        <p class="hero-note">Free to read and to join Stories. Paid plans add more Ask the Library messages and Listen Mode.</p>
+        <div class="hero-stats" aria-label="TheSmallBook in numbers">
+          <dl><dt>6,480</dt><dd>Lessons</dd></dl>
+          <dl><dt>853</dt><dd>Books</dd></dl>
+          <dl><dt>634</dt><dd>Case files</dd></dl>
+          <dl><dt>26</dt><dd>Languages</dd></dl>
         </div>
-        <a class="ld-case-mini" href="casefile.html" data-depth="14">
-          <span class="ld-case-mini__art" aria-hidden="true"><strong>002</strong><em>OPEN FILE</em></span>
-          <span><i>Case File 002</i><b>Who Killed Loom &amp; Lark?</b></span>
-        </a>
       </div>
-    </section>
-
-    <div class="ld-tape" aria-label="What is inside">
-      <div class="ld-tape__track">
-        <span>6,000+ lessons</span><i>✦</i><span>Hundreds of failure stories</span><i>✦</i><span>Audiobooks and shows</span><i>✦</i><span>Ask the Library</span><i>✦</i><span>Case File Kits</span><i>✦</i><span>Reader stories</span><i>✦</i>
-        <span>6,000+ lessons</span><i>✦</i><span>Hundreds of failure stories</span><i>✦</i><span>Audiobooks and shows</span><i>✦</i><span>Ask the Library</span><i>✦</i><span>Case File Kits</span><i>✦</i><span>Reader stories</span><i>✦</i>
+      <div class="hero-stack" aria-hidden="true">
+        <div class="stack stack--1" data-depth="5"><img src="assets/covers/psychology-of-money.jpg" width="300" height="450" alt=""></div>
+        <div class="stack stack--2" data-depth="8"><img src="assets/covers/atomic-habits.jpg" width="300" height="450" alt=""></div>
+        <div class="stack stack--3" data-depth="6"><img src="assets/covers/deep-work.jpg" width="300" height="450" alt=""></div>
+        <div class="stack stack--4" data-depth="7"><img src="assets/covers/48-laws-of-power.jpg" width="300" height="450" alt=""></div>
+        <div class="hero-badge"><b>8 min</b><span>one book,<br>one action plan</span></div>
       </div>
     </div>
+  </section>
 
-    <section class="ld-plansec" id="plan" aria-label="Five-step action plan">
-      <div class="ld-plansec__in">
-        <div class="ld-plansec__copy ld-reveal">
-          <span class="ld-k">The 5-step action plan</span>
-          <h2>Not just a summary. <em>Five steps you can do.</em></h2>
-          <p>Every book ends with a five-step plan. Tick each step as you do it. Your progress is saved on your shelf, so the book turns into a habit, not a tab you close.</p>
-          <ul class="ld-plansec__points">
-            <li><i></i>One clear action from every key lesson</li>
-            <li><i></i>Tick steps off and watch your progress fill</li>
-            <li><i></i>Saved to your account on every device</li>
-          </ul>
-          <a class="ld-btn ld-btn--dark" href="login.html?next=book.html%3Fid%3Datomic-habits">Open a book and try it <span aria-hidden="true">→</span></a>
+  <!-- 2. THE PROBLEM -->
+  <section class="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <div class="problem-grid">
+        <div class="rv">
+          <p class="problem-old" id="problem-title"><s>300 pages.</s><br>Three weeks.<br>One forgotten idea.</p>
         </div>
-        <div class="ld-pwidget ld-reveal ld-tilt" id="ldPlan" role="group" aria-label="Sample five-step plan from Atomic Habits">
-          <div class="ld-pwidget__top">
-            <img src="assets/covers/atomic-habits.jpg" alt="Atomic Habits cover" width="50" height="75">
-            <div><b>Atomic Habits</b><span>James Clear · 5-step plan</span></div>
-            <em id="ldPlanCount">0 / 5</em>
-          </div>
-          <div class="ld-pbar" aria-hidden="true"><i id="ldPlanBar"></i></div>
-          <ol class="ld-psteps" id="ldPsteps">
-            <li><button type="button" class="ld-pstep"><span class="ld-pcheck" aria-hidden="true"></span><span>Make it obvious: put the cue for your habit where you will see it.</span></button></li>
-            <li><button type="button" class="ld-pstep"><span class="ld-pcheck" aria-hidden="true"></span><span>Shrink the habit to two minutes so starting takes no effort.</span></button></li>
-            <li><button type="button" class="ld-pstep"><span class="ld-pcheck" aria-hidden="true"></span><span>Stack it after a daily habit you already do without thinking.</span></button></li>
-            <li><button type="button" class="ld-pstep"><span class="ld-pcheck" aria-hidden="true"></span><span>Track one line a day. Never miss twice in a row.</span></button></li>
-            <li><button type="button" class="ld-pstep"><span class="ld-pcheck" aria-hidden="true"></span><span>Change your space: remove one cue that pulls you away.</span></button></li>
-          </ol>
-          <p class="ld-pdone" id="ldPlanDone" aria-live="polite">Tap a step to tick it off.</p>
+        <div class="rv">
+          <p class="problem-new">8 minutes.<br><em>Five steps.</em><br>Something you actually do.</p>
+          <p class="problem-copy">Most books are bought, started, and left on the shelf. We break each one into the ideas that matter and one short plan you can act on today.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="ld-sec" id="features">
-      <div class="ld-sec__head ld-reveal">
-        <span class="ld-k">What we serve</span>
-        <h2>Everything worth reading. <em>Nothing you don't need.</em></h2>
-        <p class="ld-sec__sub">No 300-page grind. Every book is broken into lessons, real examples and one action step you can do today.</p>
-      </div>
-
-      <div class="ld-bento">
-        <article class="ld-card ld-card--lib ld-reveal">
-          <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-          <div class="ld-card__txt">
-            <h3>The Library</h3>
-            <p>6,000+ lessons across psychology, money, habits, strategy, history and more. Search any title, pick a mood, start reading in one tap.</p>
-            <span class="ld-tag">Free forever</span>
-          </div>
-          <div class="ld-card__covers" aria-hidden="true">
-            <img src="assets/covers/atomic-habits.jpg" alt="" width="92" height="138" loading="lazy">
-            <img src="assets/covers/rich-dad-poor-dad.jpg" alt="" width="92" height="138" loading="lazy">
-            <img src="assets/covers/48-laws-of-power.jpg" alt="" width="92" height="138" loading="lazy">
-            <img src="assets/covers/sapiens.jpg" alt="" width="92" height="138" loading="lazy">
-          </div>
-        </article>
-
-        <article class="ld-card ld-card--grave ld-reveal">
-          <div class="ld-graveart" aria-hidden="true"><b>634</b><span>real falls</span><i>Kodak · Nokia · Kingfisher · Blockbuster · Toys R Us</i></div>
-          <div class="ld-card__txt">
-            <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 0 0-9 9c0 3.6 2.1 6.7 5.2 8.1l.8 2.9h6l.8-2.9C18.9 17.7 21 14.6 21 11a9 9 0 0 0-9-9z"/><path d="M9 22h6"/></svg></div>
-            <h3>The Graveyard</h3>
-            <p>Hundreds of real failure stories, from Kodak to Kingfisher. Each one gives the story, the fatal mistake, the cost and the book that teaches the antidote.</p>
-            <span class="ld-tag">Read free</span>
-          </div>
-        </article>
-
-        <article class="ld-card ld-reveal">
-          <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg></div>
-          <h3>Listen</h3>
-          <p>Audiobooks, podcasts and deep dives in one player that follows you across every page. Speed, sleep timer and follow-along text are built in.</p>
-          <span class="ld-tag">3 free days, then Gold</span>
-        </article>
-
-        <article class="ld-card ld-reveal">
-          <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h3>Ask the Library</h3>
-          <p>Ask a question in plain words. Get an answer built from the books, with the exact titles behind every point. Save it or listen to it.</p>
-          <span class="ld-tag">Free daily questions</span>
-        </article>
-
-        <article class="ld-card ld-reveal">
-          <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-          <h3>Stories and Bursts</h3>
-          <p>Write with a full rich editor, add a cover or a quote, and publish for every reader. Short ideas become Bursts you can swipe through.</p>
-          <span class="ld-tag">Free to publish</span>
-        </article>
-
-        <article class="ld-card ld-card--kit ld-reveal" id="kit">
-          <div class="ld-card__txt">
-            <div class="ld-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 11h18"/><path d="M12 7v14"/><path d="M8 7a3 3 0 1 1 4-3 3 3 0 1 1 4 3"/></svg></div>
-            <h3>The Case File Kits</h3>
-            <p>Two sealed investigations you solve on paper. Order the printed file, get the full PDF on WhatsApp the same night, and the box by post.</p>
-            <span class="ld-tag">From ₹129</span>
-            <div class="ld-gps" id="ldGps">
-              <p class="ld-gps__dev" id="ldGpsDev">Phone type and distance are detected for you.</p>
-              <button type="button" class="ld-gps__btn" id="ldGpsBtn"><span aria-hidden="true">◎</span> Check my delivery distance</button>
-              <p class="ld-gps__out" id="ldGpsOut" aria-live="polite">No questions about your phone or distance. The bill works it out.</p>
-            </div>
-            <a class="ld-textlink" href="kit.html">Explore the kits <span aria-hidden="true">→</span></a>
-          </div>
-          <img class="ld-card__poster" src="assets/case/kit-intro-poster.jpg" alt="The Case File Kit preview" loading="lazy" width="640" height="360">
-        </article>
-      </div>
-    </section>
-
-    <section class="ld-sec ld-shelf-sec" id="shelf">
-      <div class="ld-sec__head ld-sec__head--row ld-reveal">
-        <div>
-          <span class="ld-k">Open the shelf</span>
-          <h2>Pick a book. <em>Any book.</em></h2>
-          <p class="ld-sec__sub">Every cover opens to lessons, real examples and a 5-step plan. Create your free account and start in under a minute.</p>
+  <!-- 3. THE 5-STEP ACTION PLAN (signature pinned moment) -->
+  <section class="plan" id="plan" aria-labelledby="plan-title">
+    <div class="wrap plan-inner">
+      <div class="plan-media">
+        <span class="eyebrow">The 5-step action plan</span>
+        <h2 id="plan-title">Not just a summary. <em>Five steps you can do.</em></h2>
+        <p>Every book ends with a plan. Tick each step as you do it. Your progress is saved to your shelf, so a book becomes a habit.</p>
+        <div class="plan-book">
+          <img src="assets/covers/atomic-habits.jpg" width="64" height="96" alt="Atomic Habits cover" loading="lazy">
+          <div><b>Atomic Habits</b><span>James Clear · sample plan</span></div>
         </div>
-        <a class="ld-btn ld-btn--ghost ld-shelf__all" href="login.html?next=home.html%23library">Browse the full library <span aria-hidden="true">→</span></a>
+        <div class="plan-progress" aria-hidden="true"><i id="planProgress"></i></div>
       </div>
-      <div class="ld-shelf" id="ldShelf">
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3Datomic-habits"><img src="assets/covers/atomic-habits.jpg" alt="Atomic Habits cover" loading="lazy" width="300" height="450"><b>Atomic Habits</b><span>James Clear · 8 lessons</span></a>
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3Dpsychology-of-money"><img src="assets/covers/psychology-of-money.jpg" alt="The Psychology of Money cover" loading="lazy" width="300" height="450"><b>The Psychology of Money</b><span>Morgan Housel</span></a>
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3Ddeep-work"><img src="assets/covers/deep-work.jpg" alt="Deep Work cover" loading="lazy" width="300" height="450"><b>Deep Work</b><span>Cal Newport</span></a>
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3D48-laws-of-power"><img src="assets/covers/48-laws-of-power.jpg" alt="The 48 Laws of Power cover" loading="lazy" width="300" height="450"><b>The 48 Laws of Power</b><span>Robert Greene</span></a>
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3Dego-is-enemy"><img src="assets/covers/ego-is-enemy.jpg" alt="Ego Is the Enemy cover" loading="lazy" width="300" height="450"><b>Ego Is the Enemy</b><span>Ryan Holiday</span></a>
-        <a class="ld-scard ld-reveal" href="login.html?next=book.html%3Fid%3Dsapiens"><img src="assets/covers/sapiens.jpg" alt="Sapiens cover" loading="lazy" width="300" height="450"><b>Sapiens</b><span>Yuval Noah Harari</span></a>
-      </div>
-    </section>
 
-    <section class="ld-cases" id="cases" aria-label="Case files">
-      <div class="ld-cases__in">
-        <div class="ld-sec__head ld-sec__head--dark ld-reveal">
-          <span class="ld-k">The Case Files</span>
-          <h2>Real cases. <em>Real evidence. You decide.</em></h2>
-          <p class="ld-sec__sub">Two investigations built from documents, calls and contradictions. Read the open file free, or <a href="kit.html">order the printed kit</a>.</p>
-        </div>
-        <div class="ld-casegrid">
-          <a class="ld-casecard ld-reveal" href="casefile.html?case=case-001-novachai">
-            <div class="ld-casecard__art ld-casecard__art--1">
-              <span class="ld-casecard__no">Case File 001</span>
-              <div class="ld-dossier"><small>Exhibit A · NovaChai Beverages</small><b>Who Killed NovaChai?</b><em>15 documents · 1 audio exhibit · 1 verdict</em><span class="ld-stamp">CLOSED</span></div>
-            </div>
-            <div class="ld-casecard__body">
-              <small>Closed · Read free</small>
-              <h3>Who Killed NovaChai?</h3>
-              <p>A fizzy chai startup burns ₹4 crore in nine months and dies of a 'contamination scare'. The paperwork says otherwise. So does the phone call nobody was supposed to keep.</p>
-              <span class="ld-textlink">Open Case 001 <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="ld-casecard ld-reveal" href="casefile.html">
-            <div class="ld-casecard__art ld-casecard__art--2">
-              <span class="ld-casecard__no">Case File 002</span>
-              <div class="ld-dossier"><small>Exhibit B · Loom &amp; Lark warehouse</small><b>Who Killed Loom &amp; Lark?</b><em>15 documents · 1 audio exhibit · 1 verdict</em><span class="ld-stamp ld-stamp--open">OPEN</span></div>
-            </div>
-            <div class="ld-casecard__body">
-              <small>Live now · Read free</small>
-              <h3>Who Killed Loom &amp; Lark?</h3>
-              <p>A handloom label loved by forty thousand customers dies the week its warehouse catches fire. The fire officer found three starting points. The insurance had been doubled eleven days earlier.</p>
-              <span class="ld-textlink">Open Case 002 <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="ld-sec ld-how" id="how">
-      <div class="ld-sec__head ld-reveal">
-        <span class="ld-k">How it works</span>
-        <h2>Small reads. <em>Real change.</em></h2>
-      </div>
-      <ol class="ld-steps" id="ldSteps">
-        <li class="ld-step ld-reveal"><span>01</span><div><b>Pick a mood or a title</b><p>Heartbreak, money, focus, a career move. The shelf shapes itself around what you need right now.</p></div></li>
-        <li class="ld-step ld-reveal"><span>02</span><div><b>Read or listen in 8 minutes</b><p>Every book gives the big idea, the lessons, the examples and the lines worth keeping. Pick a language once and every page opens in it.</p></div></li>
-        <li class="ld-step ld-reveal"><span>03</span><div><b>Tick off your 5-step plan</b><p>Each book ends with five actions. Tick them off as you do them. Your progress follows every device you sign in to.</p></div></li>
-        <li class="ld-step ld-reveal"><span>04</span><div><b>Ask anything next</b><p>Use Ask the Library to connect what you read to a real question, with the books behind each answer.</p></div></li>
+      <ol class="plan-steps" style="list-style:none;padding-left:0;margin:0">
+        <li class="step" data-step="1">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div><h3>Make it obvious</h3><p>Put the cue for your habit where you will see it. One clear signal at one clear place.</p></div>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div><h3>Make it attractive</h3><p>Stack it after a habit you already do without thinking, so starting needs no willpower.</p></div>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div><h3>Make it easy</h3><p>Shrink the habit to two minutes. A small start beats a perfect plan you never begin.</p></div>
+        </li>
+        <li class="step" data-step="4">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div><h3>Make it satisfying</h3><p>Track one line a day. Never miss twice in a row. The streak is the reward.</p></div>
+        </li>
+        <li class="step" data-step="5">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div><h3>Change your space</h3><p>Remove one cue that pulls you away. A better environment is easier than more effort.</p></div>
+        </li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="ld-ask ld-reveal" aria-label="Ask the Library">
-      <div class="ld-ask__in">
-        <div>
-          <span class="ld-k">Ask the Library</span>
-          <h2>One question. <em>An answer from the books.</em></h2>
-          <p>Type what is on your mind. The answer is built from the library, with the exact books behind every point. Listen to it, save it, come back to it.</p>
-          <a class="ld-btn" href="chat.html">Try Ask the Library <span aria-hidden="true">→</span></a>
+  <!-- 4. LIBRARY + GRAVEYARD -->
+  <section class="library" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">The Library</span>
+        <h2 id="library-title">Pick a book. <em>Any book.</em></h2>
+        <p>853 books across psychology, money, habits, strategy and history. Search any title, pick a mood, start reading in one tap.</p>
+      </div>
+      <div class="lib-grid" id="libGrid">
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Datomic-habits"><img src="assets/covers/atomic-habits.jpg" width="300" height="450" alt="Atomic Habits cover" loading="lazy"><b>Atomic Habits</b><span>James Clear</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dpsychology-of-money"><img src="assets/covers/psychology-of-money.jpg" width="300" height="450" alt="The Psychology of Money cover" loading="lazy"><b>The Psychology of Money</b><span>Morgan Housel</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Ddeep-work"><img src="assets/covers/deep-work.jpg" width="300" height="450" alt="Deep Work cover" loading="lazy"><b>Deep Work</b><span>Cal Newport</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3D48-laws-of-power"><img src="assets/covers/48-laws-of-power.jpg" width="300" height="450" alt="The 48 Laws of Power cover" loading="lazy"><b>The 48 Laws of Power</b><span>Robert Greene</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dego-is-enemy"><img src="assets/covers/ego-is-enemy.jpg" width="300" height="450" alt="Ego Is the Enemy cover" loading="lazy"><b>Ego Is the Enemy</b><span>Ryan Holiday</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dsapiens"><img src="assets/covers/sapiens.jpg" width="300" height="450" alt="Sapiens cover" loading="lazy"><b>Sapiens</b><span>Yuval Noah Harari</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Drich-dad-poor-dad"><img src="assets/covers/rich-dad-poor-dad.jpg" width="300" height="450" alt="Rich Dad Poor Dad cover" loading="lazy"><b>Rich Dad Poor Dad</b><span>Robert Kiyosaki</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dthe-lie-of-books"><img src="assets/covers/the-lie-of-books.jpg" width="300" height="450" alt="The Lie of Books cover" loading="lazy"><b>The Lie of Books</b><span>TheSmallBook Original</span></a>
+      </div>
+
+      <div class="duo">
+        <div class="duo-item rv">
+          <h3>The Graveyard</h3>
+          <p>634 real failure stories, from Kodak to Kingfisher. Each file gives the story, the fatal mistake, the cost, and links to the book that teaches the antidote. It sits inside the same app as the library, so every failure points straight to the read that prevents it.</p>
+          <span class="duo-tag">Read free</span>
         </div>
-        <div class="ld-ask__card" aria-hidden="true">
-          <div class="ld-ask__q">Why do I lose focus after 20 minutes?</div>
-          <div class="ld-ask__a"><i></i><i></i><i></i><p>Deep Work · Atomic Habits · The Shallows</p></div>
-          <div class="ld-ask__chips"><span>3 books</span><span>Listen</span><span>1 action step</span></div>
+        <div class="duo-item rv">
+          <h3>Listen Mode</h3>
+          <p>Every summary, narrated. Speed, sleep timer and follow-along text in one player. Start on your phone and pick it up on your laptop.</p>
+          <span class="duo-tag">3 free days, then Paid</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-
-    <section class="ld-graves" id="graveyard" aria-label="The Graveyard">
-      <div class="ld-graves__in">
-        <div class="ld-sec__head ld-reveal">
-          <span class="ld-k">The Graveyard</span>
-          <h2>634 real failures. <em>Read the lesson free.</em></h2>
-          <p class="ld-sec__sub">Every file gives the story, the fatal mistake, the cost and the book that teaches the antidote. Free readers see 50 files. Gold unlocks all 634.</p>
+  <!-- 5. COMMUNITY (Stories + Messaging) -->
+  <section class="community" id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">The community</span>
+        <h2 id="community-title" style="color:var(--cream)">Stories and messages. <em style="color:var(--amber)">People reading with you.</em></h2>
+        <p>Post what you are reading, share a takeaway, and message readers directly. Reading becomes a habit when people around you are doing it too.</p>
+      </div>
+      <div class="comm-grid">
+        <div class="mock rv">
+          <div class="mock-head"><span class="avatar" aria-hidden="true">A</span><span><b>Stories</b> · reader feed</span></div>
+          <div class="post">
+            <b>Ananya R.</b> · 8 min ago
+            <p>Finished The Psychology of Money today. This line will not leave me:</p>
+            <p class="post-quote">"Getting money is one thing. Keeping it is another."</p>
+            <p>My takeaway: I moved my savings before I could spend them. Small change, big relief.</p>
+          </div>
+          <div class="reply"><span class="avatar" aria-hidden="true">V</span><div><b>Vikram</b><br>Did the same last month. The 5-step plan on that book is the part I kept.</div></div>
+          <div class="reply"><span class="avatar" aria-hidden="true">S</span><div><b>Sana</b><br>Adding it to my list. Which lesson hit hardest for you?</div></div>
         </div>
-        <div class="ld-gravegrid">
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2012</span><b>Kodak</b><p>Invented the digital camera, then hid it. The film business felt safer.</p><em>Lesson: protect the future, not the past.</em></article>
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2013</span><b>Nokia</b><p>Sold 250 million phones a year and still lost the smartphone.</p><em>Lesson: a strong handset is not a platform.</em></article>
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2012</span><b>Kingfisher Airlines</b><p>Bought the sky on debt, then could not pay for fuel.</p><em>Lesson: growth on borrowed money is a countdown.</em></article>
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2010</span><b>Blockbuster</b><p>Turned down Netflix for $50 million. It was too small to matter.</p><em>Lesson: small threats grow fast.</em></article>
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2017</span><b>Toys R Us</b><p>A leveraged buyout moved the debt onto the toy shelves.</p><em>Lesson: a balance sheet can kill a brand.</em></article>
-          <article class="ld-gcard ld-reveal"><span class="ld-gcard__yr">2016</span><b>BlackBerry</b><p>Owned the office pocket, then missed the app store.</p><em>Lesson: comfort is the first warning.</em></article>
-        </div>
-        <div class="ld-graves__act ld-reveal">
-          <span class="ld-graves__lock">🔒 Free: 50 files · 👑 Gold: all 634</span>
-          <a class="ld-btn ld-btn--dark" href="login.html?next=graveyard.html">Open the Graveyard <span aria-hidden="true">→</span></a>
+        <div class="mock rv">
+          <div class="mock-head"><span class="avatar" aria-hidden="true">V</span><span><b>Messages</b> · direct chat</span></div>
+          <div class="bubble">You finished Atomic Habits? I keep failing at the two-minute rule.</div>
+          <div class="bubble me">Start with one habit, not five. Shrink it until it feels too easy to skip.</div>
+          <div class="bubble">That is the part I missed. I will try it after morning coffee.</div>
+          <div class="bubble me">Stack it on a habit you already do. That is step two in the plan.</div>
+          <div class="reply" style="border-top:1px solid var(--line-soft);margin-top:16px;padding-top:14px;color:var(--muted)"><div>Message any reader directly. Your conversations stay private.</div></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="ld-sec" id="plans">
-      <div class="ld-sec__head ld-reveal">
-        <span class="ld-k">Plans</span>
-        <h2>Free to read. <em>Gold when you want more.</em></h2>
-        <p class="ld-sec__sub">No dark patterns. Reading every book stays free. Gold adds unlimited listening and the tools that save you time.</p>
+  <!-- 6. THE SMALL OS + ASK THE LIBRARY -->
+  <section class="os" id="os" aria-labelledby="os-title">
+    <div class="wrap os-grid">
+      <div class="rv">
+        <span class="eyebrow">TheSmall OS · Ask the Library</span>
+        <h2 id="os-title">An engine that learns <em>what you like to read.</em></h2>
+        <p>TheSmall OS suggests what to read next, gives advice, and adapts over time. It uses your reading preferences and onboarding answers only. It collects no personal information.</p>
+        <ul class="os-list">
+          <li><span><b>Suggests</b> the next book based on what you finish.</span></li>
+          <li><span><b>Advises</b> with time-aware picks for your day.</span></li>
+          <li><span><b>Remembers</b> only book preferences, nothing personal.</span></li>
+        </ul>
+        <p class="ask-limit" style="margin-top:22px">Ask the Library: about 3 messages a day on the free plan. Gold 99 adds 10 a day, Gold Forever adds 15 a day.</p>
       </div>
-      <div class="ld-plans">
-        <article class="ld-plan ld-reveal">
-          <div class="ld-plan__top"><span class="ld-plan__name">Free</span><span class="ld-plan__pill">Always free</span></div>
-          <div class="ld-plan__price">₹0</div>
-          <p class="ld-plan__note">Everything you need to build a reading habit.</p>
+      <div class="askcard rv" aria-label="Ask the Library sample">
+        <div class="ask-q">Why do I lose focus after 20 minutes?</div>
+        <div class="ask-a">Attention drops when a task has no clear next step. Deep Work says protect a long, single-task block. Atomic Habits says remove one cue that pulls you away. The fix is a better setup, not more effort.<div class="ask-src"><span class="chip">Deep Work</span><span class="chip">Atomic Habits</span><span class="chip">The Shallows</span></div></div>
+        <p class="ask-limit">Answers come from the library, with the books behind every point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MULTI-LANGUAGE (compact strip) -->
+  <div class="lang-strip" role="note" aria-label="Languages">
+    <div class="wrap">
+      <b>Your language, built in.</b>
+      <span>Read or listen in English, Hindi and Hinglish, plus 24 more languages.</span>
+      <span class="lang-flags" aria-hidden="true"><i>English</i><i>हिंदी</i><i>Hinglish</i><i>+24</i></span>
+    </div>
+  </div>
+
+  <!-- 8. PRICING -->
+  <section class="pricing" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Plans</span>
+        <h2 id="plans-title">Free to read. <em>Paid for more.</em></h2>
+        <p>No fake urgency and no dark patterns. Reading stays free. Paid plans add more Ask the Library messages and Listen Mode.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card rv">
+          <div class="price-top"><span>Free</span><span class="price-pill" style="background:var(--cream);border:1px solid var(--line)">Always free</span></div>
+          <div class="price-amt">₹0</div>
+          <p class="price-note">Everything you need to build a reading habit.</p>
           <ul>
-            <li>6,000+ lessons and hundreds of failure stories</li>
-            <li>50 of the 634 Graveyard files</li>
-            <li>2 cheat-sheets a month</li>
-            <li>Ask the Library with daily questions</li>
-            <li>Write and publish stories and Bursts</li>
-            <li>3 free days of listening on first play</li>
+            <li>853 books and 6,480 lessons</li>
+            <li>634 Graveyard case files</li>
+            <li>5-step action plan on every book</li>
+            <li>About 3 Ask the Library messages a day</li>
+            <li>Stories, replies and direct messages</li>
+            <li>Read in 26 languages</li>
           </ul>
-          <a class="ld-btn ld-btn--dark" href="login.html?next=home.html">Start reading free</a>
+          <a class="btn btn--ink" href="login.html?next=home.html">Start reading free</a>
         </article>
-        <article class="ld-plan ld-plan--gold ld-reveal">
-          <div class="ridge" aria-hidden="true"></div>
-          <div class="ld-plan__top"><span class="ld-plan__name">Gold</span><span class="ld-plan__pill">Most popular</span></div>
-          <div class="ld-plan__price">₹99 <small>/ 30 days</small></div>
-          <p class="ld-plan__note" style="margin-top:-4px"><b>₹149</b> PDF pass · 75 days · unlimited cheat-sheets</p>
-          <p class="ld-plan__note">For readers who listen every day and want the full toolkit.</p>
+
+        <article class="price-card price-card--gold rv">
+          <div class="price-top"><span>Gold</span><span class="price-pill">Paid</span></div>
+          <div class="price-amt">₹99 <small>/ 30 days</small></div>
+          <p class="price-note">For readers who listen every day and want more answers.</p>
           <ul>
-            <li>Unlimited audiobooks, shows and deep dives</li>
-            <li>All 634 Graveyard files unlocked</li>
-            <li>5 extra cheat-sheets a month (7 total)</li>
-            <li>Unlimited cheat-sheets with the ₹149 PDF pass (75 days)</li>
-            <li>All TheSmallBook Originals</li>
+            <li>Listen Mode: narrated summaries and shows</li>
+            <li>10 Ask the Library messages a day</li>
+            <li>Everything in Free, unchanged</li>
             <li>Pay once, nothing auto-renews</li>
           </ul>
-          <a class="ld-btn ld-btn--dark" href="gold.html">See Gold <span aria-hidden="true">→</span></a>
+          <a class="btn btn--amber" href="gold.html">See Gold <span aria-hidden="true">→</span></a>
+          <p class="price-extra"><b>Gold Forever · ₹999 once</b> · 15 Ask the Library messages a day and lifetime access.</p>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="ld-gate ld-reveal" aria-label="Get started">
-      <div class="ld-gate__in">
-        <img src="favicon.svg" width="52" height="52" alt="" class="ld-gate__logo">
-        <span class="ld-k">Start with one book</span>
-        <h2>Open the shelf. <em>Read in under a minute.</em></h2>
-        <p>Create your free account with Google or email. Your shelf, streak, highlights and stories stay with you on every device.</p>
-        <div class="ld-gate__act">
-          <a class="ld-btn" href="login.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-.9 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.8V6.5H1.4a12 12 0 0 0 0 11l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.5l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>Continue with Google</a>
-          <a class="ld-btn ld-btn--ghost" href="login.html?next=home.html">Create a free account</a>
-        </div>
-        <small>Free to read · Gold is optional · 3 free days of listening</small>
+  <!-- 9. NUMBERS / SOCIAL PROOF -->
+  <section class="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#c9cfda">By the numbers</span>
+      <div class="numbers-grid" style="margin-top:26px">
+        <div class="num"><b>100,000+</b><span>visitors till date</span></div>
+        <div class="num"><b>853</b><span>books, growing every release</span></div>
+        <div class="num"><b>6,480</b><span>lessons written by hand</span></div>
+        <div class="num"><b>634</b><span>real case files</span></div>
       </div>
-    </section>
-  </main>
+      <p class="numbers-note">Book count and lesson count grow with each update. Last updated December 2026.</p>
+    </div>
+  </section>
 
-  <footer class="ld-foot">
-    <a class="ld-brand ld-brand--foot" href="index.html" aria-label="TheSmallBook home">
-      <img src="favicon.svg" width="30" height="30" alt="">
+  <!-- 10. FINAL CTA -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <span class="eyebrow" style="justify-content:center">Start with one book</span>
+      <h2 id="final-title">Open the shelf. <em>Read in under a minute.</em></h2>
+      <p>Create a free account. Your shelf, streak, highlights and stories stay with you on every device.</p>
+      <div class="hero-cta">
+        <a class="btn btn--ink" href="login.html?next=home.html">Start reading free <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="login.html">Log in</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <a class="brand" href="index.html" aria-label="TheSmallBook home">
+      <img src="favicon.svg" width="28" height="28" alt="">
       <span>The<i>Small</i>Book</span>
     </a>
-    <nav aria-label="Footer">
+    <nav class="foot-nav" aria-label="Footer">
       <a href="login.html?next=home.html">Home</a>
       <a href="login.html?next=home.html%23library">Library</a>
       <a href="login.html?next=graveyard.html">Graveyard</a>
       <a href="login.html?next=audio.html">Listen</a>
       <a href="login.html?next=stories.html">Stories</a>
-      <a href="kit.html">The Kit</a>
-      <a href="casefile.html">Case Files</a>
       <a href="about.html">About</a>
       <a href="legal.html">Legal</a>
     </nav>
     <small>© 2026 TheSmallBook · Made by Jash Gandhi</small>
-  </footer>
-</div>
-<script src="js/landing.js?v=432" defer></script>
+  </div>
+</footer>
+
+<!-- GSAP + ScrollTrigger + Lenis (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+  window.addEventListener("load", function () {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isMobile = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+    if (reduced) { document.documentElement.classList.add("reduced"); return; }
+
+    if (!window.gsap) {
+      /* CDN blocked: show everything, keep the page readable. */
+      document.querySelectorAll(".rv").forEach(function (el) { el.style.opacity = 1; el.style.transform = "none"; });
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Lenis smooth scroll (desktop, fine pointer only) */
+    if (window.Lenis && !isMobile && !reduced) {
+      var lenis = new Lenis({ duration: 1.05, easing: function (t) { return 1 - Math.pow(1 - t, 3); }, smoothWheel: true });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    /* (a) HERO: masked headline reveal */
+    gsap.from(".hero h1 .line > span", {
+      yPercent: 112, duration: 0.95, ease: "power3.out", stagger: 0.09, delay: 0.1
+    });
+
+    /* (a) HERO: cover stack parallax (max 8px) */
+    if (!isMobile) {
+      var stacks = gsap.utils.toArray(".hero-stack .stack");
+      var movers = stacks.map(function (el) {
+        return { x: gsap.quickTo(el, "x", { duration: 0.5, ease: "power2.out" }), y: gsap.quickTo(el, "y", { duration: 0.5, ease: "power2.out" }), depth: parseFloat(el.dataset.depth) || 6 };
+      });
+      var hero = document.querySelector(".hero");
+      hero.addEventListener("mousemove", function (e) {
+        var r = hero.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        movers.forEach(function (m) { m.x(dx * m.depth * 2); m.y(dy * m.depth * 2); });
+      });
+      hero.addEventListener("mouseleave", function () {
+        movers.forEach(function (m) { m.x(0); m.y(0); });
+      });
+    }
+
+    /* (b) PINNED 5-STEP PLAN: scrub steps + tick as you scroll (desktop) */
+    var steps = gsap.utils.toArray(".plan-steps .step");
+    var prog = document.getElementById("planProgress");
+    if (!isMobile && steps.length) {
+      gsap.set(steps, { opacity: 0.35 });
+      var planTL = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#plan",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.5
+        }
+      });
+      steps.forEach(function (step, i) {
+        planTL.to(step, { opacity: 1, duration: 0.4 }, i * 0.9)
+              .fromTo(step, { borderColor: "rgba(18,26,43,.14)" }, { borderColor: "#121A2B", duration: 0.2 }, i * 0.9)
+              .call(function () { step.classList.add("is-on"); }, null, i * 0.9);
+        if (prog) planTL.to(prog, { width: ((i + 1) / steps.length * 100) + "%", duration: 0.3 }, i * 0.9);
+      });
+    } else {
+      /* mobile: simple staggered reveal, all steps visible */
+      gsap.set(steps, { opacity: 1 });
+      gsap.from(steps, {
+        y: 24, opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.12,
+        scrollTrigger: { trigger: ".plan-steps", start: "top 82%" }
+      });
+    }
+
+    /* (c) LIBRARY: staggered cover reveal */
+    gsap.from(".lib-card", {
+      y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08,
+      scrollTrigger: { trigger: "#libGrid", start: "top 78%" }
+    });
+
+    /* Everything else: subtle fade/slide-up */
+    gsap.utils.toArray(".rv").forEach(function (el) {
+      gsap.fromTo(el, { opacity: 0, y: 24 }, {
+        opacity: 1, y: 0, duration: 0.8, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 86%" }
+      });
+    });
+  });
+</script>
 </body>
 </html>

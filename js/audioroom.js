@@ -74,7 +74,9 @@
       terms.forEach(function (w) { if (w && w.length > 2 && hay.indexOf(w) >= 0) score++; });
       if (score > bestScore) { bestScore = score; best = btns[i]; }
     }
-    var btn = best || btns[0];
+    /* v434: with no taste signal yet, do not pin the same book every day.
+       Rotate the start-here pick daily so it is not always one shelf title. */
+    var btn = best || btns[Math.floor(Date.now() / 864e5) % btns.length];
     var bid = btn.getAttribute("data-ab");
     var card = btn.closest ? btn.closest(".pc-ab__card") : null;
     var title = "", author = "";
@@ -360,7 +362,8 @@
   function lift() {
     var hero = $(".pc-hero");
     if (!hero || !hero.parentNode) return;
-    var nodes = [room, $("#lnRoomLine"), jump];
+    /* v434: For you sits at the top of Listen, right under the hero. */
+    var nodes = [document.getElementById("lnForYou"), room, $("#lnRoomLine"), jump];
     var anchor = hero;
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];

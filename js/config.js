@@ -294,8 +294,6 @@ window.TSB_CONFIG = {
     "phone-free-childhood",
     "second-act-advantage",
     "slow-web-manifesto",
-    "art-of-persuasion",
-    "talking-to-psychopaths",
     "the-lie-of-books"
   ],
 

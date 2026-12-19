@@ -463,7 +463,9 @@
     if (!f || !G.renderGraveCard) return;
     try { if (G.toast) G.toast("Making your grave card..."); } catch (e) {}
     Promise.resolve(G.renderGraveCard(f)).then(function (cv) {
-      return G.shareGraveCanvas(cv, "graveyard-" + f.id + ".png", f.name + ": " + f.loss + ". The lesson, in 2 minutes, on TheSmallBook.");
+      return G.shareGraveCanvas(cv, "graveyard-" + f.id + ".png",
+        "Read why " + f.name + " failed: " + (f.lesson || f.loss || "the fatal mistake and the lesson.") + " #graveyard",
+        "https://thesmallbook.in/graveyard/" + f.id + ".html");
     }).catch(function (err) {
       /* v346: never fail silently - a dead button is worse than an honest line */
       try { if (G.toast) G.toast("❌ Could not make the card. Try again."); } catch (e) {}
@@ -514,6 +516,7 @@
     /* the list sits underneath, so closing the case lands somewhere useful */
     try { history.replaceState(null, "", location.pathname); history.pushState({ gy: f.id }, "", "#grave=" + encodeURIComponent(f.id)); } catch (e) {}
     open(f, true, true);
+    setTimeout(function () { try { if (G.sharedWelcome) G.sharedWelcome(f); } catch (e) {} }, 1900);
   })();
 
   /* ---------- fresh graves, from the public record (quietly, after load) ---------- */

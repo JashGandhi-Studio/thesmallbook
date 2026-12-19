@@ -442,7 +442,7 @@
     pickCss();
     var old = $("tsbCheatPick"); if (old) old.parentNode.removeChild(old);
     var gold = isGold();
-    var left = unlimited() ? "Unlimited sheets" : Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month";
+    var left = isUnlimited() ? "Unlimited sheets" : Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month";
     var wrap = document.createElement("div");
     wrap.id = "tsbCheatPick";
     wrap.innerHTML =
@@ -508,13 +508,17 @@
 
     /* the cover is the only network/disk hit - wait for it, or the sheet
        prints with an empty frame */
-    var img = host.querySelector(".cs3-cover");
+    var img = host.querySelector(".csr__cover, .csi__cover");
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     var imgReady = (img && !img.complete)
       ? new Promise(function (res) { img.onload = res; img.onerror = res; })
       : Promise.resolve();
     Promise.all([fontsReady, imgReady]).then(function () {
-      setTimeout(function () { window.print(); }, 120);
+      setTimeout(function () {
+        try { window.print(); } catch (e) {}
+        var sheet = $("tsbCheat");
+        if (sheet) sheet.setAttribute("data-print-ready", "1");
+      }, 180);
       setTimeout(done, 60000);            /* safety: never leave the page stuck */
     });
   }

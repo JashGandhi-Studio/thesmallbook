@@ -37,6 +37,7 @@
     try {
       name = localStorage.getItem('tsb_reader_name') || localStorage.getItem('tsb_profile_name') || '';
     } catch (e) {}
+    name = String(name || '').replace(/^"|"$/g, '');
     if (name === 'Guest Reader') name = '';
     return (name || '').trim();
   }
@@ -340,7 +341,7 @@
               var trimmed = promptVal.trim();
               if (trimmed) {
                 try {
-                  localStorage.setItem('tsb_reader_name', trimmed);
+                  localStorage.setItem('tsb_reader_name', JSON.stringify(trimmed));
                   localStorage.setItem('tsb_profile_name', trimmed);
                 } catch (e) {}
                 openSheet(currentBook);

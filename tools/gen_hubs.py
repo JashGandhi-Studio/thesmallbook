@@ -159,6 +159,7 @@ HEAD = """<!DOCTYPE html>
     .hubcta a {{ font: 400 14px "Archivo Black", "Arial Black", sans-serif; color: var(--ink); text-decoration: none; }}
     .hubcta p {{ font: 600 11.5px "Space Grotesk", sans-serif; color: var(--ink); margin: 8px 0 0; }}
   </style>
+  <link rel="stylesheet" href="../css/hubs434.css?v=434">
 </head>
 <body>
   <nav class="nav">

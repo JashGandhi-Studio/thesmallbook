@@ -549,18 +549,18 @@
     ctx.beginPath(); ctx.moveTo(M, L.endTop); ctx.lineTo(W - M, L.endTop); ctx.stroke();
     ctx.setLineDash([]);
     var endSize = Math.round(23 * L.S);
-    ctx.font = face(endSize, 900, BODY_F);
-    var linkTxt = "thesmallbook.in/graveyard";
+    var linkTxt = "thesmallbook.in/graveyard/" + f.id + ".html";
+    ctx.font = face(endSize, 800, BODY_F);
+    while (endSize > 15 && ctx.measureText(linkTxt).width > BOXW * 0.56) {
+      endSize -= 1; ctx.font = face(endSize, 800, BODY_F);
+    }
     var linkW = ctx.measureText(linkTxt).width;
-    ctx.fillStyle = MUTED; ctx.font = face(endSize, 700, BODY_F);
-    var endW = BOXW - linkW - 34;
-    var endPick = ["THE FALL, THE FALLOUT AND THE ANTIDOTE ARE FREE",
-                   "THE REST OF THIS AUTOPSY IS FREE",
-                   "READ THE WHOLE STORY"]
-      .filter(function (t) { return ctx.measureText(t).width <= endW; })[0];
-    ctx.fillText(endPick || "", M, L.endTop + 20);
-    ctx.textAlign = "right";
     ctx.fillStyle = INK; ctx.font = face(endSize, 900, BODY_F);
+    var endW = BOXW - linkW - 30;
+    var whyTxt = cut(ctx, "READ WHY " + tName + " FAILED", endW);
+    ctx.fillStyle = RED; ctx.fillText(whyTxt, M, L.endTop + 20);
+    ctx.textAlign = "right";
+    ctx.fillStyle = INK; ctx.font = face(endSize, 800, BODY_F);
     ctx.fillText(linkTxt, W - M, L.endTop + 20);
     ctx.textAlign = "left";
 
@@ -592,15 +592,19 @@
         '<i class="gvs__grab" aria-hidden="true"></i>' +
         '<div class="gvs__hd"><b>🎴 Your grave card</b><button class="gvs__x" type="button" aria-label="Close">✕</button></div>' +
         '<div class="gvs__img"><img alt="Grave card, 1080 by 1350"></div>' +
+        '<div class="gvs__link"><span data-glink></span><button class="gvs__cl" type="button" data-glinkcopy>Copy link</button></div>' +
         '<div class="gvs__row">' +
           '<button class="gvs__b gvs__b--share" type="button" data-gshare>Share</button>' +
           '<button class="gvs__b" type="button" data-gdl>Download</button>' +
           '<button class="gvs__b" type="button" data-gcopy>Copy</button>' +
         '</div>' +
-        '<p class="gvs__note">1080 × 1350. Posts straight to WhatsApp, Instagram or X.</p>' +
+        '<p class="gvs__note">1080 × 1350. The link opens this exact case file. A friend who is not signed in is asked to sign in first.</p>' +
       '</div>';
     document.body.appendChild(d);
     shareSheetEl = d;   /* v346: without this the sheet could never be closed */
+    var stl = document.createElement("style");
+    stl.textContent = "#gvShare .gvs__link{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 11px;border:1px solid rgba(22,19,15,.14);border-radius:11px;background:rgba(22,19,15,.045);font:600 11.5px/1.3 'Space Grotesk',system-ui,sans-serif;color:#16130F;word-break:break-all}#gvShare .gvs__link span{flex:1;min-width:0}#gvShare .gvs__cl{flex:none;border:0;border-radius:8px;background:#16130F;color:#FFF6D6;font:700 11px 'Space Grotesk',sans-serif;padding:7px 10px;cursor:pointer}";
+    document.head.appendChild(stl);
 
     d.addEventListener("click", function (e) {
       var b = e.target.closest("[data-gshare],[data-gdl],[data-gcopy],.gvs__x");
@@ -610,6 +614,11 @@
     d.querySelector("[data-gdl]").addEventListener("click", function () { downloadShare(); });
     d.querySelector("[data-gshare]").addEventListener("click", function () { shareNow(this); });
     d.querySelector("[data-gcopy]").addEventListener("click", function () { copyShare(this); });
+    d.querySelector("[data-glinkcopy]").addEventListener("click", function () {
+      var u = d.__shareUrl || ""; var b = this;
+      var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy link"; }, 1500); };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, ok); else ok(); } catch (e) { ok(); }
+    });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.classList.contains("on")) { e.stopPropagation(); closeShareSheet(); } });
 
     /* swipe the card down to put it away - the gesture every phone sheet has */
@@ -628,9 +637,11 @@
     return d;
   }
   var shareLastFocus = null;
-  function openShareSheet(blob, filename, text) {
+  function openShareSheet(blob, filename, text, url) {
     var d = buildShareSheet();
     shareBlob = blob; shareName = filename; d.__text = text;
+    d.__shareUrl = url || "https://thesmallbook.in/graveyard.html";
+    var gl = d.querySelector("[data-glink]"); if (gl) gl.textContent = d.__shareUrl;
     shareLastFocus = document.activeElement;
     var img = d.querySelector(".gvs__img img");
     if (d.__url) { try { URL.revokeObjectURL(d.__url); } catch (e) {} }
@@ -673,7 +684,7 @@
     try { can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { can = false; }
     if (can) {
       try {
-        await navigator.share({ files: [file], title: "TheSmallBook", text: (shareSheetEl && shareSheetEl.__text) || "" });
+        await navigator.share({ files: [file], title: "Read why this startup failed", text: ((shareSheetEl && shareSheetEl.__text) || "") + (shareSheetEl && shareSheetEl.__shareUrl ? "\n" + shareSheetEl.__shareUrl : "") });
         if (window.TSB) { try { TSB.achv.award("sharer"); } catch (eA) {} }
         closeShareSheet();
         return;
@@ -704,10 +715,10 @@
 
   /* kept for graveyard2.js and any older caller: hand a canvas in, get the
      same preview sheet instead of an instant download */
-  async function shareGraveCanvas(canvas, filename, text) {
+  async function shareGraveCanvas(canvas, filename, text, url) {
     var blob = await new Promise(function (r) { canvas.toBlob(r, "image/png"); });
     if (!blob) { toast("\u274C Could not create the image"); return; }
-    openShareSheet(blob, filename, text);
+    openShareSheet(blob, filename, text, url || "https://thesmallbook.in/graveyard.html");
   }
 
   grid.addEventListener("click", async (e) => {
@@ -721,8 +732,9 @@
       const canvas = await renderGraveCard(f);
       const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
       if (!blob) { toast("❌ Could not create the image"); return; }
+      var shareUrl = "https://thesmallbook.in/graveyard/" + f.id + ".html";
       openShareSheet(blob, "graveyard-" + f.id + ".png",
-        f.name + " · " + (f.year || "") + ". " + (f.lesson || "The lesson is free on TheSmallBook.") + " thesmallbook.in");
+        "Read why " + f.name + " failed: " + (f.lesson || "the fatal mistake and the lesson.") + " #graveyard", shareUrl);
       if (window.TSB) TSB.achv.award("sharer");
     } catch (err) { toast("❌ Could not create the image"); }
   });
@@ -945,7 +957,7 @@
   });
 
   /* v261 · export */
-  window.TSB_GRAVE = { openAutopsy: openAutopsy, CAT_META: CAT_META, causeOf: causeOf, lossUSD: lossUSD, fmtUSD: fmtUSD,
+  window.TSB_GRAVE = { openAutopsy: openAutopsy, sharedWelcome: showSharedWelcome, CAT_META: CAT_META, causeOf: causeOf, lossUSD: lossUSD, fmtUSD: fmtUSD,
     yearNum: yearNum, renderGraveCard: renderGraveCard, shareGraveCanvas: shareGraveCanvas, graveWikiImages: graveWikiImages, wikiLink: wikiLink, toast: toast };
 
   /* ============================================================
@@ -1327,10 +1339,47 @@
     });
   })();
 
+  /* v434: a friend who opened a shared grave gets a warm welcome after reading */
+  function showSharedWelcome(f) {
+    try { if (localStorage.getItem("tsb_shared_welcome_v1") === "1") return; } catch (e) {}
+    if (document.getElementById("tsbSharedWelcome")) return;
+    var d = document.createElement("div");
+    d.id = "tsbSharedWelcome";
+    d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    d.style.cssText = "position:fixed;inset:0;z-index:2147483500;background:rgba(22,19,15,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:'Space Grotesk',system-ui,sans-serif";
+    d.innerHTML = '<div style="width:100%;max-width:410px;background:#FBF8F1;color:#16130F;border-radius:24px;padding:24px 20px;box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center">' +
+      '<div style="font-size:34px;line-height:1;margin-bottom:8px">&#128075;</div>' +
+      '<div style="font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:#8a5a00;text-transform:uppercase">Welcome to TheSmallBook</div>' +
+      '<h2 style="margin:6px 0 6px;font:500 25px/1.15 Georgia,serif">Did you enjoy the experience?</h2>' +
+      '<p style="margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#6E6658">You came in from a shared story about <b>' + esc(f.name) + '</b>. Now the whole library is open to you: 853 books, real lessons and audio.</p>' +
+      '<div style="display:grid;gap:8px">' +
+        '<button type="button" data-sw="yes" style="height:44px;border:0;border-radius:13px;background:#FFC800;color:#16130F;font:700 13.5px inherit;cursor:pointer">Yes, I loved it</button>' +
+        '<button type="button" data-sw="ok" style="height:44px;border:1.5px solid #e0d8c8;border-radius:13px;background:#fff;color:#16130F;font:700 13.5px inherit;cursor:pointer">It was okay</button>' +
+        '<button type="button" data-sw="no" style="height:44px;border:1.5px solid #e0d8c8;border-radius:13px;background:#fff;color:#16130F;font:700 13.5px inherit;cursor:pointer">Not yet</button>' +
+      '</div>' +
+      '<a href="home.html" style="display:block;margin-top:12px;font-size:13px;font-weight:700;color:#16130F">Explore the library \u2192</a>' +
+    '</div>';
+    document.body.appendChild(d);
+    function close(msg) {
+      try { localStorage.setItem("tsb_shared_welcome_v1", "1"); } catch (e) {}
+      if (msg) { try { toast(msg); } catch (e) {} }
+      d.remove();
+    }
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sw]"); if (!b) { if (e.target === d) close(); return; }
+      var v = b.getAttribute("data-sw");
+      close(v === "yes" ? "Thank you! The library is yours." : v === "ok" ? "Thank you. Here is to better books." : "No problem. Read at your own pace.");
+      if (v === "yes") setTimeout(function () { location.href = "home.html"; }, 700);
+    });
+  }
+
   /* deep-link: graveyard.html#grave=thomas-cook opens the reader */
   if (/^#grave=/.test(location.hash)) {
     var deepId = decodeURIComponent(location.hash.replace("#grave=", ""));
     var deepF = F.find(function (x) { return x.id === deepId; });
-    if (deepF && !window.TSB_GY2) setTimeout(function () { openAutopsy(deepF); }, 600);
+    if (deepF && !window.TSB_GY2) setTimeout(function () {
+      openAutopsy(deepF);
+      setTimeout(function () { showSharedWelcome(deepF); }, 1600);
+    }, 600);
   }
 })();

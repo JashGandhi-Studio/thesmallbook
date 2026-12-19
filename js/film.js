@@ -60,6 +60,7 @@
   function mins(b) { var m = parseInt(b && b.readTime, 10); return isNaN(m) ? 10 : m; }
   function lessons(b) { return (b && b.lessons && b.lessons.length) || 0; }
   function readCount(id) { try { return window.TSB && TSB.progress ? TSB.progress.forBook(id).length : 0; } catch (e) { return 0; } }
+  function seedId() { try { var _ss = lsGet("tsb_auth_session", null); var _uu = _ss && _ss.user; if (_uu && _uu.email) return String(_uu.email).toLowerCase().trim(); } catch (e) {} return name() || "r"; }
   function name() { var n = lsGet("tsb_reader_name", ""); n = typeof n === "string" ? n : ""; if (!n || n === "Guest Reader") { try { var _s = lsGet("tsb_auth_session", null); var _u = _s && _s.user; var _m = _u && _u.user_metadata; n = (_m && (_m.full_name || _m.name || _m.username)) || ""; } catch (e) {} } return n === "Guest Reader" ? "" : String(n || "").trim(); }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function seed(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -305,7 +306,7 @@
     return out;
   }
   function rowFor(cat, skip, n) {
-    var out = [], s = seed(dayKey() + cat + (name() || "r"));
+    var out = [], s = seed(dayKey() + cat + seedId());
     var list = books().filter(function (b) { return b.category === cat && skip.indexOf(b.id) < 0; });
     for (var i = 0; i < list.length && out.length < n; i++) out.push(list[(i + s) % list.length]);
     return out;
@@ -464,7 +465,7 @@
       });
     });
     if (!pool.length) pool = M.daily.slice();
-    var startQ = (day * 7 + seed(name() || "r")) % pool.length, q = pool[startQ];
+    var startQ = (day * 7 + seed(seedId())) % pool.length, q = pool[startQ];
     for (var qi = 0; qi < pool.length; qi++) {
       var candQ = pool[(startQ + qi) % pool.length];
       if (!servedStale(servedQ, "q", quoteKey(candQ))) { q = candQ; break; }

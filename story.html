@@ -148,6 +148,33 @@ setTimeout(ready,20000);
         return;
       }
       document.title = p.title + ", TheSmallBook Stories";
+      /* v434: share preview. When the story carries an image, that image is the
+         OG image. Without one, the branded site card stands in. */
+      try {
+        var absU = function (u) { u = String(u || ""); return /^https?:/i.test(u) ? u : (location.origin + "/" + u.replace(/^\/+/, "")); };
+        var hasImg = p.cover_url && !C.isVideoUrl(p.cover_url);
+        var metaSet = function (sel, attr, val, create) {
+          var m = document.head.querySelector(sel);
+          if (!m && create) {
+            m = document.createElement("meta");
+            var kv = sel.replace(/^meta\[/, "").replace(/\]$/, "").split("=");
+            m.setAttribute(kv[0], kv[1].replace(/["']/g, ""));
+            document.head.appendChild(m);
+          }
+          if (m) m.setAttribute(attr, val);
+        };
+        var desc = (p.subtitle || p.body || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180) || "A reader story from TheSmallBook community.";
+        var ogImg = hasImg ? absU(p.cover_url) : absU("assets/og-image.png");
+        metaSet('meta[property="og:title"]', "content", p.title + " · TheSmallBook Stories");
+        metaSet('meta[property="og:description"]', "content", desc);
+        metaSet('meta[property="og:url"]', "content", location.href, true);
+        metaSet('meta[property="og:image"]', "content", ogImg);
+        metaSet('meta[name="description"]', "content", desc);
+        metaSet('meta[name="twitter:card"]', "content", "summary_large_image", true);
+        metaSet('meta[name="twitter:title"]', "content", p.title + " · TheSmallBook Stories", true);
+        metaSet('meta[name="twitter:description"]', "content", desc, true);
+        metaSet('meta[name="twitter:image"]', "content", ogImg, true);
+      } catch (eOg) {}
       var prof = null;
       if (!p._lib) { try { prof = await C.getProfile(p.author_id); } catch (e) {} }
       prof = prof || (p._lib ? LIB : { name: p.author_name, avatar_url: C.avaUrl(p.author_name, p.author_avatar, p.author_id), bio: "" });

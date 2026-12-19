@@ -319,3 +319,12 @@ html.dark .seochapter { color: var(--seo-yel); }
   .seoblock p { font-size: 1.09rem; line-height: 1.78; }
   .seo-midcta { padding: 19px 19px; }
 }
+/* Build 434: Unspoken rules block on SEO pages */
+.tsb-ur { border-top: 4px solid var(--seo-yel); }
+.tsb-ur__list { margin: 10px 0 4px; padding-left: 22px; }
+.tsb-ur__list li { margin: 0 0 12px; line-height: 1.65; }
+.tsb-ur__list li b { font-family: var(--seo-serif); font-size: 1.08rem; }
+.tsb-ur__list a { text-decoration-color: var(--seo-yel); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tsb-ur__counter { display: block; margin-top: 3px; font-size: .9em; opacity: .82; }
+.tsb-ur__links { margin: 12px 0 0; font-size: .95em; }
+.tsb-ur__links a { font-weight: 700; }
