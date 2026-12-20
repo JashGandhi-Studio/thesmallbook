@@ -63,8 +63,9 @@
     "use strict";
     var C = window.TSB_COMMUNITY;
     var root = document.getElementById("post");
-    var id = (location.search.match(/[?&]id=([^&]+)/) || [])[1] || "";
-    var shortCode = (location.search.match(/[?&]s=([a-zA-Z0-9]+)/) || [])[1] || "";
+    var sp = new URLSearchParams(location.search);
+    var id = sp.get("id") || "";
+    var shortCode = sp.get("s") || "";
     var meId = (C.me() || {}).id || "";
 
     /* a seed story, dressed as a post so every renderer below just works */

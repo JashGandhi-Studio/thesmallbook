@@ -380,6 +380,15 @@ setTimeout(ready,20000);
       if (!best && (n === bt || n.indexOf(bt) === 0 || bt.indexOf(n) === 0) && bt.trim().length > 3) best = b;
     });
     if (best) return best;
+    /* similar title, different id: pick the closest word overlap */
+    var words = n.trim().split(/\s+/).filter(function (w) { return w.length >= 3; });
+    var scored = titles().map(function (b) {
+      var bt = norm(b.t).trim().split(/\s+/);
+      var overlap = 0;
+      words.forEach(function (w) { if (bt.indexOf(w) >= 0) overlap++; });
+      return { b: b, overlap: overlap };
+    }).sort(function (a, c) { return c.overlap - a.overlap; });
+    if (scored.length && scored[0].overlap >= 2) return scored[0].b;
     try { return matchTitleByOcr({ big: title, med: "", full: title }); } catch (e) { return null; }
   }
 

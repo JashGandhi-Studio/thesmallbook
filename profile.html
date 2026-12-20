@@ -86,7 +86,7 @@ setTimeout(ready,20000);
     "use strict";
     var C = window.TSB_COMMUNITY;
     var root = document.getElementById("prof");
-    var q = (location.search.match(/[?&]id=([^&]+)/) || [])[1] || "";
+    var q = new URLSearchParams(location.search).get("id") || "";
     var me = C.me();
     var meId = (me || {}).id || "";
     var pid = (!q || q === "me") ? meId : q;
@@ -116,11 +116,11 @@ setTimeout(ready,20000);
       var postAuthor = real((posts[0] || {}).author_name);
       var postPic = (posts[0] || {}).author_avatar || "";
       if (!prof) {
-        prof = { id: pid, name: (mine ? (gName || postAuthor) : (postAuthor || gName)) || "Reader", avatar_url: (mine ? (gPic || postPic) : (postPic || gPic)) || "", bio: "", username: mine ? (md.username || "") : "" };
+        prof = { id: pid, name: (mine ? (gName || postAuthor) : postAuthor) || "Reader", avatar_url: (mine ? (gPic || postPic) : postPic) || "", bio: "", username: mine ? (md.username || "") : "" };
       }
-      if (!prof.avatar_url && (mine ? gPic : postPic)) prof.avatar_url = mine ? (gPic || postPic) : (postPic || gPic);
+      if (!prof.avatar_url && (mine ? gPic : postPic)) prof.avatar_url = mine ? (gPic || postPic) : postPic;
       if (!real(prof.name)) {
-        var fbName = mine ? (gName || postAuthor) : (postAuthor || gName);
+        var fbName = mine ? (gName || postAuthor) : postAuthor;
         if (fbName) prof.name = fbName;
       }
       if (!prof.username) {
