@@ -167,18 +167,27 @@
       resumeIdx = Math.min(totalPages - 1, maxRead + 1);
     }
 
+    /* v434: the summary stays public for visitors from search. Continuing
+       into the reader asks for a free account first, then returns here. */
+    let signedIn = false;
+    try { const s = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); if (s && (s.user || s.access_token)) signedIn = true; } catch (eS) {}
+    try { if (!signedIn && window.TSB_AUTH && TSB_AUTH.user && TSB_AUTH.user()) signedIn = true; } catch (eA) {}
+    function withGate(href) {
+      return signedIn ? href : ("login.html?next=" + encodeURIComponent(href));
+    }
     if (resumeIdx >= 0) {
       const pageNum = resumeIdx + 1;
-      rdrLink.href = "reader.html?id=" + encodeURIComponent(book.id) + "&page=" + resumeIdx;
+      rdrLink.href = withGate("reader.html?id=" + encodeURIComponent(book.id) + "&page=" + resumeIdx);
       const lbl = rdrLink.querySelector(".nb-act-lbl");
-      if (lbl) lbl.textContent = `CONTINUE (Page ${pageNum} of ${totalPages})`;
+      if (lbl) lbl.textContent = signedIn ? `CONTINUE (Page ${pageNum} of ${totalPages})` : "SIGN IN TO CONTINUE";
     } else {
-      rdrLink.href = "reader.html?id=" + encodeURIComponent(book.id);
+      rdrLink.href = withGate("reader.html?id=" + encodeURIComponent(book.id));
       const lbl = rdrLink.querySelector(".nb-act-lbl");
-      if (lbl) lbl.textContent = "READ";
+      if (lbl) lbl.textContent = signedIn ? "READ" : "SIGN IN TO READ";
     }
   }
   updateReaderCTA();
+  try { window.addEventListener("tsb:auth", updateReaderCTA); } catch (eCTA) {}
 
   const heroListen = document.getElementById("nbHeroListen");
   if (heroListen) {

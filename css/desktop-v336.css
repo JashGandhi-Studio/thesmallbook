@@ -110,10 +110,12 @@
     padding: 18px 10px;
     z-index: 260;
   }
+  /* v434: the sidebar never tucks away on desktop. Even if a page still
+     carries the phone hide-on-scroll class, the desk stays visible. */
   html body #tsbBar.tsb-bar.tsb-bar--off {
-    transform: translateX(-118%);
-    opacity: 0;
-    pointer-events: none;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
   }
   #tsbBar .tsb-bar__brand {
     display: flex;
@@ -356,13 +358,24 @@
 
 /* ---- Stories feed and community columns ---- */
 @media (min-width: 700px) and (min-height: 560px) {
-  body > main.cm-feed {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    gap: 20px;
+  /* v434: film2's phone feed forces one narrow column with !important.
+     The desktop feed must be the shelf grid it was designed as. */
+  body.fst > main.cm-feed {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px !important;
     align-items: start;
+    max-width: var(--desk-max);
+    margin-inline: auto;
+    padding: 6px 0 var(--film-bottom-pad, 56px) !important;
   }
-  .cm-feed .cm-rail, .cm-feed .cm-sect { grid-column: 1 / -1; }
+  body > main.cm-feed .cm-rail,
+  body > main.cm-feed .cm-sect,
+  body > main.cm-feed .cm-weekly,
+  body > main.cm-feed .cm-note,
+  body > main.cm-feed .cm-more,
+  body > main.cm-feed .cm-empty { grid-column: 1 / -1; }
+  body.fst > main.cm-feed > .cm-card { width: 100%; box-sizing: border-box; }
   html:not(.dark) .cm-feed > * {
     background: #ffffff; border: 1px solid rgba(20, 18, 14, .06);
     border-radius: 22px; box-shadow: 0 18px 38px -30px rgba(30, 25, 15, .22);

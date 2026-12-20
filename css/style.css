@@ -11940,3 +11940,9 @@ html.dark :focus-visible { outline-color: #FFC800; }
 .st-tools .cm-write{background:var(--yellow);color:var(--on-accent);border:var(--bw) solid var(--edge)}
 html.dark .st-tools .cm-chipbtn{background:#241f17;color:var(--ink)}
 @media (max-width:420px){.st-tools .cm-write,.st-tools .cm-chipbtn{height:40px;padding:0 12px;font-size:12px}}
+
+/* v434: the desktop brand mark in the bar must stay hidden on phones and on
+   pages that do not load the desktop stylesheet (commons, story). Without
+   this the 512px mark appeared at full size over the page. */
+.tsb-bar .tsb-bar__brand{display:none}
+.tsb-bar .tsb-bar__icon{max-width:100%;max-height:100%}

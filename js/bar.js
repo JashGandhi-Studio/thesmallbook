@@ -75,7 +75,7 @@
     notes:     { id: "notes", url: "notes.html", lbl: "Notebook", ico: ICO.notes, cls: "tsb-bar__item--notes" },
     random:    { id: "random", url: "random.html", lbl: "3D Discovery", ico: ICO.random, cls: "tsb-bar__item--random" },
     graveyard: { id: "graveyard", url: "graveyard.html", lbl: "Graveyard", ico: ICO.graveyard, cls: "tsb-bar__item--graveyard" },
-    commons:   { id: "commons", url: "commons.html", lbl: "Commons", ico: ICO.messages, cls: "tsb-bar__item--commons" }
+    commons:   { id: "commons", url: "commons.html", lbl: "Reading Room", ico: ICO.messages, cls: "tsb-bar__item--commons" }
   };
 
   /* ---------- active tab for this page (follows your selection) ---------- */
@@ -427,7 +427,13 @@
     try { return document.documentElement.scrollHeight > window.innerHeight + 8; } catch (e) { return true; }
   }
   var hidden = false;
+  /* v434: on desktop and tablet the bar is the sidebar. Hide-on-scroll is a
+     phone behaviour only; on a wide screen it made the sidebar vanish. */
+  var deskMq = null;
+  try { deskMq = window.matchMedia("(min-width: 700px) and (min-height: 560px)"); } catch (eDesk) {}
+  function isDesk() { return !!(deskMq && deskMq.matches); }
   function setBarOff(off) {
+    if (off && isDesk()) off = false;
     hidden = off;
     bar.classList.toggle("tsb-bar--off", off);
     /* floating widgets (podcast player, lesson fab) ride this class:
@@ -439,7 +445,7 @@
       requestAnimationFrame(function () {
         /* resting at the very end of a page → stay tucked so the
            footer's last line is fully readable; any scroll-up brings it back */
-        if (barBehave === "fixed" || !pageScrolls() || !atPageBottom()) setBarOff(false);
+        if (isDesk() || barBehave === "fixed" || !pageScrolls() || !atPageBottom()) setBarOff(false);
       });
     });
   }, 260);
@@ -452,7 +458,7 @@
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        if (isEditMode) { if (hidden) setBarOff(false); anchorY = window.scrollY || 0; return; }
+        if (isDesk() || isEditMode) { if (hidden) setBarOff(false); anchorY = window.scrollY || 0; return; }
         if (!pageScrolls() || barBehave === "fixed") { if (hidden) setBarOff(false); anchorY = window.scrollY || 0; return; }
         var y = window.scrollY || 0;
         lastY = y;
@@ -479,6 +485,11 @@
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  function syncDeskBar() { if (isDesk() && hidden) setBarOff(false); }
+  if (deskMq) {
+    if (deskMq.addEventListener) deskMq.addEventListener("change", syncDeskBar);
+    else if (deskMq.addListener) deskMq.addListener(syncDeskBar);
   }
 
   bar.addEventListener("contextmenu", function (e) {
@@ -682,6 +693,28 @@
         html.dark .tsb-livedock__seg { background: #241f17 !important }
         html.dark .tsb-livedock__segbtn.active { background: #342d24 !important; color: #efe6d3 !important }
         html.dark .tsb-livedock__done { background: #ffc800 !important; color: #16130f !important }
+        @keyframes tsbGoldUp { from { transform: translateY(28px) scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
+        @keyframes tsbGoldFade { from { opacity: 0 } to { opacity: 1 } }
+        .tsb-gold-bar-modal { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: flex-end; justify-content: center; font-family: 'Space Grotesk', system-ui, sans-serif }
+        .tsb-gold-bar-backdrop { position: absolute; inset: 0; background: rgba(22,19,15,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: tsbGoldFade .22s ease both }
+        .tsb-gold-bar-card { position: relative; width: min(430px, 100%); box-sizing: border-box; background: #fffdf8; color: #16130f; border-radius: 26px 26px 0 0; padding: 26px 22px calc(22px + env(safe-area-inset-bottom, 0px)); text-align: center; box-shadow: 0 -24px 60px -24px rgba(0,0,0,.6); animation: tsbGoldUp .34s cubic-bezier(.16,1,.3,1) both }
+        @media (min-width: 600px) { .tsb-gold-bar-modal { align-items: center } .tsb-gold-bar-card { border-radius: 26px; padding-bottom: 24px } }
+        .tsb-gold-bar-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(22,19,15,.07); color: #16130f; font-size: 14px; cursor: pointer }
+        .tsb-gold-bar-crown { width: 52px; height: 52px; margin: 0 auto 10px; display: grid; place-items: center; font-size: 25px; border-radius: 50%; background: #fff1bd; border: 1.5px solid #f0d374 }
+        .tsb-gold-bar-tag { font-size: 10px; font-weight: 800; letter-spacing: .18em; color: #8a6a12 }
+        .tsb-gold-bar-h3 { margin: 8px 0 6px; font-family: 'Archivo Black', 'Space Grotesk', sans-serif; font-size: 21px; line-height: 1.15 }
+        .tsb-gold-bar-p { margin: 0 auto 14px; max-width: 34ch; font-size: 13.5px; line-height: 1.5; color: #5f584b }
+        .tsb-gold-bar-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 0 0 16px; text-align: left }
+        .tsb-gold-bar-perk { background: #f6efe1; border: 1px solid #e9dfcc; border-radius: 12px; padding: 9px 10px; font-size: 12px; font-weight: 600; color: #3a342b }
+        .tsb-gold-bar-perk::before { content: '✓ '; color: #b8860b; font-weight: 800 }
+        .tsb-gold-bar-btns { display: flex; flex-direction: column; gap: 8px }
+        .tsb-gold-bar-cta { display: block; background: #16130f; color: #fff6d6; text-decoration: none; border-radius: 999px; padding: 13px 16px; font-size: 13.5px; font-weight: 700 }
+        .tsb-gold-bar-dismiss { border: 0; background: transparent; color: #6e6658; font-size: 12.5px; font-weight: 600; padding: 8px; cursor: pointer }
+        html.dark .tsb-gold-bar-card { background: #1f1b15; color: #f4efe6 }
+        html.dark .tsb-gold-bar-p { color: #b9b0a2 }
+        html.dark .tsb-gold-bar-perk { background: #2a241c; border-color: #3a3228; color: #e9e1d3 }
+        html.dark .tsb-gold-bar-cta { background: #ffc800; color: #16130f }
+        html.dark .tsb-gold-bar-x { background: rgba(255,255,255,.09); color: #f4efe6 }
 `;
       document.head.appendChild(pol);
     }
@@ -728,36 +761,43 @@
 
   function showGoldModal() {
     var old = document.getElementById("tsbGoldBarModal");
-    if (old) old.remove();
+    if (old) { if (typeof old.__tsbClose === "function") old.__tsbClose(); else old.remove(); }
+    injectLiveDockStyles();
 
     var modal = document.createElement("div");
     modal.id = "tsbGoldBarModal";
     modal.className = "tsb-gold-bar-modal";
     modal.innerHTML = `
       <div class="tsb-gold-bar-backdrop"></div>
-      <div class="tsb-gold-bar-card">
+      <div class="tsb-gold-bar-card" role="dialog" aria-modal="true" aria-label="Add a fifth button with Gold">
+        <button type="button" class="tsb-gold-bar-x" id="tsbGoldModalX" aria-label="Close">✕</button>
         <div class="tsb-gold-bar-crown">👑</div>
         <div class="tsb-gold-bar-tag">THESMALLBOOK GOLD</div>
-        <h3 class="tsb-gold-bar-h3">Unlock 5 Action Buttons</h3>
+        <h3 class="tsb-gold-bar-h3">Add a 5th button with Gold</h3>
         <p class="tsb-gold-bar-p">
-          Everyone picks and orders 4 buttons. A fifth button comes with Gold (&#8377;99 a month or &#8377;999 a year).
+          Your 4 buttons stay free. A 5th shortcut, natural voices, unlimited cheat-sheets and every deep dive come with Gold, at &#8377;99 a month or &#8377;999 a year.
         </p>
         <div class="tsb-gold-bar-perks">
-          <div class="tsb-gold-bar-perk">✓ A fifth button in your bar</div>
-          <div class="tsb-gold-bar-perk">✓ Natural voices for every book</div>
-          <div class="tsb-gold-bar-perk">✓ Unlimited PDF cheat-sheets</div>
-          <div class="tsb-gold-bar-perk">✓ Every deep dive</div>
+          <div class="tsb-gold-bar-perk">5 buttons in your bar</div>
+          <div class="tsb-gold-bar-perk">Natural voices for every book</div>
+          <div class="tsb-gold-bar-perk">Unlimited PDF cheat-sheets</div>
+          <div class="tsb-gold-bar-perk">Every deep dive</div>
         </div>
         <div class="tsb-gold-bar-btns">
-          <a href="gold.html#goldPricing" class="tsb-gold-bar-cta">UNLOCK WITH GOLD · ₹99 →</a>
-          <button type="button" class="tsb-gold-bar-dismiss" id="tsbGoldModalDismiss">Keep 4 Buttons</button>
+          <a href="gold.html#goldPricing" class="tsb-gold-bar-cta">See Gold plans · ₹99/month →</a>
+          <button type="button" class="tsb-gold-bar-dismiss" id="tsbGoldModalDismiss">Not now</button>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
 
-    modal.querySelector(".tsb-gold-bar-backdrop").onclick = function () { modal.remove(); };
-    modal.querySelector("#tsbGoldModalDismiss").onclick = function () { modal.remove(); };
+    function close() { try { modal.remove(); } catch (e) {} document.removeEventListener("keydown", onKey); delete modal.__tsbClose; }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    modal.__tsbClose = close;
+    document.addEventListener("keydown", onKey);
+    modal.querySelector(".tsb-gold-bar-backdrop").onclick = close;
+    modal.querySelector("#tsbGoldModalDismiss").onclick = close;
+    modal.querySelector("#tsbGoldModalX").onclick = close;
   }
 
   function renderLiveDock() {
@@ -777,18 +817,6 @@
 
     var isIcons = bar.classList.contains("tsb-bar--icons-only") || barLabelsPref === "icons";
     var activeSlotName = (ITEM_DEFS[activeSlots[selectedSlotIdx]] && ITEM_DEFS[activeSlots[selectedSlotIdx]].lbl) || "Slot";
-    var isGold = checkIsGold();
-    var hasFive = activeSlots.length >= 5;
-
-    var slotBarHtml = hasFive
-      ? `<div class="tsb-livedock__slotbar">
-          <div class="tsb-livedock__slotstatus"><b>5 buttons</b> · Gold</div>
-          <button type="button" class="tsb-livedock__slotbtn" id="tsbDockSlotToggle">Switch to 4</button>
-        </div>`
-      : `<div class="tsb-livedock__slotbar">
-          <div class="tsb-livedock__slotstatus"><b>4 buttons</b> · Gold adds a fifth</div>
-          <button type="button" class="tsb-livedock__slotbtn tsb-livedock__slotbtn--gold" id="tsbDockSlotToggle">+ Add 5th Button · Gold ₹99</button>
-        </div>`;
 
     /* v358 · COMPACT AND HONEST.
        The old sheet was a wall of twelve tiles with a gold upsell, a drag hint
@@ -1161,6 +1189,8 @@
     if (bar.contains(e.target)) return;
     if (liveDock && liveDock.contains(e.target)) return;
     if (e.target.closest && e.target.closest(".tsb-livedock-scrim")) return;
+    /* the Gold popup sits above the dock: closing it must not close the dock */
+    if (e.target.closest && e.target.closest(".tsb-gold-bar-modal")) return;
     exitEditMode();
   });
 })();

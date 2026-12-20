@@ -127,7 +127,20 @@
       })();
     })();
   }
-  window.TSB_TXVEIL = function (inplace) { root.classList.add("f-txw"); txVeil(!!inplace, 9000); };
+  /* v434: the frosted translating card is a first-time hint only. Once a
+     language has been translated (or its cache exists), it must never
+     replay on the next page or revisit. */
+  window.TSB_TXVEIL = function (inplace) {
+    var code = lsGet("tsb_lang", "en");
+    if (!code || code === "en") return;
+    try {
+      if (localStorage.getItem("tsb_tx_done_" + code)) return;
+      var cache = JSON.parse(localStorage.getItem("tsb_tx_v1_" + code) || "{}") || {};
+      if (Object.keys(cache).length) { localStorage.setItem("tsb_tx_done_" + code, "1"); return; }
+      localStorage.setItem("tsb_tx_done_" + code, "1");
+    } catch (eDone) { return; }
+    root.classList.add("f-txw"); txVeil(!!inplace, 9000);
+  };
 
   /* ==========================================================================
      2 · A DAILY WELCOME: what is new today, and where you left off
@@ -1193,6 +1206,25 @@
     if (!/reader\.html/.test(href) || !Element.prototype.animate) return;
     var bk3 = document.querySelector(".bookhero__coverbox .bk3");
     var cv = document.getElementById("cover");
+    /* some books arrive before the 3D cover is built (slow cover or deferred
+       script). Build it right here so every book opens the same way. */
+    if (!bk3 && cv && window.TSB3D) {
+      try {
+        var bK = bkxBook(href);
+        var bx0 = cv.closest(".bookhero__coverbox");
+        if (bx0) {
+          bx0.classList.add("b3d-box");
+          window.TSB3D.wrap(cv, {
+            w: Math.min(236, Math.max(150, (bx0.getBoundingClientRect().width || 236) - 60)),
+            ajar: true,
+            title: (bK && bK.title) || (document.title || "").split(" - ")[0],
+            line: (bK && (bK.oneLiner || bK.tagline)) || "",
+            lessons: bK && bK.lessons ? bK.lessons.length : 7
+          });
+          bk3 = document.querySelector(".bookhero__coverbox .bk3");
+        }
+      } catch (eBK) {}
+    }
     var src = bk3 || cv;
     if (!src) return;
     var r = src.getBoundingClientRect();

@@ -20,6 +20,8 @@ const APP_SHELL = [
   "./settings.html",
   "./stories.html",
   "./story.html",
+  "./commons.html",
+  "./js/commons-chat.js",
   "./404.html",
   "./login.html",
   "./graveyard.html",

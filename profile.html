@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=432" as="style"><link rel="preload" href="css/film.css?v=432" as="style"><link rel="preload" href="css/film2.css?v=432" as="style"><link rel="preload" href="css/desktop-v336.css?v=432" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=434" as="style"><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Reader profile, TheSmallBook">
   <meta property="og:description" content="Stories, followers and the shelf of a TheSmallBook reader.">
-  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=432">
+  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=434">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://thesmallbook.in/profile.html">
@@ -50,18 +50,18 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=432">
+  <link rel="stylesheet" href="css/style.css?v=434">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/film.css?v=432">
-  <link rel="stylesheet" href="css/film2.css?v=432">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=432">
-<script src="js/tsb-store.js?v=432"></script>
-  <script src="js/telemetry.js?v=432"></script>
-  <script src="js/inapp-select.js?v=432" defer></script>
-<script src="js/motion-344.js?v=432" defer></script>
+  <link rel="stylesheet" href="css/film.css?v=434">
+  <link rel="stylesheet" href="css/film2.css?v=434">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
+<script src="js/tsb-store.js?v=434"></script>
+  <script src="js/telemetry.js?v=434"></script>
+  <script src="js/inapp-select.js?v=434" defer></script>
+<script src="js/motion-344.js?v=434" defer></script>
 </head>
 <body class="cmpage">
 
@@ -72,15 +72,15 @@ setTimeout(ready,20000);
     </div>
   </main>
 
-  <script src="./js/bootguard.js?v=432"></script>
-  <script src="js/prefs.js?v=432"></script>
-  <script src="js/lang.js?v=432"></script>
-  <script src="js/config.js?v=432"></script><script src="js/avatar.js?v=432"></script><script src="js/daylight.js?v=432"></script>
-  <script src="js/auth.js?v=432"></script>
-  <script src="js/sounds.js?v=432"></script>
-  <script src="js/founder.js?v=432"></script>
-  <script src="js/community.js?v=432"></script>
-  <script src="js/stories-seed.js?v=432"></script>
+  <script src="./js/bootguard.js?v=434"></script>
+  <script src="js/prefs.js?v=434"></script>
+  <script src="js/lang.js?v=434"></script>
+  <script src="js/config.js?v=434"></script><script src="js/avatar.js?v=434"></script><script src="js/daylight.js?v=434"></script>
+  <script src="js/auth.js?v=434"></script>
+  <script src="js/sounds.js?v=434"></script>
+  <script src="js/founder.js?v=434"></script>
+  <script src="js/community.js?v=434"></script>
+  <script src="js/stories-seed.js?v=434"></script>
   <script>
   (function () {
     "use strict";
@@ -108,13 +108,27 @@ setTimeout(ready,20000);
       try { followingCount = ((await C.api("follows?follower_id=eq." + pid + "&select=author_id", {})) || []).length; } catch (e) {}
       var mine = pid === meId;
       var md = (me && me.user_metadata) || {};
+      var real = C.realName || function (v) { v = String(v == null ? "" : v).trim(); return (v && !/^(reader|a reader|guest reader)$/i.test(v)) ? v : ""; };
       var gName = "";
       try { gName = (window.TSB_AUTH && TSB_AUTH.displayName) ? (TSB_AUTH.displayName() || "") : ""; } catch (e) {}
-      gName = gName || md.full_name || md.name || "";
+      gName = real(gName) || real(md.name) || real(md.full_name) || real(md.user_name) || real(md.username) || real(String((me && me.email) || "").split("@")[0]);
       var gPic = md.avatar_url || md.picture || "";
-      if (!prof) prof = { id: pid, name: mine ? (gName || "Reader") : ((posts[0] || {}).author_name || "Reader"), avatar_url: mine ? gPic : ((posts[0] || {}).author_avatar || ""), bio: "" };
-      if (mine && !prof.avatar_url && gPic) prof.avatar_url = gPic;
-      if (mine && (!prof.name || prof.name === "Reader") && gName) prof.name = gName;
+      var postAuthor = real((posts[0] || {}).author_name);
+      var postPic = (posts[0] || {}).author_avatar || "";
+      if (!prof) {
+        prof = { id: pid, name: (mine ? (gName || postAuthor) : (postAuthor || gName)) || "Reader", avatar_url: (mine ? (gPic || postPic) : (postPic || gPic)) || "", bio: "", username: mine ? (md.username || "") : "" };
+      }
+      if (!prof.avatar_url && (mine ? gPic : postPic)) prof.avatar_url = mine ? (gPic || postPic) : (postPic || gPic);
+      if (!real(prof.name)) {
+        var fbName = mine ? (gName || postAuthor) : (postAuthor || gName);
+        if (fbName) prof.name = fbName;
+      }
+      if (!prof.username) {
+        try {
+          var uh = C.profileHandle ? C.profileHandle(prof) : "";
+          if (uh) prof.username = uh;
+        } catch (eH) {}
+      }
       var likesGot = 0;
       if (mine) {
         try { likesGot = (await C.likesOnMyPosts()).length; } catch (e) {}
@@ -134,7 +148,8 @@ setTimeout(ready,20000);
       "</div>";
       var priv = !mine && prof.is_public === false;
       var reqd = priv && C.iRequested && C.iRequested(pid);
-      var handle = prof.username ? C.esc(prof.username) : pid.slice(0, 8);
+      var handleRaw = String(prof.username || (C.profileHandle ? C.profileHandle(prof) : "") || "reader").replace(/^@/, "").toLowerCase();
+      var handle = C.esc(handleRaw);
       root.innerHTML =
         '<header class="cm-profhead cm-profhead--v3">' +
           '<div class="cm-banner" style="background:linear-gradient(135deg,hsl(' + hue + ',78%,62%),hsl(' + ((hue + 42) % 360) + ',70%,40%))">' +
@@ -544,7 +559,7 @@ setTimeout(ready,20000);
       var save = document.getElementById("pSave");
       if (save) save.addEventListener("click", async function () {
         try {
-          var nm = document.getElementById("pName").value.trim() || "Reader";
+          var nm = real(document.getElementById("pName").value) || gName || "Reader";
           var lnkEl = document.getElementById("pLinks");
           var typed = lnkEl ? lnkEl.value.split(",").map(function (x) { return x.trim(); }) : [];
           /* a human might paste back junk with the links: keep it out */
@@ -567,18 +582,18 @@ setTimeout(ready,20000);
     boot();
   })();
   </script>
-  <script src="js/podcast-data.js?v=432"></script>
-  <script src="js/audioplayer.js?v=432"></script>
-  <script src="js/listen-meter.js?v=432" defer></script>
-  <script src="js/bar.js?v=432" defer></script>
-  <script src="js/soft-motion.js?v=432" defer></script>
-  <script src="js/gate.js?v=432" defer></script>
-  <script src="js/trial.js?v=432" defer></script>
-  <script src="js/stt.js?v=432"></script>
-  <script src="js/film.js?v=432" defer></script>
-  <script src="js/film2.js?v=432" defer></script>
-<script src="js/pip-mind.js?v=432" defer></script>
-<script src="js/pip-ui.js?v=432" defer></script>
-<script src="js/visit.js?v=432" defer></script>
+  <script src="js/podcast-data.js?v=434"></script>
+  <script src="js/audioplayer.js?v=434"></script>
+  <script src="js/listen-meter.js?v=434" defer></script>
+  <script src="js/bar.js?v=434" defer></script>
+  <script src="js/soft-motion.js?v=434" defer></script>
+  <script src="js/gate.js?v=434" defer></script>
+  <script src="js/trial.js?v=434" defer></script>
+  <script src="js/stt.js?v=434"></script>
+  <script src="js/film.js?v=434" defer></script>
+  <script src="js/film2.js?v=434" defer></script>
+<script src="js/pip-mind.js?v=434" defer></script>
+<script src="js/pip-ui.js?v=434" defer></script>
+<script src="js/visit.js?v=434" defer></script>
 </body>
 </html>

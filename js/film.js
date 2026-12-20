@@ -1218,7 +1218,7 @@
         !/reader\.html/.test(location.pathname) &&
         !document.getElementById("tsbBar") && !document.querySelector('script[src*="bar.js"]')) {
       var bs = document.createElement("script");
-      bs.src = "js/bar.js?v=431";
+      bs.src = "js/bar.js?v=434";
       bs.defer = true;
       document.body.appendChild(bs);
     }

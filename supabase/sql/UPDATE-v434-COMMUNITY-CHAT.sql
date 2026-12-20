@@ -187,5 +187,83 @@ begin
 exception when others then null;
 end $$;
 
+-- ---------- 5 · PROFILE BACKFILL (names, @handles, photos) ----------
+-- Some older accounts never got a profiles row, or had the name "Reader"
+-- and no @handle, so their profile page looked blank. This fills only
+-- what is missing. It never overwrites a real name, handle or photo.
+do $$
+begin
+  insert into public.profiles (id, name, avatar_url, is_public)
+  select u.id,
+         left(coalesce(
+           nullif(trim(u.raw_user_meta_data->>'name'), ''),
+           nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+           nullif(trim(u.raw_user_meta_data->>'user_name'), ''),
+           nullif(trim(u.raw_user_meta_data->>'display_name'), ''),
+           nullif(trim(u.raw_user_meta_data->>'username'), ''),
+           nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
+           'Reader'
+         ), 40),
+         coalesce(nullif(u.raw_user_meta_data->>'avatar_url', ''), nullif(u.raw_user_meta_data->>'picture', ''), ''),
+         true
+    from auth.users u
+   where not exists (select 1 from public.profiles p where p.id = u.id)
+  on conflict (id) do nothing;
+exception when others then
+  raise notice 'profile backfill insert skipped: %', sqlerrm;
+end $$;
+
+do $$
+begin
+  update public.profiles p
+     set name = coalesce(
+           nullif(left(trim(u.raw_user_meta_data->>'name'), 40), ''),
+           nullif(left(trim(u.raw_user_meta_data->>'full_name'), 40), ''),
+           nullif(left(trim(u.raw_user_meta_data->>'user_name'), 40), ''),
+           nullif(left(trim(u.raw_user_meta_data->>'display_name'), 40), ''),
+           nullif(left(trim(u.raw_user_meta_data->>'username'), 40), ''),
+           nullif(left(trim(split_part(coalesce(u.email, ''), '@', 1)), 40), ''),
+           p.name
+         ),
+         avatar_url = coalesce(
+           nullif(trim(p.avatar_url), ''),
+           nullif(u.raw_user_meta_data->>'avatar_url', ''),
+           nullif(u.raw_user_meta_data->>'picture', '')
+         )
+    from auth.users u
+   where u.id = p.id
+     and (p.name is null or trim(p.name) = '' or lower(trim(p.name)) = 'reader');
+exception when others then
+  raise notice 'profile backfill name skipped: %', sqlerrm;
+end $$;
+
+-- give older profiles the @handle already saved in their account data
+do $$
+declare r record; h text;
+begin
+  for r in
+    select u.id, u.raw_user_meta_data->>'username' as raw
+      from auth.users u join public.profiles p on p.id = u.id
+     where p.username is null or trim(p.username) = ''
+  loop
+    h := left(lower(regexp_replace(coalesce(r.raw, ''), '[^a-z0-9_]', '', 'g')), 20);
+    if length(h) >= 3 and not exists (
+      select 1 from public.profiles x where x.username = h and x.id <> r.id
+    ) then
+      update public.profiles set username = h where id = r.id;
+    end if;
+  end loop;
+exception when others then
+  raise notice 'profile backfill username skipped: %', sqlerrm;
+end $$;
+
+-- stories written under the old placeholder name now show the real name
+update public.posts p
+   set author_name = pr.name
+  from public.profiles pr
+ where pr.id = p.author_id
+   and (p.author_name is null or trim(p.author_name) = '' or lower(trim(p.author_name)) = 'reader')
+   and pr.name is not null and trim(pr.name) <> '';
+
 -- make the new tables and functions visible to the API at once
 notify pgrst, 'reload schema';

@@ -56,7 +56,7 @@
       var inc = new URLSearchParams(location.search || "").get("next") || "";
       if (tsbSafeNext(inc)) {
         document.addEventListener("DOMContentLoaded", function () {
-          document.querySelectorAll('a[href="login.html?next=home.html"]').forEach(function (a) {
+          document.querySelectorAll('a[href="login.html?next=home.html"], a[href="login.html"]').forEach(function (a) {
             a.setAttribute("href", "login.html?next=" + encodeURIComponent(inc));
           });
         });
@@ -133,7 +133,8 @@
     .head-nav a:hover{color:var(--ink)}
     .head-nav .nav-cta{color:var(--ink);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600}
     .head-nav .nav-cta:hover{border-color:var(--ink)}
-    @media(max-width:860px){.head-nav a:not(.nav-cta){display:none}}
+    .head-nav .nav-login{font-weight:600}
+    @media(max-width:860px){.head-nav{gap:12px}.head-nav a:not(.nav-cta):not(.nav-login){display:none}.head-nav .nav-cta{padding:9px 14px;font-size:13.5px}.head-nav .nav-login{font-size:13.5px}}
 
     /* ---------- hero ---------- */
     .hero{position:relative;padding:clamp(120px,15vw,180px) 0 clamp(60px,8vw,100px);overflow:hidden}
@@ -239,8 +240,8 @@
     .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
     .lib-card{display:flex;flex-direction:column;gap:12px}
     .lib-card img{
-      width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;
-      box-shadow:0 20px 36px -20px rgba(18,26,43,.5);
+      width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#fff;padding:0;border-radius:8px;
+      box-shadow:0 20px 36px -20px rgba(18,26,43,.5);border:1px solid var(--line-soft);
       transition:transform .3s var(--e);
     }
     .lib-card:hover img{transform:translateY(-6px)}
@@ -345,6 +346,123 @@
     .foot-nav a:hover{color:var(--ink)}
     .site-foot small{font-size:12.5px;color:var(--muted)}
 
+    /* ---------- v435: richer sections ---------- */
+    .trust-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600;color:var(--ink-soft)}
+    .trust-line b{color:var(--amber-deep)}
+    .lib-card--more{justify-content:center;align-items:center;min-height:100%;border:1.5px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;background:var(--paper);transition:border-color .2s var(--e),transform .2s var(--e)}
+    .lib-card--more:hover{border-color:var(--ink);transform:translateY(-4px)}
+    .lib-card--more i{font-style:normal;font-family:var(--serif);font-size:58px;line-height:1;color:var(--amber-deep);display:block;margin-bottom:8px}
+    .lib-card--more b{font-family:var(--serif);font-size:19px}
+    .lib-card--more span{font-size:13px;color:var(--muted)}
+    .sec-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+    .sec-cta small{font-size:13px;color:var(--muted)}
+    .grave{background:linear-gradient(160deg,#16130F 0%,#241F18 100%);color:var(--cream);padding:clamp(70px,9vw,120px) 0}
+    .grave .eyebrow{color:#c9cfda}
+    .grave-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center}
+    .grave h2{font-size:clamp(34px,4.6vw,58px);margin:16px 0 14px}
+    .grave h2 em{color:var(--amber)}
+    .grave p.lead{color:#c9cfda;font-size:17px;max-width:48ch}
+    .grave-steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+    .grave-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#e7e2d8}
+    .grave-steps li b{color:var(--cream)}
+    .grave-steps li .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--amber);color:#16130F;display:grid;place-items:center;font:700 12px var(--sans)}
+    .grave-file{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 34px 70px -34px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
+    .grave-file__top{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .grave-file__tag{background:#ffe2dd;color:#8e2a20;border-radius:999px;padding:4px 10px;font-weight:700}
+    .grave-file h3{font-size:clamp(26px,3vw,38px);margin:14px 0 4px}
+    .grave-file .sub{color:var(--muted);font-size:14px}
+    .grave-file__row{display:grid;grid-template-columns:102px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft);font-size:14.5px}
+    .grave-file__row:first-of-type{margin-top:14px}
+    .grave-file__row b{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+    .grave-file__book{display:flex;align-items:center;gap:11px;margin-top:14px;padding:11px;border-radius:13px;background:#fff6df;border:1px solid #ead39c;font-size:13.5px}
+    .grave-file__book img{width:36px;height:54px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
+    .grave-file__book b{display:block;font-family:var(--serif);font-size:16px}
+    .features{padding:clamp(70px,9vw,120px) 0}
+    .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,26px)}
+    .feat{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+    .feat h3{font-size:22px}
+    .feat p{font-size:14.5px;color:var(--muted);line-height:1.55}
+    .feat__visual{margin-top:auto;border-radius:14px;background:var(--cream);border:1px solid var(--line-soft);padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+    .player-demo{display:flex;align-items:center;gap:12px}
+    .player-demo__play{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:14px;flex:none}
+    .player-demo__bar{flex:1;height:6px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+    .player-demo__bar i{position:absolute;inset:0 38% 0 0;background:var(--amber);border-radius:999px}
+    .player-demo__time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .plan-demo{display:grid;gap:7px}
+    .plan-demo span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+    .plan-demo span::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+    .plan-demo span.done::before{background:var(--amber);border-color:var(--amber)}
+    .note-demo{background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px;font-family:var(--serif);font-size:14px;font-style:italic;color:var(--ink-soft)}
+    .note-demo mark{background:#ffe9a8;padding:0 3px;border-radius:3px;color:var(--ink)}
+    .comm-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .ui-mock{background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 34px 70px -34px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+    .ui-mock__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line-soft);font-size:12px;font-weight:600;color:var(--muted)}
+    .ui-mock__bar b{color:var(--ink);font-size:13px}
+    .ui-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4E7A5E;margin-right:6px}
+    .ui-commons{padding:12px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,#fffdf9,#f8f2e8)}
+    .ui-room{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700}
+    .ui-room span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}
+    .ui-room span.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+    .ui-msg{display:flex;gap:8px;align-items:flex-start;max-width:94%}
+    .ui-msg__av{width:28px;height:28px;border-radius:50%;background:#EDE3D2;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+    .ui-msg__b{background:#fff;border:1px solid var(--line-soft);border-radius:13px 13px 13px 4px;padding:8px 11px;font-size:12.5px;line-height:1.45}
+    .ui-msg__b b{display:block;font-size:11px;margin-bottom:2px}
+    .ui-msg--me{align-self:flex-end;flex-direction:row-reverse}
+    .ui-msg--me .ui-msg__b{background:var(--ink);color:var(--cream);border-color:var(--ink);border-radius:13px 13px 4px 13px}
+    .ui-voice{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}
+    .ui-voice i{display:flex;align-items:flex-end;gap:2px;height:18px}
+    .ui-voice i em{display:block;width:3px;border-radius:3px;background:var(--amber);height:40%}
+    .ui-voice i em:nth-child(2){height:80%}.ui-voice i em:nth-child(3){height:55%}.ui-voice i em:nth-child(4){height:95%}.ui-voice i em:nth-child(5){height:60%}
+    .ui-booklink{display:flex;align-items:center;gap:9px;margin-top:6px;padding:8px;border-radius:11px;background:#fff6df;border:1px solid #ead39c}
+    .ui-booklink img{width:30px;height:45px;object-fit:contain;background:#fff;border-radius:3px;flex:none}
+    .ui-booklink b{display:block;font-family:var(--serif);font-size:13.5px}
+    .ui-booklink span{font-size:10.5px;color:var(--muted)}
+    .ui-composer{display:flex;align-items:center;gap:6px;padding:9px 10px;border-top:1px solid var(--line-soft);background:#fff;font-size:11px;color:var(--muted)}
+    .ui-composer b{flex:1;border:1px solid var(--line-soft);border-radius:999px;padding:7px 11px;font-weight:500;color:var(--muted);background:var(--cream)}
+    .ui-composer span{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-soft);display:grid;place-items:center;flex:none}
+    .ui-stories{padding:14px;display:flex;flex-direction:column;gap:10px}
+    .ui-story{background:#fff;border:1px solid var(--line-soft);border-radius:15px;padding:12px}
+    .ui-story__top{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+    .ui-story__top b{color:var(--ink);font-size:12.5px}
+    .ui-story h4{font-family:var(--serif);font-size:17px;margin:0 0 4px;line-height:1.2}
+    .ui-story p{font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+    .ui-story__foot{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted)}
+    .ui-story--quote{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+    .ui-story--quote h4,.ui-story--quote p{color:var(--cream)}
+    .ui-story--quote .ui-story__top b{color:var(--cream)}
+    .ui-ava{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#f0c98a);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);flex:none}
+    .tag-example{display:inline-block;margin-bottom:14px;font:700 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+    .os-demo{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 60px -34px rgba(18,26,43,.45)}
+    .os-demo__head{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .os-demo__head b{color:var(--amber-deep)}
+    .os-map{position:relative;height:330px;margin:8px 0 14px}
+    .os-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+    .os-node{position:absolute;transform:translate(-50%,-50%);border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 12px var(--sans);cursor:pointer;white-space:nowrap;transition:background .18s var(--e),color .18s var(--e),border-color .18s var(--e),transform .18s var(--e);box-shadow:0 8px 18px -14px rgba(18,26,43,.5)}
+    .os-node:hover{border-color:var(--amber-deep)}
+    .os-node.on{background:var(--ink);color:var(--cream);border-color:var(--ink);transform:translate(-50%,-50%) scale(1.06)}
+    .os-node small{display:block;font-size:9.5px;font-weight:500;opacity:.7}
+    .os-detail{border-radius:14px;background:var(--cream);border:1px solid var(--line-soft);padding:14px;min-height:96px}
+    .os-detail b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px}
+    .os-detail p{font-size:13.5px;line-height:1.55;color:var(--muted)}
+    .os-detail .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .os-detail .chips span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft)}
+    .os-steps{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+    .os-step{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 10px;font:600 11px var(--sans);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .os-step:hover{border-color:var(--amber-deep)}
+    .os-step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+    .ui-story__foot button{border:0;background:none;color:inherit;font:600 11px var(--sans);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px}
+    .ui-story__foot button:hover{text-decoration:underline}
+    .ui-story__foot button.on{color:#d7263d}
+    .ui-comment{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line-soft);font-size:11.5px;line-height:1.45;color:var(--muted);display:flex;gap:6px;align-items:center}
+    .ui-comment b{color:var(--ink);white-space:nowrap}
+    .ui-comment input{flex:1;min-width:0;border:1px solid var(--line-soft);background:#fff;border-radius:999px;padding:5px 9px;font:500 11px var(--sans);outline:none;color:var(--ink)}
+    .ui-comment input:focus{border-color:var(--amber)}
+    .ui-typing{font-size:10.5px;color:var(--muted);padding:0 2px 2px}
+    .ui-readers{display:inline-flex;align-items:center;gap:5px}
+    .ask-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:clamp(34px,4vw,52px);padding-top:clamp(30px,4vw,46px);border-top:1px solid var(--line-soft)}
+    @media(max-width:900px){.grave-grid,.comm-grid,.os-grid{grid-template-columns:1fr}.feat-grid{grid-template-columns:1fr}.ask-wrap{grid-template-columns:1fr}.os-map{height:310px}}
+    @media(max-width:680px){.grave-file__row{grid-template-columns:1fr;gap:3px}}
+
     /* reduced motion: show everything, no transforms */
     @media (prefers-reduced-motion: reduce){
       .rv{opacity:1!important;transform:none!important}
@@ -362,8 +480,11 @@
   </a>
   <nav class="head-nav" aria-label="Primary">
     <a href="#library">Library</a>
-    <a href="#community">Stories</a>
+    <a href="#graveyard">Graveyard</a>
+    <a href="#community">Community</a>
+    <a href="#os">Small Book OS</a>
     <a href="#plans">Pricing</a>
+    <a class="nav-login" href="login.html">Log in</a>
     <a class="nav-cta" href="login.html?next=home.html">Start free</a>
   </nav>
 </header>
@@ -384,7 +505,8 @@
           <a class="btn btn--ink" href="login.html?next=home.html">Start reading free <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="#library">Browse the library</a>
         </div>
-        <p class="hero-note">Free to read and to join Stories. Paid plans add more Ask the Library messages and Listen Mode.</p>
+        <p class="hero-note">Free to read and to join Stories and The Reading Room. Paid plans add more Ask the Library messages and Listen Mode.</p>
+        <div class="trust-line"><b>1,00,000+</b> visitors till date · <b>853</b> books · <b>6,480</b> lessons · free to start</div>
         <div class="hero-stats" aria-label="TheSmallBook in numbers">
           <dl><dt>6,480</dt><dd>Lessons</dd></dl>
           <dl><dt>853</dt><dd>Books</dd></dl>
@@ -457,13 +579,13 @@
     </div>
   </section>
 
-  <!-- 4. LIBRARY + GRAVEYARD -->
+  <!-- 4. LIBRARY -->
   <section class="library" id="library" aria-labelledby="library-title">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow">The Library</span>
+        <span class="eyebrow">The Library · 853 books</span>
         <h2 id="library-title">Pick a book. <em>Any book.</em></h2>
-        <p>853 books across psychology, money, habits, strategy and history. Search any title, pick a mood, start reading in one tap.</p>
+        <p>853 books across psychology, money, habits, strategy and history. Every cover is free to open. Search any title, pick a mood, start reading in one tap.</p>
       </div>
       <div class="lib-grid" id="libGrid">
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Datomic-habits"><img src="assets/covers/atomic-habits.jpg" width="300" height="450" alt="Atomic Habits cover" loading="lazy"><b>Atomic Habits</b><span>James Clear</span></a>
@@ -472,70 +594,233 @@
         <a class="lib-card" href="login.html?next=book.html%3Fid%3D48-laws-of-power"><img src="assets/covers/48-laws-of-power.jpg" width="300" height="450" alt="The 48 Laws of Power cover" loading="lazy"><b>The 48 Laws of Power</b><span>Robert Greene</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Dego-is-enemy"><img src="assets/covers/ego-is-enemy.jpg" width="300" height="450" alt="Ego Is the Enemy cover" loading="lazy"><b>Ego Is the Enemy</b><span>Ryan Holiday</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Dsapiens"><img src="assets/covers/sapiens.jpg" width="300" height="450" alt="Sapiens cover" loading="lazy"><b>Sapiens</b><span>Yuval Noah Harari</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dfuture-is-faster"><img src="assets/covers/future-is-faster.jpg" width="300" height="450" alt="The Future Is Faster Than You Think cover" loading="lazy"><b>The Future Is Faster Than You Think</b><span>Peter H. Diamandis &amp; Steven Kotler</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3Dhalf-earth"><img src="assets/covers/half-earth.jpg" width="300" height="450" alt="Half-Earth cover" loading="lazy"><b>Half-Earth</b><span>Edward O. Wilson</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Drich-dad-poor-dad"><img src="assets/covers/rich-dad-poor-dad.jpg" width="300" height="450" alt="Rich Dad Poor Dad cover" loading="lazy"><b>Rich Dad Poor Dad</b><span>Robert Kiyosaki</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Dthe-lie-of-books"><img src="assets/covers/the-lie-of-books.jpg" width="300" height="450" alt="The Lie of Books cover" loading="lazy"><b>The Lie of Books</b><span>TheSmallBook Original</span></a>
+        <a class="lib-card" href="login.html?next=book.html%3Fid%3D33-strategies-war"><img src="assets/covers/33-strategies-war.jpg" width="300" height="450" alt="The 33 Strategies of War cover" loading="lazy"><b>The 33 Strategies of War</b><span>Robert Greene</span></a>
+        <a class="lib-card lib-card--more" href="login.html?next=home.html%23library" aria-label="Open all 853 books"><i>+</i><b>+842 more books</b><span>Every cover opens free</span></a>
       </div>
+      <div class="sec-cta rv">
+        <a class="btn btn--ink" href="login.html?next=home.html%23library">Start reading free <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="login.html">Log in</a>
+        <small>1,00,000+ visitors have opened the shelf.</small>
+      </div>
+    </div>
+  </section>
 
-      <div class="duo">
-        <div class="duo-item rv">
-          <h3>The Graveyard</h3>
-          <p>634 real failure stories, from Kodak to Kingfisher. Each file gives the story, the fatal mistake, the cost, and links to the book that teaches the antidote. It sits inside the same app as the library, so every failure points straight to the read that prevents it.</p>
-          <span class="duo-tag">Read free</span>
+  <!-- 5. GRAVEYARD -->
+  <section class="grave" id="graveyard" aria-labelledby="grave-title">
+    <div class="wrap grave-grid">
+      <div class="rv">
+        <span class="eyebrow">The Graveyard · 634 case files</span>
+        <h2 id="grave-title">Real failures. <em>Real costs. Real lessons.</em></h2>
+        <p class="lead">From Kodak to Kingfisher, every case file gives you four things: the story, the fatal mistake, what it cost, and the book that teaches the antidote. It sits inside the same app as the library.</p>
+        <ol class="grave-steps">
+          <li><span class="n">1</span><span><b>The story</b> · what happened, in plain words.</span></li>
+          <li><span class="n">2</span><span><b>The fatal mistake</b> · the one decision that broke it.</span></li>
+          <li><span class="n">3</span><span><b>The cost</b> · money, years, reputation, lives.</span></li>
+          <li><span class="n">4</span><span><b>The antidote</b> · the book and plan that prevents it.</span></li>
+        </ol>
+        <div class="sec-cta" style="margin-top:28px">
+          <a class="btn btn--amber" href="login.html?next=graveyard.html">Open the Graveyard <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" style="color:var(--cream);border-color:rgba(255,255,255,.28)" href="login.html?next=graveyard.html">Start free</a>
         </div>
-        <div class="duo-item rv">
-          <h3>Listen Mode</h3>
-          <p>Every summary, narrated. Speed, sleep timer and follow-along text in one player. Start on your phone and pick it up on your laptop.</p>
-          <span class="duo-tag">3 free days, then Paid</span>
+      </div>
+      <div class="grave-file rv" aria-label="Example Graveyard case file">
+        <div class="grave-file__top"><span>Case file · 001</span><span class="grave-file__tag">FAILED</span></div>
+        <h3>Kodak</h3>
+        <div class="sub">The company that invented the digital camera, then buried it.</div>
+        <div class="grave-file__row"><b>The story</b><span>Kodak engineers built the first digital camera in 1975. Leaders kept protecting film profits instead of building the next market.</span></div>
+        <div class="grave-file__row"><b>Fatal mistake</b><span>They defended the business of today and ignored the market of tomorrow.</span></div>
+        <div class="grave-file__row"><b>The cost</b><span>Bankruptcy in 2012. Thousands of jobs gone.</span></div>
+        <div class="grave-file__book">
+          <img src="assets/covers/ego-is-enemy.jpg" alt="" loading="lazy">
+          <span><b>The antidote book</b>The Innovator's Dilemma · Clayton Christensen · <u>Open book →</u></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. COMMUNITY (Stories + Messaging) -->
+  <!-- 6. MORE INSIDE THE APP -->
+  <section class="features" id="features" aria-labelledby="feat-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">More inside the app</span>
+        <h2 id="feat-title">Not just summaries. <em>A whole reading system.</em></h2>
+        <p>Every book ends with a plan. Everything you read feeds the next pick. And the app can read books to you while you move.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat rv">
+          <h3>Listen Mode</h3>
+          <p>Every summary, narrated. Speed, sleep timer and follow-along text in one player. Start on your phone and pick it up on your laptop.</p>
+          <div class="feat__visual" aria-hidden="true">
+            <div class="player-demo"><span class="player-demo__play">▶</span><span class="player-demo__bar"><i></i></span><span class="player-demo__time">04:12 / 08:00</span></div>
+            <div style="display:flex;gap:6px;font-size:10.5px;font-weight:600;color:var(--muted)"><span>1×</span><span>·</span><span>15 min sleep timer</span><span>·</span><span>follow text</span></div>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="login.html?next=audio.html">Try Listen Mode</a>
+        </article>
+        <article class="feat rv">
+          <h3>5-step action plan</h3>
+          <p>Every book ends with five steps you can do today. Tick each step as you do it. Your progress saves to your shelf, so a book becomes a habit.</p>
+          <div class="feat__visual" aria-hidden="true">
+            <div class="plan-demo">
+              <span class="done">Make it obvious</span>
+              <span class="done">Make it attractive</span>
+              <span>Make it easy</span>
+              <span>Make it satisfying</span>
+            </div>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="#plan">See the plan</a>
+        </article>
+        <article class="feat rv">
+          <h3>Notebook &amp; highlights</h3>
+          <p>Highlight any line, keep your own notes next to it, and find every idea again by book or by theme. Your notes travel with your account.</p>
+          <div class="feat__visual" aria-hidden="true">
+            <div class="note-demo">“Every action you take is a vote for <mark>the type of person you wish to become</mark>.”</div>
+            <div style="font-size:11px;color:var(--muted)">Saved to Atomic Habits · Chapter 2</div>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="login.html?next=notes.html">Open the notebook</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. COMMUNITY (real app UI preview) -->
   <section class="community" id="community" aria-labelledby="community-title">
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">The community</span>
-        <h2 id="community-title" style="color:var(--cream)">Stories and messages. <em style="color:var(--amber)">People reading with you.</em></h2>
-        <p>Post what you are reading, share a takeaway, and message readers directly. Reading becomes a habit when people around you are doing it too.</p>
+        <h2 id="community-title" style="color:var(--cream)">Stories and live chat. <em style="color:var(--amber)">People reading with you.</em></h2>
+        <p>Post what you are reading, reply to other readers, or step into The Reading Room: a live room with photos, voice notes, book picks and four rooms. This is what the real app looks like. Tap the hearts and add a reply below.</p>
+        <span class="tag-example">Example · real app screens</span>
       </div>
       <div class="comm-grid">
-        <div class="mock rv">
-          <div class="mock-head"><span class="avatar" aria-hidden="true">A</span><span><b>Stories</b> · reader feed</span></div>
-          <div class="post">
-            <b>Ananya R.</b> · 8 min ago
-            <p>Finished The Psychology of Money today. This line will not leave me:</p>
-            <p class="post-quote">"Getting money is one thing. Keeping it is another."</p>
-            <p>My takeaway: I moved my savings before I could spend them. Small change, big relief.</p>
+        <div class="ui-mock rv" aria-label="Example of The Reading Room chat screen">
+          <div class="ui-mock__bar">
+            <span><b>💬 The Reading Room</b></span>
+            <span class="ui-readers"><span class="ui-dot"></span>14 readers online now</span>
           </div>
-          <div class="reply"><span class="avatar" aria-hidden="true">V</span><div><b>Vikram</b><br>Did the same last month. The 5-step plan on that book is the part I kept.</div></div>
-          <div class="reply"><span class="avatar" aria-hidden="true">S</span><div><b>Sana</b><br>Adding it to my list. Which lesson hit hardest for you?</div></div>
+          <div class="ui-commons">
+            <div class="ui-room"><span class="on"># General</span><span># Wins</span><span># Questions</span><span># Book talk</span></div>
+            <div class="ui-msg">
+              <span class="ui-msg__av">A</span>
+              <div class="ui-msg__b"><b>Ananya</b>Finished The Psychology of Money today. This line will not leave me:<br>“Getting money is one thing. Keeping it is another.”</div>
+            </div>
+            <div class="ui-msg">
+              <span class="ui-msg__av">V</span>
+              <div class="ui-msg__b"><b>Vikram</b>
+                <div class="ui-voice"><i><em></em><em></em><em></em><em></em><em></em></i> 0:42 voice note · tap to play</div>
+              </div>
+            </div>
+            <div class="ui-msg ui-msg--me">
+              <span class="ui-msg__av">R</span>
+              <div class="ui-msg__b"><b>You</b>Adding this one to my list.
+                <div class="ui-booklink"><img src="assets/covers/atomic-habits.jpg" alt="" loading="lazy"><span><b>Atomic Habits</b><span>James Clear · Book pick</span></span></div>
+              </div>
+            </div>
+            <div class="ui-composer"><span>📷</span><span>🎙️</span><span>📚</span><b>Message the room…</b><span style="background:var(--ink);color:var(--cream);font-weight:700">➤</span></div>
+          </div>
         </div>
-        <div class="mock rv">
-          <div class="mock-head"><span class="avatar" aria-hidden="true">V</span><span><b>Messages</b> · direct chat</span></div>
-          <div class="bubble">You finished Atomic Habits? I keep failing at the two-minute rule.</div>
-          <div class="bubble me">Start with one habit, not five. Shrink it until it feels too easy to skip.</div>
-          <div class="bubble">That is the part I missed. I will try it after morning coffee.</div>
-          <div class="bubble me">Stack it on a habit you already do. That is step two in the plan.</div>
-          <div class="reply" style="border-top:1px solid var(--line-soft);margin-top:16px;padding-top:14px;color:var(--muted)"><div>Message any reader directly. Your conversations stay private.</div></div>
+        <div class="ui-mock rv" aria-label="Example of the Stories feed screen">
+          <div class="ui-mock__bar">
+            <span><b>📖 Stories</b></span>
+            <span>For you · Following · People</span>
+          </div>
+          <div class="ui-stories">
+            <div class="ui-story">
+              <div class="ui-story__top"><span class="ui-ava">S</span><b>Sana</b> · 8 min ago</div>
+              <h4>What Atomic Habits changed in my mornings</h4>
+              <p>I stopped trying to change everything at once. I put my book on the coffee table the night before and read one page with tea. Four weeks later it is automatic.</p>
+              <div class="ui-story__foot"><button type="button" data-like-ui="42">♥ <b>42</b></button><span>💬 7 replies</span><span>2 min read</span></div>
+              <div class="ui-comment"><span><b>Meera:</b> “One page with tea” is so doable. Trying this tonight.</span></div>
+              <div class="ui-comment"><b>You</b><input type="text" maxlength="120" placeholder="Add a kind reply…" aria-label="Reply to Sana's story"></div>
+            </div>
+            <div class="ui-story ui-story--quote">
+              <div class="ui-story__top"><span class="ui-ava">V</span><b>Vikram</b> · Quote card</div>
+              <h4>“You do not rise to the level of your goals. You fall to the level of your systems.”</h4>
+              <p>— Atomic Habits</p>
+              <div class="ui-story__foot"><button type="button" data-like-ui="88">♥ <b>88</b></button><span>💬 12 replies</span><span>Share card</span></div>
+            </div>
+            <div class="ui-story">
+              <div class="ui-story__top"><span class="ui-ava">A</span><b>Ananya</b> · TheSmallBook ✓</div>
+              <h4>From the library: The cost of defending yesterday</h4>
+              <p>A short story from the Graveyard, with the book that teaches the way out.</p>
+              <div class="ui-story__foot"><button type="button" data-like-ui="31">♥ <b>31</b></button><span>💬 3 replies</span><span>Open story</span></div>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="comm-cta rv">
+        <a class="btn btn--amber" href="login.html?next=commons.html">Open The Reading Room <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ink" style="background:var(--cream);color:var(--ink)" href="login.html?next=stories.html">Read Stories</a>
+        <a class="btn btn--ghost" style="color:var(--cream);border-color:rgba(255,255,255,.28)" href="login.html?next=home.html">Start reading free</a>
       </div>
     </div>
   </section>
 
-  <!-- 6. THE SMALL OS + ASK THE LIBRARY -->
+  <!-- 8. SMALL BOOK OS + ASK -->
   <section class="os" id="os" aria-labelledby="os-title">
     <div class="wrap os-grid">
       <div class="rv">
-        <span class="eyebrow">TheSmall OS · Ask the Library</span>
-        <h2 id="os-title">An engine that learns <em>what you like to read.</em></h2>
-        <p>TheSmall OS suggests what to read next, gives advice, and adapts over time. It uses your reading preferences and onboarding answers only. It collects no personal information.</p>
+        <span class="eyebrow">TheSmall Book OS · Ask the Library</span>
+        <h2 id="os-title">An engine that connects <em>everything you read.</em></h2>
+        <p>Your books, notes, plans and streaks are linked. Finish a book and the OS learns what you like. Ask a question and it answers from the library, with the books behind every point. It uses your reading preferences and onboarding answers only. It collects no personal information.</p>
         <ul class="os-list">
-          <li><span><b>Suggests</b> the next book based on what you finish.</span></li>
-          <li><span><b>Advises</b> with time-aware picks for your day.</span></li>
+          <li><span><b>Connects</b> a book to your notes, your plan and the next book.</span></li>
+          <li><span><b>Suggests</b> the next read based on what you finish.</span></li>
+          <li><span><b>Answers</b> with time-aware picks for your day.</span></li>
+          <li><span><b>Connects readers</b> through Stories and The Reading Room, so a line you save can become a story or a live talk.</span></li>
           <li><span><b>Remembers</b> only book preferences, nothing personal.</span></li>
         </ul>
-        <p class="ask-limit" style="margin-top:22px">Ask the Library: about 3 messages a day on the free plan. Gold 99 adds 10 a day, Gold Forever adds 15 a day.</p>
+        <div class="sec-cta" style="margin-top:26px">
+          <a class="btn btn--ink" href="login.html?next=home.html">Start reading free <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="login.html">Log in</a>
+        </div>
+        <p class="ask-limit" style="margin-top:20px">Ask the Library: about 3 messages a day on the free plan. Gold 99 adds 10 a day, Gold Forever adds 15 a day.</p>
+      </div>
+      <div class="os-demo rv" aria-label="Interactive Small Book OS example">
+        <div class="os-demo__head"><span>TheSmall Book OS</span><b>Interactive example · tap a step or node</b></div>
+        <div class="os-steps" id="osSteps" aria-label="How Small Book OS works">
+          <button type="button" class="os-step" data-step="book">1 Pick a book</button>
+          <button type="button" class="os-step" data-step="note">2 Read and note</button>
+          <button type="button" class="os-step" data-step="plan">3 Make a plan</button>
+          <button type="button" class="os-step" data-step="stories">4 Share your story</button>
+          <button type="button" class="os-step" data-step="room">5 Talk live</button>
+        </div>
+        <div class="os-map" id="osMap">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="32" x2="19" y2="14" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="81" y2="14" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="17" y2="46" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="83" y2="46" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="18" y2="70" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="82" y2="70" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+            <line x1="50" y1="32" x2="50" y2="88" stroke="#E8A33D" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+          </svg>
+          <button type="button" class="os-node" data-os="book" style="left:50%;top:32%">Atomic Habits<small>your current book</small></button>
+          <button type="button" class="os-node" data-os="today" style="left:19%;top:14%">Today's pick<small>time-aware</small></button>
+          <button type="button" class="os-node" data-os="note" style="left:81%;top:14%">Your note<small>highlight</small></button>
+          <button type="button" class="os-node" data-os="room" style="left:17%;top:46%">Reading Room<small>14 readers online</small></button>
+          <button type="button" class="os-node" data-os="stories" style="left:83%;top:46%">Stories<small>comments &amp; replies</small></button>
+          <button type="button" class="os-node" data-os="plan" style="left:18%;top:70%">5-step plan<small>2 of 5 done</small></button>
+          <button type="button" class="os-node" data-os="streak" style="left:82%;top:70%">Streak<small>6 days</small></button>
+          <button type="button" class="os-node" data-os="grave" style="left:50%;top:88%">Graveyard<small>antidote link</small></button>
+        </div>
+        <div class="os-detail" id="osDetail" aria-live="polite">
+          <b>Atomic Habits · your current book</b>
+          <p>You are on lesson 3 of 8. Your highlight from Chapter 2 is linked here, along with the plan and the next book the OS suggests.</p>
+          <div class="chips"><span>8 lessons</span><span>5-step plan</span><span>12 min read</span><span>Listen Mode</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap ask-wrap">
+      <div class="rv">
+        <span class="eyebrow">Ask the Library</span>
+        <h2 style="font-size:clamp(30px,3.8vw,46px);margin:14px 0 12px">A question in your own words. <em>An answer from the books.</em></h2>
+        <p style="color:var(--muted);font-size:16.5px;max-width:46ch">Ask about focus, money, habits, a decision or a fear. The answer comes from everything the library holds, with the books behind every point.</p>
+        <div class="sec-cta"><a class="btn btn--ink" href="login.html?next=chat.html">Ask the Library free <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="login.html">Log in</a></div>
       </div>
       <div class="askcard rv" aria-label="Ask the Library sample">
         <div class="ask-q">Why do I lose focus after 20 minutes?</div>
@@ -600,7 +885,7 @@
     <div class="wrap">
       <span class="eyebrow" style="color:#c9cfda">By the numbers</span>
       <div class="numbers-grid" style="margin-top:26px">
-        <div class="num"><b>100,000+</b><span>visitors till date</span></div>
+        <div class="num"><b>1,00,000+</b><span>visitors till date</span></div>
         <div class="num"><b>853</b><span>books, growing every release</span></div>
         <div class="num"><b>6,480</b><span>lessons written by hand</span></div>
         <div class="num"><b>634</b><span>real case files</span></div>
@@ -643,6 +928,65 @@
 </footer>
 
 <!-- GSAP + ScrollTrigger + Lenis (CDN) -->
+<script>
+  /* Small Book OS interactive example (landing only) */
+  (function () {
+    var map = document.getElementById("osMap");
+    var box = document.getElementById("osDetail");
+    if (!map || !box) return;
+    var INFO = {
+      book: { t: "Atomic Habits · your current book", p: "You are on lesson 3 of 8. Your highlight from Chapter 2 is linked here, along with the plan, the next book the OS suggests and the readers talking about it.", c: ["8 lessons", "5-step plan", "12 min read", "Listen Mode"] },
+      today: { t: "Today's pick · time-aware", p: "The OS looks at your interests, the time of day and what you finished. A 5-minute lesson for a busy morning. A longer chapter for a quiet night.", c: ["Morning: 5-min read", "Evening: deep dive", "No personal data"] },
+      note: { t: "Your note · from Chapter 2", p: "“Every action you take is a vote for the type of person you wish to become.” Kept next to the book and searchable from your notebook. Your note can become a story in one tap.", c: ["Highlight", "Your comment", "Searchable"] },
+      plan: { t: "5-step action plan · 2 of 5 done", p: "Make it obvious and Make it attractive are ticked. Next step: shrink the habit to two minutes and stack it after tea.", c: ["Saved progress", "Syncs on every device"] },
+      streak: { t: "Streak · 6 days", p: "One page or one lesson keeps the streak alive. The OS protects it with a reminder at the time you usually read.", c: ["6 days", "Best: 14 days"] },
+      grave: { t: "Graveyard · the antidote link", p: "This book is linked to Kodak's case file. When a company defends yesterday, The Innovator's Dilemma teaches the way out.", c: ["Case file 001", "1 book antidote"] },
+      stories: { t: "Stories · Sana's morning habit", p: "Sana posted what Atomic Habits changed in her mornings. 42 readers liked it and 7 replied with their own small change. Your notes can become a story in one tap.", c: ["42 likes", "7 replies", "Write from your notes"] },
+      room: { t: "The Reading Room · 14 readers online", p: "A live room for readers. Share a photo, a voice note up to 5 minutes, or a book pick. The active count tells you who is around without showing names. 1,00,000+ visitors till date.", c: ["14 readers online", "Voice notes up to 5 min", "1,00,000+ visitors"] }
+    };
+    function show(key) {
+      var d = INFO[key];
+      if (!d) return;
+      map.querySelectorAll(".os-node").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-os") === key); });
+      document.querySelectorAll("#osSteps .os-step").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-step") === key); });
+      box.innerHTML = "<b>" + d.t + "</b><p>" + d.p + "</p><div class=\"chips\">" + d.c.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>";
+    }
+    map.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".os-node");
+      if (b) show(b.getAttribute("data-os"));
+    });
+    var steps = document.getElementById("osSteps");
+    if (steps) steps.addEventListener("click", function (e) {
+      var s = e.target.closest && e.target.closest(".os-step");
+      if (s) show(s.getAttribute("data-step"));
+    });
+    show("book");
+    /* interactive hearts and replies in the landing app previews */
+    document.querySelectorAll("[data-like-ui]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var base = parseInt(b.getAttribute("data-like-ui"), 10) || 0;
+        var on = b.classList.toggle("on");
+        b.innerHTML = "♥ <b>" + (base + (on ? 1 : 0)) + "</b>";
+      });
+    });
+    document.querySelectorAll(".ui-comment input").forEach(function (inp) {
+      inp.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        var v = (inp.value || "").trim();
+        if (!v) return;
+        e.preventDefault();
+        var row = document.createElement("div");
+        row.className = "ui-comment";
+        var b = document.createElement("b"); b.textContent = "You";
+        var s = document.createElement("span"); s.textContent = v;
+        row.appendChild(b); row.appendChild(s);
+        inp.closest(".ui-story").insertBefore(row, inp.parentNode);
+        inp.value = "";
+      });
+    });
+  })();
+
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>

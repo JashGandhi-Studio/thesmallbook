@@ -1344,7 +1344,7 @@
     if (rulesLoading) return rulesLoading;
     rulesLoading = new Promise(function (res) {
       var sc = document.createElement("script");
-      sc.src = "js/rules-index.js?v=431";
+      sc.src = "js/rules-index.js?v=434";
       sc.onload = function () { RULES431 = window.TSB_RULES431 || []; res(RULES431); };
       sc.onerror = function () { RULES431 = []; res(RULES431); };
       document.head.appendChild(sc);

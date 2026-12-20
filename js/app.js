@@ -259,7 +259,7 @@
     if (ensureGraves427.q) { ensureGraves427.q.push(cb); return; }
     ensureGraves427.q = [cb];
     const sc = document.createElement("script");
-    sc.src = "js/grave-index.js?v=431";
+    sc.src = "js/grave-index.js?v=434";
     sc.onload = () => { const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     sc.onerror = () => { window.TSB_GRAVE_INDEX = []; const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     document.head.appendChild(sc);

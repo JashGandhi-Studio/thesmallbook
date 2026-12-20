@@ -285,8 +285,8 @@
     if (kind === "book" && m.book_id) bodyHtml += bookCard(m);
     if (m.body) bodyHtml += "<p>" + esc(m.body) + "</p>";
     return '<div class="cchat-msg' + (mine ? " cchat-msg--mine" : "") + (isPending ? " cchat-msg--pending" : "") + '" data-id="' + esc(m.id || "") + '">' +
-      '<div class="cchat-av" data-tsb-av>' + (avSrc ? '<img src="' + esc(avSrc) + '" alt="">' : "<span>" + esc(initial(m.name)) + "</span>") + "</div>" +
-      '<div class="cchat-bub"><div class="cchat-meta"><b>' + esc(m.name || "Reader") + (mine ? " · you" : "") + "</b><i>" + esc(isPending ? "sending…" : timeAgo(m.created_at)) + "</i></div>" +
+      (m.user_id ? '<a class="cchat-av" data-tsb-av href="profile.html?id=' + encodeURIComponent(m.user_id) + '" title="Open profile">' : '<div class="cchat-av" data-tsb-av>') + (avSrc ? '<img src="' + esc(avSrc) + '" alt="">' : "<span>" + esc(initial(m.name)) + "</span>") + (m.user_id ? "</a>" : "</div>") +
+      '<div class="cchat-bub"><div class="cchat-meta">' + (m.user_id ? '<a href="profile.html?id=' + encodeURIComponent(m.user_id) + '" style="color:inherit;text-decoration:none"><b>' + esc(m.name || "Reader") + "</b></a>" : "<b>" + esc(m.name || "Reader") + "</b>") + (mine ? " · you" : "") + "<i>" + esc(isPending ? "sending…" : timeAgo(m.created_at)) + "</i></div>" +
       bodyHtml +
       (mine && !isPending ? '<button type="button" class="cchat-del" data-del="' + esc(m.id) + '" aria-label="Delete message">Delete</button>' : "") +
       "</div></div>";
@@ -561,7 +561,7 @@
     if (box) {
       var parts = [];
       if (comp.recording) {
-        parts.push('<span class="cchat-rec"><i></i><span id="cchatRecTime">0:00</span><button type="button" class="rec-stop" data-rec="stop">Stop</button><button type="button" class="rec-cancel" data-rec="cancel">Cancel</button></span>');
+        parts.push('<span class="cchat-rec"><i></i><span id="cchatRecTime">0:00</span><span style="font-weight:600;opacity:.75">up to 5 min</span><button type="button" class="rec-stop" data-rec="stop">Stop</button><button type="button" class="rec-cancel" data-rec="cancel">Cancel</button></span>');
       } else {
         if (comp.image) {
           parts.push('<span class="cchat-chipfile"><img src="' + esc(comp.image.url) + '" alt=""><span><b>Image ready</b><br><small>Add a note or just send</small></span><button type="button" class="cchat-x" data-remove="image" aria-label="Remove image">✕</button></span>');
@@ -626,7 +626,7 @@
       clearInterval(comp.recTimer);
       comp.recTimer = setInterval(function () {
         recTick();
-        if (Date.now() - comp.recStart > 60000) stopRec();
+        if (Date.now() - comp.recStart > 300000) stopRec();
       }, 200);
       renderComposer();
       recTick();
@@ -650,8 +650,8 @@
     var type = String(comp.recMime || "audio/webm").split(";")[0];
     var blob = new Blob(comp.chunks, { type: type });
     comp.chunks = [];
-    if (!blob.size || blob.size < 400) {
-      toast("That recording was too short. Hold on a little longer.");
+    if (!blob.size || blob.size < 250) {
+      toast("That recording was too short. Hold the mic a little longer.");
       renderComposer();
       return;
     }
@@ -679,7 +679,7 @@
     }
     window.__tsbBooksPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "js/data.js?v=433";
+      s.src = "js/data.js?v=434";
       s.onload = function () {
         try {
           var list = (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) ? BOOKS : ((window.BOOKS && Array.isArray(window.BOOKS)) ? window.BOOKS : []);
@@ -872,7 +872,7 @@
     paintList();
     load().then(function () { heartbeat().then(refreshActive); });
     clearInterval(pollTimer);
-    pollTimer = setInterval(function () { if (document.visibilityState !== "hidden" && !state.sending) load(); }, 3000);
+    pollTimer = setInterval(function () { if (document.visibilityState !== "hidden" && !state.sending) load(); }, 2000);
     clearInterval(activeTimer);
     activeTimer = setInterval(presenceTick, 12000);
   }

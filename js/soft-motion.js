@@ -27,20 +27,30 @@
   function build3dCover() {
     var box = document.querySelector(".bookhero__coverbox");
     var img = document.getElementById("cover");
-    if (!box || !img || box.querySelector(".bk3") || !window.TSB3D) return;
+    if (!box || !img) return true;
+    if (box.querySelector(".bk3")) return true;
+    if (!window.TSB3D || !img.getAttribute("src")) return false;
     var id = "";
     try { id = new URLSearchParams(location.search).get("id") || ""; } catch (e0) {}
     var book = null;
     try { if (typeof BOOKS !== "undefined") { for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) { book = BOOKS[i]; break; } } } catch (e1) {}
     box.classList.add("b3d-box");
     var w = Math.min(236, Math.max(150, (box.getBoundingClientRect().width || 236) - 60));
-    window.TSB3D.wrap(img, {
-      w: w,
-      ajar: true,
-      title: book ? book.title : (document.title || "").split(" - ")[0],
-      line: book ? (book.oneLiner || book.tagline || "") : "",
-      lessons: book && book.lessons ? book.lessons.length : 7
-    });
+    try {
+      window.TSB3D.wrap(img, {
+        w: w,
+        ajar: true,
+        title: book ? book.title : (document.title || "").split(" - ")[0],
+        line: book ? (book.oneLiner || book.tagline || "") : "",
+        lessons: book && book.lessons ? book.lessons.length : 7
+      });
+    } catch (eBuild) { return false; }
+    return !!box.querySelector(".bk3");
+  }
+  function build3dCoverWhenReady(tries) {
+    tries = tries || 0;
+    if (build3dCover()) return;
+    if (tries < 40) setTimeout(function () { build3dCoverWhenReady(tries + 1); }, 70);
   }
 
   /* ---------- 2. cover morph between pages ---------- */
@@ -116,7 +126,7 @@
 
   ready(function () {
     try { wireReaderProgress(); } catch (e5) {}
-    try { build3dCover(); } catch (e1) {}
+    try { build3dCoverWhenReady(0); } catch (e1) {}
     /* v336: no flat-cover morph; the book page arrives as its skeleton, then the 3D book */
     try { wireShareReveal(); } catch (e3) {}
     try { wireReveals(); } catch (e4) {}

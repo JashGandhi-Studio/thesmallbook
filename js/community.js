@@ -85,25 +85,63 @@
   }
 
   /* ---------- profiles ---------- */
+  /* v434 · names and @handles are shown from every source we have.
+     A missing profiles row or an old "Reader" row must never hide the
+     name the reader chose or the name on their stories. */
+  function realName(v) {
+    v = String(v == null ? "" : v).replace(/^["']|["']$/g, "").trim();
+    if (!v || /^(reader|a reader|guest reader|undefined|null)$/i.test(v)) return "";
+    return v.slice(0, 40);
+  }
+  function handleFromName(v) {
+    var h = String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9_]+/g, "").slice(0, 20);
+    return h.length >= 3 ? h : "";
+  }
+  function profileHandle(p) {
+    if (!p) return "";
+    var h = String(p.username || "").trim().replace(/^@/, "").toLowerCase();
+    if (h) return h;
+    return handleFromName(p.name) || "";
+  }
+  function metaName(u) {
+    var md = (u && u.user_metadata) || {};
+    return realName(md.name || md.full_name || md.user_name || md.display_name || md.username) ||
+      realName(String((u && u.email) || "").split("@")[0]);
+  }
+  function authName(u) {
+    try { if (window.TSB_AUTH && TSB_AUTH.displayName) { var n = realName(TSB_AUTH.displayName()); if (n) return n; } } catch (e) {}
+    return metaName(u);
+  }
+  function metaUsername(u) {
+    var md = (u && u.user_metadata) || {};
+    var h = String(md.username || "").trim().replace(/^@/, "").toLowerCase();
+    if (/^[a-z0-9_]{3,20}$/.test(h)) return h;
+    return handleFromName(metaName(u));
+  }
+
   async function ensureProfile() {
     var u = me();
     if (!u) return null;
     var md = u.user_metadata || {};
-    var name = (window.TSB_AUTH && TSB_AUTH.displayName) ? TSB_AUTH.displayName() : (md.full_name || md.name || "Reader");
+    var name = authName(u) || "Reader";
     var avatar = md.avatar_url || md.picture || "";
-    var uname = (md.username || "").toLowerCase();
+    var uname = metaUsername(u);
     var rows = await api("profiles?id=eq." + u.id, {});
     if (rows && rows.length) {
-      /* v254: carry the handle onto the profile the first time we see it */
-      if ((!rows[0].avatar_url && avatar) || (uname && !rows[0].username)) {
-        var patch = {};
-        if (!rows[0].avatar_url && avatar) patch.avatar_url = avatar;
-        if (uname && !rows[0].username) patch.username = uname;
-        await api("profiles?id=eq." + u.id, { method: "PATCH", body: patch });
-        rows[0].avatar_url = patch.avatar_url || rows[0].avatar_url;
-        rows[0].username = patch.username || rows[0].username;
+      /* v434: carry the handle, real name and photo onto the profile the
+         first time we see them. Old rows that say "Reader" get healed. */
+      var cur = rows[0];
+      var patch = {};
+      if (!cur.avatar_url && avatar) patch.avatar_url = avatar;
+      if (uname && !cur.username) patch.username = uname;
+      if (realName(name) && (!realName(cur.name) || (!cur.username && uname && realName(cur.name) === uname))) {
+        patch.name = realName(name);
       }
-      return rows[0];
+      if (Object.keys(patch).length) {
+        try { await api("profiles?id=eq." + u.id, { method: "PATCH", body: patch }); } catch (eP) {}
+        Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
+      }
+      return cur;
     }
     var created = await api("profiles?on_conflict=id&select=*", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: { id: u.id, name: name, username: uname || null, avatar_url: avatar, is_public: true } });
     return (created && created[0]) || { id: u.id, name: name, username: uname, avatar_url: avatar, bio: "" };
@@ -112,8 +150,37 @@
     try { return await ensureProfile(); } catch (e) { return null; }
   }
   async function getProfile(id) {
-    var rows = await api("profiles?id=eq." + id + "&select=*", {});
-    return (rows && rows[0]) || null;
+    var rows = [], snap = [];
+    try { rows = (await api("profiles?id=eq." + id + "&select=*", {})) || []; } catch (e) { rows = []; }
+    var p = rows[0] || null;
+    /* fill from the latest story snapshot when the row is missing or quiet */
+    if (!p || !realName(p.name) || !p.avatar_url) {
+      try {
+        snap = (await api("posts?author_id=eq." + id + "&select=author_name,author_avatar&order=created_at.desc&limit=8", {})) || [];
+      } catch (e2) { snap = []; }
+    }
+    var snapName = "", snapAva = "";
+    snap.forEach(function (r) {
+      if (!snapName && realName(r.author_name)) snapName = realName(r.author_name);
+      if (!snapAva && r.author_avatar) snapAva = r.author_avatar;
+    });
+    if (!p) {
+      var own = (me() || {}).id === id ? me() : null;
+      var nm = snapName || (own ? authName(own) : "") || (isOfficial(id) ? "TheSmallBook" : "");
+      var av = snapAva || (own ? (((own.user_metadata || {}).avatar_url || (own.user_metadata || {}).picture) || "") : "") || (isOfficial(id) ? OFFICIAL_AVATAR : "");
+      if (!nm && !av) return null;
+      p = { id: id, name: nm, avatar_url: av, bio: "", username: own ? metaUsername(own) : (handleFromName(nm) || null), is_public: true };
+    } else {
+      if (!realName(p.name) && snapName) p.name = snapName;
+      var own2 = (me() || {}).id === id ? me() : null;
+      if (!realName(p.name) && own2) p.name = authName(own2);
+      if (isOfficial(id) && !realName(p.name)) p.name = "TheSmallBook";
+      if (!p.avatar_url && snapAva) p.avatar_url = snapAva;
+      if (!p.avatar_url && isOfficial(id)) p.avatar_url = OFFICIAL_AVATAR;
+    }
+    var h = profileHandle(p);
+    if (h) p.username = h;
+    return p;
   }
 
   /* ---------- posts ---------- */
@@ -151,7 +218,7 @@
        the POST below just turns it real */
     var pendingLocal = outboxAdd({ _pending: true, post: {
       author_id: u.id,
-      author_name: p.anon ? "A hidden reader" : ((prof && prof.name) || "Reader"),
+      author_name: p.anon ? "A hidden reader" : (realName(prof && prof.name) || authName(u) || "Reader"),
       author_avatar: p.anon ? "" : ((prof && prof.avatar_url) || ""),
       title: p.title || "", subtitle: p.subtitle || "", cover_url: p.cover_url || "",
       body: p.body || "", tags: p.tags || [], audio_url: p.audio_url || "", kind: p.kind || "text",
@@ -160,7 +227,7 @@
     var mk = function (withFlag) {
       var body = {
         author_id: u.id,
-        author_name: p.anon ? "A hidden reader" : ((prof && prof.name) || "Reader"),
+        author_name: p.anon ? "A hidden reader" : (realName(prof && prof.name) || authName(u) || "Reader"),
         author_avatar: p.anon ? "" : ((prof && prof.avatar_url) || ""),
         title: p.title, subtitle: p.subtitle || "", cover_url: p.cover_url || "",
         body: p.body || "", tags: p.tags || [], audio_url: p.audio_url || "", kind: p.kind || "text"
@@ -505,7 +572,8 @@
 
     profiles.forEach(function (p) {
       var o = touch(p.id); if (!o) return;
-      o.name = p.name || o.name;
+      o.name = realName(p.name) || o.name;
+      o.username = p.username || o.username || "";
       o.avatar_url = p.avatar_url || o.avatar_url;
       o.bio = p.bio || "";
       o.progress = p.progress || 0;
@@ -553,7 +621,8 @@
 
     var out = order.map(function (id) { return map[id]; });
     out.forEach(function (p) {
-      if (!p.name) p.name = isOfficial(p.id) ? "TheSmallBook" : "A reader";
+      if (!p.name) p.name = isOfficial(p.id) ? "TheSmallBook" : (p.username || "A reader");
+      if (!p.username) p.username = profileHandle(p) || "";
       /* activity score: keeps the list feeling alive without ever hiding anyone */
       p._score = (p.posts * 12) + (p.likesGot * 4) + (p.followers * 6) + (p.comments * 3) +
                  (p.progress / 40) + (p.lastActive ? Math.max(0, 30 - (Date.now() - p.lastActive) / 864e5) : 0);
@@ -565,11 +634,12 @@
     if (!api || !signedIn()) throw new Error("sign-in");
     var u = me();
     var prof = await safeProfile();
-    var name = (prof && prof.name) || ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "Reader");
+    var name = realName(prof && prof.name) || authName(u) || "Reader";
     var avatar = (prof && prof.avatar_url) || ((u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture)) || "");
+    var uname = (prof && prof.username) || metaUsername(u) || null;
     try {
       // upsert covers both "row exists" and "row missing" in one request
-      await api("profiles?on_conflict=id&select=*", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: { id: u.id, name: name, avatar_url: avatar, is_public: !!on } });
+      await api("profiles?on_conflict=id&select=*", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: { id: u.id, name: name, username: uname, avatar_url: avatar, is_public: !!on } });
     } catch (e) {
       var m = String((e && e.message) || e);
       if (m.indexOf("is_public") >= 0) throw new Error("the is_public column is missing, run SQL #5 (one line, in docs/SUPABASE-STEP-BY-STEP.md)");
@@ -2015,7 +2085,7 @@
 
   window.TSB_COMMUNITY = {
     enabled: ENABLED, OFFICIAL_ID: OFFICIAL_ID, isOfficial: isOfficial, api: api, me: me, signedIn: signedIn,
-    ensureProfile: ensureProfile, getProfile: getProfile,
+    ensureProfile: ensureProfile, getProfile: getProfile, profileHandle: profileHandle, realName: realName,
     listPosts: listPosts, getPost: getPost, publish: publish, deletePost: deletePost,
     likeInfo: likeInfo, setLike: setLike, likesOnMyPosts: likesOnMyPosts,
     listProfiles: listProfiles, allPeople: allPeople, setProfilePublic: setProfilePublic, postCounts: postCounts, getPostByShort: getPostByShort, toastKey: toastKey, toastMark: toastMark, notifications: notifications, whenReady: whenReady, avaUrl: avaUrl, OFFICIAL_AVATAR: OFFICIAL_AVATAR, protectMedia: protectMedia, pauseAllMedia: pauseAllMedia, fancyFileInputs: fancyFileInputs, syncAvatarPosts: syncAvatarPosts,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/film.css?v=432" as="style"><link rel="preload" href="css/film2.css?v=432" as="style"><link rel="preload" href="css/desktop-v336.css?v=432" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <script>
@@ -20,7 +20,7 @@
   </script>
   <meta property="og:title" content="Scan, TheSmallBook">
   <meta property="og:description" content="Point at a book, get the lessons, TheSmallBook's scanner.">
-  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=432">
+  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=434">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://thesmallbook.in/scan.html">
@@ -61,9 +61,9 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-<link rel="stylesheet" href="css/film.css?v=432">
-<link rel="stylesheet" href="css/film2.css?v=432">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=432">
+<link rel="stylesheet" href="css/film.css?v=434">
+<link rel="stylesheet" href="css/film2.css?v=434">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
 <style>
   :root { --yel: #FFC800; --ink: #16130F; --paper: #FBF8F1; --mu: #6E6658; --line: #ECE5D6; --ease: cubic-bezier(.16,1,.3,1); }
   html, body, html.film body, html.dark body { margin: 0; height: 100%; background: #0E0C09 !important; color: #F4EFE6; font-family: "Space Grotesk", system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
@@ -132,10 +132,10 @@ setTimeout(ready,20000);
   .sc-scrim.on { opacity: 1; pointer-events: auto; }
   @media (prefers-reduced-motion: reduce) { .sc-frame b { animation: none !important; } .sc-sheet { transition: none; } }
 </style>
-<script src="js/tsb-store.js?v=432"></script>
-  <script src="js/telemetry.js?v=432"></script>
-  <script src="js/inapp-select.js?v=432" defer></script>
-<script src="js/motion-344.js?v=432" defer></script>
+<script src="js/tsb-store.js?v=434"></script>
+  <script src="js/telemetry.js?v=434"></script>
+  <script src="js/inapp-select.js?v=434" defer></script>
+<script src="js/motion-344.js?v=434" defer></script>
 </head>
 <body>
 
@@ -477,7 +477,7 @@ setTimeout(ready,20000);
   function chipsFromFingerprint() {
     function paint() { var c = []; try { c = fingerprintCandidates() || []; } catch (e) {} if (c.length) $("nChips").innerHTML = c.map(function (x) { return '<button type="button" data-id="' + esc(x.id) + '">' + esc(x.t) + "</button>"; }).join(""); }
     if (window.TSB_SCAN) { paint(); return; }
-    var s = document.createElement("script"); s.src = "js/scanner-data.js?v=432"; s.onload = paint; document.body.appendChild(s);
+    var s = document.createElement("script"); s.src = "js/scanner-data.js?v=434"; s.onload = paint; document.body.appendChild(s);
   }
   function byId(id) { return titles().filter(function (b) { return b.id === id; })[0]; }
   document.addEventListener("click", function (e) {
@@ -890,16 +890,16 @@ setTimeout(ready,20000);
   setTimeout(function () { try { loadZXing().catch(function () {}); } catch (e) {} try { loadTesseract().catch(function () {}); } catch (e2) {} }, 300);
 })();
 </script>
-<script src="./js/bootguard.js?v=432"></script>
-<script src="js/scan-titles.js?v=432"></script>
-<script src="js/request.js?v=432" defer></script>
-<script src="js/stt.js?v=432"></script>
-<script src="js/film.js?v=432" defer></script>
-<script src="js/film2.js?v=432" defer></script>
-<script src="js/pip-mind.js?v=432" defer></script>
-<script src="js/pip-ui.js?v=432" defer></script>
-<script src="js/audioplayer.js?v=432" defer></script>
-  <script src="js/listen-meter.js?v=432" defer></script>
-<script src="js/visit.js?v=432" defer></script>
+<script src="./js/bootguard.js?v=434"></script>
+<script src="js/scan-titles.js?v=434"></script>
+<script src="js/request.js?v=434" defer></script>
+<script src="js/stt.js?v=434"></script>
+<script src="js/film.js?v=434" defer></script>
+<script src="js/film2.js?v=434" defer></script>
+<script src="js/pip-mind.js?v=434" defer></script>
+<script src="js/pip-ui.js?v=434" defer></script>
+<script src="js/audioplayer.js?v=434" defer></script>
+  <script src="js/listen-meter.js?v=434" defer></script>
+<script src="js/visit.js?v=434" defer></script>
 </body>
 </html>

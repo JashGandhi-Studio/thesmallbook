@@ -520,20 +520,42 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
     txCache[code] = m;
     return m;
   }
+  function txFlush(code) {
+    if (!code) return;
+    try {
+      var m = txCache[code] || {}, keys = Object.keys(m);
+      if (!keys.length) return;
+      if (keys.length > 2500) {
+        var cut = keys.length - 2500;
+        for (var i = 0; i < cut; i++) delete m[keys[i]];
+      }
+      localStorage.setItem(TX_STORE_PREFIX + code, JSON.stringify(m));
+      /* v434: remember that this language has been translated once, so the
+         old frosted translation card can never replay for it again. */
+      localStorage.setItem("tsb_tx_done_" + code, "1");
+    } catch (e) {}
+  }
   function txSave(code) {
     if (txSaveTimer) return;
     txSaveTimer = setTimeout(function () {
       txSaveTimer = null;
-      try {
-        var m = txCache[code] || {}, keys = Object.keys(m);
-        if (keys.length > 2500) {
-          var cut = keys.length - 2500;
-          for (var i = 0; i < cut; i++) delete m[keys[i]];
-        }
-        localStorage.setItem(TX_STORE_PREFIX + code, JSON.stringify(m));
-      } catch (e) {}
-    }, 1200);
+      txFlush(code);
+    }, 900);
   }
+  /* A reader can leave before the debounce fires. Save the cache on the way
+     out, or the next page would translate the same words all over again. */
+  try {
+    window.addEventListener("pagehide", function () {
+      if (txSaveTimer) { clearTimeout(txSaveTimer); txSaveTimer = null; }
+      for (var c in txCache) txFlush(c);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        if (txSaveTimer) { clearTimeout(txSaveTimer); txSaveTimer = null; }
+        for (var c in txCache) txFlush(c);
+      }
+    });
+  } catch (ePage) {}
   function txOk(s) {
     if (!s || s.length < 2) return false;
     return /[A-Za-z]/.test(s) && !/^https?:\/\//.test(s) && !/^[\w.+-]+@[\w.-]+$/.test(s);
@@ -640,7 +662,7 @@ var LANG_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
         });
       });
     });
-    return chain.then(function () { txBatchBusy = false; }, function () { txBatchBusy = false; });
+    return chain.then(function () { txBatchBusy = false; txFlush(code); }, function () { txBatchBusy = false; txFlush(code); });
   }
   function txScanSoon() {
     if (txMode === "en") return;
