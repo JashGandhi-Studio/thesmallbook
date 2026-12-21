@@ -121,6 +121,6 @@ if (typeof window !== "undefined") window.BOOKS = BOOKS;
     window.TSB_LFILL_QUEUE = null;
     if (held && held.length) held.forEach(function (a) { try { window.TSB_LFILL(a[0], a[1], a[2]); } catch (e) {} });
   } catch (e) {}
-  window.TSB_LESSONS = { ensure: ensure, all: all, failures: failures, failed: function (id) { return !!failed[id]; }, ready: function (id) { return full(byId[id]); }, version: V };
+  window.TSB_LESSONS = { register: function (list) { (list || []).forEach(function (b) { if (!b || !b.id) return; byId[b.id] = b; b._full = 1; }); }, ensure: ensure, all: all, failures: failures, failed: function (id) { return !!failed[id]; }, ready: function (id) { return full(byId[id]); }, version: V };
   /* the open book's text is written in by the page itself (book and reader) */
 })();

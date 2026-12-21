@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=434" as="style"><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=435" as="style"><link rel="preload" href="css/film.css?v=435" as="style"><link rel="preload" href="css/film2.css?v=435" as="style"><link rel="preload" href="css/desktop-v336.css?v=435" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Reader profile, TheSmallBook">
   <meta property="og:description" content="Stories, followers and the shelf of a TheSmallBook reader.">
-  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=434">
+  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=435">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://thesmallbook.in/profile.html">
@@ -50,18 +50,18 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=434">
+  <link rel="stylesheet" href="css/style.css?v=435">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/film.css?v=434">
-  <link rel="stylesheet" href="css/film2.css?v=434">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
-<script src="js/tsb-store.js?v=434"></script>
-  <script src="js/telemetry.js?v=434"></script>
-  <script src="js/inapp-select.js?v=434" defer></script>
-<script src="js/motion-344.js?v=434" defer></script>
+  <link rel="stylesheet" href="css/film.css?v=435">
+  <link rel="stylesheet" href="css/film2.css?v=435">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=435">
+<script src="js/tsb-store.js?v=435"></script>
+  <script src="js/telemetry.js?v=435"></script>
+  <script src="js/inapp-select.js?v=435" defer></script>
+<script src="js/motion-344.js?v=435" defer></script>
 </head>
 <body class="cmpage">
 
@@ -72,28 +72,41 @@ setTimeout(ready,20000);
     </div>
   </main>
 
-  <script src="./js/bootguard.js?v=434"></script>
-  <script src="js/prefs.js?v=434"></script>
-  <script src="js/lang.js?v=434"></script>
-  <script src="js/config.js?v=434"></script><script src="js/avatar.js?v=434"></script><script src="js/daylight.js?v=434"></script>
-  <script src="js/auth.js?v=434"></script>
-  <script src="js/sounds.js?v=434"></script>
-  <script src="js/founder.js?v=434"></script>
-  <script src="js/community.js?v=434"></script>
-  <script src="js/stories-seed.js?v=434"></script>
+  <script src="./js/bootguard.js?v=435"></script>
+  <script src="js/prefs.js?v=435"></script>
+  <script src="js/lang.js?v=435"></script>
+  <script src="js/config.js?v=435"></script><script src="js/avatar.js?v=435"></script><script src="js/daylight.js?v=435"></script>
+  <script src="js/auth.js?v=435"></script>
+  <script src="js/sounds.js?v=435"></script>
+  <script src="js/founder.js?v=435"></script>
+  <script src="js/community.js?v=435"></script>
+  <script src="js/stories-seed.js?v=435"></script>
   <script>
   (function () {
     "use strict";
     var C = window.TSB_COMMUNITY;
     var root = document.getElementById("prof");
-    var q = new URLSearchParams(location.search).get("id") || "";
+    var sp = new URLSearchParams(location.search);
+    var q = (sp.get("id") || "").trim();
+    if (q === "undefined" || q === "null") q = "";
     var me = C.me();
     var meId = (me || {}).id || "";
-    var pid = (!q || q === "me") ? meId : q;
+    var pid = q === "me" ? meId : (q || (sp.has("id") ? "" : meId));
 
     async function boot() {
       if (!C.enabled) { root.innerHTML = '<div class="cm-empty">☁️ Community cloud is warming up.</div>'; return; }
       if (!pid) { root.innerHTML = '<div class="cm-empty"><b style="display:block;font:500 24px/1.2 var(--f-serif,Georgia,serif);margin-bottom:6px;color:var(--f-ink,#16130F)">Your page lives here.</b>Sign in to see your stories, likes and the readers you follow.<br><a class="cm-write" href="login.html">Sign in, it’s free</a></div>'; return; }
+      /* v435: some old links carry a handle or short code, not a full ID.
+         Resolve it to the real account ID so the right person opens. */
+      if (pid !== meId && q !== "me" && String(pid).length < 30 && !C.isOfficial(pid)) {
+        try {
+          var ppl = await C.allPeople();
+          var want = String(pid).replace(/^@/, "").toLowerCase();
+          for (var pi = 0; pi < ppl.length; pi++) {
+            if (String(ppl[pi].id) === String(pid) || String(ppl[pi].username || "").toLowerCase() === want || String(ppl[pi].name || "").toLowerCase() === want) { pid = ppl[pi].id; break; }
+          }
+        } catch (eRes) {}
+      }
       /* v250: arriving on someone's profile from a "started following you"
          (or like/comment) notification counts as reading it. DMs are left
          alone on purpose, those become read when you open the thread. */
@@ -116,7 +129,7 @@ setTimeout(ready,20000);
       var postAuthor = real((posts[0] || {}).author_name);
       var postPic = (posts[0] || {}).author_avatar || "";
       if (!prof) {
-        prof = { id: pid, name: (mine ? (gName || postAuthor) : postAuthor) || "Reader", avatar_url: (mine ? (gPic || postPic) : postPic) || "", bio: "", username: mine ? (md.username || "") : "" };
+        prof = { id: pid, name: (mine ? (gName || postAuthor) : postAuthor) || (pid ? "@" + String(pid).slice(0, 8) : "Reader"), avatar_url: (mine ? (gPic || postPic) : postPic) || "", bio: "", username: mine ? (md.username || "") : "" };
       }
       if (!prof.avatar_url && (mine ? gPic : postPic)) prof.avatar_url = mine ? (gPic || postPic) : postPic;
       if (!real(prof.name)) {
@@ -134,6 +147,7 @@ setTimeout(ready,20000);
         try { likesGot = (await C.likesOnMyPosts()).length; } catch (e) {}
       }
       document.title = prof.name + ", TheSmallBook";
+      try { var srH = document.querySelector("h1.sr-only"); if (srH) srH.textContent = prof.name + ", TheSmallBook"; } catch (eSr) {}
       var progShown = prof.progress || 0;
       /* prof.links also carries this app's own buckets (presence, privacy,
          follow handshake). Only real links may reach the page. */
@@ -148,7 +162,7 @@ setTimeout(ready,20000);
       "</div>";
       var priv = !mine && prof.is_public === false;
       var reqd = priv && C.iRequested && C.iRequested(pid);
-      var handleRaw = String(prof.username || (C.profileHandle ? C.profileHandle(prof) : "") || "reader").replace(/^@/, "").toLowerCase();
+      var handleRaw = String(prof.username || (C.profileHandle ? C.profileHandle(prof) : "") || String(pid).slice(0, 8)).replace(/^@/, "").toLowerCase();
       var handle = C.esc(handleRaw);
       root.innerHTML =
         '<header class="cm-profhead cm-profhead--v3">' +
@@ -181,7 +195,7 @@ setTimeout(ready,20000);
                 (mine ? '<span class="cm-pill"><b>' + likesGot + "</b> likes</span>" : "") +
               '</div>' +
               (progShown ? '<div class="cm-progpill">' + C.icon('book') + ' ' + progShown + " / " + ((window.BOOKS || []).reduce(function (a, b) { return a + (b.lessons ? b.lessons.length : 0); }, 0) || 2637).toLocaleString("en-IN") + " lessons read</div>" : "") +
-              (mine ? '<div class="cm-idbox"><span style="opacity:.7">Full ID</span> <b id="founderIdBox">' + pid + '</b>' + (C.isOfficial(pid) ? ' <span class="cm-vtick">✔</span> <span style="color:#0a7">verified</span>' : "") + ' <button class="cm-idcopy" onclick="try{navigator.clipboard.writeText(\'' + pid + '\')}catch(e){} ; this.textContent=\'✓\'; setTimeout(()=>this.textContent=\'Copy\',1500)">Copy</button></div>' : "") +
+              '<div class="cm-idbox"><span style="opacity:.7">Full ID</span> <b id="founderIdBox">' + pid + '</b>' + (C.isOfficial(pid) ? ' <span class="cm-vtick">✔</span> <span style="color:#0a7">verified</span>' : "") + ' <button class="cm-idcopy" onclick="try{navigator.clipboard.writeText(\'' + pid + '\')}catch(e){} ; this.textContent=\'✓\'; setTimeout(()=>this.textContent=\'Copy\',1500)">Copy</button></div>' +
             '</div>' +
             '<div class="cm-sharerow cm-sharerow--main">' +
               (mine
@@ -582,18 +596,18 @@ setTimeout(ready,20000);
     boot();
   })();
   </script>
-  <script src="js/podcast-data.js?v=434"></script>
-  <script src="js/audioplayer.js?v=434"></script>
-  <script src="js/listen-meter.js?v=434" defer></script>
-  <script src="js/bar.js?v=434" defer></script>
-  <script src="js/soft-motion.js?v=434" defer></script>
-  <script src="js/gate.js?v=434" defer></script>
-  <script src="js/trial.js?v=434" defer></script>
-  <script src="js/stt.js?v=434"></script>
-  <script src="js/film.js?v=434" defer></script>
-  <script src="js/film2.js?v=434" defer></script>
-<script src="js/pip-mind.js?v=434" defer></script>
-<script src="js/pip-ui.js?v=434" defer></script>
-<script src="js/visit.js?v=434" defer></script>
+  <script src="js/podcast-data.js?v=435"></script>
+  <script src="js/audioplayer.js?v=435"></script>
+  <script src="js/listen-meter.js?v=435" defer></script>
+  <script src="js/bar.js?v=435" defer></script>
+  <script src="js/soft-motion.js?v=435" defer></script>
+  <script src="js/gate.js?v=435" defer></script>
+  <script src="js/trial.js?v=435" defer></script>
+  <script src="js/stt.js?v=435"></script>
+  <script src="js/film.js?v=435" defer></script>
+  <script src="js/film2.js?v=435" defer></script>
+<script src="js/pip-mind.js?v=435" defer></script>
+<script src="js/pip-ui.js?v=435" defer></script>
+<script src="js/visit.js?v=435" defer></script>
 </body>
 </html>

@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=434" as="style"><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=435" as="style"><link rel="preload" href="css/film.css?v=435" as="style"><link rel="preload" href="css/film2.css?v=435" as="style"><link rel="preload" href="css/desktop-v336.css?v=435" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Messages, TheSmallBook">
   <meta property="og:description" content="Your private conversations on TheSmallBook.">
-  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=434">
+  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=435">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://thesmallbook.in/dm.html">
@@ -18,9 +18,9 @@
   <meta name="description" content="Talk to readers in TheSmallBook community.">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ffc800">
-  <script src="./js/tsb-store.js?v=434"></script>
-  <script src="./js/telemetry.js?v=434"></script>
-  <script src="./js/bootguard.js?v=434"></script>
+  <script src="./js/tsb-store.js?v=435"></script>
+  <script src="./js/telemetry.js?v=435"></script>
+  <script src="./js/bootguard.js?v=435"></script>
   <script>
     try {
       var tsbDark = localStorage.getItem("tsb_theme") === '"dark"';
@@ -53,16 +53,16 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=434">
+  <link rel="stylesheet" href="css/style.css?v=435">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/film.css?v=434">
-  <link rel="stylesheet" href="css/film2.css?v=434">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
-<script src="js/inapp-select.js?v=434" defer></script>
-<script src="js/motion-344.js?v=434" defer></script>
+  <link rel="stylesheet" href="css/film.css?v=435">
+  <link rel="stylesheet" href="css/film2.css?v=435">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=435">
+<script src="js/inapp-select.js?v=435" defer></script>
+<script src="js/motion-344.js?v=435" defer></script>
 </head>
 <body class="cmpage dmpage">
 
@@ -132,15 +132,17 @@ setTimeout(ready,20000);
     </div>
   </div>
 
-  <script src="js/prefs.js?v=434"></script>
-  <script src="js/lang.js?v=434"></script>
-  <script src="js/config.js?v=434"></script><script src="js/avatar.js?v=434"></script><script src="js/daylight.js?v=434"></script>
-  <script src="js/data.js?v=434"></script>
-  <script src="js/auth.js?v=434"></script>
-  <script src="js/sounds.js?v=434"></script>
-  <script src="js/founder.js?v=434"></script>
-  <script src="js/community.js?v=434"></script>
-  <script src="js/voice.js?v=434"></script>
+  <script src="js/prefs.js?v=435"></script>
+  <script src="js/lang.js?v=435"></script>
+  <script src="js/config.js?v=435"></script><script src="js/avatar.js?v=435"></script><script src="js/daylight.js?v=435"></script>
+  <script src="js/data.js?v=435"></script>
+  <script src="js/books-435.js?v=435"></script>
+  <script src="js/books-435-more.js?v=435"></script>
+  <script src="js/auth.js?v=435"></script>
+  <script src="js/sounds.js?v=435"></script>
+  <script src="js/founder.js?v=435"></script>
+  <script src="js/community.js?v=435"></script>
+  <script src="js/voice.js?v=435"></script>
   <script>
   (function () {
     "use strict";
@@ -181,6 +183,28 @@ setTimeout(ready,20000);
     /* v432 · optimistic outbox: sent bubbles stay visible and ordered even
        while the server is slow or a poll repaints the thread. */
     var pendingMsgs = [];
+    /* v435: unsent bubbles and the draft survive a reload, so no words
+       are lost when the network drops or the page closes. */
+    function outKey() { return "tsb_dm_out_435_" + meId + "_" + (uid || "list"); }
+    function outWrite() {
+      try {
+        var list = pendingMsgs.filter(function (x) { return x.status !== "sent"; }).map(function (x) { return { body: x.body || "", bookId: x.bookId || "", replyTo: x.replyTo || "" }; });
+        if (list.length) localStorage.setItem(outKey(), JSON.stringify(list)); else localStorage.removeItem(outKey());
+      } catch (e) {}
+    }
+    var restoredOut = false;
+    function restoreOut() {
+      if (restoredOut || !uid) return;
+      restoredOut = true;
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem(outKey()) || "[]") || []; } catch (e) {}
+      if (!saved.length) return;
+      saved.forEach(function (s) {
+        pendingMsgs.push({ body: s.body || "", bookId: s.bookId || "", replyTo: s.replyTo || "", status: "fail", el: null });
+      });
+      renderPendingAll();
+      pendingMsgs.forEach(function (p) { if (p.status === "fail") sendPending(p); });
+    }
     function paintPendingNode(p) {
       if (!p.el) return;
       var tickCls = p.status === "fail" ? "dm-tick pending" : (p.status === "sent" ? "dm-tick" : "dm-tick pending");
@@ -208,7 +232,7 @@ setTimeout(ready,20000);
       p.status = "sending"; paintPendingNode(p);
       try {
         var res = await C.sendDM(uid, p.body, p.bookId || "", p.replyTo ? { reply_to: p.replyTo } : null);
-        p.status = "sent"; paintPendingNode(p);
+        p.status = "sent"; paintPendingNode(p); outWrite();
         if (res && res.id) p.el.setAttribute("data-mid", res.id);
         clearTimeout(tyIdle); C.typingClear().catch(function () {});
         try { C.notifMarkPeer(uid).catch(function () {}); } catch (e3) {}
@@ -218,18 +242,29 @@ setTimeout(ready,20000);
           loadThread(true);
         }, 260);
       } catch (err) {
-        p.status = "fail"; paintPendingNode(p);
+        p.status = "fail"; paintPendingNode(p); outWrite();
         try { if (navigator.vibrate) navigator.vibrate([18, 40, 18]); } catch (e5) {}
         C.say("Message not sent. Tap the red bubble to try again.");
       }
     }
     function queueSend(body, bookId, replyTo) {
-      var p = { body: body || "", bookId: bookId || "", replyTo: replyTo || "", status: "sending", el: null };
+      var p = { body: body || "", bookId: bookId || "", replyTo: replyTo || "", status: "queued", el: null };
       pendingMsgs.push(p);
+      outWrite();
       renderPendingAll();
       msgs.scrollTop = msgs.scrollHeight;
       sendPending(p);
       return p;
+    }
+    if (uid) {
+      restoreOut();
+      setTimeout(function () {
+        try {
+          var b = document.getElementById("dmBody");
+          var d = localStorage.getItem("tsb_dm_draft_435_" + uid) || "";
+          if (b && d && !b.value) { b.value = d; b.dispatchEvent(new Event("input", { bubbles: true })); }
+        } catch (e) {}
+      }, 500);
     }
 
     function ava(prof, id) {
@@ -324,7 +359,12 @@ setTimeout(ready,20000);
 
     async function loadThread(silent) {
       var rows = [];
-      try { rows = await C.threadWith(uid); } catch (e) {}
+      var tKey = "tsb_dm_thread_435_" + uid;
+      var cachedThread = [];
+      try { cachedThread = JSON.parse(localStorage.getItem(tKey) || "[]") || []; } catch (e0) {}
+      if (!silent && cachedThread.length && !msgs.children.length) rows = cachedThread;
+      try { rows = await C.threadWith(uid); try { if (rows && rows.length) localStorage.setItem(tKey, JSON.stringify(rows.slice(-80))); } catch (eC) {} }
+      catch (e) { if (!rows.length) rows = cachedThread; }
       var prof = null;
       try { prof = await C.getProfile(uid); } catch (e) {}
       document.getElementById("dmTitle").innerHTML = C.icon("chat") + " " + C.esc(prof ? prof.name : "Reader");
@@ -412,6 +452,7 @@ setTimeout(ready,20000);
       var body = document.getElementById("dmBody").value.trim();
       if (!body) return;
       document.getElementById("dmBody").value = "";
+      try { localStorage.removeItem("tsb_dm_draft_435_" + uid); } catch (eD) {}
       syncMicMode();
       /* v313: replying to a specific bubble? take it and close the bar */
       var replyTo = replyTarget ? replyTarget.getAttribute("data-mid") : "";
@@ -524,6 +565,7 @@ setTimeout(ready,20000);
       dmMic.setAttribute("title", send ? "Send" : "Hold to record \u00b7 slide up to review");
     }
     if (dmBody) {
+      dmBody.addEventListener("input", function () { try { if (uid) localStorage.setItem("tsb_dm_draft_435_" + uid, dmBody.value); } catch (e) {} });
       dmBody.addEventListener("input", syncMicMode);
       dmBody.addEventListener("focus", syncMicMode);
     }
@@ -1104,17 +1146,17 @@ setTimeout(ready,20000);
     });
   })();
   </script>
-  <script src="js/podcast-data.js?v=434"></script>
-  <script src="js/audioplayer.js?v=434"></script>
-  <script src="js/listen-meter.js?v=434" defer></script>
-  <script src="js/bar.js?v=434" defer></script>
-  <script src="js/soft-motion.js?v=434" defer></script>
-  <script src="js/gate.js?v=434" defer></script>
-  <script src="js/stt.js?v=434"></script>
-  <script src="js/film.js?v=434" defer></script>
-  <script src="js/film2.js?v=434" defer></script>
-<script src="js/pip-mind.js?v=434" defer></script>
-<script src="js/pip-ui.js?v=434" defer></script>
-<script src="js/visit.js?v=434" defer></script>
+  <script src="js/podcast-data.js?v=435"></script>
+  <script src="js/audioplayer.js?v=435"></script>
+  <script src="js/listen-meter.js?v=435" defer></script>
+  <script src="js/bar.js?v=435" defer></script>
+  <script src="js/soft-motion.js?v=435" defer></script>
+  <script src="js/gate.js?v=435" defer></script>
+  <script src="js/stt.js?v=435"></script>
+  <script src="js/film.js?v=435" defer></script>
+  <script src="js/film2.js?v=435" defer></script>
+<script src="js/pip-mind.js?v=435" defer></script>
+<script src="js/pip-ui.js?v=435" defer></script>
+<script src="js/visit.js?v=435" defer></script>
 </body>
 </html>

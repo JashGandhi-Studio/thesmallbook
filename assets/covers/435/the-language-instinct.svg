@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset=".55" stop-color="#4b2c7f"/><stop offset="1" stop-color="#120a21"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".0"/></linearGradient></defs>
+<rect width="800" height="1200" fill="url(#g)"/>
+<rect width="18" height="1200" fill="#ffb4a2" opacity=".9"/>
+<circle cx="570" cy="240" r="140" fill="#ffb4a2" opacity=".18"/><circle cx="240" cy="840" r="200" fill="#fff" opacity=".06"/><rect x="500" y="810" width="300" height="300" rx="60" fill="#ffb4a2" opacity=".12" transform="rotate(-10 580 880)"/>
+<text x="70" y="118" fill="#ffb4a2" font-family="Georgia,serif" font-size="26" letter-spacing="5">LANGUAGE</text>
+<line x1="70" y1="145" x2="250" y2="145" stroke="#ffb4a2" stroke-width="4"/>
+<text x="70" y="470" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="86"><tspan x="70" dy="0">The Language</tspan><tspan x="70" dy="100">Instinct</tspan></text>
+<text x="70" y="930" fill="#ffb4a2" font-family="Arial,sans-serif" font-size="34" font-weight="700">Steven Pinker</text>
+<text x="70" y="982" fill="#fff" opacity=".7" font-family="Arial,sans-serif" font-size="24">1994 · TheSmallBook</text>
+<rect x="0" y="1080" width="800" height="120" fill="url(#s)"/>
+<text x="70" y="1142" fill="#fff" opacity=".85" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">THESMALLBOOK ORIGINAL SUMMARY</text>
+</svg>

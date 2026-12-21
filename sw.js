@@ -4,7 +4,7 @@
    Bump CACHE_VERSION when you deploy changes.
    ============================================================ */
 
-const CACHE_VERSION = "tsb-v434";
+const CACHE_VERSION = "tsb-v435";
 /* NOTE: the assets/logos/* entries below mirror js/store-data.js exactly.
    every tile the store links to must be precached, or the offline store
    shows broken images. tests/client-suite.js asserts they never drift. */
@@ -167,6 +167,15 @@ const APP_SHELL = [
   "./js/lang.js",
   "./js/failures.js",
   "./js/failures-extra.js",
+  "./js/failures-435.js",
+  "./js/failures-435-more.js",
+  "./js/books-435.js",
+  "./js/books-435-more.js",
+  "./js/listen-deck.js",
+  "./js/listen-435.js",
+  "./css/listen-deck.css",
+  "./css/listen-435.css",
+  "./js/graveyard-content.js",
   "./js/graveyard.js",
   "./js/graveyard2.js",
   "./css/graveyard2.css",

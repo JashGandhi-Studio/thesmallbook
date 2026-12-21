@@ -924,7 +924,7 @@ html.dark .ddpage .dd-crumb, html.dark .ddpage .dd-chip { background: #2A241C !i
 .tsb-ask--page .aq-av { font-size: 0 !important; color: transparent !important; border: 0 !important; background: #FFC800 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316130F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5z'/%3E%3Cpath d='M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5'/%3E%3C/svg%3E") center / 58% no-repeat !important; }
 .tsb-ask--page .aq-msgs { background: transparent !important; }
 .tsb-ask--page .aq-head__s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.fst #writeBtn, body.fst #finderBtn { display: none !important; }
+body.fst #writeBtn { display: none !important; }
 body.fst .cm-card, body.fst .cm-card--lib { display: block !important; padding: 0 !important; }
 body.fst .cm-card__cover, body.fst .cm-card--lib .cm-card__cover { display: block !important; position: relative; margin: 0 !important; padding: 0 !important; border: 0 !important; width: 100% !important; aspect-ratio: 16 / 10 !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden; background: var(--f-line); }
 body.fst .cm-card__cover img, body.fst .cm-card__cover video, body.fst .cm-card--lib .cm-card__cover img { display: block; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 35%; border-radius: 0 !important; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }

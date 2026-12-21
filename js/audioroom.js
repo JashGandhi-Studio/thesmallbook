@@ -363,7 +363,7 @@
     var hero = $(".pc-hero");
     if (!hero || !hero.parentNode) return;
     /* v434: For you sits at the top of Listen, right under the hero. */
-    var nodes = [document.getElementById("lnForYou"), room, $("#lnRoomLine"), jump];
+    var nodes = [document.getElementById("ldDeck"), document.getElementById("ln435Hub"), document.getElementById("lnForYou"), room, $("#lnRoomLine"), jump];
     var anchor = hero;
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];

@@ -33,7 +33,8 @@
     activeOff: false,
     sig: "",
     sending: false,
-    loading: true
+    loading: true,
+    replyTo: null
   };
   var comp = {
     image: null,   /* { file, url } */
@@ -134,6 +135,14 @@
   }
 
   /* ---------------- local device room (fallback only) ---------------- */
+  /* v435: the room paints its last saved messages at once, keeps the draft
+     safe, and lets a reader reply to a chosen person. */
+  function cacheKey() { return "tsb_commons_cache_v435_" + state.room; }
+  function cacheRead() { try { var v = JSON.parse(localStorage.getItem(cacheKey()) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function cacheWrite(rows) { try { localStorage.setItem(cacheKey(), JSON.stringify((rows || []).slice(-60))); } catch (e) {} }
+  function draftKey() { return "tsb_commons_draft_v435_" + state.room; }
+  function saveDraft() { var i = el("cchatInput"); try { if (i && i.value.trim()) localStorage.setItem(draftKey(), i.value); else localStorage.removeItem(draftKey()); } catch (e) {} }
+  function restoreDraft() { var i = el("cchatInput"); if (!i) return; try { var d = localStorage.getItem(draftKey()) || ""; i.value = d; if (d) autoGrow(); updateSendState(); } catch (e) {} }
   function localKey() { return "tsb_commons_local_" + state.room; }
   function localRead() {
     try {
@@ -160,6 +169,10 @@
   /* ---------------- load + paint ---------------- */
   async function load() {
     if (!API || !ANON) { state.localMode = true; state.loading = false; state.rows = localRead(); paintList(); paintMeta(); return; }
+    if (!state.rows.length) {
+      var cached = cacheRead();
+      if (cached.length) { state.rows = cached; state.loading = false; paintList(true); paintMeta(); }
+    }
     try {
       var tk = await token();
       var res = await fetch(API + "/rest/v1/community_chat?select=*&room=eq." + encodeURIComponent(state.room) + "&order=created_at.desc&limit=80", {
@@ -179,6 +192,7 @@
         state.localMode = false;
         state.offline = false;
         state.rows = data;
+        cacheWrite(data);
       }
     } catch (e) {
       if (state.tableReady === false || !state.rows.length) {
@@ -284,11 +298,13 @@
     }
     if (kind === "book" && m.book_id) bodyHtml += bookCard(m);
     if (m.body) bodyHtml += "<p>" + esc(m.body) + "</p>";
+    var replyBtn = (!isPending && m.user_id) ? '<button type="button" class="cchat-replybtn" data-reply="' + esc(m.id || "") + '" aria-label="Reply to ' + esc(m.name || "Reader") + '">Reply</button>' : "";
     return '<div class="cchat-msg' + (mine ? " cchat-msg--mine" : "") + (isPending ? " cchat-msg--pending" : "") + '" data-id="' + esc(m.id || "") + '">' +
       (m.user_id ? '<a class="cchat-av" data-tsb-av href="profile.html?id=' + encodeURIComponent(m.user_id) + '" title="Open profile">' : '<div class="cchat-av" data-tsb-av>') + (avSrc ? '<img src="' + esc(avSrc) + '" alt="">' : "<span>" + esc(initial(m.name)) + "</span>") + (m.user_id ? "</a>" : "</div>") +
       '<div class="cchat-bub"><div class="cchat-meta">' + (m.user_id ? '<a href="profile.html?id=' + encodeURIComponent(m.user_id) + '" style="color:inherit;text-decoration:none"><b>' + esc(m.name || "Reader") + "</b></a>" : "<b>" + esc(m.name || "Reader") + "</b>") + (mine ? " · you" : "") + "<i>" + esc(isPending ? "sending…" : timeAgo(m.created_at)) + "</i></div>" +
       bodyHtml +
       (mine && !isPending ? '<button type="button" class="cchat-del" data-del="' + esc(m.id) + '" aria-label="Delete message">Delete</button>' : "") +
+      replyBtn +
       "</div></div>";
   }
 
@@ -429,11 +445,16 @@
     if (state.sending || comp.recording) return false;
     var input = el("cchatInput");
     var text = String((input && input.value) || "").trim().slice(0, 600);
-    var snap = { text: text, image: comp.image, voice: comp.voice, book: comp.book };
+    var snap = { text: text, image: comp.image, voice: comp.voice, book: comp.book, replyTo: state.replyTo };
     if (!text && !snap.image && !snap.voice && !snap.book) return false;
     var u = me();
     if (!u) { redirectToSignIn(); return false; }
-
+    if (snap.replyTo && snap.replyTo.name) {
+      var rp = "@" + String(snap.replyTo.name).replace(/^@/, "") + " ";
+      if (text.indexOf(rp) !== 0) text = (rp + text).trim();
+    }
+    state.replyTo = null;
+    renderComposer();
     state.sending = true;
     updateSendState();
     if (input) { input.value = ""; autoGrow(); }
@@ -459,10 +480,11 @@
     paintList(true);
 
     function restore() {
-      if (input && !input.value.trim()) { input.value = snap.text; autoGrow(); }
+      if (input && !input.value.trim()) { input.value = snap.text; autoGrow(); saveDraft(); }
       if (!comp.image && !comp.voice && !comp.book) {
         comp.image = snap.image; comp.voice = snap.voice; comp.book = snap.book;
       }
+      state.replyTo = snap.replyTo || null;
       renderComposer();
     }
     function dropTemp() { state.pending = state.pending.filter(function (m) { return m.id !== tempId; }); }
@@ -556,7 +578,17 @@
     input.style.height = "auto";
     input.style.height = Math.min(120, Math.max(44, input.scrollHeight)) + "px";
   }
+  function renderReplyBar() {
+    var bar = el("cchatReplyBar");
+    if (!bar) return;
+    if (!state.replyTo) { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<span class="cchat-replybar__who">Replying to <b>' + esc(state.replyTo.name || "Reader") + '</b></span>' +
+      '<span class="cchat-replybar__prev">' + esc(String(state.replyTo.prev || "").slice(0, 90)) + '</span>' +
+      '<button type="button" class="cchat-x" id="cchatReplyX" aria-label="Cancel reply">✕</button>';
+  }
   function renderComposer() {
+    renderReplyBar();
     var box = el("cchatAttach");
     if (box) {
       var parts = [];
@@ -679,7 +711,7 @@
     }
     window.__tsbBooksPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "js/data.js?v=434";
+      s.src = "js/data.js?v=435";
       s.onload = function () {
         try {
           var list = (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) ? BOOKS : ((window.BOOKS && Array.isArray(window.BOOKS)) ? window.BOOKS : []);
@@ -697,10 +729,14 @@
     q = String(q || "").trim().toLowerCase();
     var out = [];
     if (q) {
+      var STOP = { concise: 1, brief: 1, summary: 1, short: 1, big: 1, small: 1, long: 1, full: 1, complete: 1, edition: 1, version: 1, book: 1, notes: 1, guide: 1, overview: 1, analysis: 1, review: 1, the: 1, a: 1, an: 1, and: 1 };
+      var raw = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+      var words = raw.filter(function (w) { return !STOP[w]; });
+      if (!words.length) words = raw;
       for (var i = 0; i < list.length && out.length < 40; i++) {
         var b = list[i];
         var hay = ((b.title || "") + " " + (b.author || "") + " " + (b.category || "")).toLowerCase();
-        if (hay.indexOf(q) !== -1) out.push(b);
+        if (words.every(function (w) { return hay.indexOf(w) >= 0; })) out.push(b);
       }
     } else {
       out = list.slice(0, 30);
@@ -743,11 +779,16 @@
       if (!b) return;
       var next = b.getAttribute("data-room");
       if (!next || next === state.room) return;
+      saveDraft();
       state.room = next;
       state.rows = [];
       state.pending = [];
+      state.replyTo = null;
       state.sig = "";
       state.loading = true;
+      var inpR = el("cchatInput"); if (inpR) inpR.value = "";
+      restoreDraft();
+      renderComposer();
       try { if (history.replaceState) history.replaceState(null, "", "commons.html?room=" + encodeURIComponent(next)); } catch (eR) {}
       paintMeta();
       paintList();
@@ -761,7 +802,7 @@
         e.preventDefault();
         send().then(function () { if (input) input.focus(); });
       });
-      input.addEventListener("input", function () { autoGrow(); updateSendState(); });
+      input.addEventListener("input", function () { autoGrow(); updateSendState(); saveDraft(); });
       input.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
@@ -833,6 +874,20 @@
       list.addEventListener("click", function (e) {
         var d = e.target.closest("[data-del]");
         if (d) { del(d.getAttribute("data-del")); return; }
+        var rpBtn = e.target.closest("[data-reply]");
+        if (rpBtn) {
+          var rid = rpBtn.getAttribute("data-reply");
+          var allRows = state.rows.concat(state.pending);
+          var src = null;
+          for (var ri = 0; ri < allRows.length; ri++) { if (allRows[ri].id === rid) { src = allRows[ri]; break; } }
+          if (src) {
+            state.replyTo = { id: src.user_id || src.id, name: src.name || "Reader", prev: src.body || (src.kind === "book" ? (src.book_title || "Book") : (src.kind === "voice" ? "Voice note" : "Photo")) };
+            renderComposer();
+            if (input) { try { input.focus(); } catch (eF) {} }
+          }
+          return;
+        }
+        if (e.target.closest("#cchatReplyX")) { state.replyTo = null; renderComposer(); return; }
         var im = e.target.closest("[data-full]");
         if (im) {
           var lb = el("cchatLightbox"), img = el("cchatLightboxImg");
@@ -855,10 +910,46 @@
         if (sheet && !sheet.hidden) closeBookPicker();
       }
     });
+    var findIn = el("cchatFindQ");
+    if (findIn) findIn.addEventListener("input", function () {
+      clearTimeout(findTimer);
+      var qv = findIn.value;
+      findTimer = setTimeout(function () { paintFinders(qv); }, 180);
+    });
     window.addEventListener("tsb-avatar", renderMe);
     window.addEventListener("tsb:auth", function () { renderMe(); load(); });
     window.addEventListener("focus", function () { load(); refreshActive(); });
     window.addEventListener("pagehide", function () { if (comp.recording) cancelRec(); });
+  }
+
+  var findCache = null, findTimer = 0;
+  function paintFinders(q) {
+    var box = el("cchatFindList");
+    if (!box) return;
+    q = String(q || "").trim().toLowerCase().replace(/^@/, "");
+    if (!q) { box.innerHTML = '<p class="cchat-find__hint">Type a reader name or ID to find them.</p>'; return; }
+    if (!window.TSB_COMMUNITY || !TSB_COMMUNITY.allPeople) { box.innerHTML = '<p class="cchat-find__hint">Reader search is not ready yet.</p>'; return; }
+    function run(ppl) {
+      findCache = ppl || [];
+      var hits = findCache.filter(function (p) {
+        var hay = (String(p.name || "") + " " + String(p.username || "") + " " + String(p.id || "")).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      }).slice(0, 6);
+      if (!hits.length) { box.innerHTML = '<p class="cchat-find__hint">No reader matches \u201c' + esc(q) + '\u201d.</p>'; return; }
+      box.innerHTML = hits.map(function (p) {
+        var nm = p.name || ("@" + String(p.id || "").slice(0, 8));
+        var handle = String(p.username || String(p.id || "").slice(0, 8)).replace(/^@/, "");
+        var av = safeUrl(p.avatar_url);
+        return '<div class="cchat-find__row">' +
+          '<a class="cchat-find__who" href="profile.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<span class="cchat-av">' + (av ? '<img src="' + esc(av) + '" alt="">' : esc(initial(nm))) + '</span>' +
+          '<span class="cchat-find__meta"><b>' + esc(nm) + '</b><i>@' + esc(handle) + '</i></span></a>' +
+          '<a class="cchat-find__msg" href="dm.html?u=' + encodeURIComponent(p.id) + '" aria-label="Message ' + esc(nm) + '">Message</a></div>';
+      }).join("");
+    }
+    if (findCache) return run(findCache);
+    try { Promise.resolve(TSB_COMMUNITY.allPeople()).then(run).catch(function () { box.innerHTML = '<p class="cchat-find__hint">Reader search is not ready yet.</p>'; }); }
+    catch (e) { box.innerHTML = '<p class="cchat-find__hint">Reader search is not ready yet.</p>'; }
   }
 
   function boot() {
@@ -868,6 +959,8 @@
       if (want && ROOMS.some(function (r) { return r.id === want; })) state.room = want;
     } catch (e) {}
     bind();
+    restoreDraft();
+    paintFinders("");
     paintMeta();
     paintList();
     load().then(function () { heartbeat().then(refreshActive); });

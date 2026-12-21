@@ -137,7 +137,7 @@
       return;
     }
 
-    const words = v.split(/\s+/).filter(Boolean);
+    const words = searchWords435(v);
     const hits = BOOKS.filter((b) => {
       const titleLower = (b.title || "").toLowerCase();
       const authorLower = (b.author || "").toLowerCase();
@@ -229,14 +229,28 @@
     if (e.key === "Enter") { e.preventDefault(); smoothScrollToShelf(); }
   });
 
+  /* v435: filler words like "concise" or "the big" must not hide a book.
+     "concise 48 laws of power" and "the big 48 laws of power" both find
+     The 48 Laws of Power. Words not found in the shelf are ignored when at
+     least one real title word still matches. */
+  const FILLER435 = { concise: 1, brief: 1, summary: 1, summaries: 1, short: 1, big: 1, small: 1, long: 1, full: 1, complete: 1, edition: 1, version: 1, book: 1, notes: 1, note: 1, guide: 1, overview: 1, analysis: 1, review: 1, the: 1, a: 1, an: 1, and: 1 };
+  function searchWords435(q) {
+    const all = String(q || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+    const core = all.filter((w) => !FILLER435[w]);
+    return core.length ? core : all;
+  }
   function fuzzyMatch(text, q) {
     text = text.toLowerCase();
+    q = String(q || "").toLowerCase().trim();
+    if (!q) return true;
     if (text.includes(q)) return true;
-    return q.split(/\s+/).every((word) => {
+    const words = searchWords435(q);
+    const hit = (word) => {
       if (text.includes(word)) return true;
       if (word.length < 4) return false;
       return text.split(/\s+/).some((t) => levenshtein(t, word) <= 1 || t.startsWith(word.slice(0, word.length - 1)));
-    });
+    };
+    return words.every(hit);
   }
 
   function levenshtein(a, b) {
@@ -259,7 +273,7 @@
     if (ensureGraves427.q) { ensureGraves427.q.push(cb); return; }
     ensureGraves427.q = [cb];
     const sc = document.createElement("script");
-    sc.src = "js/grave-index.js?v=434";
+    sc.src = "js/grave-index.js?v=435";
     sc.onload = () => { const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     sc.onerror = () => { window.TSB_GRAVE_INDEX = []; const q = ensureGraves427.q || []; ensureGraves427.q = null; q.forEach((f) => f()); };
     document.head.appendChild(sc);
@@ -300,6 +314,7 @@
   function render() {
     /* v336: lesson text arrives on the first real search, then results refresh */
     if (query && query.length >= 4 && window.TSB_LESSONS && !render._all) { render._all = 1; TSB_LESSONS.all(function () { render(); }); }
+    if (window.TSB_LESSONS && TSB_LESSONS.register && !render._reg435) { render._reg435 = 1; try { TSB_LESSONS.register(BOOKS); } catch (e) {} }
     /* v427: graves join the search results when they match */
     if (query && !window.TSB_GRAVE_INDEX && !render._gv427) { render._gv427 = 1; ensureGraves427(function () { render(); }); }
     const gHits427 = query ? graveHitsFor427(query) : [];

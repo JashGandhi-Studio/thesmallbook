@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=434" as="style"><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=435" as="style"><link rel="preload" href="css/film.css?v=435" as="style"><link rel="preload" href="css/film2.css?v=435" as="style"><link rel="preload" href="css/desktop-v336.css?v=435" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -26,18 +26,18 @@
     } catch (e) {}
   </script>
   
-  <link rel="stylesheet" href="css/style.css?v=434">
+  <link rel="stylesheet" href="css/style.css?v=435">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/film.css?v=434">
-  <link rel="stylesheet" href="css/film2.css?v=434">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
-<script src="js/tsb-store.js?v=434"></script>
-  <script src="js/telemetry.js?v=434"></script>
-  <script src="js/inapp-select.js?v=434" defer></script>
-<script src="js/motion-344.js?v=434" defer></script>
+  <link rel="stylesheet" href="css/film.css?v=435">
+  <link rel="stylesheet" href="css/film2.css?v=435">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=435">
+<script src="js/tsb-store.js?v=435"></script>
+  <script src="js/telemetry.js?v=435"></script>
+  <script src="js/inapp-select.js?v=435" defer></script>
+<script src="js/motion-344.js?v=435" defer></script>
 </head>
 <body class="cmpage fsty">
 
@@ -49,15 +49,15 @@
     </article>
   </main>
 
-  <script src="./js/bootguard.js?v=434"></script>
-  <script src="js/prefs.js?v=434"></script>
-  <script src="js/lang.js?v=434"></script>
-  <script src="js/config.js?v=434"></script><script src="js/avatar.js?v=434"></script><script src="js/daylight.js?v=434"></script>
-  <script src="js/auth.js?v=434"></script>
-  <script src="js/sounds.js?v=434"></script>
-  <script src="js/founder.js?v=434"></script>
-  <script src="js/community.js?v=434"></script>
-  <script src="js/stories-seed.js?v=434"></script>
+  <script src="./js/bootguard.js?v=435"></script>
+  <script src="js/prefs.js?v=435"></script>
+  <script src="js/lang.js?v=435"></script>
+  <script src="js/config.js?v=435"></script><script src="js/avatar.js?v=435"></script><script src="js/daylight.js?v=435"></script>
+  <script src="js/auth.js?v=435"></script>
+  <script src="js/sounds.js?v=435"></script>
+  <script src="js/founder.js?v=435"></script>
+  <script src="js/community.js?v=435"></script>
+  <script src="js/stories-seed.js?v=435"></script>
   <script>
   (function () {
     "use strict";
@@ -101,8 +101,27 @@
         root.innerHTML = '<div class="cm-empty">Stories are switched off right now. The rest of the library still works.</div>';
         return;
       }
-      var p;
-      try { p = id ? await C.getPost(id) : await C.getPostByShort(shortCode); } catch (e) {}
+      var p, loadFailed = false;
+      for (var attempt = 0; attempt < 2 && !p; attempt++) {
+        try {
+          p = id ? await C.getPost(id) : await C.getPostByShort(shortCode);
+          loadFailed = false;
+        } catch (e) {
+          loadFailed = true;
+          await new Promise(function (res) { setTimeout(res, 700); });
+        }
+      }
+      /* v435: a story is never declared gone on one quiet answer. Try the
+         feed and short-code paths too, then the built-in library shelf. */
+      if (!p && id) {
+        try {
+          var feed = await C.listPosts({ limit: 100 });
+          for (var fi = 0; fi < (feed || []).length; fi++) {
+            if (String(feed[fi].id) === String(id)) { p = feed[fi]; break; }
+          }
+          if (!p) p = await C.getPostByShort(id);
+        } catch (eF) { loadFailed = true; }
+      }
       /* v252: library stories ship with the app, so they are not rows in the
          database, a link like story.html?id=seed-16 has to find them in the
          shelf itself, or the link the Stories page just offered you dead-ends. */
@@ -120,10 +139,10 @@
          so it can never come back as new in the bell or the history list. */
       if (id) { try { C.notifMarkPost(id); } catch (e) {} }
       if (!p) {
-        root.innerHTML = '<div class="cm-empty" style="padding:48px 20px;text-align:center;">🕳️ This story is gone.<br><br>' +
-          '<small>It was deleted by its author, likes, comments and notifications for it are cleared too.</small><br><br>' +
+        root.innerHTML = '<div class="cm-empty" style="padding:48px 20px;text-align:center;">📡 This story is not on this screen yet.<br><br>' +
+          '<small>Check your connection and tap Try again. The story has not been removed.</small><br><br>' +
+          '<button type="button" class="cm-write" onclick="location.reload()">Try again</button> ' +
           '<a class="cm-write" href="stories.html">← Back to the stories feed</a></div>';
-        setTimeout(function () { try { location.href = "stories.html"; } catch (e) {} }, 4000);
         return;
       }
       document.title = p.title + ", TheSmallBook Stories";
@@ -204,7 +223,8 @@
           : "<h2>" + C.icon('chat') + " " + cmts.length + " comment" + (cmts.length === 1 ? "" : "s") + "</h2>" +
             '<div id="cmtList">' + (cmts.length ? cmts.map(cm).join("") : '<p class="cm-empty cm-empty--sm">Be the first to say something kind.</p>') + "</div>" +
             (meId
-              ? '<div class="cm-cmtrow"><input id="cmtInput" class="setinput" maxlength="280" placeholder="Add a comment…"><button class="cm-pub cm-pub--sm" id="cmtSend">Send</button></div>'
+              ? '<div id="cmtReply" hidden style="align-items:center;gap:8px;margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:#FFF4D6;border:1px solid #E8C878;font-size:12px;color:#5c4200;"><span id="cmtReplyTxt"></span><button type="button" id="cmtReplyX" aria-label="Cancel reply" style="margin-left:auto;border:0;background:transparent;font:700 12px Space Grotesk,sans-serif;cursor:pointer;color:#5c4200;">✕</button></div>' +
+                '<div class="cm-cmtrow"><input id="cmtInput" class="setinput" maxlength="280" placeholder="Add a comment…"><button class="cm-pub cm-pub--sm" id="cmtSend">Send</button></div>'
               : '<a class="cm-write" href="login.html">Sign in to comment</a>')) +
         "</section>";
       try { C.protectMedia(root); } catch (e) {}
@@ -254,11 +274,12 @@
       function cm(c) {
         var pid2 = c.author_id || "";
         var initial = C.esc((c.author_name || "R").charAt(0).toUpperCase());
-        return '<div class="cm-cmt cm-cmt--v2">' +
+        return '<div class="cm-cmt cm-cmt--v2" data-cid="' + C.esc(c.id || "") + '">' +
           '<a class="cm-ava" href="profile.html?id=' + pid2 + '"><span>' + initial + "</span></a>" +
           "<div>" +
             '<b><a class="cm-cmtname" href="profile.html?id=' + pid2 + '">' + C.esc(c.author_name) + "</a></b>" +
             '<span class="cm-time">' + C.ago(c.created_at) + "</span>" +
+            '<button type="button" class="cm-cmt-reply" data-reply="' + C.esc(c.author_name || "Reader") + '" style="border:0;background:transparent;color:#8a5a00;font:700 11px Space Grotesk,sans-serif;cursor:pointer;padding:0;margin-left:8px;text-decoration:underline">Reply</button>' +
             "<p>" + C.esc(c.body) + "</p>" +
           "</div>" +
         "</div>";
@@ -343,11 +364,44 @@
           setTimeout(function () { self.innerHTML = was; }, 1600);
         }
       });
+      /* v435: choose a reader and reply back - simple, no extra screens */
+      var replyTo = "";
+      function setReplyBar(name) {
+        var bar = document.getElementById("cmtReply"), txt = document.getElementById("cmtReplyTxt"), inp0 = document.getElementById("cmtInput");
+        if (bar) { bar.hidden = !name; bar.style.display = name ? "flex" : "none"; }
+        if (txt) txt.textContent = name ? ("Replying to " + name) : "";
+        if (inp0) inp0.placeholder = name ? ("Reply to " + name + "…") : "Add a comment…";
+      }
+      var cmtListEl = document.getElementById("cmtList");
+      if (cmtListEl) cmtListEl.addEventListener("click", function (e) {
+        var rb = e.target.closest("[data-reply]");
+        if (!rb) return;
+        var nm = rb.getAttribute("data-reply") || "Reader";
+        replyTo = nm;
+        var inp0 = document.getElementById("cmtInput");
+        setReplyBar(nm);
+        if (inp0) {
+          var pref = "@" + nm.replace(/^@/, "") + " ";
+          if (inp0.value.trim().indexOf(pref) !== 0) inp0.value = pref + inp0.value.trim();
+          inp0.focus(); try { inp0.setSelectionRange(inp0.value.length, inp0.value.length); } catch (eF) {}
+        }
+      });
+      var replyX = document.getElementById("cmtReplyX");
+      if (replyX) replyX.addEventListener("click", function () {
+        var inp0 = document.getElementById("cmtInput");
+        var oldPref = replyTo ? "@" + replyTo.replace(/^@/, "") + " " : "";
+        if (inp0 && oldPref && inp0.value.indexOf(oldPref) === 0) inp0.value = inp0.value.slice(oldPref.length);
+        replyTo = "";
+        setReplyBar("");
+      });
       var send = document.getElementById("cmtSend");
       if (send) send.addEventListener("click", async function () {
         var inp = document.getElementById("cmtInput");
         var v = inp.value.trim();
         if (!v) return;
+        var oldReplyTo = replyTo;
+        replyTo = "";
+        setReplyBar("");
         /* v431 · OPTIMISTIC: your words appear the instant you tap
            Send; the network confirms behind them. Only a real
            rejection removes them - and says so on the spot. */
@@ -393,6 +447,8 @@
             optimisticEl.style.cursor = "pointer";
             optimisticEl.addEventListener("click", function () { send.click(); });
             try { document.getElementById("cmtInput").value = v; } catch (e2) {}
+            replyTo = oldReplyTo;
+            setReplyBar(oldReplyTo);
           }
           C.say("Comment could not be sent, " + (e && e.message ? e.message : "sign in again."));
         }
@@ -401,19 +457,19 @@
     boot();
   })();
   </script>
-  <script src="js/podcast-data.js?v=434"></script>
-  <script src="js/audioplayer.js?v=434"></script>
-  <script src="js/listen-meter.js?v=434" defer></script>
-  <script src="js/backnav.js?v=434" defer></script>
-  <script src="js/bar.js?v=434" defer></script>
-  <script src="js/soft-motion.js?v=434" defer></script>
-  <script src="js/gate.js?v=434" defer></script>
-  <script src="js/stt.js?v=434"></script>
-  <script src="js/wordtap.js?v=434" defer></script>
-  <script src="js/film.js?v=434" defer></script>
-  <script src="js/film2.js?v=434" defer></script>
-<script src="js/pip-mind.js?v=434" defer></script>
-<script src="js/pip-ui.js?v=434" defer></script>
-<script src="js/visit.js?v=434" defer></script>
+  <script src="js/podcast-data.js?v=435"></script>
+  <script src="js/audioplayer.js?v=435"></script>
+  <script src="js/listen-meter.js?v=435" defer></script>
+  <script src="js/backnav.js?v=435" defer></script>
+  <script src="js/bar.js?v=435" defer></script>
+  <script src="js/soft-motion.js?v=435" defer></script>
+  <script src="js/gate.js?v=435" defer></script>
+  <script src="js/stt.js?v=435"></script>
+  <script src="js/wordtap.js?v=435" defer></script>
+  <script src="js/film.js?v=435" defer></script>
+  <script src="js/film2.js?v=435" defer></script>
+<script src="js/pip-mind.js?v=435" defer></script>
+<script src="js/pip-ui.js?v=435" defer></script>
+<script src="js/visit.js?v=435" defer></script>
 </body>
 </html>

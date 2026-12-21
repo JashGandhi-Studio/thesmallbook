@@ -204,6 +204,7 @@
       while (keys.length > 400) delete log[keys.shift()];
       lsSet("tsb_min_log", log);
       try { window.dispatchEvent(new CustomEvent("tsb:minlog")); window.dispatchEvent(new CustomEvent("tsb:reading-change")); } catch (eD) {}
+      try { if (window.TSB_AUTH && typeof TSB_AUTH.queueStateSync === "function") TSB_AUTH.queueStateSync(); } catch (eS) {}
     }
     function accrue() {
       var now = Date.now();
@@ -1218,7 +1219,7 @@
         !/reader\.html/.test(location.pathname) &&
         !document.getElementById("tsbBar") && !document.querySelector('script[src*="bar.js"]')) {
       var bs = document.createElement("script");
-      bs.src = "js/bar.js?v=434";
+      bs.src = "js/bar.js?v=435";
       bs.defer = true;
       document.body.appendChild(bs);
     }

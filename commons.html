@@ -8,15 +8,15 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FAF7F2">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=434">
-  <!--tsb-pre--><link rel="preload" href="css/film.css?v=434" as="style"><link rel="preload" href="css/film2.css?v=434" as="style"><link rel="preload" href="css/desktop-v336.css?v=434" as="style"><!--/tsb-pre-->
-  <link rel="stylesheet" href="css/film.css?v=434">
-  <link rel="stylesheet" href="css/film2.css?v=434">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=434">
-  <script src="js/bootguard.js?v=434"></script>
-  <script src="js/prefs.js?v=434"></script>
-  <script src="js/config.js?v=434"></script>
-  <script src="js/avatar.js?v=434"></script>
+  <link rel="stylesheet" href="css/style.css?v=435">
+  <!--tsb-pre--><link rel="preload" href="css/film.css?v=435" as="style"><link rel="preload" href="css/film2.css?v=435" as="style"><link rel="preload" href="css/desktop-v336.css?v=435" as="style"><!--/tsb-pre-->
+  <link rel="stylesheet" href="css/film.css?v=435">
+  <link rel="stylesheet" href="css/film2.css?v=435">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=435">
+  <script src="js/bootguard.js?v=435"></script>
+  <script src="js/prefs.js?v=435"></script>
+  <script src="js/config.js?v=435"></script>
+  <script src="js/avatar.js?v=435"></script>
   <style>
     :root{--cream:#FAF7F2;--paper:#FFFDF9;--navy:#121A2B;--amber:#E8A33D;--amber-soft:#FFF1D6;--line:rgba(18,26,43,.12);--muted:#6E6658;--sage:#4E7A5E;--soft:#F3EDE2}
     *{box-sizing:border-box}
@@ -208,6 +208,29 @@
     .cchat-prompt{flex:none;border:1.5px solid var(--line);background:#FFFDF9;color:var(--navy);border-radius:999px;padding:6px 11px;font:700 11.5px 'Space Grotesk',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
     .cchat-prompt:hover{border-color:var(--amber);background:#FFF6E2}
     html.dark .cchat-prompt{background:#211d17;color:#F3EDE2;border-color:rgba(243,237,226,.18)}
+    .cchat-replybtn{border:0;background:transparent;color:inherit;opacity:.62;font:600 10.5px 'Space Grotesk',sans-serif;cursor:pointer;padding:0;margin:5px 0 0 8px;text-decoration:underline}
+    .cchat-replybtn:hover{opacity:1}
+    .cchat-replybar{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:8px 10px;border-radius:12px;background:#FFF4D6;border:1px solid #E8C878;color:#5c4200;font-size:12px}
+    .cchat-replybar[hidden]{display:none}
+    .cchat-replybar__who{font-weight:700;white-space:nowrap}
+    .cchat-replybar__prev{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
+    html.dark .cchat-replybar{background:#332a16;border-color:#5a4a22;color:#FFE9AE}
+    .cchat-find{background:rgba(255,253,249,.95);border:1.5px solid var(--line);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:8px}
+    .cchat-find__top{font:800 10.5px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a5a00}
+    .cchat-find__in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;background:var(--paper);color:var(--navy);outline:none}
+    .cchat-find__in:focus{border-color:var(--amber)}
+    .cchat-find__hint{margin:0;font-size:11.5px;color:var(--muted)}
+    .cchat-find__list{display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto}
+    .cchat-find__row{display:flex;align-items:center;gap:7px}
+    .cchat-find__who{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-decoration:none;color:inherit}
+    .cchat-find__who .cchat-av{width:28px;height:28px;font-size:11px}
+    .cchat-find__meta{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+    .cchat-find__meta b{font:700 12px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cchat-find__meta i{font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cchat-find__msg{font:700 10.5px 'Space Grotesk',sans-serif;text-decoration:none;color:#121A2B;background:var(--amber);border-radius:999px;padding:5px 9px;white-space:nowrap}
+    html.dark .cchat-find{background:#211d17;border-color:rgba(243,237,226,.14)}
+    html.dark .cchat-find__in{background:#16130e;color:#F3EDE2;border-color:rgba(243,237,226,.18)}
+    html.dark .cchat-find__meta b{color:#F3EDE2}
   </style>
 </head>
 <body>
@@ -227,6 +250,11 @@
           <p class="cchat-server__note">Active count only. Profile names stay private.</p>
         </section>
         <div class="cchat__rooms" id="cchatRooms" role="tablist" aria-label="Chat rooms"></div>
+        <section class="cchat-find" aria-label="Find readers">
+          <div class="cchat-find__top">Find readers</div>
+          <input id="cchatFindQ" class="cchat-find__in" type="search" placeholder="Name or ID\u2026" autocomplete="off" aria-label="Find readers by name or ID">
+          <div id="cchatFindList" class="cchat-find__list"><p class="cchat-find__hint">Type a reader name or ID to find them.</p></div>
+        </section>
       </aside>
 
       <section class="cchat__panel" aria-label="Chat">
@@ -237,13 +265,8 @@
         <p class="cchat__banner" id="cchatBanner" hidden></p>
         <div class="cchat__list" id="cchatList" aria-live="polite"></div>
         <button type="button" class="cchat-jump" id="cchatJump" hidden>New messages ↓</button>
-        <div class="cchat-prompts" id="cchatPrompts" aria-label="Conversation starters">
-          <button type="button" class="cchat-prompt" data-say="What are you reading today?">What are you reading?</button>
-          <button type="button" class="cchat-prompt" data-say="One line that stayed with me today: ">Share a line</button>
-          <button type="button" class="cchat-prompt" data-say="A book I think everyone here should read: ">Recommend a book</button>
-          <button type="button" class="cchat-prompt" data-say="A small win from this week: ">Share a win</button>
-        </div>
         <div class="cchat-composer">
+          <div class="cchat-replybar" id="cchatReplyBar" hidden></div>
           <div class="cchat-attach" id="cchatAttach"></div>
           <form class="cchat__form" id="cchatForm">
             <input type="file" id="cchatFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
@@ -318,8 +341,10 @@
     });
   })();
   </script>
-  <script src="js/backnav.js?v=434" defer></script>
-  <script src="js/commons-chat.js?v=434"></script>
-  <script src="js/bar.js?v=434" defer></script>
+  <script src="js/backnav.js?v=435" defer></script>
+  <script src="js/auth.js?v=435"></script>
+  <script src="js/community.js?v=435"></script>
+  <script src="js/commons-chat.js?v=435"></script>
+  <script src="js/bar.js?v=435" defer></script>
 </body>
 </html>

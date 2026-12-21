@@ -63,7 +63,7 @@
 
   /* Available customizable item definitions */
   var ITEM_DEFS = {
-    home:      { id: "home", url: "home.html", lbl: "Today", ico: ICO.home, cls: "tsb-bar__item--home" },
+    home:      { id: "home", url: "home.html", lbl: "Home", ico: ICO.home, cls: "tsb-bar__item--home" },
     audio:     { id: "audio", url: "audio.html", lbl: "Listen", ico: ICO.audio, cls: "tsb-bar__item--audio" },
     stories:   { id: "stories", url: "stories.html", lbl: "Stories", ico: ICO.stories, cls: "tsb-bar__item--stories" },
     you:       { id: "you", url: "you.html", lbl: "You", ico: ICO.you, cls: "tsb-bar__item--you" },

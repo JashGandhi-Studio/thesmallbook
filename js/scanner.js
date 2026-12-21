@@ -448,12 +448,21 @@
   }
 
   /* type-to-find fallback */
+  /* v435: filler words ("concise", "the big") do not block a title hit */
+  var SCAN_FILLER435 = { concise: 1, brief: 1, summary: 1, summaries: 1, short: 1, big: 1, small: 1, long: 1, full: 1, complete: 1, edition: 1, version: 1, book: 1, notes: 1, note: 1, guide: 1, overview: 1, analysis: 1, review: 1, the: 1, a: 1, an: 1, and: 1 };
+  function scanWords435(q) {
+    var all = String(q || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+    var core = all.filter(function (w) { return !SCAN_FILLER435[w]; });
+    return core.length ? core : all;
+  }
   if (typeInput) typeInput.addEventListener("input", function () {
     var q = typeInput.value.trim().toLowerCase();
     var lib = window.BOOKS || [];
     if (!q) { if (typeHint) typeHint.textContent = ""; updateRequestLink(""); return; }
+    var words = scanWords435(q);
     var hits = lib.filter(function (b) {
-      return b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+      var hay = (b.title + " " + b.author + " " + (b.category || "")).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
     }).slice(0, 5);
     if (typeHint) {
       typeHint.innerHTML = hits.length
