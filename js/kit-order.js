@@ -39,10 +39,18 @@
     catch (e) { return []; }
   }
   function saveOrders(a) { try { localStorage.setItem(LS, JSON.stringify(a)); } catch (e) {} }
+  /* v435: one live order blocks a new one only until the delivery window
+     ends (5-10 days). Before this, a placed order locked the form forever:
+     after 24 hours the cancel button was gone, so the reader could never
+     order again. */
+  var HOLD_MS = 10 * 864e5;
+  function isLive(o) {
+    return !!o && o.status !== "cancelled" && o.status !== "delivered" && (Date.now() - o.ts) < HOLD_MS;
+  }
   function activeOrder() {
     var a = loadOrders();
     for (var i = a.length - 1; i >= 0; i--) {
-      if (a[i].status !== "cancelled" && a[i].status !== "delivered") return a[i];
+      if (isLive(a[i])) return a[i];
     }
     return null;
   }
@@ -131,6 +139,14 @@
     $("kitLines").innerHTML = lines;
     $("kitTotal").textContent = inr(t.total);
     var tag = $("kitTotalTag"); if (tag) tag.textContent = "TOTAL · " + kit.short;
+    /* v435: while a live order locks the form, the bar shows that order,
+       not the kit currently picked in the form */
+    var act = activeOrder();
+    if (act) {
+      var ak = KITS[act.kit] || KITS.one;
+      $("kitTotal").textContent = inr(act.total);
+      if (tag) tag.textContent = "ORDERED · " + ak.short;
+    }
     return t;
   }
 
@@ -371,7 +387,7 @@
         for (var i = 0; i < arr.length; i++) if (arr[i].id === latest.id) arr[i].status = "cancelled";
         saveOrders(arr);
         if (window.TSB && TSB.toast) TSB.toast("Order cancelled. If you paid by UPI, WhatsApp us for the refund.");
-        paintMine(); syncFormLock();
+        paintMine(); syncFormLock(); paintTotals();
       });
     });
   }
@@ -383,11 +399,15 @@
     if (act) {
       btn.disabled = true;
       btn.textContent = "ONE LIVE ORDER AT A TIME ✓";
-      if (err) err.textContent = "You already have a live order (" + act.id + "). Cancel it below (within 24 hours) or wait for delivery before ordering another.";
+      if (err) {
+        var canCancel = (Date.now() - act.ts) < CANCEL_MS;
+        if (canCancel) err.textContent = "You already have a live order (" + act.id + "). Cancel it below (within 24 hours) or wait for delivery before ordering another.";
+        else err.textContent = "Your order (" + act.id + ") is on its way. It should arrive between " + fmtD(act.ts + 5 * 864e5) + " and " + fmtD(act.ts + 10 * 864e5) + ". You can place another order after that.";
+      }
     } else {
       btn.disabled = false;
       btn.textContent = "PLACE ORDER →";
-      if (err && /live order/.test(err.textContent)) err.textContent = "";
+      if (err && /live order|on its way/.test(err.textContent)) err.textContent = "";
     }
   }
 
@@ -397,15 +417,25 @@
        vouches for it - vouch here, or the 9s watchdog mistakes this
        healthy page for a stuck one and reloads mid-order */
     window.TSB_BOOT_OK = true;
+    /* v435: on reload, pick the kit and band of the live order so the bill,
+       lines and bar all show the same Kit and price */
+    var live0 = activeOrder();
+    if (live0) {
+      var kr = document.querySelector('input[name="kit"][value="' + (KITS[live0.kit] ? live0.kit : "one") + '"]');
+      if (kr) kr.checked = true;
+      if (live0.band && live0.band.id) auto.band = bandOf(live0.band.id);
+    }
     paintTotals(); paintMine(); syncFormLock();
     detectLocation();
     form.addEventListener("change", function () { paintTotals(); });
     var coupon = $("kCoupon");
     coupon.addEventListener("input", function () {
-      couponOkNow = false; paintTotals();
+      couponOkNow = false; delete coupon.dataset.confirmed; delete coupon.dataset.tried; paintTotals();
     });
+    var placing = false;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (placing) return;
       var err = $("kitErr"); err.textContent = "";
       if (activeOrder()) { syncFormLock(); var m = $("kitMine"); if (m) m.scrollIntoView({ behavior: "smooth" }); return; }
       var name = $("kName").value.trim();
@@ -419,15 +449,22 @@
       if (addr.length < 12) { err.textContent = "Please write the full address (house, street, area, landmark)."; return; }
       if (!/^\d{6}$/.test(pin)) { err.textContent = "PIN code is 6 digits."; return; }
       var code = coupon.value;
+      /* v435: block a second tap while the code check runs, so one tap
+         never places two orders */
+      placing = true;
+      var sb = $("kitSubmit");
+      if (sb) sb.disabled = true;
       checkCoupon(code).then(function (ok) {
+        if (activeOrder()) { placing = false; syncFormLock(); paintTotals(); return; }
         couponOkNow = ok;
         if (code.trim() && !ok) {
           err.textContent = "That code isn't one of ours, so the ₹99 referral price can't be applied. Tap PLACE ORDER again to continue at the normal price.";
           paintTotals();
           code = ""; /* fall through and place at normal price on second tap */
           coupon.dataset.tried = "1";
-          if (!coupon.dataset.confirmed) { coupon.dataset.confirmed = "1"; return; }
+          if (!coupon.dataset.confirmed) { coupon.dataset.confirmed = "1"; placing = false; syncFormLock(); return; }
         }
+        placing = false;
         var t = paintTotals();
         var orders = loadOrders();
         var order = {
@@ -438,7 +475,7 @@
         };
         orders.push(order); saveOrders(orders);
         if (window.TSB && TSB.toast) TSB.toast("Order " + order.id + " placed. Your bill is below.");
-        paintMine(); syncFormLock();
+        paintMine(); syncFormLock(); paintTotals();
         supabaseInsert(order).then(function (okSync) {
           var arr = loadOrders();
           for (var i = 0; i < arr.length; i++) if (arr[i].id === order.id) arr[i].serverSynced = !!okSync;

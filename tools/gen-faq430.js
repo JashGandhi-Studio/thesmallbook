@@ -136,14 +136,16 @@ for (const f of fs.readdirSync(path.join(ROOT, "authors")).filter((x) => x.endsW
   const s = fs.readFileSync(file, "utf8");
   const h1 = plain((s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "");
   if (!h1) { stats.skipped++; continue; }
-  let books = CATALOG.filter((b) => plain(b.author).toLowerCase() === h1.toLowerCase());
+  /* v435: the H1 is "Every book by X, on one shelf" - ask about X, not the H1. */
+  const name = h1.replace(/^Every book by\s+/i, "").replace(/,?\s*on one shelf\s*$/i, "").trim() || h1;
+  let books = CATALOG.filter((b) => plain(b.author).toLowerCase() === name.toLowerCase());
   if (!books.length) {
     const ids = [...s.matchAll(/href="\.\.\/books\/([a-z0-9-]+)\.html"/g)].map((m) => m[1]);
     books = [...new Set(ids)].map((id) => byId[id]).filter(Boolean);
   }
-  const qas = authorQAs(h1, books);
+  const qas = authorQAs(name, books);
   if (qas.length < 2) { stats.skipped++; continue; }
-  const r = inject(file, section(qas, "Questions people ask about " + h1));
+  const r = inject(file, section(qas, "Questions people ask about " + name));
   if (r === "done") stats.authors++; else if (r === "noanchor") stats.noanchor++; else stats.skipped++;
 }
 

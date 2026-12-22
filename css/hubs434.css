@@ -96,3 +96,38 @@ html.dark .seopage .hubchips a { background: #1B1F2A; color: #F4EFE6; border-col
   .seopage .hubcard img { width: 78px; height: 117px; }
   .seopage .hubcard__m b { font-size: 19px; }
 }
+
+/* ===== v435 · author page polish: calmer cards, serif questions, clean footer ===== */
+.seopage{background:#FBF8F2}
+html.dark .seopage{background:#14130F}
+.seopage .hubwrap{padding-top:38px}
+.seopage .hubhead h1{font-weight:600;letter-spacing:-.025em}
+.seopage .hubhead p{font-size:16px;line-height:1.65}
+.seopage .hublist{gap:16px;margin-top:26px}
+.seopage .hubcard{border-radius:18px;padding:15px;background:#FFFDF9;transition:transform .24s cubic-bezier(.23,1,.32,1),border-color .2s ease,box-shadow .24s ease}
+.seopage .hubcard:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(18,26,43,.5)}
+.seopage .hubcard img{border-radius:8px;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.seopage .hubcard:hover img{transform:scale(1.025)}
+.seopage .hubcard__m b{font-size:20.5px}
+.seopage .hubmore{padding-top:30px;border-top:1px solid rgba(18,26,43,.1);margin-top:40px}
+html.dark .seopage .hubmore{border-top-color:rgba(244,239,230,.12)}
+.seopage .hubchips a{transition:background .18s ease,border-color .18s ease,transform .18s cubic-bezier(.23,1,.32,1)}
+.seopage .hubchips a:hover{transform:translateY(-1px)}
+.seopage .hubcta{border-radius:22px;padding:28px 26px;margin-top:40px}
+.seopage .hubcta a{transition:background .18s ease,transform .16s cubic-bezier(.23,1,.32,1);box-shadow:0 12px 24px -14px rgba(232,163,61,.8)}
+.seopage .hubcta a:active{transform:scale(.97)}
+/* reader questions on author / topic shelves */
+.seopage .tsb-faq{margin-top:38px;padding-top:28px;border-top:1px solid rgba(18,26,43,.1);max-width:900px}
+html.dark .seopage .tsb-faq{border-top-color:rgba(244,239,230,.12)}
+.seopage .tsb-faq .seoh2,.seopage .tsb-faq h2{font:600 clamp(23px,3vw,30px)/1.2 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:#121A2B;margin:0 0 16px}
+html.dark .seopage .tsb-faq h2{color:#F4EFE6}
+.seopage .tsb-faq__q{background:#FFFDF9;border:1px solid rgba(18,26,43,.12);border-radius:16px;padding:16px 18px;margin:0 0 10px}
+html.dark .seopage .tsb-faq__q{background:#1B1F2A;border-color:rgba(244,239,230,.14)}
+.seopage .tsb-faq__q h3{font:600 17.5px/1.3 "Newsreader",Georgia,serif;color:#121A2B;margin:0 0 5px}
+html.dark .seopage .tsb-faq__q h3{color:#F4EFE6}
+.seopage .tsb-faq__q p{font:400 14.5px/1.6 "Space Grotesk",system-ui,sans-serif;color:#4C5566;margin:0}
+html.dark .seopage .tsb-faq__q p{color:#B9B4A8}
+@media (prefers-reduced-motion: reduce){
+  .seopage .hubcard,.seopage .hubcard img,.seopage .hubchips a,.seopage .hubcta a{transition:none}
+  .seopage .hubcard:hover,.seopage .hubcard:hover img,.seopage .hubchips a:hover{transform:none}
+}

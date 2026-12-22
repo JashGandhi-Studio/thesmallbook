@@ -87,6 +87,9 @@ ${CSP}
   <meta property="og:site_name" content="TheSmallBook">
   <meta property="og:image" content="${SITE}/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(rule.name)} - What It Is &amp; the Counter-Move | TheSmallBook">
+  <meta name="twitter:description" content="${esc(rule.what.slice(0, 150))}">
+  <meta name="twitter:image" content="${SITE}/assets/og-image.png">
   <link rel="stylesheet" href="../css/style.css?v=430">
   <link rel="stylesheet" href="../css/seo.css?v=430">
   <link rel="icon" href="../favicon.ico" sizes="32x32">

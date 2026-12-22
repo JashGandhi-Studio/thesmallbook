@@ -1,0 +1,50 @@
+/* ============================================================
+   Build 435 · landing additions
+   Spiral book orbit (scroll-driven) + reader questions (SEO)
+   ============================================================ */
+.orbit-sec{position:relative;padding:clamp(70px,9vw,120px) 0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1E1913 0%,#12100C 70%);color:#F4ECDD}
+.orbit-sec .eyebrow{color:#D9B24A}
+.orbit-sec h2{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin:16px 0 14px;max-width:16ch}
+.orbit-sec h2 em{font-style:italic;color:var(--amber)}
+.orbit-sec p.lead{color:#C9C2B4;font-size:17px;max-width:46ch;line-height:1.55}
+.orbit__stage{position:relative;height:clamp(320px,42vw,460px);margin-top:clamp(26px,4vw,48px);perspective:1100px;perspective-origin:50% 46%}
+.orbit__ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--orbit-rot,0deg));will-change:transform}
+.orbit__ring.is-live{transition:transform .18s linear}
+/* v436: the title sits below the ring, never in the 3D cover plane. It can
+   no longer overlap a cover at any scroll position or screen width. */
+.orbit__legend{margin:clamp(14px,2vw,20px) auto 0;text-align:center;font:600 13px/1.5 var(--sans);color:#C9C2B4;letter-spacing:.01em;text-wrap:balance}
+.orbit__legend b{color:#F4ECDD;font-weight:700}
+.orbit__cover{position:absolute;left:0;top:0;width:clamp(84px,9.5vw,116px);aspect-ratio:2/3;margin-left:calc(clamp(84px,9.5vw,116px) / -2);margin-top:calc(clamp(84px,9.5vw,116px) * -0.75);border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 26px 46px -22px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12)}
+.orbit__cover img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit__cover:nth-child(1){transform:rotateY(0deg) translateZ(var(--orbit-r,220px)) rotateY(0deg)}
+.orbit__cover:nth-child(2){transform:rotateY(36deg) translateZ(var(--orbit-r,220px)) rotateY(-36deg)}
+.orbit__cover:nth-child(3){transform:rotateY(72deg) translateZ(var(--orbit-r,220px)) rotateY(-72deg)}
+.orbit__cover:nth-child(4){transform:rotateY(108deg) translateZ(var(--orbit-r,220px)) rotateY(-108deg)}
+.orbit__cover:nth-child(5){transform:rotateY(144deg) translateZ(var(--orbit-r,220px)) rotateY(-144deg)}
+.orbit__cover:nth-child(6){transform:rotateY(180deg) translateZ(var(--orbit-r,220px)) rotateY(-180deg)}
+.orbit__cover:nth-child(7){transform:rotateY(216deg) translateZ(var(--orbit-r,220px)) rotateY(-216deg)}
+.orbit__cover:nth-child(8){transform:rotateY(252deg) translateZ(var(--orbit-r,220px)) rotateY(-252deg)}
+.orbit__cover:nth-child(9){transform:rotateY(288deg) translateZ(var(--orbit-r,220px)) rotateY(-288deg)}
+.orbit__cover:nth-child(10){transform:rotateY(324deg) translateZ(var(--orbit-r,220px)) rotateY(-324deg)}
+.orbit__glow{position:absolute;left:50%;top:50%;width:min(62vw,520px);height:min(62vw,520px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,200,0,.16),transparent 62%);pointer-events:none}
+.orbit__cta{margin-top:clamp(20px,3vw,34px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* reader questions (long-tail SEO, answered in the first two lines) */
+.ld-faq{padding:clamp(70px,9vw,120px) 0;background:var(--paper);border-top:1px solid var(--line-soft)}
+.ld-faq .sec-head{margin-bottom:clamp(24px,3vw,40px)}
+.ld-faq__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.ld-faq__q{border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;background:var(--cream);transition:border-color .22s var(--e),transform .26s cubic-bezier(.23,1,.32,1),box-shadow .26s var(--e)}
+.ld-faq__q:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 20px 40px -28px rgba(18,26,43,.5)}
+.ld-faq__q h3{font-family:var(--serif);font-size:clamp(19px,2vw,23px);line-height:1.2;margin:0 0 8px;font-weight:600}
+.ld-faq__q p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.ld-faq__q a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:700 13px var(--sans);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amber)}
+.ld-faq__q a:hover{border-bottom-color:var(--ink)}
+.ld-faq__q a span{display:inline-block;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.ld-faq__q a:hover span{transform:translateX(3px)}
+@media(max-width:800px){.ld-faq__grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .orbit__ring{transform:rotateX(-6deg) rotateY(-12deg)}
+  .orbit__cover{box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .ld-faq__q{transition:none}
+  .ld-faq__q:hover{transform:none}
+}

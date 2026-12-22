@@ -66,6 +66,7 @@
     });
   }
   try { if (window.BOOKS) apply(window.BOOKS); } catch (e) {}
-  try { if (window.TSB_LESSONS && window.TSB_LESSONS.register && window.BOOKS) window.TSB_LESSONS.register(window.BOOKS); } catch (e2) {}
+  /* v436: no register(window.BOOKS) here. It marked every old book as full with
+     empty summaries, which blocked the real lesson files from loading. */
   window.TSB_BOOKS_MORE_435 = { apply: apply, data: X };
 })();

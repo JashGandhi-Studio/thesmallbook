@@ -69,7 +69,10 @@ PSEO_TPL = '''<!DOCTYPE html>
   <meta property="og:url" content="{CANON}">
   <meta property="og:site_name" content="TheSmallBook">
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{TITLE}">
+  <meta name="twitter:description" content="{DESC}">
+  <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png">
   <meta name="theme-color" content="#ffc800">
   <script>
     /* theme + phone status bar BEFORE first paint (no flash). */

@@ -284,6 +284,33 @@
       '<span><em>Book pick</em><b>' + esc(title) + "</b><small>" + esc(author) + "</small><u>Open book →</u></span></a>";
   }
 
+  var findCache = null, findTimer = 0;
+  /* v435: public identity only. Link by @username when known, never show the
+     internal account ID. */
+  function personFor(id) {
+    if (!id || !findCache) return null;
+    for (var i = 0; i < findCache.length; i++) if (String(findCache[i].id) === String(id)) return findCache[i];
+    return null;
+  }
+  function profileHref(id) {
+    var p = personFor(id);
+    var h = p && p.username ? String(p.username).replace(/^@/, "") : "";
+    return "profile.html?id=" + encodeURIComponent(h ? "@" + h : id);
+  }
+  /* v436: like a message. The heart is a personal reaction kept on this device. */
+  var LIKE_KEY = "tsb_cchat_likes_v1";
+  function likesMap() {
+    try { var o = JSON.parse(localStorage.getItem(LIKE_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
+  }
+  function isLiked(id) { return !!(id && likesMap()[id]); }
+  function setLiked(id, on) {
+    if (!id) return;
+    var m = likesMap();
+    if (on) m[id] = 1; else delete m[id];
+    try { localStorage.setItem(LIKE_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  var LIKE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>';
+
   function msgHtml(m, mine) {
     var kind = m.kind || "text";
     var isPending = String(m.id || "").indexOf("tmp-") === 0;
@@ -299,11 +326,18 @@
     if (kind === "book" && m.book_id) bodyHtml += bookCard(m);
     if (m.body) bodyHtml += "<p>" + esc(m.body) + "</p>";
     var replyBtn = (!isPending && m.user_id) ? '<button type="button" class="cchat-replybtn" data-reply="' + esc(m.id || "") + '" aria-label="Reply to ' + esc(m.name || "Reader") + '">Reply</button>' : "";
+    var likeId = String(m.id || "");
+    var liked = !isPending && isLiked(likeId);
+    var likeBtn = (!isPending && likeId) ? '<button type="button" class="cchat-likebtn' + (liked ? " is-liked" : "") + '" data-like="' + esc(likeId) + '" aria-pressed="' + (liked ? "true" : "false") + '" aria-label="' + (liked ? "Remove like" : "Like this message") + '">' + LIKE_SVG + '<span>' + (liked ? "Liked" : "Like") + "</span></button>" : "";
+    var pp = personFor(m.user_id);
+    var phref = m.user_id ? profileHref(m.user_id) : "";
+    var uname = pp && pp.username ? "@" + String(pp.username).replace(/^@/, "") : "";
     return '<div class="cchat-msg' + (mine ? " cchat-msg--mine" : "") + (isPending ? " cchat-msg--pending" : "") + '" data-id="' + esc(m.id || "") + '">' +
-      (m.user_id ? '<a class="cchat-av" data-tsb-av href="profile.html?id=' + encodeURIComponent(m.user_id) + '" title="Open profile">' : '<div class="cchat-av" data-tsb-av>') + (avSrc ? '<img src="' + esc(avSrc) + '" alt="">' : "<span>" + esc(initial(m.name)) + "</span>") + (m.user_id ? "</a>" : "</div>") +
-      '<div class="cchat-bub"><div class="cchat-meta">' + (m.user_id ? '<a href="profile.html?id=' + encodeURIComponent(m.user_id) + '" style="color:inherit;text-decoration:none"><b>' + esc(m.name || "Reader") + "</b></a>" : "<b>" + esc(m.name || "Reader") + "</b>") + (mine ? " · you" : "") + "<i>" + esc(isPending ? "sending…" : timeAgo(m.created_at)) + "</i></div>" +
+      (m.user_id ? '<a class="cchat-av" data-tsb-av href="' + esc(phref) + '" title="Open profile">' : '<div class="cchat-av" data-tsb-av>') + (avSrc ? '<img src="' + esc(avSrc) + '" alt="">' : "<span>" + esc(initial(m.name)) + "</span>") + (m.user_id ? "</a>" : "</div>") +
+      '<div class="cchat-bub"><div class="cchat-meta">' + (m.user_id ? '<a href="' + esc(phref) + '" style="color:inherit;text-decoration:none"><b>' + esc(m.name || "Reader") + "</b>" + (uname ? ' <span style="font-weight:500;opacity:.62;font-size:10.5px">' + esc(uname) + "</span>" : "") + "</a>" : "<b>" + esc(m.name || "Reader") + "</b>") + (mine ? " · you" : "") + "<i>" + esc(isPending ? "sending…" : timeAgo(m.created_at)) + "</i></div>" +
       bodyHtml +
       (mine && !isPending ? '<button type="button" class="cchat-del" data-del="' + esc(m.id) + '" aria-label="Delete message">Delete</button>' : "") +
+      likeBtn +
       replyBtn +
       "</div></div>";
   }
@@ -711,7 +745,7 @@
     }
     window.__tsbBooksPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "js/data.js?v=435";
+      s.src = "js/data.js?v=436";
       s.onload = function () {
         try {
           var list = (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) ? BOOKS : ((window.BOOKS && Array.isArray(window.BOOKS)) ? window.BOOKS : []);
@@ -874,6 +908,19 @@
       list.addEventListener("click", function (e) {
         var d = e.target.closest("[data-del]");
         if (d) { del(d.getAttribute("data-del")); return; }
+        var lk = e.target.closest("[data-like]");
+        if (lk) {
+          var lid = lk.getAttribute("data-like");
+          var on = !lk.classList.contains("is-liked");
+          setLiked(lid, on);
+          lk.classList.toggle("is-liked", on);
+          lk.setAttribute("aria-pressed", on ? "true" : "false");
+          lk.setAttribute("aria-label", on ? "Remove like" : "Like this message");
+          var lbl = lk.querySelector("span");
+          if (lbl) lbl.textContent = on ? "Liked" : "Like";
+          try { if (navigator.vibrate) navigator.vibrate(8); } catch (e0) {}
+          return;
+        }
         var rpBtn = e.target.closest("[data-reply]");
         if (rpBtn) {
           var rid = rpBtn.getAttribute("data-reply");
@@ -922,28 +969,28 @@
     window.addEventListener("pagehide", function () { if (comp.recording) cancelRec(); });
   }
 
-  var findCache = null, findTimer = 0;
   function paintFinders(q) {
     var box = el("cchatFindList");
     if (!box) return;
     q = String(q || "").trim().toLowerCase().replace(/^@/, "");
-    if (!q) { box.innerHTML = '<p class="cchat-find__hint">Type a reader name or ID to find them.</p>'; return; }
+    if (!q) { box.innerHTML = '<p class="cchat-find__hint">Type a reader name or @username to find them.</p>'; return; }
     if (!window.TSB_COMMUNITY || !TSB_COMMUNITY.allPeople) { box.innerHTML = '<p class="cchat-find__hint">Reader search is not ready yet.</p>'; return; }
     function run(ppl) {
       findCache = ppl || [];
       var hits = findCache.filter(function (p) {
-        var hay = (String(p.name || "") + " " + String(p.username || "") + " " + String(p.id || "")).toLowerCase();
+        var hay = (String(p.name || "") + " " + String(p.username || "")).toLowerCase();
         return hay.indexOf(q) >= 0;
       }).slice(0, 6);
       if (!hits.length) { box.innerHTML = '<p class="cchat-find__hint">No reader matches \u201c' + esc(q) + '\u201d.</p>'; return; }
       box.innerHTML = hits.map(function (p) {
-        var nm = p.name || ("@" + String(p.id || "").slice(0, 8));
-        var handle = String(p.username || String(p.id || "").slice(0, 8)).replace(/^@/, "");
+        var handle = String(p.username || "").replace(/^@/, "");
+        var nm = p.name || (handle ? "@" + handle : "TheSmallBook reader");
         var av = safeUrl(p.avatar_url);
+        var href = "profile.html?id=" + encodeURIComponent(handle ? "@" + handle : p.id);
         return '<div class="cchat-find__row">' +
-          '<a class="cchat-find__who" href="profile.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<a class="cchat-find__who" href="' + href + '">' +
           '<span class="cchat-av">' + (av ? '<img src="' + esc(av) + '" alt="">' : esc(initial(nm))) + '</span>' +
-          '<span class="cchat-find__meta"><b>' + esc(nm) + '</b><i>@' + esc(handle) + '</i></span></a>' +
+          '<span class="cchat-find__meta"><b>' + esc(nm) + '</b>' + (handle ? '<i>@' + esc(handle) + '</i>' : '') + '</span></a>' +
           '<a class="cchat-find__msg" href="dm.html?u=' + encodeURIComponent(p.id) + '" aria-label="Message ' + esc(nm) + '">Message</a></div>';
       }).join("");
     }
@@ -963,6 +1010,9 @@
     paintFinders("");
     paintMeta();
     paintList();
+    /* v435: load public handles so message links open the same @username
+       identity the reader saw outside. */
+    try { Promise.resolve(TSB_COMMUNITY.allPeople()).then(function (ppl) { findCache = ppl || []; if (el("cchatList")) paintList(); }).catch(function () {}); } catch (ePpl) {}
     load().then(function () { heartbeat().then(refreshActive); });
     clearInterval(pollTimer);
     pollTimer = setInterval(function () { if (document.visibilityState !== "hidden" && !state.sending) load(); }, 2000);

@@ -770,7 +770,7 @@ html.fv-gold .gold-post-plan-slide p { color: #B8AE9C !important; }
 html.film, html.film body { overflow-x: clip; }
 .ftv { position: fixed; inset: 0; z-index: 100004; pointer-events: none; }
 .ftv-veil { position: absolute; inset: 0; background: rgba(22, 19, 15, .38); opacity: 0; transition: opacity .28s ease; }
-.ftv-card { position: absolute; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 540px; margin: 0 auto; padding: 16px 16px 14px; border-radius: 24px; background: var(--f-card); color: var(--f-ink); box-shadow: 0 30px 60px -24px rgba(22, 19, 15, .45), 0 0 0 1px var(--f-line); transform: translateY(-14px) scale(.98); opacity: 0; transition: transform .38s var(--f-out), opacity .24s ease; font-family: var(--f-sans); max-height: calc(100vh - 40px); overflow-y: auto; }
+.ftv-card { position: absolute; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 540px; margin: 0 auto; padding: 16px 16px 14px; border-radius: 24px; background: var(--f-card); color: var(--f-ink); box-shadow: 0 30px 60px -24px rgba(22, 19, 15, .45), 0 0 0 1px var(--f-line); transform: translateY(-14px) scale(.98); opacity: 0; transition: transform .38s var(--f-out), opacity .24s ease; font-family: var(--f-sans); max-height: calc(100vh - 40px); max-height: calc(100svh - 40px); overflow-y: auto; }
 .ftv.on { pointer-events: auto; }
 .ftv.on .ftv-veil { opacity: 1; }
 .ftv.on .ftv-card { transform: none; opacity: 1; }

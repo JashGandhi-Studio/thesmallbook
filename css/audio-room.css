@@ -7,7 +7,7 @@
    ============================================================ */
 :root{ --dock:104px; --r-gap:14px; }
 .r *, .r *:before, .r *:after{box-sizing:border-box}
-.r{background:var(--f-paper);color:var(--f-ink);min-height:100vh;
+.r{background:var(--f-paper);color:var(--f-ink);min-height:100vh;min-height:100svh;
   font-family:var(--f-sans);line-height:1.45;-webkit-font-smoothing:antialiased;
   padding-bottom:calc(var(--bar-total,0px) + 96px)}
 .r h1,.r h2,.r h3,.r h4{font-family:var(--f-serif);font-weight:400;margin:0;

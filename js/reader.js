@@ -334,6 +334,7 @@
   // Keyboard navigation
   window.addEventListener('keydown', function(e) {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (selectionActive()) return; /* arrows move the caret, not the page */
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       goToPage(curPage + 1);
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -361,7 +362,16 @@
      the cancel in the first place. Pointer events run alongside touch events
      for the browsers that send only one of them, with a timestamp guard so one
      gesture can never turn two pages. */
-  var g = { live: false, x: 0, y: 0, lx: 0, ly: 0, t: 0, last: 0, id: 0 };
+  var g = { live: false, x: 0, y: 0, lx: 0, ly: 0, t: 0, last: 0, id: 0, hold: 0 };
+
+  /* v436: selecting a line is not a page turn. A swipe is ignored while text
+     is selected, and a long press that becomes a selection cancels the swipe. */
+  function selectionActive() {
+    try {
+      var s = window.getSelection();
+      return !!(s && s.rangeCount > 0 && !s.isCollapsed);
+    } catch (e) { return false; }
+  }
 
   function inDock(target) {
     try {
@@ -375,10 +385,15 @@
     g.y = g.ly = y;
     g.t = Date.now();
     g.id = 0;
+    try { clearTimeout(g.hold); } catch (eH) {}
+    g.hold = setTimeout(function () {
+      if (g.live && Math.abs(g.lx - g.x) < 10 && Math.abs(g.ly - g.y) < 10) g.live = false;
+    }, 420);
   }
 
   function move(x, y) {
     if (!g.live) return;
+    if (selectionActive()) { g.live = false; return; }
     g.lx = x;
     g.ly = y;
     /* the moment the finger is clearly travelling sideways, claim the gesture
@@ -391,6 +406,8 @@
   function finish(x, y) {
     if (!g.live) return;
     g.live = false;
+    try { clearTimeout(g.hold); } catch (eH2) {}
+    if (selectionActive()) return;
     var now = Date.now();
     /* one gesture, one page turn, whichever event family reported it */
     if (now - g.last < 220) return;
@@ -409,6 +426,7 @@
 
   window.addEventListener("touchstart", function (e) {
     if (!e.touches || e.touches.length !== 1) { g.live = false; return; }
+    if (selectionActive()) { g.live = false; return; }
     begin(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true, capture: true });
 
@@ -430,6 +448,7 @@
   window.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (inDock(e.target) && e.pointerType === "mouse") return;
+    if (selectionActive()) { g.live = false; return; }
     begin(e.clientX, e.clientY);
   }, { passive: true, capture: true });
   window.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); }, { passive: true, capture: true });

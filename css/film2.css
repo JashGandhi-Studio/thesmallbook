@@ -1562,8 +1562,8 @@ html.dark .bkx-stage::before { background: radial-gradient(closest-side, rgba(0,
 .bkx-inside { position: absolute; inset: 0; transform: rotateY(180deg); border-radius: 7px 2px 2px 7px; background: #EFE7D6; box-shadow: inset -10px 0 16px -10px rgba(40, 28, 10, .35); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .bkx-pg { position: absolute; top: 1.2%; bottom: 1.2%; left: 0; right: 1.5%; transform: translateZ(calc(var(--d) / 2 - 1px)); background: var(--f-paper, #FBF8F1); border-radius: 1px 5px 5px 1px; overflow: hidden; box-shadow: inset 8px 0 12px -8px rgba(40, 28, 10, .28); }
 .bkx-pg .bkx-sheet { transform-origin: 0 0; }
-.bkx-full { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; background: var(--f-paper, #FBF8F1); opacity: 0; overflow: hidden; will-change: transform, clip-path; }
-.bkx-sheet { height: 100vh; box-sizing: border-box; color: var(--f-ink, #16130F); }
+.bkx-full { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; height: 100svh; transform-origin: 0 0; background: var(--f-paper, #FBF8F1); opacity: 0; overflow: hidden; will-change: transform, clip-path; }
+.bkx-sheet { height: 100vh; height: 100svh; box-sizing: border-box; color: var(--f-ink, #16130F); }
 .bkx-top { position: relative; height: 62px; }
 .bkx-top b { position: absolute; left: 68px; top: 16px; font: 600 15px/18px var(--f-serif, Newsreader, Georgia, serif); letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 160px); }
 .bkx-x, .bkx-en { position: absolute; top: 10px; height: 42px; border-radius: 999px; background: var(--f-card, #fff); border: 1px solid var(--f-line, #ECE5D6); box-sizing: border-box; }

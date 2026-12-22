@@ -37,10 +37,13 @@
      scripts on slow connections, which is why a phone could open every book and
      see nothing. The page now paints at once and paints again when the text lands. */
   const textReady = () => Array.isArray(book.lessons) && book.lessons.some((l) => l && typeof l.summary === "string" && l.summary.length > 40);
+  /* v436: while lesson text travels, show a calm skeleton in the lesson body.
+     The old placeholder wrote "Loading this chapter..." into every lesson. */
   const lessonsView = () => (textReady() ? book.lessons : book.lessons.map((l) => Object.assign({}, l, {
-    summary: "Loading this chapter...",
+    summary: "",
     example: "",
-    action: ""
+    action: "",
+    _waiting: true
   })));
 
   /* ---------- dynamic SEO: the reader page wears the book's real face ----------
@@ -1144,7 +1147,7 @@
       </div>
     ` : `
       <div class="lesson__body">
-        <p>${l.summary}</p>
+        ${l._waiting ? '<div class="lesson__wait" role="status" aria-label="Chapter text is loading"><i></i><i></i><i></i><span class="sr-only">Loading</span></div>' : `<p>${l.summary}</p>`}
         ${l.example ? `<div class="callout callout--example"><strong class="tag">Example from the book</strong><br>${l.example}</div>` : ""}
         ${l.action ? `<div class="callout callout--action"><strong class="tag">Do this</strong><br>${l.action}</div>` : ""}
         <div class="tipjar" translate="no">

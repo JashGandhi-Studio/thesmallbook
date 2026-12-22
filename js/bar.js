@@ -189,6 +189,39 @@
   bar.innerHTML = buildBarHtml(activeSlots);
 
   document.body.appendChild(bar);
+  injectBarMotionStyles();
+  /* v435: shared lively interactions (magnetic buttons, tilt, hearts, search) */
+  try {
+    if (!window.__TSB_LIVELY && !document.querySelector('script[data-lively]')) {
+      var liv = document.createElement("script");
+      liv.src = "/js/lively.js?v=436"; liv.defer = true; liv.setAttribute("data-lively", "1");
+      document.head.appendChild(liv);
+    }
+  } catch (eLiv) {}
+
+  /* v435 · press and hold any tab (450ms) to open your action bar tools.
+     A normal tap still navigates. */
+  var holdTimer = 0, holdFired = false, holdX = 0, holdY = 0;
+  bar.addEventListener("pointerdown", function (e) {
+    var item = e.target.closest ? e.target.closest(".tsb-bar__item") : null;
+    if (!item || e.pointerType === "mouse") return;
+    holdFired = false; holdX = e.clientX || 0; holdY = e.clientY || 0;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () {
+      holdFired = true;
+      try { if (navigator.vibrate) navigator.vibrate([20, 30]); } catch (eV) {}
+      item.classList.add("tsb-tap");
+      setTimeout(function () { item.classList.remove("tsb-tap"); }, 460);
+      if (window.TSB_BARCTL && TSB_BARCTL.edit) TSB_BARCTL.edit();
+    }, 450);
+  }, { passive: true });
+  function cancelHold() { clearTimeout(holdTimer); holdTimer = 0; }
+  bar.addEventListener("pointerup", cancelHold, { passive: true });
+  bar.addEventListener("pointercancel", cancelHold, { passive: true });
+  bar.addEventListener("pointermove", function (e) {
+    if (!holdTimer) return;
+    if (Math.abs((e.clientX || 0) - holdX) > 10 || Math.abs((e.clientY || 0) - holdY) > 10) cancelHold();
+  }, { passive: true });
 
   /* v404: the sidebar carries the app's own front door sign, the same mark
      and word the reader sees at the top of every page, not a plain text
@@ -334,9 +367,12 @@
 
   /* ---------- taps ---------- */
   bar.addEventListener("click", function (e) {
+    if (holdFired) { holdFired = false; e.preventDefault(); e.stopPropagation(); return; }
     var item = e.target.closest ? e.target.closest(".tsb-bar__item") : null;
     if (!item) return;
     var id = item.getAttribute("data-tab");
+    item.classList.remove("tsb-tap"); void item.offsetWidth; item.classList.add("tsb-tap");
+    setTimeout(function () { item.classList.remove("tsb-tap"); }, 460);
 
     /* CONTINUE READING: resume last read book or go to library */
     if (id === "continue") {
@@ -462,6 +498,7 @@
         if (!pageScrolls() || barBehave === "fixed") { if (hidden) setBarOff(false); anchorY = window.scrollY || 0; return; }
         var y = window.scrollY || 0;
         lastY = y;
+        bar.classList.toggle("tsb-bar--compact", y > 140);
         if (y < 90) {
           if (hidden) setBarOff(false);
           anchorY = y;
@@ -503,6 +540,31 @@
   var isEditMode = false;
   var selectedSlotIdx = 0;
   var liveDock = null;
+
+  /* v435: bar motion + compact mode + long-press shortcuts. One injected
+     style block, so every page with the bar gets the same feel. */
+  function injectBarMotionStyles() {
+    if (document.getElementById("tsb-bar-motion")) return;
+    var st = document.createElement("style");
+    st.id = "tsb-bar-motion";
+    st.textContent = `
+      .tsb-bar__item svg{transition:transform .18s cubic-bezier(.23,1,.32,1);transform-origin:center}
+      .tsb-bar__item:active svg{transform:scale(.86)}
+      .tsb-bar__item.tsb-tap svg{animation:tsbTapPop .44s cubic-bezier(.23,1,.32,1)}
+      @keyframes tsbTapPop{0%{transform:scale(1)}28%{transform:scale(.8) rotate(-7deg)}62%{transform:scale(1.16) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+      .tsb-bar__lbl{transition:opacity .22s ease,transform .22s cubic-bezier(.23,1,.32,1)}
+      @media(max-width:699px){
+        .tsb-bar{transition:transform .3s cubic-bezier(.23,1,.32,1),opacity .22s ease}
+        .tsb-bar.tsb-bar--compact:not(.tsb-bar--off){transform:translateX(-50%) scale(.94) !important}
+        .tsb-bar.tsb-bar--compact .tsb-bar__lbl{opacity:.72;transform:translateY(1px)}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .tsb-bar__item svg,.tsb-bar,.tsb-bar__lbl{transition:none}
+        .tsb-bar__item.tsb-tap svg{animation:none}
+      }
+    `;
+    document.head.appendChild(st);
+  }
 
   function injectLiveDockStyles() {
     if (document.getElementById("tsb-livedock-styles")) return;

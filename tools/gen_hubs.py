@@ -119,7 +119,10 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:url" content="{canon}">
   <meta property="og:site_name" content="TheSmallBook">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png">
   <meta name="theme-color" content="#ffc800">
   <script>
     try {{
