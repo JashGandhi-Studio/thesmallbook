@@ -212,7 +212,7 @@
     if (banner) {
       if (state.localMode) {
         banner.hidden = false;
-        banner.textContent = "Local room mode: the shared chat table is not open yet, so these messages stay on this device. Run supabase/sql/UPDATE-v434-COMMUNITY-CHAT.sql in Supabase to open it to everyone.";
+        banner.textContent = "The shared room is starting up. Your messages stay on this device for now.";
       } else if (state.offline) {
         banner.hidden = false;
         banner.textContent = "Connection lost. Your messages are kept, and the room will refresh by itself.";
@@ -233,8 +233,8 @@
     if (state.localMode) {
       dot.className = "cchat-dot cchat-dot--off";
       count.textContent = "—";
-      label.textContent = "offline room";
-      roomLine.textContent = "Shared chat is not open yet.";
+      label.textContent = "local mode";
+      roomLine.textContent = "The shared room is starting up.";
       return;
     }
     if (state.activeOff || !state.active) {
@@ -459,7 +459,7 @@
     if (!res.ok) {
       var det = "";
       try { var j = await res.json(); det = (j && (j.message || j.error)) || ""; } catch (e) {}
-      if (res.status === 404 || /bucket/i.test(det)) throw new Error("Media storage is not set up yet. Run UPDATE-v434-COMMUNITY-CHAT.sql.");
+      if (res.status === 404 || /bucket/i.test(det)) throw new Error("Media upload is not available yet.");
       if (res.status === 413) throw new Error("That file is too large. Keep it under 10 MB.");
       throw new Error(det || ("Upload failed (" + res.status + ")."));
     }
@@ -534,10 +534,10 @@
 
       if (state.localMode) {
         if (base.kind === "image") {
-          if (snap.image.file.size > 250 * 1024) throw new Error("This image is too large for the offline room. It will work online once the SQL setup is run.");
+          if (snap.image.file.size > 250 * 1024) throw new Error("This image is too large for local mode.");
           payload.media_url = await blobToDataURL(snap.image.file);
         } else if (base.kind === "voice") {
-          if (snap.voice.blob.size > 250 * 1024) throw new Error("This voice note is too large for the offline room. It will work online once the SQL setup is run.");
+          if (snap.voice.blob.size > 250 * 1024) throw new Error("This voice note is too large for local mode.");
           payload.media_url = await blobToDataURL(snap.voice.blob);
         }
         var rowLocal = Object.assign({ id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5), created_at: new Date().toISOString() }, payload);
@@ -566,7 +566,7 @@
       if (!res.ok) {
         var det = "";
         try { var j = await res.json(); det = (j && (j.message || j.hint)) || ""; } catch (e) {}
-        if (res.status === 404) { state.tableReady = false; state.localMode = true; throw new Error("The shared chat table is not set up yet. Run UPDATE-v434-COMMUNITY-CHAT.sql."); }
+        if (res.status === 404) { state.tableReady = false; state.localMode = true; throw new Error("The shared room is starting up. Messages stay on this device for now."); }
         throw new Error(det || ("Message failed (" + res.status + ")."));
       }
       var row = await res.json();
@@ -745,7 +745,7 @@
     }
     window.__tsbBooksPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "js/data.js?v=436";
+      s.src = "js/data.js?v=438";
       s.onload = function () {
         try {
           var list = (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) ? BOOKS : ((window.BOOKS && Array.isArray(window.BOOKS)) ? window.BOOKS : []);

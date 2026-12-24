@@ -1125,6 +1125,18 @@
     isGoldReader = Boolean(window.TSB_GOLD && TSB_GOLD.isGold && TSB_GOLD.isGold());
   } catch (e) {}
 
+  /* v437: every lesson you open counts as one page read in You > Your time */
+  const countedLessons = new Set();
+  function countLesson(i) {
+    try {
+      i = Number(i);
+      if (!isFinite(i) || countedLessons.has(i)) return;
+      if (!(window.TSB_TIME && window.TSB_TIME.pageRead)) return;
+      countedLessons.add(i);
+      window.TSB_TIME.pageRead(book.id);
+    } catch (eCL) {}
+  }
+
   function paintLessons() {
   lessonsWrap.innerHTML = "";
   lessonsView().forEach((l, i) => {
@@ -1132,6 +1144,8 @@
     const d = document.createElement("div");
     d.className = "lesson" + (i === 0 ? " open" : "") + (isLockedLesson ? " lesson--gold-locked" : "");
     d.id = "lesson-" + i;
+    /* the first lesson is open on arrival - it counts once you can see it */
+    if (i === 0) setTimeout(() => { if (d.isConnected && d.classList.contains("open")) countLesson(0); }, 450);
 
     const bodyContent = isLockedLesson ? `
       <div class="lesson__body">
@@ -1180,7 +1194,10 @@
         <div class="lesson__toggle">+</div>
       </div>
       ${bodyContent}`;
-    d.querySelector(".lesson__head").addEventListener("click", () => d.classList.toggle("open"));
+    d.querySelector(".lesson__head").addEventListener("click", () => {
+      d.classList.toggle("open");
+      if (d.classList.contains("open")) countLesson(i);
+    });
     const tipX = d.querySelector(".tipjar__x");
     if (tipX) tipX.addEventListener("click", () => { const tj = d.querySelector(".tipjar"); if (tj) tj.remove(); });
     /* 💸 tip buttons → universal UPI engine (fallback sheet on desktop) */
@@ -1412,6 +1429,7 @@
         /* only the target chapter opens - collapse the default-open first lesson */
         document.querySelectorAll(".lesson").forEach((l) => l.classList.remove("open"));
         card.classList.add("open");
+        countLesson(card.id.slice(8));
         card.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 300);
     }
@@ -1449,7 +1467,7 @@
   if (eb) {
     eb.addEventListener("click", () => {
       expanded = !expanded;
-      document.querySelectorAll(".lesson").forEach((l) => l.classList.toggle("open", expanded));
+      document.querySelectorAll(".lesson").forEach((l, li) => { l.classList.toggle("open", expanded); if (expanded) countLesson(li); });
       eb.innerHTML = expanded
         ? '<svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> <span class="abtn__lbl">COLLAPSE ALL</span>'
         : '<svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg> <span class="abtn__lbl">EXPAND ALL</span>';
@@ -1473,6 +1491,7 @@
     const target = document.getElementById("lesson-" + n);
     if (target) {
       target.classList.add("open");
+      countLesson(n);
       setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
     }
   }

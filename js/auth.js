@@ -117,7 +117,10 @@
     if (!session) { try { var s0 = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); if (s0 && s0.user) session = s0; } catch (e0) {} }
     if (!session) return "";
     if (session.expires_at && now() >= session.expires_at - 90) {
-      if (!(await refreshSession())) { signOut(); return ""; }
+      /* v438: a token refresh can fail on a weak network. Keep the local
+         session, shelf and reading time intact and retry on the next call;
+         only an explicit logout clears the reader's data. */
+      if (!(await refreshSession())) { return session.access_token || ""; }
     }
     return session.access_token || "";
   }

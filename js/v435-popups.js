@@ -1,17 +1,15 @@
 /* ============================================================
-   Build 436 · in-app pop-up sequence (home page, once per build)
-
-   1. Reading Room carousel — "Now you can talk to readers."
-      Visit Community / Try texting now / Not now
-   2. Build updates — four cards: 51 new books, Listen + search,
-      the chapter/reader/Reading Room fixes, and the Case File Kit order card.
-   Everything is dismissible. "Not now" moves to the next pop-up;
-   the X closes the whole sequence. Never shows during onboarding.
+   Build 436 · in-app pop-up (home page, once)
+   ONE carousel with every new feature in plain sight:
+   51 new books · Listen page + player + search · Reading Room ·
+   finder · private messages · fixes · Case File Kit.
+   The seen flag is saved the moment it opens, so a refresh,
+   back button or closed tab never shows it again.
    ============================================================ */
 (function () {
   "use strict";
   if (window.top !== window) return;
-  var BUILD = String(window.TSB_BUILD || "436");
+  var BUILD = String(window.TSB_BUILD || "438");
   var KEY = "tsb_v435_popups_seen";
   function seen() { try { return localStorage.getItem(KEY); } catch (e) { return "1"; } }
   function mark() { try { localStorage.setItem(KEY, BUILD); } catch (e) {} }
@@ -30,6 +28,7 @@
     return [
       {
         kicker: "Reading Room · now open",
+        cta: { href: "commons.html", label: "Open the Reading Room" },
         art: '<div class="v435p__chat">' +
           '<div class="v435p__row"><span class="v435p__ava">M</span><div class="v435p__bub"><i>Meera · just now</i>Reading The 48 Laws of Power — law 1 hit hard today.</div></div>' +
           '<div class="v435p__row v435p__row--me"><span class="v435p__ava v435p__ava--b">J</span><div class="v435p__bub"><i>You · just now</i>Same. That first lesson is a mirror.</div></div>' +
@@ -37,10 +36,11 @@
           "</div>",
         title: "Now you can talk to readers, live.",
         text: "The Reading Room is open. Join the room, talk about the book you are reading, and meet people who read like you. Share a line, a voice note or a book pick.",
-        list: ["One room for every reader, live right now", "Send text, voice notes or a book pick", "Your name and avatar appear, never your private ID"]
+        list: ["One room for every reader, live right now", "Send text, voice notes or a book pick", "Like any message · reply to anyone in one tap"]
       },
       {
         kicker: "Find your people",
+        cta: { href: "stories.html?tab=people", label: "Find readers" },
         art: '<div class="v435p__art--paper" style="display:flex;flex-direction:column;gap:9px">' +
           '<div class="v435p__search">🔍 <span>Search Meera or @meera</span></div>' +
           '<div class="v435p__who"><span class="v435p__ava">M</span><span><b>Meera Nair</b><small>@meera · 7 lessons read</small></span><span class="v435p__whobtn">Message</span></div>' +
@@ -51,84 +51,91 @@
         list: ["Finder sits at the top of the Reading Room", "Open any profile with the same name, photo and @username you saw", "One tap to start a private chat"]
       },
       {
-        kicker: "Messages & stories",
+        kicker: "Private messages",
+        cta: { href: "dm.html", label: "Open Messages" },
         art: '<div class="v435p__chat">' +
           '<div class="v435p__row"><span class="v435p__ava">M</span><div class="v435p__bub"><i>Meera</i>Started a 10-page night habit. Slept better all week.</div></div>' +
           '<div class="v435p__row v435p__row--me"><span class="v435p__ava v435p__ava--b">J</span><div class="v435p__bub"><i>You · ✓✓ saved</i>That is a small win. Post it to Stories?</div></div>' +
           "</div>",
         title: "Text privately. Reply in public.",
-        text: "Private messages save as you type and send the moment you tap. In the room, reply to any reader and your message starts with their name.",
-        list: ["Messages save on this phone and sync when you sign in", "Reply to anyone in the room in one tap", "Drafts and threads stay when you come back"]
+        text: "Private messages save as you type and send the moment you tap. Your old chats stay on the Messages page, and unread messages never get lost.",
+        list: ["Messages save on this phone and sync when you sign in", "Every chat you started stays in Messages", "Drafts and threads stay when you come back"]
       }
     ];
   }
   function updateSlides() {
-    var c1 = "assets/covers/435/" + "enlightenment-now.svg";
-    var c2 = "assets/covers/435/" + "are-we-smart-enough.svg";
-    var c3 = "assets/covers/435/" + "debt-first-5000-years.svg";
+    var c1 = "assets/covers/438/100m-lost-chapters.svg";
+    var c2 = "assets/covers/438/1-page-marketing-plan.svg";
+    var c3 = "assets/covers/438/behave.svg";
     return [
       {
         update: true,
-        kicker: "What's new · Build " + BUILD + " · 1 / 4",
-        art: '<span class="v435p__stat">51</span><span class="v435p__statlabel">new titles · 904 on the shelf</span>' +
+        kicker: "What's new · Build " + BUILD,
+        cta: { href: "home.html#library", label: "Browse the 46 new books" },
+        art: '<span class="v435p__stat">46</span><span class="v435p__statlabel">new books · 950 on the shelf · 7,063 lessons</span>' +
           '<div class="v435p__stack">' +
-            '<div class="v435p__cover"><img src="' + c1 + '" alt="" loading="lazy"></div>' +
-            '<div class="v435p__cover"><img src="' + c2 + '" alt="" loading="lazy"></div>' +
-            '<div class="v435p__cover"><img src="' + c3 + '" alt="" loading="lazy"></div>' +
+            '<div class="v435p__cover"><img src="' + c1 + '" alt="$100M Lost Chapters cover" loading="lazy"></div>' +
+            '<div class="v435p__cover"><img src="' + c2 + '" alt="The 1-Page Marketing Plan cover" loading="lazy"></div>' +
+            '<div class="v435p__cover"><img src="' + c3 + '" alt="Behave cover" loading="lazy"></div>' +
           "</div>" +
-          '<div class="v435p__chips" style="margin-top:12px"><span class="v435p__chip">904 titles</span><span class="v435p__chip">706 autopsies</span><span class="v435p__chip">Full lessons on every new book</span></div>',
-        title: "51 new books joined the shelf.",
-        text: "The library now holds 904 titles. Every new book comes with a full summary, six or more lessons, examples and one action step. Search finds them even when you type extra words.",
-        list: ["904 titles and 706 Graveyard autopsies", "Fresh covers for all 51 new books", "Scanner data updated for every title"]
+          '<div class="v435p__chips" style="margin-top:12px"><span class="v435p__chip">950 titles</span><span class="v435p__chip">712 autopsies</span><span class="v435p__chip">New covers</span></div>',
+        title: "46 new books joined the shelf.",
+        text: "The library now holds 950 titles. Every new book comes with a full summary, real examples and one action step, plus its own cover.",
+        list: ["950 titles and 7,063 lessons", "Fresh covers for all 46 new books", "Graveyard grows to 712 case files"]
       },
       {
         update: true,
-        kicker: "What's new · Build " + BUILD + " · 2 / 4",
-        art: '<div class="v435p__art--paper" style="display:flex;flex-direction:column;gap:9px">' +
-          '<div class="v435p__search">🔍 <span>concise 48 Laws of Power</span></div>' +
-          '<div class="v435p__wave" aria-hidden="true"><i style="height:35%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:45%"></i></div>' +
+        kicker: "Local languages · 16,920 new pages",
+        cta: { href: "/book/atomic-habits/hi/", label: "See a Hindi edition" },
+        art: '<div class="v435p__art--paper" style="display:flex;flex-direction:column;gap:10px;align-items:center">' +
+          '<span style="font:800 11px/1 \'Space Grotesk\',sans-serif;letter-spacing:.5px;text-transform:uppercase">Atomic Habits · summary in</span>' +
+          '<div class="v435p__langrow"><span class="v435p__lang">हिन्दी</span><span class="v435p__lang">Hinglish</span><span class="v435p__lang">தமிழ்</span><span class="v435p__lang">తెలుగు</span><span class="v435p__lang">বাংলা</span><span class="v435p__lang">मराठी</span></div>' +
+          '<div class="v435p__langrow"><span class="v435p__lang">Español</span><span class="v435p__lang">Português</span><span class="v435p__lang">Français</span><span class="v435p__lang">Deutsch</span><span class="v435p__lang">日本語</span><span class="v435p__lang">中文</span></div>' +
           "</div>",
-        title: "A calmer Listen page. A search that listens.",
-        text: "The Listen page has a new deck and six mood shelves near the top. Search now ignores filler words, so extra words still find the right book. The Reading Room has replies, a finder and saved drafts.",
-        list: ["Listen: mood shelves, deck and player at the top", "Search: filler words no longer hide a book", "Reading Room: finder, replies and drafts"]
+        title: "Every book now speaks your language.",
+        text: "16,920 localized book pages: 23 languages and Hinglish. Each page has the translated summary, key lessons, an interactive 5-step checklist and answers to common questions.",
+        list: ["Clean links like /book/atomic-habits/hi/", "5-step checklist saved on your device", "Every edition links to all other languages"]
       },
       {
         update: true,
-        kicker: "Fixes · Build " + BUILD + " · 3 / 4",
-        art: '<div class="v435p__art--paper" style="display:flex;flex-direction:column;gap:9px">' +
-          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif;color:inherit"><span aria-hidden="true">✓</span><span>Every chapter opens with its full lesson text</span></div>' +
-          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif;color:inherit"><span aria-hidden="true">✓</span><span>Select text in the reader without turning the page</span></div>' +
-          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif;color:inherit"><span aria-hidden="true">✓</span><span>Like any message in the Reading Room</span></div>' +
-          "</div>",
-        title: "Small fixes that change the feel.",
-        text: "Book pages now show the real lesson text at once, with no waiting note. In the reader you can select and copy text without a page turn. In the Reading Room you can like any message.",
-        list: ["Books: full lesson text loads straight away", "Reader: selecting text never flips the page", "Reading Room: tap Like on any message", "Version 436 arrives on your next open"]
+        kicker: "The Graveyard · now 712 cases",
+        cta: { href: "graveyard.html", label: "Open the Graveyard" },
+        art: '<span class="v435p__stat">712</span><span class="v435p__statlabel">failure case files · 108 new write-ups</span>' +
+          '<div class="v435p__chips" style="margin-top:8px"><span class="v435p__chip">Tyco</span><span class="v435p__chip">WeWork</span><span class="v435p__chip">Quibi</span><span class="v435p__chip">Fortis</span><span class="v435p__chip">Cendant</span><span class="v435p__chip">Kodak</span></div>',
+        title: "Why did they fail? 108 new answers.",
+        text: "Tyco, WeWork, Quibi, Fortis, Cendant and more. Each case page tells the story, the fatal mistake, the lesson, the warning signs and the antidote book.",
+        list: ["712 case files · every page 600+ words", "Answers searches like 'why did Tyco fail'", "Each case links straight to its antidote book"]
       },
       {
         update: true,
-        kicker: "Case File Kit · now you can order · 4 / 4",
-        art: '<div class="v435p__art--gold">' +
-          '<span class="v435p__stat" style="font-size:44px">₹129</span><span class="v435p__statlabel">from · Kit One · Android within 5 km</span>' +
-          '<div class="v435p__kits">' +
-            '<div class="v435p__kit"><b>Kit One · Who Killed NovaChai?</b><span>₹129 / ₹159</span></div>' +
-            '<div class="v435p__kit"><b>Kit Two · Who Killed Loom &amp; Lark?</b><span>₹199 / ₹229</span></div>' +
-          "</div>" +
+        kicker: "Feel · Build " + BUILD,
+        art: '<div class="v435p__art--paper" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' +
+          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif"><span>✓</span><span>Light haptic feedback on buttons, tabs and cards</span></div>' +
+          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif"><span>✓</span><span>Book pills on one clean line · Graveyard sort fits the screen</span></div>' +
+          '<div style="display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.4 \'Space Grotesk\',sans-serif"><span>✓</span><span>Photo and reading minutes stay saved on weak networks</span></div>' +
           "</div>",
-        title: "Order your Case File Kit.",
-        text: "Pick Kit One or Kit Two. The full PDF reaches your WhatsApp tonight, and the printed box follows in 5–10 days. Pay by UPI or cash on delivery.",
-        list: ["Phone edition and distance detected for you", "UPI or Cash on Delivery · cancel within 24 hours", "Order updates and support on WhatsApp"],
-        kit: true
+        title: "It answers when you tap.",
+        text: "Buttons, tabs and cards now give a short, light vibration. The book pills sit on one line, the Graveyard sort bar no longer cuts off, and your photo and reading time stay safe when the network drops.",
+        list: ["Light haptics on buttons, tabs and cards", "Profile photo stays visible in You and the header", "Reading minutes save every 5 seconds and survive weak networks"]
       }
     ];
+  }
+  function allSlides() {
+    var u = updateSlides(), c = communitySlides();
+    /* new books, languages, graveyard, community, then the feel fixes */
+    return [u[0], u[1], u[2], c[0], c[1], c[2], u[3]];
   }
 
   /* ---------- carousel engine ---------- */
   function openCarousel(opts) {
     if (document.getElementById("v435p")) return;
     var slides = opts.slides, idx = 0;
+    /* seen the moment it is shown: refresh / back / closed tab never repeats it */
+    mark();
+    try { localStorage.setItem(KEY, BUILD); } catch (e) {}
     var w = document.createElement("div");
     w.id = "v435p"; w.className = "v435p";
-    var html = '<div class="v435p__bg" data-close></div><div class="v435p__card" role="dialog" aria-modal="true" aria-label="' + esc(opts.label) + '">' +
+    var html = '<div class="v435p__bg" data-done></div><div class="v435p__card" role="dialog" aria-modal="true" aria-label="' + esc(opts.label) + '">' +
       '<div class="v435p__grab" aria-hidden="true"></div>' +
       '<div class="v435p__bar"><span class="v435p__kick" id="v435pKick"></span><button type="button" class="v435p__x" data-close aria-label="Close">✕</button></div>' +
       '<div class="v435p__stage"><div class="v435p__track" id="v435pTrack">';
@@ -155,30 +162,26 @@
 
     function paint() {
       track.style.transform = "translateX(" + (-idx * 100) + "%)";
-      kick.textContent = slides[idx].kicker || "";
+      var s = slides[idx];
+      kick.textContent = (s.kicker || "") + " · " + (idx + 1) + " / " + slides.length;
       dotsEl.querySelectorAll(".v435p__dot").forEach(function (d, i) {
         d.classList.toggle("is-on", i === idx);
         d.setAttribute("aria-current", i === idx ? "true" : "false");
       });
-      var s = slides[idx];
       var f = "";
-      if (opts.mode === "community") {
-        f = '<div class="v435p__ctas">' +
-          '<a class="v435p__btn v435p__btn--go" href="commons.html" data-done>Visit Community <span class="v435p__arrow">→</span></a>' +
-          '<a class="v435p__btn v435p__btn--ghost" href="dm.html" data-done>Try texting now</a>' +
-          "</div>";
-        if (idx < slides.length - 1) f += '<button type="button" class="v435p__later" id="v435pNext">Next · ' + (idx + 2) + " of " + slides.length + " →</button>";
-        else f += '<button type="button" class="v435p__later" id="v435pNotNow">Not now · see what\'s new →</button>';
-      } else if (s.kit) {
+      if (s.kit) {
         f = '<div class="v435p__ctas">' +
           '<a class="v435p__btn v435p__btn--go" href="kit.html" data-done>Order your Kit <span class="v435p__arrow">→</span></a>' +
           '<button type="button" class="v435p__btn v435p__btn--ghost" data-close>Keep reading</button>' +
           "</div>";
       } else {
-        f = '<div class="v435p__ctas">' +
-          '<button type="button" class="v435p__btn v435p__btn--dark" id="v435pNext">Next <span class="v435p__arrow">→</span></button>' +
-          '<button type="button" class="v435p__btn v435p__btn--ghost" data-close>Skip</button>' +
-          "</div>";
+        var next = idx < slides.length - 1
+          ? '<button type="button" class="v435p__btn v435p__btn--dark" id="v435pNext">Next · ' + (idx + 2) + " of " + slides.length + ' <span class="v435p__arrow">→</span></button>'
+          : '<button type="button" class="v435p__btn v435p__btn--dark" data-close>Done</button>';
+        var ghost = s.cta
+          ? '<a class="v435p__btn v435p__btn--ghost" href="' + esc(s.cta.href) + '" data-done>' + esc(s.cta.label) + "</a>"
+          : '<button type="button" class="v435p__btn v435p__btn--ghost" data-close>Skip</button>';
+        f = '<div class="v435p__ctas">' + next + ghost + "</div>";
       }
       foot.innerHTML = f;
     }
@@ -191,7 +194,7 @@
       w.classList.remove("is-on");
       document.body.classList.remove("v435p-lock");
       document.removeEventListener("keydown", onKey);
-      setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 320);
+      if (w.parentNode) w.parentNode.removeChild(w);
       if (opts.onClosed) opts.onClosed(markSeen !== false);
     }
     function onKey(e) {
@@ -200,12 +203,11 @@
       if (e.key === "ArrowLeft" && idx > 0) go(idx - 1);
     }
     w.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-close],[data-done],#v435pNext,#v435pNotNow,[data-dot]") : null;
+      var t = e.target.closest ? e.target.closest("[data-close],[data-done],#v435pNext,[data-dot]") : null;
       if (!t) return;
       if (t.hasAttribute("data-close")) { close(); return; }
-      if (t.hasAttribute("data-done")) { mark(); return; } /* link navigates */
+      if (t.hasAttribute("data-done")) { mark(); if (t.classList.contains("v435p__bg")) { close(); return; } return; } /* link navigates */
       if (t.id === "v435pNext") { go(idx + 1); return; }
-      if (t.id === "v435pNotNow") { mark(); close(true); if (opts.onSkip) opts.onSkip(); return; }
       if (t.hasAttribute("data-dot")) { go(Number(t.getAttribute("data-dot")) || 0); }
     });
     document.addEventListener("keydown", onKey);
@@ -226,24 +228,16 @@
   }
 
   function startSequence() {
-    if (seen() === BUILD || document.getElementById("v435p")) return;
-    /* 1 · Reading Room carousel */
+    if (document.getElementById("v435p")) return;
     openCarousel({
-      mode: "community",
-      label: "The Reading Room is now open",
-      slides: communitySlides(),
-      /* "Not now" continues to the update cards; the X stops the flow. */
-      onSkip: function () { setTimeout(showUpdates, 380); }
-    });
-  }
-  function showUpdates() {
-    openCarousel({
-      mode: "updates",
       label: "What is new in Build " + BUILD,
-      slides: updateSlides(),
+      slides: allSlides(),
       onClosed: function () { mark(); }
     });
   }
+
+  /* a refresh, back press or app switch while it is open still counts as seen */
+  try { window.addEventListener("pagehide", mark); } catch (e) {}
 
   function boot() {
     if (seen() === BUILD) return;

@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=436" as="style"><link rel="preload" href="css/film.css?v=436" as="style"><link rel="preload" href="css/film2.css?v=436" as="style"><link rel="preload" href="css/desktop-v336.css?v=436" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=438" as="style"><link rel="preload" href="css/film.css?v=438" as="style"><link rel="preload" href="css/film2.css?v=438" as="style"><link rel="preload" href="css/desktop-v336.css?v=438" as="style">
 <!--/tsb-pre-->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
     <meta property="og:title" content="Reader profile, TheSmallBook">
   <meta property="og:description" content="Stories, followers and the shelf of a TheSmallBook reader.">
-  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=436">
+  <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png?v=438">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://thesmallbook.in/profile.html">
@@ -50,22 +50,22 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-  <link rel="stylesheet" href="css/style.css?v=436">
+  <link rel="stylesheet" href="css/style.css?v=438">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/film.css?v=436">
-  <link rel="stylesheet" href="css/film2.css?v=436">
-  <link rel="stylesheet" href="css/desktop-v336.css?v=436">
-<script src="js/tsb-store.js?v=436"></script>
-  <script src="js/telemetry.js?v=436"></script>
-  <script src="js/inapp-select.js?v=436" defer></script>
-<script src="js/motion-344.js?v=436" defer></script>
+  <link rel="stylesheet" href="css/film.css?v=438">
+  <link rel="stylesheet" href="css/film2.css?v=438">
+  <link rel="stylesheet" href="css/desktop-v336.css?v=438">
+<script src="js/tsb-store.js?v=438"></script>
+  <script src="js/telemetry.js?v=438"></script>
+  <script src="js/inapp-select.js?v=438" defer></script>
+<script src="js/motion-344.js?v=438" defer></script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Profile, TheSmallBook Community">
   <meta name="twitter:description" content="A TheSmallBook community profile, posts, followers and activity.">
-  <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png?v=436">
+  <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png?v=438">
 </head>
 <body class="cmpage">
 
@@ -76,15 +76,15 @@ setTimeout(ready,20000);
     </div>
   </main>
 
-  <script src="./js/bootguard.js?v=436"></script>
-  <script src="js/prefs.js?v=436"></script>
-  <script src="js/lang.js?v=436"></script>
-  <script src="js/config.js?v=436"></script><script src="js/avatar.js?v=436"></script><script src="js/daylight.js?v=436"></script>
-  <script src="js/auth.js?v=436"></script>
-  <script src="js/sounds.js?v=436"></script>
-  <script src="js/founder.js?v=436"></script>
-  <script src="js/community.js?v=436"></script>
-  <script src="js/stories-seed.js?v=436"></script>
+  <script src="./js/bootguard.js?v=438"></script>
+  <script src="js/prefs.js?v=438"></script>
+  <script src="js/lang.js?v=438"></script>
+  <script src="js/config.js?v=438"></script><script src="js/avatar.js?v=438"></script><script src="js/daylight.js?v=438"></script>
+  <script src="js/auth.js?v=438"></script>
+  <script src="js/sounds.js?v=438"></script>
+  <script src="js/founder.js?v=438"></script>
+  <script src="js/community.js?v=438"></script>
+  <script src="js/stories-seed.js?v=438"></script>
   <script>
   (function () {
     "use strict";
@@ -200,7 +200,7 @@ setTimeout(ready,20000);
           '<div class="cm-profcard">' +
             avaHtml +
             '<div class="cm-profmain">' +
-              "<h1>" + C.esc(prof.name) + (C.isOfficial(pid) ? '<span class="cm-vtick">✔</span><span class="cm-founding">FOUNDING</span>' : "") + (mine && window.TSB_GOLD && TSB_GOLD.isGold() && !C.isOfficial(pid) ? '<span class="cm-goldtag">GOLD</span>' : "") + (mine ? " <i>(you)</i>" : "") + "</h1>" +
+              "<h1>" + C.esc(prof.name) + (C.isOfficial(pid) ? '<span class="cm-vtick">✔</span><span class="cm-founding">FOUNDING</span>' : "") + (mine && window.TSB_GOLD && TSB_GOLD.isGold() && !C.isOfficial(pid) ? '<span class="cm-goldtag">GOLD</span>' : "") + (mine ? ' <i style="margin-left:5px">(you)</i>' : "") + "</h1>" +
               (handle ? '<span class="cm-idchip">@' + handle + "</span>" : "") +
               (prof.bio ? '<p class="cm-bio">' + C.esc(prof.bio) + "</p>" : "") +
               (lkArr.length ? '<div class="cm-linksrow">' + lkArr.map(function (l) {
@@ -615,18 +615,18 @@ setTimeout(ready,20000);
     boot();
   })();
   </script>
-  <script src="js/podcast-data.js?v=436"></script>
-  <script src="js/audioplayer.js?v=436"></script>
-  <script src="js/listen-meter.js?v=436" defer></script>
-  <script src="js/bar.js?v=436" defer></script>
-  <script src="js/soft-motion.js?v=436" defer></script>
-  <script src="js/gate.js?v=436" defer></script>
-  <script src="js/trial.js?v=436" defer></script>
-  <script src="js/stt.js?v=436"></script>
-  <script src="js/film.js?v=436" defer></script>
-  <script src="js/film2.js?v=436" defer></script>
-<script src="js/pip-mind.js?v=436" defer></script>
-<script src="js/pip-ui.js?v=436" defer></script>
-<script src="js/visit.js?v=436" defer></script>
+  <script src="js/podcast-data.js?v=438"></script>
+  <script src="js/audioplayer.js?v=438"></script>
+  <script src="js/listen-meter.js?v=438" defer></script>
+  <script src="js/bar.js?v=438" defer></script>
+  <script src="js/soft-motion.js?v=438" defer></script>
+  <script src="js/gate.js?v=438" defer></script>
+  <script src="js/trial.js?v=438" defer></script>
+  <script src="js/stt.js?v=438"></script>
+  <script src="js/film.js?v=438" defer></script>
+  <script src="js/film2.js?v=438" defer></script>
+<script src="js/pip-mind.js?v=438" defer></script>
+<script src="js/pip-ui.js?v=438" defer></script>
+<script src="js/visit.js?v=438" defer></script>
 </body>
 </html>

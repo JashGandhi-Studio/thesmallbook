@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-  <!--tsb-pre--><link rel="preload" href="css/style.css?v=436" as="style"><link rel="preload" href="css/film.css?v=436" as="style"><link rel="preload" href="css/film2.css?v=436" as="style"><link rel="preload" href="css/desktop-v336.css?v=436" as="style">
+  <!--tsb-pre--><link rel="preload" href="css/style.css?v=438" as="style"><link rel="preload" href="css/film.css?v=438" as="style"><link rel="preload" href="css/film2.css?v=438" as="style"><link rel="preload" href="css/desktop-v336.css?v=438" as="style">
 <!--/tsb-pre-->
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -40,10 +40,10 @@ window.TSB_SHELL={ready:ready,page:p};
 addEventListener("load",function(){setTimeout(ready,1200)});
 setTimeout(ready,20000);
 }catch(e){try{document.documentElement.classList.remove("tsb-boot")}catch(x){}}})();</script><!--/tsb-shell-->
-<link rel="stylesheet" href="css/style.css?v=436">
-<link rel="stylesheet" href="css/film.css?v=436">
-<link rel="stylesheet" href="css/film2.css?v=436">
-<link rel="stylesheet" href="css/desktop-v336.css?v=436">
+<link rel="stylesheet" href="css/style.css?v=438">
+<link rel="stylesheet" href="css/film.css?v=438">
+<link rel="stylesheet" href="css/film2.css?v=438">
+<link rel="stylesheet" href="css/desktop-v336.css?v=438">
 <style>
   :root{--kp-paper:#FBF7EE;--kp-ink:#16130F;--kp-yellow:#FFC800;--kp-card:#FFFDF8;--kp-line:#E7DFD0;--kp-muted:#6E6658}
   body{background:var(--kp-paper);color:var(--kp-ink)}
@@ -253,6 +253,13 @@ setTimeout(ready,20000);
 @keyframes ksFill{0%{width:0}70%,100%{width:calc(100% - 28px)}}
 .ks-deliv ol{margin:6px 0 2px 1.05em;font:500 12px/1.6 'Space Grotesk',sans-serif;color:#3d382e;padding:0}
 @media (prefers-reduced-motion:reduce){.kb-float,.ks-track .run,.ks-track .fill{animation:none}.kb-lid{transition:none}}
+/* v438: open packs lift in front of the box face, so their titles and buttons stay visible */
+.kb-scene.open .k3-pack.p1{transform:translateZ(88px) translateY(-114px) rotate(-3deg)}
+.kb-scene.open .k3-pack.p2{transform:translateZ(88px) translateY(-114px) rotate(3deg)}
+.k3-pack h4{white-space:normal;overflow-wrap:break-word}
+.k3-pack .cta{white-space:normal;text-align:center;font-size:9px;line-height:1.15;padding:4px 6px}
+.ks-pack{display:flex;flex-direction:column}
+.ks-pack button{margin-top:auto}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"TheSmallBook Case File Kit","description":"Two printed murder investigations. Each kit: fifteen documents, one audio exhibit, a red-string case board, a sealed verdict envelope and the full PDF tonight.","brand":{"@type":"Brand","name":"TheSmallBook"},"offers":{"@type":"Offer","url":"https://thesmallbook.in/kit.html","priceCurrency":"INR","price":"129","availability":"https://schema.org/InStock"}}</script>
   <meta name="twitter:card" content="summary_large_image">
@@ -494,9 +501,9 @@ setTimeout(ready,20000);
     <p class="kit-note" style="text-align:center;margin-top:22px">© 2026 TheSmallBook · <a href="casefile.html">Case 002</a> · <a href="graveyard.html">Case Museum</a> · <a href="about.html">About</a></p>
   </main>
 
-  <script src="js/bootguard.js?v=436"></script>
-  <script src="js/config.js?v=436"></script>
-  <script src="js/kit-order.js?v=436"></script>
+  <script src="js/bootguard.js?v=438"></script>
+  <script src="js/config.js?v=438"></script>
+  <script src="js/kit-order.js?v=438"></script>
   <script>
   (function () {
     var v = document.getElementById("kitIntro"), b = document.getElementById("kitIntroPlay");
@@ -510,10 +517,10 @@ setTimeout(ready,20000);
     v.addEventListener("ended", function () { b.classList.remove("off"); v.controls = false; });
   })();
   </script>
-  <script src="js/audioplayer.js?v=436" defer></script>
-  <script src="js/listen-meter.js?v=436" defer></script>
-  <script src="js/film.js?v=436" defer></script>
-  <script src="js/film2.js?v=436" defer></script>
-  <script src="js/visit.js?v=436" defer></script>
+  <script src="js/audioplayer.js?v=438" defer></script>
+  <script src="js/listen-meter.js?v=438" defer></script>
+  <script src="js/film.js?v=438" defer></script>
+  <script src="js/film2.js?v=438" defer></script>
+  <script src="js/visit.js?v=438" defer></script>
 </body>
 </html>

@@ -12,6 +12,39 @@
 (function () {
   "use strict";
   if (window.TSB_FILM) return;
+
+  /* ---------- v438: tactile feedback on every real tap ---------- */
+  (function haptics() {
+    if (window.__tsbHaptic) return;
+    window.__tsbHaptic = true;
+    var last = 0;
+    function allowed() { try { return localStorage.getItem("tsb_haptics") !== "off"; } catch (e) { return true; } }
+    function buzz(ms) {
+      try {
+        if (!allowed() || !navigator.vibrate) return;
+        var t = Date.now(); if (t - last < 45) return; last = t;
+        navigator.vibrate(ms || 9);
+      } catch (e) {}
+    }
+    window.TSB_HAPTIC = buzz;
+    /* v438: only real controls answer with a pulse - buttons, tabs, chips and
+       cards. Plain text links stay quiet, so the phone does not buzz on every tap. */
+    var SEL = 'button,[role="button"],.tsb-bar__item,.gy-chip,.gy-tool,.gy-row,.gy-card,.gy-sort button,.fb-chip,.fg-plan,.fg-cta,.fb-cta,.f-btn,.bcard,.hubcard,.nt-entry,.k3-pack,.ks-pack,.v435p__btn,.v435p__dot,.v435p__x,.v435p__chip,.v435p__lang,.chip,.ftab,.gy-today,.gy-plan,.lib-card,.story-card,.dm-row';
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" || !e.target || !e.target.closest) return;
+      var el = e.target.closest(SEL);
+      if (!el || el.disabled || el.getAttribute("aria-disabled") === "true") return;
+      window.__tsbPointerHaptic = 1;
+      setTimeout(function () { window.__tsbPointerHaptic = 0; }, 650);
+      buzz(9);
+    }, { passive: true });
+    document.addEventListener("click", function (e) {
+      if (window.__tsbPointerHaptic) return; /* the press already answered */
+      if (!e.target || !e.target.closest) return;
+      var el = e.target.closest(SEL);
+      if (el && !el.disabled) buzz(9);
+    }, { passive: true });
+  })();
   var root = document.documentElement;
   root.classList.add("film");
   var page = (location.pathname.split("/").pop() || "home.html").toLowerCase();
@@ -1219,7 +1252,7 @@
         !/reader\.html/.test(location.pathname) &&
         !document.getElementById("tsbBar") && !document.querySelector('script[src*="bar.js"]')) {
       var bs = document.createElement("script");
-      bs.src = "js/bar.js?v=436";
+      bs.src = "js/bar.js?v=438";
       bs.defer = true;
       document.body.appendChild(bs);
     }

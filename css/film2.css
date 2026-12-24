@@ -28,6 +28,7 @@ html.dark .f-txcard__bar { background: rgba(255, 255, 255, .1); }
 .ft-mp__seal { position: absolute; right: 18px; top: 16px; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .35)); animation: fSeal 3.2s ease-in-out infinite; }
 @keyframes fSeal { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-2px); } }
 .ft-mp__q--tease { margin-top: 18px !important; padding-right: 54px; font: 500 23px/1.22 var(--f-serif) !important; font-style: normal !important; }
+.ft-mp--seal .ft-mp__q--tease { display: -webkit-box !important; -webkit-line-clamp: 3 !important; -webkit-box-orient: vertical !important; white-space: normal !important; overflow: hidden !important; box-sizing: border-box; }
 .ft-mp__q--tease span { font-style: italic; color: var(--f-gold, #E9C46A); }
 .ft-mp__open { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: #FFC800; color: #16130F; font: 700 14px var(--f-sans); box-shadow: 0 8px 18px -8px rgba(255, 200, 0, .7); }
 .ft-mp--seal .ft-mp__b { padding: 18px 20px 16px; display: flex; flex-direction: column; }

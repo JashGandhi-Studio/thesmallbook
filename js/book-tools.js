@@ -313,7 +313,47 @@
     ".csi__card p{font-size:10.5px;line-height:1.45;margin:0;color:var(--ink);opacity:.9}" +
     ".csi__card{padding:0 0 0 3mm;border-left:2.5px solid var(--a)}" +
     ".csi__foot{font-size:8.5px;letter-spacing:.6px;margin-top:5mm;opacity:.55;text-align:right}" +
-    "@media print{.csr,.csi{max-width:none;min-height:297mm}}";
+    "@page{size:A4 portrait;margin:0}" +
+    "@media print{" +
+    "html,body{margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;height:auto!important;min-height:0!important}" +
+    "body.tsb-printing{display:block!important;width:auto!important;max-width:none!important;grid-template-columns:none!important}" +
+    "body.tsb-printing>*:not(#tsbCheat){display:none!important}" +
+    "body.tsb-printing #tsbCheat{position:static!important;inset:auto!important;display:block!important;overflow:visible!important;height:auto!important;width:210mm!important;margin:0!important}" +
+    ".csr,.csi{max-width:none!important;min-height:0!important;width:177.9mm!important;height:251.6mm!important;zoom:1.18;box-sizing:border-box!important;overflow:hidden!important;break-inside:avoid;page-break-inside:avoid;page-break-after:avoid}" +
+    ".csr{padding:9mm 9mm!important}" +
+    ".csr__head{margin-bottom:3mm!important}" +
+    ".csr__t{font-size:27px!important}" +
+    ".csr__pill{margin-top:4px!important;padding:2px 12px!important;font-size:12px!important}" +
+    ".csr__tag{max-width:42mm!important;margin-top:-8mm!important;padding:5px 8px!important;font-size:10.5px!important}" +
+    ".csr__cols{gap:4mm!important}" +
+    ".csr__cover{max-width:50mm!important;margin-bottom:2mm!important}" +
+    ".csr__box{padding:3mm 3.5mm!important;margin-bottom:2.2mm!important;break-inside:avoid;page-break-inside:avoid}" +
+    ".csr__h{font-size:10.5px!important;margin-bottom:1.8mm!important}" +
+    ".csr__row{font-size:12px!important;margin-bottom:1.2mm!important}" +
+    ".csr__row b{font-size:10.5px!important;min-width:15mm!important}" +
+    ".csr__txt{font-size:11.5px!important;line-height:1.42!important}" +
+    ".csr__quote{font-size:12px!important;line-height:1.38!important}" +
+    ".csr__ul li{font-size:11px!important;line-height:1.32!important;margin-bottom:1.1mm!important;padding-left:4.5mm!important}" +
+    ".csr__ul li:before{top:4px!important;width:6px!important;height:6px!important}" +
+    ".csr__stars{font-size:14px!important}" +
+    ".csr__rec{font-size:12.5px!important;line-height:1.35!important}" +
+    ".csr__rec b{font-size:10.5px!important;margin-bottom:1mm!important}" +
+    ".csr__foot{margin-top:2mm!important;font-size:8px!important}" +
+    ".csr div[style*='margin-top:3mm']{margin-top:2mm!important;font-size:10.5px!important}" +
+    ".csi{padding:9mm 8mm!important}" +
+    ".csi__top{margin-bottom:3mm!important;gap:4mm!important}" +
+    ".csi__t{font-size:21px!important;max-width:118mm!important}" +
+    ".csi__q{font-size:11px!important;line-height:1.38!important}" +
+    ".csi__intro{font-size:10.5px!important;margin-bottom:3.5mm!important;line-height:1.42!important}" +
+    ".csi__grid{gap:4mm!important}" +
+    ".csi__col{gap:3mm!important}" +
+    ".csi__cover{max-width:48mm!important}" +
+    ".csi__card{padding-left:2.5mm!important}" +
+    ".csi__card b{font-size:10.5px!important;margin-bottom:1mm!important}" +
+    ".csi__card p{font-size:9.6px!important;line-height:1.36!important}" +
+    ".csi__n{width:19px!important;height:19px!important;font-size:10px!important;margin-bottom:1.4mm!important}" +
+    ".csi__foot{margin-top:3mm!important;font-size:8px!important}" +
+    "}";
 
   /* ============================================================
      OPTION 1 · BOOK REVIEW JOURNAL

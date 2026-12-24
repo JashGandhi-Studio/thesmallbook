@@ -194,7 +194,7 @@
   try {
     if (!window.__TSB_LIVELY && !document.querySelector('script[data-lively]')) {
       var liv = document.createElement("script");
-      liv.src = "/js/lively.js?v=436"; liv.defer = true; liv.setAttribute("data-lively", "1");
+      liv.src = "/js/lively.js?v=438"; liv.defer = true; liv.setAttribute("data-lively", "1");
       document.head.appendChild(liv);
     }
   } catch (eLiv) {}

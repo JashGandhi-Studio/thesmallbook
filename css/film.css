@@ -516,7 +516,8 @@ html.fv-listen .pc-browse, html.fv-listen .pc-more, html.fv-listen .pc-ab__more 
 html.fv-listen footer.footer { background: none !important; border: 0 !important; }
 html.film .tsb-player { border: 0 !important; border-radius: 22px !important; background: rgba(255, 255, 255, .92) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 18px 40px -14px rgba(40, 28, 10, .35) !important; font-family: var(--f-sans) !important; }
 html.film.dark .tsb-player { background: rgba(31, 27, 22, .94) !important; }
-html.fv-gold body { background: #0E0C09 !important; color: #EFE6D3 !important; }
+html.fv-gold, html.fv-gold body { background: #0E0C09 !important; color: #EFE6D3 !important; }
+html.fv-gold { background: #0E0C09 !important; }
 html.fv-gold .nav { background: rgba(14, 12, 9, .86) !important; border-bottom-color: rgba(233, 196, 106, .12) !important; }
 html.fv-gold .nav .btn { background: #1B1712 !important; color: #EFE6D3 !important; }
 html.fv-gold .logo, html.fv-gold .logo span { color: #FFF3CC !important; }
@@ -602,7 +603,7 @@ html.fv-book .bookhero__badges { display: block !important; margin: 14px 0 0 !im
 html.fv-book .fb-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 4px; }
 html.fv-book .fb-chips::-webkit-scrollbar { display: none; }
 html.fv-book .fb-chip { flex: none; height: 32px; padding: 0 13px; border-radius: 999px; background: var(--f-card); border: 1.5px solid var(--f-line); color: var(--f-ink2); font: 600 12.5px/29px var(--f-sans); white-space: nowrap; box-shadow: none; }
-html.fv-book .fb-chip--lang { cursor: pointer; font-family: var(--f-sans), "Noto Sans Devanagari", sans-serif; }
+html.fv-book .fb-chip--lang { cursor: pointer; display: inline-flex; align-items: center; line-height: 1; padding: 0 14px; overflow: visible !important; font-family: var(--f-sans), "Noto Sans Devanagari", sans-serif; }
 html.dark.fv-book .fb-chip { background: #221D17; border-color: rgba(255, 255, 255, .08); color: #CFC5B2; }
 html.fv-book .bookhero__cta-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; margin-top: 20px !important; }
 html.fv-book .fb-cta { height: 64px !important; min-height: 64px !important; border-radius: 20px !important; padding: 0 18px !important; justify-content: flex-start !important; gap: 12px !important; text-align: left !important; }
@@ -697,14 +698,14 @@ html.fv-gold .fg-list li { display: flex; align-items: center; gap: 12px; height
 html.fv-gold .fg-list em { margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(233, 196, 106, .5); font: 600 11px var(--f-sans); font-style: normal; color: var(--f-gold); }
 html.fv-gold .fg-c { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--f-gold); color: #0E0C09; display: flex; align-items: center; justify-content: center; }
 html.fv-gold .fg-c svg { width: 13px; height: 13px; }
-html.fv-gold .fg-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; animation: fUp .6s var(--f-out) both 1.1s; }
-html.fv-gold .fg-plan { position: relative; text-align: left; padding: 16px; border-radius: 24px; background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .1); color: #EFE6D3; cursor: pointer; font-family: var(--f-sans); transition: border-color .25s ease, background .25s ease, transform .16s var(--f-out); }
+html.fv-gold .fg-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; animation: fUp .6s var(--f-out) both 1.1s; }
+html.fv-gold .fg-plan { position: relative; min-width: 0; text-align: left; padding: 14px 12px; border-radius: 24px; background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .1); color: #EFE6D3; cursor: pointer; font-family: var(--f-sans); transition: border-color .25s ease, background .25s ease, transform .16s var(--f-out); }
 html.fv-gold .fg-plan.on { border-color: var(--f-gold); background: rgba(233, 196, 106, .1); }
-html.fv-gold .fg-plan small { display: block; font: 600 13px var(--f-sans); color: #A39A8A; }
-html.fv-gold .fg-plan b { display: block; margin-top: 6px; font: 500 34px/1.05 var(--f-serif); color: #FFF3CC; }
-html.fv-gold .fg-plan b span { font: 500 13px var(--f-sans); color: #A39A8A; }
-html.fv-gold .fg-plan i { display: block; margin-top: 6px; font: 600 12px var(--f-sans); font-style: normal; color: var(--f-gold); }
-html.fv-gold .fg-save { position: absolute; right: 12px; top: -12px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--f-gold); color: #0E0C09; display: flex; align-items: center; font: 700 11px var(--f-sans); letter-spacing: .06em; }
+html.fv-gold .fg-plan small { display: block; font: 600 13px var(--f-sans); color: #A39A8A; white-space: normal; }
+html.fv-gold .fg-plan b { display: block; margin-top: 6px; font: 500 clamp(25px, 7.4vw, 34px)/1.05 var(--f-serif); color: #FFF3CC; white-space: nowrap; }
+html.fv-gold .fg-plan b span { font: 500 12px var(--f-sans); color: #A39A8A; }
+html.fv-gold .fg-plan i { display: block; margin-top: 6px; font: 600 11px/1.3 var(--f-sans); font-style: normal; color: var(--f-gold); white-space: normal; }
+html.fv-gold .fg-save { position: absolute; right: 8px; top: -11px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--f-gold); color: #0E0C09; display: flex; align-items: center; font: 700 10px var(--f-sans); letter-spacing: .05em; }
 html.fv-gold .fg-cta { position: relative; overflow: hidden; width: 100%; height: 62px; border: 0; border-radius: 20px; background: linear-gradient(100deg, #D9AE4E, #F4D98C 50%, #D9AE4E); color: #0E0C09; font: 700 17px var(--f-sans); cursor: pointer; box-shadow: 0 18px 40px -18px rgba(233, 196, 106, .7); animation: fUp .6s var(--f-out) both 1.2s; transition: transform .16s var(--f-out); }
 html.fv-gold .fg-cta__t { position: relative; z-index: 1; }
 html.fv-gold .fg-shim { position: absolute; left: 0; top: 0; width: 80px; height: 100%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); animation: fgShim 3.2s ease-in-out infinite 1.8s; transform: translateX(-120px); }

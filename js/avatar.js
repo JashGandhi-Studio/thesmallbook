@@ -80,9 +80,13 @@
     fetch(URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id) + "&select=avatar_url", {
       headers: { apikey: ANON, Authorization: "Bearer " + session.access_token }
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
-      var u = rows && rows[0] && rows[0].avatar_url;
-      /* a photo removed in the cloud is removed here too */
-      if (u !== read()) write(u || fromSession);
+      /* v438: a failed or empty lookup must never erase the picture saved on
+         this device. Only a confirmed profile row with an empty avatar_url
+         removes it. */
+      if (!Array.isArray(rows) || !rows.length) return;
+      var u = rows[0] && rows[0].avatar_url;
+      if (u) { if (u !== read()) write(u); }
+      else if (!fromSession && read()) write("");
     }).catch(function () {});
   }
 

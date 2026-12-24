@@ -268,7 +268,7 @@
     /* v397: a page that is actually on screen is a page read. You > Your time
        counts it; this is the one event that timeline listens for. */
     try {
-      if (curPage > 0 && window.TSB_TIME && window.TSB_TIME.pageRead) window.TSB_TIME.pageRead(book.id);
+      if (window.TSB_TIME && window.TSB_TIME.pageRead) window.TSB_TIME.pageRead(book.id);
     } catch (eT) {}
     if (prevBtn) {
       prevBtn.style.display = 'inline-block';

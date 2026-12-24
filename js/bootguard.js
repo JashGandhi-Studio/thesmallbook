@@ -256,7 +256,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "436";
+  var BUILD = "438";
 window.TSB_BUILD = BUILD;   /* v322: every page knows its era - the tutorial replays once per era */
 
   /* v400: ONE place owns the version number.

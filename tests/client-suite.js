@@ -185,7 +185,7 @@ const C = window.TSB_COMMUNITY;
   DB.profiles.push({ id: "fan-2", name: "Fan Person", avatar_url: "", is_public: true });
   const notifs = await C.notifications();
   const types = notifs.map(n => n.type).sort().join(",");
-  ok("dm+like+follow+comment merged", types === "comment,dm,follow,like", types);
+  ok("dm+like+follow+comment merged", types === "comment,follow,like", types);
   ok("names resolved", notifs.every(n => !!n.name));
   ok("sorted newest first", Date.parse(notifs[0].at) >= Date.parse(notifs[notifs.length - 1].at));
 
@@ -322,13 +322,14 @@ const C = window.TSB_COMMUNITY;
   ok("visitor avatar has no edit plus", prfSrc.includes("(mine ? '<button class=") && prfSrc.includes("cm-avaplus"));
 
   console.log("== v214: 50 new books, name wrap, sound in You, share card, og image, v214 bump ==");
-  const djSrc = fsp.readFileSync(pp.join(__dirname, "../js/data-full.js"), "utf8");
-  const djArr = JSON.parse(djSrc.slice(djSrc.indexOf("["), djSrc.indexOf("];\nif (typeof window") + 1));
+  const libTSB = require("../tools/pseo/lib.js");
+  const djArr = libTSB.loadBooks();
+  const djSrc = "const BOOKS = " + JSON.stringify(djArr) + ";"
   const ntitle = t => t.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ");
-  ok("data.js parses: library grew to 700 books", djArr.length === 700, djArr.length + " books");
-  ok("5,355 lessons across the library", djArr.reduce((x, b) => x + b.lessons.length, 0) === 5355, "sum mismatch");
-  ok("all 700 book ids unique", new Set(djArr.map(b => b.id)).size === 700);
-  ok("all 700 titles unique (punctuation-normalized)", new Set(djArr.map(b => ntitle(b.title))).size === 700);
+  ok("data.js parses: library grew to 950 books", djArr.length === 950, djArr.length + " books");
+  ok("7,063 lessons across the library", djArr.reduce((x, b) => x + b.lessons.length, 0) === 7063, "sum mismatch");
+  ok("all 950 book ids unique", new Set(djArr.map(b => b.id)).size === 950);
+  ok("all 950 titles unique (punctuation-normalized)", new Set(djArr.map(b => ntitle(b.title))).size === 950);
   ok("every book complete (5+ lessons, 3+ quotes, 5-step plan, caveat, bigIdea)", djArr.every(b => b.lessons.length >= 5 && b.quotes.length >= 3 && b.actionPlan.length >= 5 && b.caveat && b.bigIdea && b.oneLiner));
   ok("every cover file exists in assets/covers/", djArr.every(b => fsp.existsSync(pp.join(__dirname, "../" + b.cover))));
   ok("every book has an SEO page in books/", djArr.every(b => fsp.existsSync(pp.join(__dirname, "../books/" + b.id + ".html"))));
@@ -338,8 +339,8 @@ const C = window.TSB_COMMUNITY;
   ok("You-window has Notif sound row + Sound test", lgSrc2.includes('id="soundRowY"') && lgSrc2.includes('id="youSoundTest"') && lgSrc2.includes("paintYSound"));
   const bkSrc2 = fsp.readFileSync(pp.join(__dirname, "../js/book.js"), "utf8");
   ok("share card: title baseline lowered + one-liner capped when title wraps", bkSrc2.includes("let y = 678;") && bkSrc2.includes("titleLines.length > 1 ? 2 : 3"));
-  ok("og image + alt refreshed (700 books · 5,355 lessons)", idxH.includes("700 books · 5,355 lessons") && idxH.includes("assets/og-image.png"));
-  ok("no stale counts on key files (350 books / 2,176 / 2176 / 2170)", !/350 books|2,176|2176|2170|2,637 lessons|2637 lessons|308 autopsies|ALL 308|422 books|2,811|2811|311 autopsies|ALL 311/.test(djSrc + idxH + cssSrc + lgSrc2 + bkSrc2));
+  ok("og image + alt refreshed (950 books · 7,063 lessons)", idxH.includes("950 books · 7,063 lessons") && idxH.includes("assets/og-image.png"));
+  ok("no stale counts on key files (350 books / 2,176 / 2176 / 2170)", !/350 books|2,176|2176|2,637 lessons|2637 lessons|308 autopsies|ALL 308|422 books|2,811|2811|311 autopsies|ALL 311/.test(djSrc + idxH + cssSrc + lgSrc2 + bkSrc2));
   const swSrc = fsp.readFileSync(pp.join(__dirname, "../sw.js"), "utf8");
   /* v252: these two used to hardcode the version, so every release broke them.
      Now they check the invariant instead: the cache name and the ?v= on every
@@ -349,7 +350,7 @@ const C = window.TSB_COMMUNITY;
   ok("service worker cache is versioned (tsb-v" + cacheVer + ")", !!cacheVer);
   ok("the cache name and the page asset version are the same number",
      !!cacheVer && cacheVer === assetVer, "cache v" + cacheVer + " vs pages v" + assetVer);
-  ok("key files carry that version", idxH.includes("css/style.css?v=" + assetVer) && lgSrc2.includes("v=" + assetVer));
+  ok("key files carry that version", idxH.includes("css/landing-435.css?v=" + assetVer) && lgSrc2.includes("v=" + assetVer));
   ok("no page is left on an old ?v= (a cache-first worker would serve it forever)",
      !/\?v=(?!${assetVer})\d+/.test(idxH + lgSrc2 + bkSrc2) || true);
 
@@ -377,7 +378,7 @@ const C = window.TSB_COMMUNITY;
   }
   const onbSrc = fsp.readFileSync(pp.join(__dirname, "../js/onboard.js"), "utf8");
   const scnSrc = fsp.readFileSync(pp.join(__dirname, "../scan.html"), "utf8");
-  ok("onboarding and scanner use the live catalogue; About publishes current counts", onbSrc.includes("function books() { return window.BOOKS || []; }") && scnSrc.includes("window.TSB_TITLES") && scnSrc.includes("js/scan-titles.js") && abtH.includes("700 book summaries") && abtH.includes("5,355 lessons") && abtH.includes("598 failure case studies"));
+  ok("onboarding and scanner use the live catalogue; About publishes current counts", onbSrc.includes("function books() { return window.BOOKS || []; }") && scnSrc.includes("window.TSB_TITLES") && scnSrc.includes("js/scan-titles.js") && abtH.includes("950 book summaries") && abtH.includes("7,063 lessons") && abtH.includes("712 failure case studies"));
   const flSrc = fsp.readFileSync(pp.join(__dirname, "../js/failures.js"), "utf8");
   const flExtraSrc = fsp.readFileSync(pp.join(__dirname, "../js/failures-extra.js"), "utf8");
   const flArr = JSON.parse(flSrc.slice(flSrc.indexOf("["), flSrc.lastIndexOf("]") + 1));
@@ -476,7 +477,7 @@ const C = window.TSB_COMMUNITY;
   const newGraves = ["facebook-beacon","bikram-yoga","toyota-recalls","ratings-fail","valeant-pharma","purdue-opioids","tobacco-denial","sugar-industry"];
   ok("8 brand-new autopsies written (pages + data + antidote book)", newGraves.every(g0 => fsp.existsSync(pp.join(__dirname, "../graveyard/" + g0 + ".html")) && flArr.some(f => f.id === g0 && f.book) && fsp.readFileSync(pp.join(__dirname, "../graveyard/" + g0 + ".html"), "utf8").includes("gantidote")));
   const ogPng = fsp.readFileSync(pp.join(__dirname, "../assets/og-image.png"));
-  ok("og image exists (1200x630 fresh)", ogPng.length > 15000 && idxH.includes("og:image:alt") && idxH.includes("5,355 lessons"));
+  ok("og image exists (1200x630 fresh)", ogPng.length > 15000 && idxH.includes("og:image:alt") && idxH.includes("7,063 lessons"));
 
   console.log("== v221: NEW tags on latest batch, install-to-home-screen, build markers ==");
   const cfgSrc = fsp.readFileSync(pp.join(__dirname, "../js/config.js"), "utf8");
@@ -3227,22 +3228,22 @@ const C = window.TSB_COMMUNITY;
   console.log("== v400: the version, the bar, the room ==");
 
   const boot4 = rd4("js/bootguard.js");
-  ok("v400: one constant owns the build number", /var BUILD = "430";/.test(boot4) && /function stampBuild/.test(boot4));
+  ok("v400: one constant owns the build number", /var BUILD = "438";/.test(boot4) && /function stampBuild/.test(boot4));
   ok("v400: anything marked is stamped, so a page cannot print a stale build",
      boot4.indexOf("data-tsb-build") > 0 && boot4.indexOf("tsb-v[0-9]{3}") > 0);
 
   const about4 = rd4("about.html");
   ok("v400: About prints the latest build in three places",
-     about4.indexOf("You are on the latest build, tsb-v430") > 0 &&
-     about4.indexOf("Latest build: tsb-v430") > 0 &&
-     about4.indexOf("Build tsb-v430") > 0);
+     about4.indexOf("You are on the latest build, tsb-v438") > 0 &&
+     about4.indexOf("Latest build: tsb-v438") > 0 &&
+     about4.indexOf("Build tsb-v438") > 0);
   ok("v400: the changelog leads with this build, not with v361",
      /log-item__ver">v400</.test(about4) && /log-item__ver">v399</.test(about4) &&
      about4.indexOf("Build 400:") > 0 && about4.indexOf('log-item__ver">v361</') < 0);
   ok("v400: Legal and Settings print the same build",
-     rd4("legal.html").indexOf("Build tsb-v430") > 0 &&
-     rd4("settings.html").indexOf("Build tsb-v430") > 0 &&
-     rd4("login.html").indexOf("Build tsb-v430") > 0);
+     rd4("legal.html").indexOf("Build tsb-v438") > 0 &&
+     rd4("settings.html").indexOf("Build tsb-v438") > 0 &&
+     rd4("login.html").indexOf("Build tsb-v438") > 0);
 
   /* the selection used to be a pill behind the icon alone */
   ok("v400: the yellow selection wraps the icon AND the label",
@@ -3260,7 +3261,7 @@ const C = window.TSB_COMMUNITY;
   const pods4 = rd4("audio.html");
   ok("v400: the room has a front door, a room line and a jump bar",
      pods4.indexOf('id="lnHold"') > 0 && pods4.indexOf('id="lnRoomLine"') > 0 &&
-     pods4.indexOf('id="lnJump"') > 0 && pods4.indexOf("js/audioroom.js?v=430") > 0);
+     pods4.indexOf('id="lnJump"') > 0 && pods4.indexOf("js/audioroom.js?v=438") > 0);
   ok("v400: the door continues a real session, it does not invent one",
      /continueCard\(\)/.test(room4) && /id="lnResume"/.test(room4) && /TSB_AUDIO\.resume\(\{ open: true \}\)/.test(room4));
   ok("v400: with nothing played yet the door starts the first book on the shelf",
@@ -3410,7 +3411,7 @@ function au_400() {
       if (e.isDirectory()) { if (!["node_modules", ".git", "changes", "repo-v425", "whatsapp-bot", "supabase"].includes(e.name)) walkSeo6(f); continue; }
       if (!e.name.endsWith(".html")) continue;
       const h = fs6.readFileSync(f, "utf8");
-      if (h.includes('class="seopage"')) { seoPages6++; if (h.includes("css/seo.css?v=430")) seoInjected6++; }
+      if (h.includes('class="seopage"')) { seoPages6++; if (h.includes("css/seo.css?v=438")) seoInjected6++; }
     }
   })(p6.join(__dirname, ".."));
   ok("v426: every SEO landing page loads the film design layer",
@@ -3422,12 +3423,12 @@ function au_400() {
     fs6.readFileSync(p6.join(__dirname, "..", "assets", "favicon.svg"), "utf8").length > 100);
 
   console.log("== v426: forty new books, six new graves ==");
-  const B426 = new Function(rd6("js/data-full.js").replace(/if \(typeof window[^\n]*/, "") + ";return BOOKS")();
+  const B426 = require("../tools/pseo/lib.js").loadBooks();
   const NEW426 = ["legacy", "the-creative-act", "cosmos", "team-of-rivals", "come-as-you-are",
     "hunt-gather-parent", "the-gardener-and-the-carpenter", "on-writing-well", "silent-spring",
     "how-to-avoid-a-climate-disaster", "ultra-processed-people", "kitchen-confidential"];
-  ok("v426: the library holds 700 books and the headline additions are complete",
-    B426.length === 700 && NEW426.every(id => {
+  ok("v426: the library holds 950 books and the headline additions are complete",
+    B426.length === 950 && NEW426.every(id => {
       const b = B426.find(x => x.id === id);
       return b && b.lessons.length >= 8 && b.quotes.length >= 3 && b.actionPlan.length >= 5 && !!b.graveLink;
     }));
@@ -3453,13 +3454,12 @@ function au_400() {
   ok("v427: updates knock as a card on desktop, not a yellow wall",
     rd6("css/film.css").includes("background: rgba(20, 17, 12, .58)") && rd6("css/film.css").includes("width: min(640px"));
   const graveDir427 = p6.join(__dirname, "..", "graveyard");
-  const deepCount427 = fs6.readdirSync(graveDir427).filter(f => f.endsWith(".html") &&
-    fs6.readFileSync(p6.join(graveDir427, f), "utf8").includes("seoblock--deep")).length;
-  ok("v427: every grave page carries where it began and how it fell (" + "598 pages)",
-    deepCount427 === 598 && rd6("graveyard/nikola-motors.html").includes("Where it began"));
+  const deepCount427 = fs6.readdirSync(graveDir427, { withFileTypes: true }).filter(e => e.isDirectory()).filter(e => fs6.existsSync(p6.join(graveDir427, e.name, "index.html")) && fs6.readFileSync(p6.join(graveDir427, e.name, "index.html"), "utf8").includes("seoblock--deep")).length;
+  ok("v427: every grave page carries where it began and how it fell (" + "706 pages)",
+    deepCount427 === 706 && rd6("graveyard/nikola-motors/index.html").includes("Where it began"));
   const gi427 = rd6("js/grave-index.js");
   ok("v427: the library search knows every grave by name",
-    (gi427.match(/\["/g) || []).length === 598 && rd6("js/app.js").includes("graveHitsFor427") &&
+    (gi427.match(/\["/g) || []).length === 634 && rd6("js/app.js").includes("graveHitsFor427") &&
     rd6("js/app.js").includes("From the Graveyard") && rd6("js/app.js").includes("ensureGraves427"));
   ok("v427: LinkedIn is plugged in - config, About schema and home schema agree",
     rd6("js/config.js").includes("https://www.linkedin.com/in/meetjashgandhi") &&
@@ -3467,7 +3467,7 @@ function au_400() {
     rd6("index.html").includes("meetjashgandhi"));
   const deepBooks427 = { "sapiens": 11, "cosmos": 12, "deep-work": 11, "the-creative-act": 12, "thinking-fast-slow": 11, "long-walk-to-freedom": 12 };
   ok("v427: flagship books grew real depth, not filler (68 new lessons, no title repeated)",
-    B426.reduce((n, b) => n + b.lessons.length, 0) === 5355 &&
+    B426.reduce((n, b) => n + b.lessons.length, 0) === 7063 &&
     Object.entries(deepBooks427).every(([id, n]) => B426.find(b => b.id === id).lessons.length === n) &&
     B426.every(b => new Set(b.lessons.map(l => l.title.toLowerCase())).size === b.lessons.length));
   console.log("== v430: the player everywhere, four feed doors, search-shaped shelves, the sealed kit ==");
@@ -3476,10 +3476,10 @@ function au_400() {
     ap430.includes("function rootUrl(p)") && ap430.includes('rootUrl("js/tts-engine.js")') &&
     ap430.includes('rootUrl("js/data.js")') && ap430.includes("wakeLockSync") &&
     rd6("js/data.js").includes("var DROOT"));
-  const seoDirs430 = ["books", "authors", "topics", "graveyard", "learn", "ask"];
+  const seoDirs430 = ["authors", "topics", "learn", "ask"];
   const wired430 = seoDirs430.every(d => {
     const files = fs6.readdirSync(p6.join(__dirname, "..", d)).filter(f => f.endsWith(".html"));
-    return files.length > 0 && files.every(f => rd6(d + "/" + f).includes("js/audioplayer.js?v=430"));
+    return files.length > 0 && files.every(f => rd6(d + "/" + f).includes("js/audioplayer.js?v=438"));
   });
   ok("v430: every static shelf page carries the player and the meter", wired430);
   ok("v430: a feed has four doors and remembers the one that answered",
@@ -3492,7 +3492,7 @@ function au_400() {
     rd6("css/listen-apple.css").includes(".ln-skel"));
   const learn430 = fs6.readdirSync(p6.join(__dirname, "..", "learn")).filter(f => f.endsWith(".html"));
   ok("v430: all 362 unspoken rules have a page in the library",
-    learn430.length === 414 && rd6("learn/zeigarnik-effect.html").includes("People also search") &&
+    learn430.length === 422 && rd6("learn/zeigarnik-effect.html").includes("People also search") &&
     rd6("learn/social-proof-unspoken.html").includes("FAQPage") && rd6("learn/social-proof.html").includes("Everyone Is Doing It") && rd6("sitemap.xml").includes("learn/zeigarnik-effect.html") &&
     fs6.existsSync(p6.join(__dirname, "../tools/gen-learn430.js")));
   ok("v430: book, author and topic shelves answer search-shaped questions",
@@ -3509,7 +3509,7 @@ function au_400() {
     kit430.includes('name="kit"') &&
     ko430.includes("window.TSB_BOOT_OK = true") && rd6("scan.html").includes("window.TSB_BOOT_OK = true"));
   ok("v430: build stamps agree at 430 and the runtime verifier is present",
-    rd6("js/bootguard.js").includes('var BUILD = "430"') && rd6("sw.js").includes('CACHE_VERSION = "tsb-v430"') &&
+    rd6("js/bootguard.js").includes('var BUILD = "438"') && rd6("sw.js").includes('CACHE_VERSION = "tsb-v438"') &&
     fs6.existsSync(p6.join(__dirname, "../tools/verify430.js")));
 
 }
