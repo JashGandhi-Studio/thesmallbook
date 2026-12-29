@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1a2e"/><stop offset=".55" stop-color="#16213e"/><stop offset="1" stop-color="#0f3460"/></linearGradient>
-<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".0"/></linearGradient></defs>
-<rect width="800" height="1200" fill="url(#g)"/>
-<rect width="18" height="1200" fill="#e94560" opacity=".9"/>
-<circle cx="554" cy="256" r="176" fill="#e94560" opacity=".18"/><circle cx="176" cy="904" r="216" fill="#fff" opacity=".06"/><rect x="456" y="826" width="300" height="300" rx="60" fill="#e94560" opacity=".12" transform="rotate(6 580 880)"/>
-<text x="70" y="118" fill="#e94560" font-family="Georgia,serif" font-size="26" letter-spacing="5">LANGUAGE</text>
-<line x1="70" y1="145" x2="250" y2="145" stroke="#e94560" stroke-width="4"/>
-<text x="70" y="470" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="86"><tspan x="70" dy="0">The Stuff of</tspan><tspan x="70" dy="100">Thought</tspan></text>
-<text x="70" y="930" fill="#e94560" font-family="Arial,sans-serif" font-size="34" font-weight="700">Steven Pinker</text>
-<text x="70" y="982" fill="#fff" opacity=".7" font-family="Arial,sans-serif" font-size="24">2007 · TheSmallBook</text>
-<rect x="0" y="1080" width="800" height="120" fill="url(#s)"/>
-<text x="70" y="1142" fill="#fff" opacity=".85" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">THESMALLBOOK ORIGINAL SUMMARY</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-label="The Stuff of Thought cover">
+<title>The Stuff of Thought by Steven Pinker</title>
+<defs><linearGradient id="bg879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EFE4"/><stop offset=".55" stop-color="#EBDDCC"/><stop offset="1" stop-color="#F7EFE4"/></linearGradient><filter id="grain879" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter></defs>
+<rect width="600" height="900" fill="url(#bg879)"/>
+<rect width="14" height="900" fill="#B2556A"/>
+<rect width="600" height="900" filter="url(#grain879)" opacity=".9"/>
+<circle cx="520" cy="770" r="190" fill="#B2556A" opacity=".08"/>
+<circle cx="90" cy="110" r="52" fill="#B2556A" opacity=".10"/>
+<text x="58" y="76" fill="#B2556A" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4.5">LANGUAGE</text>
+<text x="542" y="76" text-anchor="end" fill="#2A1D22" opacity=".7" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="2">2007</text>
+<line x1="58" y1="98" x2="542" y2="98" stroke="#2A1D22" stroke-opacity=".22" stroke-width="1.5"/>
+<text x="58" y="300" fill="#2A1D22" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="66"><tspan x="58" dy="0">The Stuff of</tspan><tspan x="58" dy="74">Thought</tspan></text><rect x="58" y="404" width="82" height="7" rx="3" fill="#B2556A"/><rect x="422" y="604" width="124" height="124" rx="22" fill="#B2556A"/><rect x="430" y="612" width="108" height="108" rx="16" fill="none" stroke="#F7EFE4" stroke-opacity=".35" stroke-width="2"/><g transform="translate(442 624) scale(.42)"><path d="M100 154s-52-30-52-68a28 28 0 0 1 52-14 28 28 0 0 1 52 14c0 38-52 68-52 68z" fill="none" stroke="#F7EFE4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="58" y="770" fill="#2A1D22" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" letter-spacing="3.5">STEVEN PINKER</text><text x="58" y="850" fill="#B2556A" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="5">THESMALLBOOK · ORIGINAL SUMMARY</text>
+<line x1="58" y1="820" x2="542" y2="820" stroke="#2A1D22" stroke-opacity=".18" stroke-width="1.5"/>
 </svg>

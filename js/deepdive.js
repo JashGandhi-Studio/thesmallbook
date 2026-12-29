@@ -37,9 +37,50 @@
     document.title = "A Gold deep dive | TheSmallBook";
   }
 
+  var narr = [];   /* v439: one narrated part per paragraph, so the yellow pill follows the spoken paragraph */
+  function clearSpeaking() {
+    var old = document.querySelectorAll(".dd-p.is-reading");
+    for (var i = 0; i < old.length; i++) old[i].classList.remove("is-reading");
+  }
+  window.addEventListener("tsb:ap-line", function (ev) {
+    if (!current) return;
+    var det = (ev && ev.detail) || {};
+    var live = !!det.playing || (det.total > 0 && livePlayerOn());
+    clearSpeaking();
+    if (!det.total || det.idx < 0) return;
+    /* docQueue parts: 0 title, then for each paragraph a label part and a text part */
+    var k = Math.max(0, Math.floor((det.idx - 2) / 2));
+    if (k >= narr.length) return;
+    var el = document.querySelector('.dd-p[data-dd-k="' + k + '"]');
+    if (!el) return;
+    if (live || det.playing) {
+      el.classList.add("is-reading");
+      try {
+        var r = el.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > (window.innerHeight || 800) - 130) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      } catch (e) {}
+    }
+  });
+  function livePlayerOn() {
+    try { if (window.TSB_AUDIO && TSB_AUDIO.state) { var st = TSB_AUDIO.state(); return !!(st && st.playing); } } catch (e) {}
+    return false;
+  }
+  function playCurrent(opt) {
+    var A = window.TSB_AUDIO, d = current;
+    if (!A || !d || !narr.length) return false;
+    A.playDoc(d.id, d.title, (d.chapterLabel || "") + " · narrated by your app", narr, opt || {});
+    return true;
+  }
+  /* v439: restore mid-dive after a page change or tab switch, at the saved paragraph */
+  function resumeDive(l, auto) {
+    if (!current) return false;
+    return playCurrent({ startPart: Math.max(0, (l && l.part) || 0), restored: !auto, autoResume: !!auto });
+  }
+
   function paint(d) {
     var b = bookOf(d.bookId);
     $("ddGate").hidden = true;
+    narr = [];
     var parts = ['<header class="dd-head">',
       '<a class="dd-crumb" href="book.html?id=' + esc(d.bookId) + '">📖 ' + esc((b && b.title) || d.bookId) + '</a>',
       '<span class="dd-chip">' + esc(d.chapterLabel) + '</span>',
@@ -49,8 +90,12 @@
       '<h1 class="dd-h1">' + esc(d.title) + '</h1>',
       '<p class="dd-hook">' + esc(d.hook) + '</p>'];
     d.sections.forEach(function (s, i) {
-      parts.push('<h2 class="dd-h2">' + esc(s.h) + '</h2>');
-      s.p.forEach(function (par) { parts.push('<p class="dd-p">' + esc(par) + '</p>'); });
+      parts.push('<h2 class="dd-h2" data-dd-s="' + i + '">' + esc(s.h) + '</h2>');
+      s.p.forEach(function (par) {
+        var k = narr.length;
+        narr.push({ label: s.h, text: par });
+        parts.push('<p class="dd-p" data-dd-k="' + k + '" data-dd-s="' + i + '">' + esc(par) + '</p>');
+      });
     });
     parts.push('<div class="dd-take"><b>THE ONE THING TO KEEP</b><p>' + esc(d.sections[d.sections.length - 1].p[d.sections[d.sections.length - 1].p.length - 1]) + '</p></div>');
     parts.push('<div class="dd-foot">' +
@@ -63,13 +108,8 @@
     document.title = d.title + " | TheSmallBook Deep Dive";
     $("ddBar").style.width = "4%";
     $("ddListen").addEventListener("click", function () {
-      var A = window.TSB_AUDIO;
-      if (!A) return;
-      var sections = d.sections.map(function (s) {
-        return { label: s.h, text: s.p.join(" ") };
-      });
-      A.playDoc(d.id, d.title, (d.chapterLabel || "") + " · narrated by your app", sections);
-      this.textContent = "🎧 QUEUED IN THE PLAYER";
+      if (!playCurrent()) return;
+      this.textContent = "🎧 PLAYING · FOLLOW THE YELLOW HIGHLIGHT";
     });
     window.scrollTo({ top: 0 });
   }
@@ -129,5 +169,5 @@
   }
   boot();
 
-  window.TSB_DEEPDIVE = { open: boot, byId: byId, all: function () { return DIVES; } };
+  window.TSB_DEEPDIVE = { open: boot, byId: byId, resume: resumeDive, play: function () { return playCurrent(); }, all: function () { return DIVES; } };
 })();

@@ -358,16 +358,16 @@
 
 /* ---- Stories feed and community columns ---- */
 @media (min-width: 700px) and (min-height: 560px) {
-  /* v434: film2's phone feed forces one narrow column with !important.
-     The desktop feed must be the shelf grid it was designed as. */
+  /* v434: film2 sets a narrow phone column; the desktop feed is the shelf grid.
+     Higher specificity here wins without importance hacks. */
   body.fst > main.cm-feed {
-    display: grid !important;
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px !important;
+    gap: 20px;
     align-items: start;
     max-width: var(--desk-max);
     margin-inline: auto;
-    padding: 6px 0 var(--film-bottom-pad, 56px) !important;
+    padding: 6px 0 var(--film-bottom-pad, 56px);
   }
   body > main.cm-feed .cm-rail,
   body > main.cm-feed .cm-sect,

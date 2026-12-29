@@ -1,46 +1,21 @@
 # TheSmallBook robots.txt
-# Search engines are welcome: the book summaries are meant to be found.
-# AI crawlers are not: training models and answer bots may not take the
-# library. NOTE — robots.txt is a request, not a wall. Well-behaved bots
-# obey it; the real protection for accounts, messages and Gold lives in
-# the database rules (Supabase RLS), not here.
+# Search engines and AI answer engines are welcome: the book summaries are
+# meant to be found and cited. Private rooms stay out for everyone.
+# NOTE — robots.txt is a request, not a wall. The real protection for accounts,
+# messages and Gold lives in the database rules (Supabase RLS), not here.
 
-# --- AI training / scraping crawlers: keep out entirely ---
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: OAI-SearchBot
-User-agent: ClaudeBot
-User-agent: Claude-User
-User-agent: Claude-SearchBot
-User-agent: anthropic-ai
-User-agent: Google-Extended
-User-agent: CCBot
+# --- pure scraping / training-only crawlers that send no readers: keep out ---
 User-agent: Bytespider
 User-agent: ByteSpider
-User-agent: Meta-ExternalAgent
-User-agent: Meta-ExternalFetcher
-User-agent: FacebookBot
-User-agent: Applebot-Extended
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: YouBot
-User-agent: cohere-ai
-User-agent: Cohere-AI
-User-agent: Diffbot
+User-agent: Scrapy
 User-agent: ImagesiftBot
 User-agent: Omgilibot
 User-agent: PanguBot
-User-agent: Amazonbot
-User-agent: MistralAI-User
-User-agent: AI2Bot
-User-agent: Scrapy
-User-agent: FriendlyCrawler
 Disallow: /
 
-# --- everyone else: the public library is open, private rooms are not ---
+# --- search engines: open library, private rooms closed ---
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /og-builder.html
 Disallow: /supabase/
 Disallow: /tests/
@@ -56,5 +31,46 @@ Disallow: /profile.html
 Disallow: /dm.html
 Disallow: /notifications.html
 Disallow: /scan.html
+
+# --- AI answer engines: allowed to read and cite the public library ---
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: YouBot
+User-agent: cohere-ai
+User-agent: Cohere-AI
+User-agent: MistralAI-User
+User-agent: AI2Bot
+User-agent: DuckAssistBot
+User-agent: FriendlyCrawler
+Allow: /
+Disallow: /og-builder.html
+Disallow: /supabase/
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /docs/
+Disallow: /whatsapp-bot/
+Disallow: /chat.html
+Disallow: /login.html
+Disallow: /settings.html
+Disallow: /you.html
+Disallow: /profile.html
+Disallow: /dm.html
+Disallow: /notifications.html
+Disallow: /scan.html
+
 Sitemap: https://thesmallbook.in/sitemap.xml
 Sitemap: https://thesmallbook.in/sitemap-images.xml

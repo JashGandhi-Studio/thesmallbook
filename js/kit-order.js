@@ -109,10 +109,10 @@
   }
 
   /* v430: two kits, one checkout. v432: Kit Two is named on the box,
-     Who Killed Loom & Lark? - the evidence inside stays sealed. */
+     Case 002 - the evidence inside stays sealed. */
   var KITS = {
     one: { label: "Kit One · Who Killed NovaChai?", short: "KIT ONE" },
-    two: { label: "Kit Two · Who Killed Loom & Lark?", short: "KIT TWO" }
+    two: { label: "Kit Two · Case 002 (sealed)", short: "KIT TWO" }
   };
   function chosenKit() { return KITS[chosen("kit")] ? chosen("kit") : "one"; }
 
@@ -502,7 +502,7 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "📦 SEAL THE BOX AGAIN" : "📦 OPEN THE BOX";
       if (cap) cap.textContent = open
-        ? "Two cases: Who Killed NovaChai? and Who Killed Loom & Lark? Open a kit to preview it."
+        ? "Two kits: Who Killed NovaChai? and a sealed Case 002 file. Open a kit to preview it."
         : "The box is sealed. What happened in either case stays sealed with it - open the box.";
     }
     btn.addEventListener("click", function () { setOpen(!sc.classList.contains("open")); });

@@ -53,14 +53,14 @@
   }
 
   /* the deep two-act stories load once, quietly */
-  var deepWait = [];
+  var deepWait = [], deepLoaded = false;
   function deep(cb) {
-    if (window.GRAVE_DEEP) { cb(window.GRAVE_DEEP); return; }
+    if (deepLoaded) { cb(window.GRAVE_DEEP || {}); return; }
     deepWait.push(cb);
     if (deepWait.length > 1) return;
     var s = document.createElement("script");
-    s.src = "js/graveyard-content.js?v=338";
-    s.onload = s.onerror = function () { var w = deepWait; deepWait = []; w.forEach(function (fn) { try { fn(window.GRAVE_DEEP || {}); } catch (e) {} }); };
+    s.src = "js/graveyard-content.js?v=438";
+    s.onload = s.onerror = function () { deepLoaded = true; var w = deepWait; deepWait = []; w.forEach(function (fn) { try { fn(window.GRAVE_DEEP || {}); } catch (e) {} }); };
     document.head.appendChild(s);
   }
 
@@ -413,9 +413,10 @@
     cur = f;
     var sc = sheet.querySelector(".gyc-scroll");
     sheet.querySelector(".gyc-top__t").textContent = f.name;
-    sc.innerHTML = caseHTML(f, window.GRAVE_DEEP ? window.GRAVE_DEEP[f.id] : null);
+    var d0 = window.GRAVE_DEEP ? window.GRAVE_DEEP[f.id] : null;
+    sc.innerHTML = caseHTML(f, d0 || null);
     sc.scrollTop = 0;
-    if (!window.GRAVE_DEEP) deep(function (D) { if (cur === f && D && D[f.id]) { var top = sc.scrollTop; sc.innerHTML = caseHTML(f, D[f.id]); sc.scrollTop = top; photo(f); } });
+    if (!deepLoaded || !d0) deep(function (D) { if (cur === f && D && D[f.id]) { var top = sc.scrollTop; sc.innerHTML = caseHTML(f, D[f.id]); sc.scrollTop = top; photo(f); } });
     photo(f);
   }
   function open(f, instant, fromHistory) {

@@ -85,6 +85,7 @@ setTimeout(ready,20000);
   
 <link rel="stylesheet" href="css/listen-deck.css?v=438">
 <link rel="stylesheet" href="css/listen-435.css?v=438">
+  <link rel="stylesheet" href="css/listen-439.css?v=438">
 </head>
 <body class="ddpage">
 
@@ -217,7 +218,8 @@ setTimeout(ready,20000);
   <script src="js/data.js?v=438"></script>
   <script src="js/books-435.js?v=438"></script>
   <script src="js/books-435-more.js?v=438"></script>
-<script src="js/books-438.js?v=438" defer></script>
+<script src="js/books-438.js?v=438"></script>
+<script src="js/books-439.js?v=438"></script>
   <script src="js/deepdive-data.js?v=438"></script>
   <script src="data/audiobook-files.js?v=438"></script>
 <script src="data/podcast-eps-388.js?v=438"></script>
@@ -236,7 +238,7 @@ setTimeout(ready,20000);
     var ow = document.getElementById("pcOriginals");
     ow.innerHTML = DD.map(function (d) {
       return '<a class="pc-orig__card" href="deepdive.html?id=' + d.id + '">' +
-        '<span class="pc-orig__play">▶</span>' +
+        '<span class="pc-orig__play"><svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' +
         '<span class="pc-orig__mid"><b>' + esc(d.title) + '</b><i>' + esc(d.chapterLabel) + " · " + d.minutes + ' min read · narrated by your app' + (d.sample ? ' · <b class="sample">SAMPLE</b>' : ' · 👑 GOLD') + '</i></span>' +
         '<span class="pc-orig__go">OPEN &amp; LISTEN → </span></a>';
     }).join("");
@@ -287,7 +289,7 @@ setTimeout(ready,20000);
       var strip = (cat === "all" && mine.length)
         ? '<div class="pc-ab__mine"><b>YOUR SHOWS</b>' + mine.map(function (sid) {
             var sh3 = findShow(sid) || { name: sid };
-            return '<button class="pc-ab__minechip" data-feed="' + esc(sid) + '">' + esc(sh3.name) + ' ▶</button>';
+            return '<button class="pc-ab__minechip" data-feed="' + esc(sid) + '">' + esc(sh3.name) + ' <svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
           }).join("") + '</div>'
         : "";
       var heart = function (sid) {
@@ -303,12 +305,12 @@ setTimeout(ready,20000);
           '<img class="pc-orig__art" src="' + esc(O.art) + '" alt="" onerror="this.style.display=\'none\'">' +
           '<div class="pc-show__tx"><b>' + esc(O.name) + '</b><i>by ' + esc(O.host || "TheSmallBook Studio") + '</i>' +
           '<p>' + esc(O.why || "") + '</p>' +
-          '<span class="pc-show__acts"><button class="pc-play" data-feed="tsb-show">▶ PLAY</button>' +
+          '<span class="pc-show__acts"><button class="pc-play" data-feed="tsb-show"><svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> PLAY</button>' +
           '<button class="pc-browse" data-obrowse="1">☰ ' + O.episodes.length + ' EPISODES</button></span></div></div>';
       }
       w.innerHTML = origCard + strip + list.slice(0, shown).map(function (s) {
         var play = s.rss
-          ? '<button class="pc-play" data-feed="' + esc(s.id) + '">▶ PLAY LATEST</button>'
+          ? '<button class="pc-play" data-feed="' + esc(s.id) + '"><svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> PLAY LATEST</button>'
           : '';
         var browse = s.rss
           ? '<button class="pc-browse" data-browse="' + esc(s.id) + '">☰ BROWSE EPISODES</button>'
@@ -461,7 +463,7 @@ setTimeout(ready,20000);
       var isSaved = saved().indexOf(bid) >= 0;
       return '<div class="pc-ab__card' + (hi ? " pc-ab__card--hi" : "") + '">' +
         '<span class="pc-ab__artwrap">' + cover +
-        '<button data-ab="' + esc(bid) + '">▶ PLAY</button></span>' +
+        '<button data-ab="' + esc(bid) + '"><svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> PLAY</button></span>' +
         '<button class="pc-ab__save' + (isSaved ? " on" : "") + '" data-save="' + esc(bid) + '" aria-label="Save to your shelf">' + (isSaved ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="#E5484D" stroke="#E5484D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>') + '</button>' +
         '<b>' + esc(b.title || rec.title) + '</b>' +
         (rec.discovered && rec.desc && !hi ? '<span class="pc-ab__why">' + esc(rec.desc.slice(0, 150)) + '</span>' : "") +
@@ -600,7 +602,7 @@ setTimeout(ready,20000);
           '<div class="pc-myshelf__imgwrap">' +
             '<img class="pc-myshelf__cover" src="' + esc(item.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';">' +
             '<div class="pc-myshelf__fallback" style="display:none;">' +
-              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? "📖 AUDIOBOOK" : "🎙️ PODCAST") + '</span>' +
+              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? "<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> AUDIOBOOK" : "<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> PODCAST") + '</span>' +
               '<b class="pc-myshelf__fb-title">' + esc(item.title) + '</b>' +
               '<i class="pc-myshelf__fb-sub">' + esc(item.subtitle) + '</i>' +
             '</div>' +
@@ -608,7 +610,7 @@ setTimeout(ready,20000);
           '<span style="font:800 8.5px var(--font-head);letter-spacing:1px;color:var(--muted,#666);margin-bottom:2px;">' + item.badge + '</span>' +
           '<b>' + esc(item.title) + '</b>' +
           '<i>' + esc(item.subtitle) + '</i>' +
-          '<button class="pc-myshelf__btn" data-shelfplay="' + item.type + ':' + esc(item.id) + '">▶ PLAY</button>' +
+          '<button class="pc-myshelf__btn" data-shelfplay="' + item.type + ':' + esc(item.id) + '"><svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> PLAY</button>' +
           '</div>';
       }).join("");
 
@@ -869,7 +871,7 @@ setTimeout(ready,20000);
       var strip = (mine.length && !q && abFilter === "all")
         ? '<div class="pc-ab__mine"><b>YOUR AUDIO SHELF</b>' + mine.map(function (bid) {
             var rec = AB[bid] || {}; var b = B.filter(function (x) { return x.id === bid; })[0] || {};
-            return '<button class="pc-ab__minechip" data-ab="' + esc(bid) + '">' + esc((rec.dev ? rec.dev + " · " : "") + (b.title || rec.title || bid)) + ' ▶</button>';
+            return '<button class="pc-ab__minechip" data-ab="' + esc(bid) + '">' + esc((rec.dev ? rec.dev + " · " : "") + (b.title || rec.title || bid)) + ' <svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
           }).join("") + '</div>'
         : "";
 
@@ -917,7 +919,7 @@ setTimeout(ready,20000);
       if (left > 0) {
         tail = '<button class="pc-ab__more" id="abMore">+' + Math.min(FIRST_SHELF, left) + ' MORE AUDIOBOOKS (' + left + ' of ' + mb.length + ' left)</button>';
       } else {
-        tail = '<button class="pc-ab__more" id="abWant"' + (wantBusy ? " disabled" : "") + '>' + (wantBusy ? 'FETCHING FROM LIBRIVOX' + '…' : '✨ WANT MORE AUDIOBOOKS? THE APP FETCHES THEM') + '</button>' +
+        tail = '<button class="pc-ab__more" id="abWant"' + (wantBusy ? " disabled" : "") + '>' + (wantBusy ? 'FETCHING FROM LIBRIVOX' + '…' : 'WANT MORE AUDIOBOOKS? THE APP FETCHES THEM') + '</button>' +
           (gotCount() ? '<button class="pc-ab__more pc-ab__more--soft" id="abWantMore2">+' + FIRST_SHELF + ' MORE (' + gotCount() + ' fetched so far)</button>' : "");
       }
       w.innerHTML = strip + mb.slice(0, shown).map(abCard).join("") + tail;
@@ -1114,5 +1116,6 @@ setTimeout(ready,20000);
 <script src="js/pip-mind.js?v=438" defer></script>
 <script src="js/pip-ui.js?v=438" defer></script>
 <script src="js/visit.js?v=438" defer></script>
+  <script src="js/top-account.js?v=439" defer></script>
 </body>
 </html>

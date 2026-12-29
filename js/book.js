@@ -91,6 +91,19 @@
     }
   } catch (e) {}
   document.getElementById("oneliner").textContent = book.oneLiner;
+  /* v439: a shared link wears a small friendly badge so the visitor knows
+     another reader sent this book to them. */
+  try {
+    const fromParam = String(params.get("from") || "");
+    const isSharedLink = params.get("shared") === "1" || fromParam === "3d" || /share/i.test(fromParam) || /share/i.test(String(params.get("ref") || ""));
+    if (isSharedLink) {
+      const sb = document.createElement("div");
+      sb.className = "book-shared-pill";
+      sb.innerHTML = '<span aria-hidden="true">📖</span> A reader shared this book with you';
+      sb.style.cssText = "display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:7px 13px;border-radius:999px;background:#FFF3C4;border:1.5px solid #16130F;box-shadow:0 2px 0 #16130F;font:700 12px 'Space Grotesk',system-ui,sans-serif;color:#16130F;";
+      document.getElementById("oneliner").after(sb);
+    }
+  } catch (eShareBadge) {}
 
   function drawBadges() {
     const read = TSB.progress.forBook(book.id).length;
@@ -175,18 +188,18 @@
     let signedIn = false;
     try { const s = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); if (s && (s.user || s.access_token)) signedIn = true; } catch (eS) {}
     try { if (!signedIn && window.TSB_AUTH && TSB_AUTH.user && TSB_AUTH.user()) signedIn = true; } catch (eA) {}
-    function withGate(href) {
-      return signedIn ? href : ("login.html?next=" + encodeURIComponent(href));
-    }
+    /* v439: reading is free for everyone. The reader opens directly; saving
+       progress across devices still asks for an account inside the reader. */
+    function withGate(href) { return href; }
     if (resumeIdx >= 0) {
       const pageNum = resumeIdx + 1;
       rdrLink.href = withGate("reader.html?id=" + encodeURIComponent(book.id) + "&page=" + resumeIdx);
       const lbl = rdrLink.querySelector(".nb-act-lbl");
-      if (lbl) lbl.textContent = signedIn ? `CONTINUE (Page ${pageNum} of ${totalPages})` : "SIGN IN TO CONTINUE";
+      if (lbl) lbl.textContent = `CONTINUE (Page ${pageNum} of ${totalPages})`;
     } else {
       rdrLink.href = withGate("reader.html?id=" + encodeURIComponent(book.id));
       const lbl = rdrLink.querySelector(".nb-act-lbl");
-      if (lbl) lbl.textContent = signedIn ? "READ" : "SIGN IN TO READ";
+      if (lbl) lbl.textContent = "READ";
     }
   }
   updateReaderCTA();
@@ -1266,7 +1279,7 @@
   /* the text landed: paint the chapters again, in place, with the words */
   if (window.TSB_LESSONS && !TSB_LESSONS.ready(book.id)) {
     TSB_LESSONS.ensure(book.id, function () {
-      if (textReady()) { paintLessons(); wireReadButtons(); return; }
+      if (textReady()) { paintPlan(); paintLessons(); wireReadButtons(); return; }
       if (document.getElementById("tsbTextNote")) return;
       const el = document.createElement("div");
       el.id = "tsbTextNote";
@@ -1847,41 +1860,48 @@
      every book has one and the page finishes wiring. */
   /* v432: every book shows a 5-step plan. Use actionPlan when it has 5,
      otherwise build 5 steps from the lessons and close the gap. */
+  /* v438: every step is a real, concrete action from the book. When the
+     lesson text is still on its way, the plan waits and repaints with the
+     real 5-step actionPlan as soon as the text lands. Never a placeholder
+     like "take one action from chapter X". */
   function planStepsFor(b) {
-    const out = [];
-    if (b.actionPlan && b.actionPlan.length) {
-      b.actionPlan.slice(0, 5).forEach((s) => {
-        const txt = typeof s === "string" ? s : (s && (s.step || s.text || s.title)) || "";
-        if (txt) out.push(String(txt));
-      });
-    }
-    const lessons = b.lessons || [];
-    for (let i = 0; i < lessons.length && out.length < 5; i++) {
-      const l = lessons[i] || {};
-      const where = String(l.chapter || "").replace(/^Chapter\s+\d+\s*:\s*/i, "");
-      out.push("Take one action from " + (where || "chapter " + (i + 1)) + ": " + (l.title || "this chapter") + ".");
-    }
+    const out = [], seen = {};
+    const add = (s) => {
+      const txt = String(s == null ? "" : s).trim();
+      const k = txt.toLowerCase();
+      if (txt.length > 12 && !seen[k] && out.length < 5) { seen[k] = 1; out.push(txt); }
+    };
+    if (Array.isArray(b.actionPlan)) b.actionPlan.forEach((s) => {
+      add(typeof s === "string" ? s : (s && (s.step || s.text || s.title)) || "");
+    });
+    (b.lessons || []).forEach((l) => { if (l && l.action) add(l.action); });
     const extra = [
       "Write down the one lesson you will use this week, and where you will use it.",
       "Tell one person what you learned and the step you chose.",
       "Check your step in 7 days. Note what worked and what did not."
     ];
-    for (let j = 0; out.length < 5 && j < extra.length; j++) out.push(extra[j]);
+    for (let j = 0; out.length < 5 && j < extra.length; j++) add(extra[j]);
     return out.slice(0, 5);
   }
-  const PLAN_STEPS = planStepsFor(book);
-  const doneSteps = new Set(TSB.plans.forBook(book.id));
-  if (!planWrap) return;
-  PLAN_STEPS.forEach((step, i) => {
-    const li = document.createElement("li");
-    li.textContent = step;
-    li.className = "checkable" + (doneSteps.has(i) ? " done" : "");
-    li.addEventListener("click", () => {
-      const on = TSB.plans.toggle(book.id, i, PLAN_STEPS.length);
-      li.classList.toggle("done", on);
+  let PLAN_STEPS = [];
+  function paintPlan() {
+    if (!planWrap) return;
+    PLAN_STEPS = planStepsFor(book);
+    const doneSteps = new Set(TSB.plans.forBook(book.id));
+    planWrap.innerHTML = "";
+    PLAN_STEPS.forEach((step, i) => {
+      const li = document.createElement("li");
+      li.textContent = step;
+      li.className = "checkable" + (doneSteps.has(i) ? " done" : "");
+      li.addEventListener("click", () => {
+        const on = TSB.plans.toggle(book.id, i, PLAN_STEPS.length);
+        li.classList.toggle("done", on);
+      });
+      planWrap.appendChild(li);
     });
-    planWrap.appendChild(li);
-  });
+  }
+  if (!planWrap) return;
+  paintPlan();
 
   /* buy nudge under the action plan */
   (function () {

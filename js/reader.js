@@ -67,7 +67,7 @@
   }
   var ideaOf = function () { return book.bigIdea || book.bigidea || ""; };
   var lineOf = function () { return book.oneLiner || book.oneliner || ""; };
-  var planOf = function () { return book.actionPlan || book.plan || []; };
+  var planOf = function () { return (book.actionPlan || book.plan || []).slice(0, 5); };
 
   /* v389 · the page captures the lesson file itself (window.__TSB_ONE) before the
      catalogue has even parsed, so the text is already in hand when this runs. */

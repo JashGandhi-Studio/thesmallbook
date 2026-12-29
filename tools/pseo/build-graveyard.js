@@ -100,10 +100,11 @@ function main() {
     // clean doubled trailing markup from the source body (unclosed wrappers)
     L.writeFile("graveyard/" + g.slug + "/index.html", h.join("\n"));
     // old URL becomes a redirect stub
-    const stub = '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>' + esc(g.h1) + ' moved | TheSmallBook</title>' +
-      '<meta name="robots" content="index,follow"><link rel="canonical" href="' + esc(c.url) + '">' +
+    const CSP = "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com";
+    const stub = '<!DOCTYPE html>\n<html lang="en"><head>\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">\n<meta http-equiv="Content-Security-Policy" content="' + CSP + '"><meta charset="utf-8">\n<meta name="referrer" content="strict-origin-when-cross-origin"><title>' + esc(g.h1) + ' moved | TheSmallBook</title>' +
+      '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + esc(c.url) + '">' +
       '<meta http-equiv="refresh" content="0; url=/graveyard/' + g.slug + '/"><meta property="og:url" content="' + esc(c.url) + '"></head>' +
-      '<body><p>This case moved to <a href="' + esc(c.url) + '">' + esc(c.url) + '</a>.</p><script>location.replace(' + JSON.stringify("/graveyard/" + g.slug + "/") + ');</script></body></html>\n';
+      '<body><p>This case moved to <a href="' + esc(c.url) + '">' + esc(c.url) + '</a>.</p><script>location.replace(' + JSON.stringify("/graveyard/" + g.slug + "/") + ');</script><script src="../js/visit.js?v=438" defer></script>\n  <script src="/js/top-account.js?v=439" defer></script>\n</body></html>\n';
     fs.writeFileSync(path.join(ROOT, "graveyard", g.slug + ".html"), stub, "utf8");
     made++;
   }

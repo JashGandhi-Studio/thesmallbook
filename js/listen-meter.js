@@ -251,8 +251,15 @@
       "html.dark .lmb{background:#FBF8F1;color:#16130F}html.dark .lmb__p{background:#E3DACB}";
     document.head.appendChild(st);
   }
+  function onListenSurface() {
+    /* v439: the free-listening countdown belongs only where listening lives,
+       not on reading, settings, random or profile pages. */
+    var p = (location.pathname.split("/").pop() || "").toLowerCase();
+    if (/^(book|reader|audio|podcasts|deepdive|casefile)\.html$/.test(p)) return true;
+    return !!(document.getElementById("tsbAp") || document.querySelector(".frd-dock,.ap-dock,.tsb-ap-dock,#apDock"));
+  }
   function paintBar() {
-    var show = signedIn() && goldState === "free";
+    var show = signedIn() && goldState === "free" && onListenSurface();
     var L = show ? ledger() : null;
     if (!show) {
       if (barEl) barEl.classList.remove("on");

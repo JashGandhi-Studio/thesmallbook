@@ -148,9 +148,10 @@ function bookPage(b, all) {
 
   /* action plan */
   if (b.actionPlan && b.actionPlan.length) {
-    html.push('<section class="pseo-block"><p class="pseo-eyebrow">Turn reading into doing</p><h2>The ' + b.actionPlan.length + '-step action plan</h2><ol class="pseo-steps">');
-    b.actionPlan.forEach((s) => html.push('<li>' + esc(s) + '</li>'));
-    html.push('</ol></section>');
+    const plan5 = b.actionPlan.slice(0, 5);
+    html.push('<section class="pseo-block"><p class="pseo-eyebrow">Turn reading into doing</p><h2>The ' + plan5.length + '-step action plan</h2><ol class="pseo-steps">');
+    plan5.forEach((s) => html.push('<li>' + esc(s) + '</li>'));
+    html.push('</ol><p class="pseo-community"><a href="/stories.html">Readers are talking about this book in Stories &mdash; join free &rarr;</a></p></section>');
   }
 
   /* caveat */

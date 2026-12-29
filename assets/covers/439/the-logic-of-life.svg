@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1228"/><stop offset=".58" stop-color="#29377a"/><stop offset="1" stop-color="#050403"/></linearGradient><radialGradient id="glow" cx=".78" cy=".18" r=".72"><stop offset="0" stop-color="#ffc800" stop-opacity=".3"/><stop offset=".55" stop-color="#ffc800" stop-opacity=".06"/><stop offset="1" stop-color="#ffc800" stop-opacity="0"/></radialGradient><radialGradient id="lift" cx=".15" cy=".9" r=".7"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".07"/></pattern><linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></linearGradient></defs>
+<rect width="800" height="1200" fill="url(#bg)"/>
+<rect width="800" height="1200" fill="url(#glow)"/>
+<rect width="800" height="1200" fill="url(#dots)"/>
+<circle cx="610" cy="800" r="200" fill="#ffc800" opacity=".1"/><path d="M430 1010 C 520 720 700 610 790 590" fill="none" stroke="#ffc800" stroke-width="2.5" opacity=".4"/><circle cx="190" cy="250" r="86" fill="none" stroke="#ffc800" stroke-width="1.5" opacity=".3"/>
+<text x="470" y="760" fill="#ffc800" opacity=".07" font-family="Georgia,serif" font-weight="700" font-size="520" text-anchor="middle">T</text>
+<rect width="800" height="1200" fill="url(#lift)"/>
+<rect x="32" y="32" width="736" height="1136" rx="6" fill="none" stroke="#ffc800" stroke-width="1.5" opacity=".5"/>
+<rect x="44" y="44" width="712" height="1112" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity=".08"/>
+<rect x="0" y="0" width="34" height="1200" fill="url(#spine)"/>
+<rect x="0" y="0" width="10" height="1200" fill="#ffc800" opacity=".95"/>
+<rect x="70" y="86" width="178" height="44" rx="22" fill="#000" opacity=".3"/>
+<text x="94" y="115" fill="#ffc800" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="4">ECONOMICS</text>
+<text x="70" y="180" fill="#fff" opacity=".72" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="18" letter-spacing="3">THE SMALLBOOK LIBRARY</text>
+<rect x="70" y="322.76" width="64" height="7" rx="3.5" fill="#ffc800"/>
+<text x="72" y="424.76" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="78"><tspan x="72" dy="0">The Logic of</tspan><tspan x="72" dy="90">Life</tspan></text>
+<rect x="72" y="880" width="116" height="3" fill="#ffc800"/>
+<text x="72" y="936" fill="#fff" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="33" font-weight="700">Tim Harford</text>
+<text x="72" y="976" fill="#fff" opacity=".7" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="22" letter-spacing="1">2008 · 7 min</text>
+<rect x="0" y="1034" width="800" height="166" fill="url(#foot)"/>
+<text x="72" y="1104" fill="#ffc800" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">ORIGINAL SUMMARY</text>
+<text x="72" y="1142" fill="#fff" opacity=".56" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="15" letter-spacing="2.5">THESMALLBOOK · READ IN MINUTES</text>
+</svg>

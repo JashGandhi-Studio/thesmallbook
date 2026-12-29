@@ -972,7 +972,8 @@ setTimeout(ready,20000);
         "<p class='kick'>PERSONAL NOTES \u00b7 THESMALLBOOK</p><h1>" + esc(g.title) + "</h1>" +
         "<p class='meta'>" + g.pages.length + " page" + (g.pages.length === 1 ? "" : "s") + " \u00b7 " + new Date(n.updated).toLocaleDateString() + "</p>" +
         bodyPages +
-        (wm() ? "<div class='brand'>" + wm() + "</div>" : "") + "</body></html>";
+        (wm() ? "<div class='brand'>" + wm() + "</div>" : "") + "  <script src="js/top-account.js?v=439" defer></script>
+</body></html>";
     }
     function exportPDF(n) {
       var iframe = document.createElement("iframe");

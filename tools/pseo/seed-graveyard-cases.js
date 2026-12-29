@@ -20,10 +20,12 @@ const { ROOT, esc } = L;
 
 /* load the in-app FAILURES catalogue (same files graveyard.html loads) */
 global.window = global.window || {};
-for (const f of ["failures", "failures-extra", "failures-435", "failures-435-more"]) {
+for (const f of ["failures", "failures-extra", "failures-435", "failures-435-more", "failures-500"]) {
   require(path.join(ROOT, "js", f + ".js"));
 }
+require(path.join(ROOT, "js", "graveyard-content.js"));
 const FAILURES = global.window.FAILURES || [];
+const DEEP = global.window.GRAVE_DEEP || {};
 
 const CAT = {
   FRAUD: {
@@ -133,6 +135,10 @@ async function main() {
     const bookTitle = (byId[bookId] && byId[bookId].title) || f.bookTitle || "The Hard Thing About Hard Things";
     const bookAuthor = (byId[bookId] && byId[bookId].author) || "";
     const emoji = f.emoji || "💀";
+    const deep = DEEP[f.id];
+    const deepBlocks = deep && deep.origin && deep.fall
+      ? '<section class="seoblock seoblock--deep">\n  <h2>How it began</h2>\n  <p>' + esc(deep.origin) + '</p>\n</section>\n<section class="seoblock seoblock--deep">\n  <h2>How it fell</h2>\n  <p>' + esc(deep.fall) + '</p>\n</section>\n'
+      : "";
     const desc = L.clip("Why did " + name + " fail? " + title + ". " + loss + ". The story, the fatal mistake, the lesson and the antidote book.", 158);
     const pageTitle = "Why Did " + name + " Fail? " + title + " | TheSmallBook";
     const signList = cat.signs.map((s) => "<li>" + esc(s) + "</li>").join("");
@@ -176,7 +182,7 @@ async function main() {
   <h2>Why ${esc(name)} looked like it would work</h2>
   <p>${esc(name)} was not a joke. It had real customers, real revenue and a story that investors, staff and the press wanted to believe. That is exactly why the warning signs were easy to explain away while the numbers still looked good. This is a ${esc(cat.name.toLowerCase())} case, and by ${esc(year)} the bill for those explanations had arrived: ${esc(loss)}.</p>
 </section>
-<section class="seoblock seoblock--mistake">
+${deepBlocks}<section class="seoblock seoblock--mistake">
   <h2>☠️ The Fatal Mistake</h2>
   <p>${esc(mistake)}</p>
 </section>

@@ -94,7 +94,7 @@ function coverSvg(b, i) {
     '<rect width="800" height="1200" fill="url(#g)"/>\n' +
     '<rect width="18" height="1200" fill="' + p[3] + '" opacity=".9"/>\n' +
     shapes[i % shapes.length] + "\n" +
-    '<text x="70" y="118" fill="' + p[3] + '" font-family="Georgia,serif" font-size="26" letter-spacing="5">' + esc(String(b.cat).toUpperCase()) + "</text>\n" +
+    '<text x="70" y="118" fill="' + p[3] + '" font-family="Georgia,serif" font-size="26" letter-spacing="5">' + esc(String(b.category || b.cat || "TheSmallBook").toUpperCase()) + "</text>\n" +
     '<line x1="70" y1="145" x2="250" y2="145" stroke="' + p[3] + '" stroke-width="4"/>\n' +
     '<text x="70" y="' + startY + '" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="' + fs + '">' + tspans + "</text>\n" +
     '<text x="70" y="930" fill="' + p[3] + '" font-family="Arial,sans-serif" font-size="34" font-weight="700">' + esc(b.author) + "</text>\n" +

@@ -29,8 +29,37 @@
   /* v433: the player keeps moving across pages inside one app session, but a
      fresh launch never starts playing by itself, and the lock-screen state is
      never left as "playing" when nothing is actually playing. */
-  function liveSet(on) { try { if (on) sessionStorage.setItem("tsb_ap_live", "1"); else sessionStorage.removeItem("tsb_ap_live"); } catch (e) {} }
-  function liveGet() { try { return sessionStorage.getItem("tsb_ap_live") === "1"; } catch (e) { return false; } }
+  /* v439: same-tab navigation keeps sessionStorage; a newly opened tab reads a
+     recent localStorage timestamp so playback carries across tabs too. */
+  function liveSet(on) {
+    try {
+      if (on) { sessionStorage.setItem("tsb_ap_live", "1"); localStorage.setItem("tsb_ap_live_at", String(Date.now())); }
+      else { sessionStorage.removeItem("tsb_ap_live"); localStorage.removeItem("tsb_ap_live_at"); }
+    } catch (e) {}
+  }
+  function liveTouch() { try { if (sessionStorage.getItem("tsb_ap_live") === "1") localStorage.setItem("tsb_ap_live_at", String(Date.now())); } catch (e) {} }
+  function liveGet() {
+    try {
+      if (sessionStorage.getItem("tsb_ap_live") === "1") return true;
+      var at = +(localStorage.getItem("tsb_ap_live_at") || 0);
+      return at > 0 && Date.now() - at < 15000;
+    } catch (e) { return false; }
+  }
+  var TAB_ID = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var AP_CH = null; try { if (window.BroadcastChannel) AP_CH = new BroadcastChannel("tsb_ap_tabs"); } catch (e) {}
+  function claimPlayback() { try { liveTouch(); if (AP_CH) AP_CH.postMessage({ type: "play", from: TAB_ID }); } catch (e) {} }
+  if (AP_CH) AP_CH.onmessage = function (ev) {
+    var m = ev && ev.data || {};
+    if (!m.from || m.from === TAB_ID || m.type !== "play") return;
+    if (!q || !playing()) return;
+    /* another tab just took over: pause here so two voices never talk at once */
+    try {
+      if (q.type === "audio" && AU) AU.pause();
+      else if (T && typeof T.pause === "function") T.pause();
+    } catch (e) {}
+    jset(PLAYKEY, 0); liveSet(false); mediaState("paused");
+    try { paintAll(); paintPlay(); } catch (e2) {}
+  };
   function mediaState(s) { try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = s; } catch (e) {} }
   var FEEDCACHE = "tsb_feed_";
   /* v423 · A DISMISSAL MUST SURVIVE THE DEVICE, NOT JUST THE STORAGE.
@@ -156,6 +185,10 @@
     var dq = { type: "doc", key: key, title: title, sub: sub || "The listening version", parts: parts, items: items, from: 0 };
     if (opt && opt.art) dq.art = opt.art;          /* v336: the cover rides along to the player */
     if (opt && opt.bookId) dq.bookId = opt.bookId;
+    /* v439: a deep dive or other doc can restore mid-way, paused or playing */
+    if (opt && typeof opt.startPart === "number") dq.startPart = Math.max(0, opt.startPart);
+    if (opt && opt.restored) { dq.restored = true; dq.autoResume = false; }
+    if (opt && opt.autoResume) dq.autoResume = true;
     return dq;
   }
 
@@ -1693,9 +1726,26 @@
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 3200);
   }
+  /* v439: playback position, last line and listening time live in localStorage,
+     but they were never queued to the account. Every few seconds while
+     something plays, hand the state to the sync queue so a new device (or a
+     cleared browser) finds the exact place and the recorded time. */
+  var listenSyncAt = 0;
+  function queueListenSync(force) {
+    try {
+      var A = window.TSB_AUTH;
+      if (!A || !A.queueStateSync) return;
+      var now = Date.now();
+      if (!force && now - listenSyncAt < 4000) return;
+      listenSyncAt = now;
+      try { if (playing()) { jset(PLAYKEY, 1); liveTouch(); } } catch (eP) {}
+      A.queueStateSync();
+    } catch (e) {}
+  }
   function savePos() {
     if (!q) return;
     jset(LASTKEY, { key: q.key, item: curItem, type: q.type, bookId: q.bookId || null, title: q.title, part: lastPartIdx || 0, at: Date.now() });
+    queueListenSync();
     /* v356: what a reader listens to is taste, not just what they tap.
        One signal per book per session, so a long listen does not flood it. */
     if (q.bookId) {
@@ -1776,6 +1826,10 @@
        the lesson it stopped on, and waits for the tap. It never
        starts shouting just because a page loaded. */
     if (queue.restored) {
+      /* v439: keep the parked spot. savePos() writes lastPartIdx, so set it
+         first or a reload wipes the saved paragraph/second back to zero. */
+      lastPartIdx = startAt;
+      for (var ri = 0; ri < q.items.length; ri++) if (startAt >= q.items[ri].part) curItem = ri;
       jset(PLAYKEY, 0); liveSet(false); mediaState("paused"); savePos(); paintAll(); paintPlay(); try { parkNote(); } catch (eP) {}
       /* v425: park the queue INSIDE the engine too. Without this the
          engine held no lines at all, so the dock's play button - the
@@ -1784,6 +1838,7 @@
       try { if (T.loadParts) T.loadParts(q.parts, startAt); } catch (eL) {}
       return true;
     }
+    claimPlayback();
     try { T.playParts(q.parts, startAt); } catch (e) { return false; }
     jset(PLAYKEY, 1);
     /* v426: this book resumed itself after a page change. If the browser
@@ -1804,7 +1859,7 @@
   function newAU() {
     var a = new Audio();
     a.preload = "auto";
-    a.addEventListener("play", function () { jset(PLAYKEY, 1); liveSet(true); mediaState("playing"); try { if (actx && actx.state === "suspended" && actx.resume) actx.resume(); } catch (e) {} paintPlay(); });
+    a.addEventListener("play", function () { claimPlayback(); jset(PLAYKEY, 1); liveSet(true); mediaState("playing"); try { if (actx && actx.state === "suspended" && actx.resume) actx.resume(); } catch (e) {} paintPlay(); });
     a.addEventListener("waiting", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.add("loading"); });
     a.addEventListener("stalled", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.add("loading"); });
     a.addEventListener("canplay", function () { var pr = dock && dock.querySelector(".ap-prog"); if (pr) pr.classList.remove("loading"); });
@@ -1959,7 +2014,7 @@
     } catch (e) {}
   }
   function audioPos(key) { return jget("tsb_audio_pos_" + key, null); }
-  function audioPosSave(key, ch, t) { jset("tsb_audio_pos_" + key, { ch: ch, t: Math.floor(t || 0), at: Date.now() }); }
+  function audioPosSave(key, ch, t) { jset("tsb_audio_pos_" + key, { ch: ch, t: Math.floor(t || 0), at: Date.now() }); queueListenSync(); }
 
   function startAudio(queue) {
     try { if (T && T.stop) T.stop(); } catch (e) {}
@@ -2664,6 +2719,13 @@
       }
       return;
     }
+    /* v439: deep dives restore too. Their text lives in the deepdive page,
+       so ask that page to rebuild the narrated queue at the saved part. */
+    if (l.type === "doc" && window.TSB_DEEPDIVE && typeof window.TSB_DEEPDIVE.resume === "function") {
+      var autoDoc = !jget(SLEEPKEY, 0) && jget(PLAYKEY, 0) === 1 && liveGet();
+      try { window.TSB_DEEPDIVE.resume(l, autoDoc); } catch (eD) {}
+      return;
+    }
     if (l.type !== "audio") return;
     /* the state you left in is the state you get back: paused stays
        parked at the same second, playing picks up where it was */
@@ -2735,6 +2797,7 @@
   }
   function savePlayState() {
     try { if (q) jset(PLAYKEY, playing() ? 1 : 0); } catch (e) {}
+    queueListenSync(true);
   }
   window.addEventListener("pagehide", savePlayState);
   /* v320: switching apps or tabs also freezes the honest state, so what you

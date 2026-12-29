@@ -1589,6 +1589,7 @@ setTimeout(ready,20000);
   <meta name="twitter:title" content="3D Library &amp; Book Discovery | TheSmallBook">
   <meta name="twitter:description" content="Discover 600 curated executive book summaries in an interactive 3D Library. Browse realistic wooden shelves and rotate hardcover books in 3D.">
   <meta name="twitter:image" content="https://thesmallbook.in/assets/og-image.png">
+  <link rel="stylesheet" href="css/random-439.css?v=438">
 </head>
 <body>
 
@@ -1834,7 +1835,7 @@ window.TSB_TOUCHED = false;
 
     <!-- Clean Footer -->
     <div class="rnd-clean-footer">
-      700 Curated Book Breakdowns · 5,355 Executive Lessons · Read in 8 Minutes
+      1,000 Curated Book Breakdowns · 7,313 Executive Lessons · Read in 8 Minutes
     </div>
 
   </main>
@@ -1844,7 +1845,8 @@ window.TSB_TOUCHED = false;
   <script src="js/data.js?v=438"></script>
   <script src="js/books-435.js?v=438"></script>
   <script src="js/books-435-more.js?v=438"></script>
-<script src="js/books-438.js?v=438" defer></script>
+<script src="js/books-438.js?v=438"></script>
+<script src="js/books-439.js?v=438"></script>
   <script src="js/showcase.js?v=438"></script>
   <script src="js/gold.js?v=438"></script>
   <script src="js/share.js?v=438"></script>
@@ -2621,7 +2623,9 @@ window.TSB_TOUCHED = false;
       if (targetId) {
         initial = books.find(function (b) { return b.id === targetId; });
         var banner = document.getElementById("rndSharedBanner");
-        if (banner) {
+        /* v439: the "shared with you" pill only appears on a real shared link */
+        if (banner && !isShared) banner.style.display = "none";
+        if (banner && isShared) {
           banner.style.display = "flex";
           var nameEl = document.getElementById("rndSharedName");
           var avatarEl = document.getElementById("rndSharedAvatar");
@@ -2711,5 +2715,6 @@ window.TSB_TOUCHED = false;
 <script src="js/audioplayer.js?v=438" defer></script>
   <script src="js/listen-meter.js?v=438" defer></script>
 <script src="js/visit.js?v=438" defer></script>
+  <script src="js/top-account.js?v=439" defer></script>
 </body>
 </html>

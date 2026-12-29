@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.onesignal.com https://js.puter.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://itunes.apple.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self' blob: data: https:; base-uri 'self'; form-action 'self' https://api.web3forms.com">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
   <title>TheSmallBook — Read the world's best books in 8 minutes</title>
   <meta name="description" content="8-minute summaries of best-selling books, a 5-step action plan on every book, Listen Mode, Ask the Library, and a community of readers. Free to read in 25 languages, including Hindi and Hinglish.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -15,7 +17,7 @@
   <meta property="og:image" content="https://thesmallbook.in/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TheSmallBook — big books, small reads.">
+  <meta property="og:image:alt" content="TheSmallBook — 1,000 books · 7,313 lessons. Big books, small reads.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TheSmallBook — Read the world's best books in 8 minutes">
   <meta name="twitter:description" content="Summaries, 5-step action plans, Listen Mode, Ask the Library and a community of readers. Free to read.">
@@ -64,6 +66,12 @@
     } catch (e3) {}
   </script>
   <style>
+    /* Fallback faces sized to the webfont metrics, so a swap on slow links does not reflow text. */
+    @font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;font-style:normal;size-adjust:89.3%;}
+    @font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;font-style:italic;size-adjust:87%;}
+    @font-face{font-family:"Inter Fallback";src:local("Arial");font-weight:400;font-style:normal;size-adjust:106.6%;}
+    @font-face{font-family:"Inter Fallback";src:local("Arial");font-weight:500;font-style:normal;size-adjust:106.3%;}
+    @font-face{font-family:"Inter Fallback";src:local("Arial");font-weight:600 700;font-style:normal;size-adjust:108%;}
     :root{
       --cream:#FAF7F2;
       --paper:#FFFDF9;
@@ -74,8 +82,8 @@
       --amber-deep:#C9821F;
       --line:rgba(18,26,43,.14);
       --line-soft:rgba(18,26,43,.08);
-      --serif:"Fraunces",Georgia,"Times New Roman",serif;
-      --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --serif:"Fraunces","Fraunces Fallback",Georgia,"Times New Roman",serif;
+      --sans:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
       --maxw:1180px;
       --pad:clamp(20px,5vw,64px);
       --e:cubic-bezier(.16,1,.3,1);
@@ -108,13 +116,17 @@
       padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
       transition:transform .18s var(--e),background .18s var(--e),color .18s var(--e),border-color .18s var(--e);
     }
-    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:scale(.97)}
+    @media (hover:hover) and (pointer:fine){
+      .btn:hover{transform:translateY(-2px)}
+      .btn--ink:hover{background:#000}
+      .btn--amber:hover{background:var(--amber-deep);color:var(--cream)}
+      .btn--ghost:hover{border-color:var(--ink)}
+      .btn:active:hover{transform:scale(.97)}
+    }
     .btn--ink{background:var(--ink);color:var(--cream)}
-    .btn--ink:hover{background:#000}
     .btn--amber{background:var(--amber);color:var(--ink)}
-    .btn--amber:hover{background:var(--amber-deep);color:var(--cream)}
     .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-    .btn--ghost:hover{border-color:var(--ink)}
     .btn--sm{padding:12px 18px;font-size:14px}
     /* reveal base */
     .rv{opacity:0;transform:translateY(22px)}
@@ -130,10 +142,14 @@
     .brand img{width:30px;height:30px;border-radius:8px}
     .brand i{font-style:italic;color:var(--amber-deep)}
     .head-nav{display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
-    .head-nav a:hover{color:var(--ink)}
-    .head-nav .nav-cta{color:var(--ink);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600}
-    .head-nav .nav-cta:hover{border-color:var(--ink)}
-    .head-nav .nav-login{font-weight:600}
+    @media (hover:hover) and (pointer:fine){
+      .head-nav a:hover{color:var(--ink)}
+      .head-nav .nav-cta:hover{border-color:var(--ink);transform:translateY(-1px)}
+    }
+    .head-nav .nav-cta{color:var(--ink);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .16s var(--e),border-color .16s var(--e)}
+    .head-nav .nav-cta:active{transform:scale(.96)}
+    .head-nav .nav-login{font-weight:600;transition:color .16s var(--e),opacity .16s var(--e)}
+    .head-nav .nav-login:active{opacity:.6}
     @media(max-width:860px){.head-nav{gap:12px}.head-nav a:not(.nav-cta):not(.nav-login){display:none}.head-nav .nav-cta{padding:9px 14px;font-size:13.5px}.head-nav .nav-login{font-size:13.5px}}
 
     /* ---------- hero ---------- */
@@ -238,13 +254,14 @@
     .sec-head h2{font-size:clamp(34px,4.6vw,60px);margin:16px 0 14px}
     .sec-head p{color:var(--muted);font-size:17px;max-width:52ch}
     .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
-    .lib-card{display:flex;flex-direction:column;gap:12px}
+    .lib-card{display:flex;flex-direction:column;gap:12px;transition:transform .16s var(--e)}
+    .lib-card:active{transform:scale(.985)}
     .lib-card img{
       width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#fff;padding:0;border-radius:8px;
       box-shadow:0 20px 36px -20px rgba(18,26,43,.5);border:1px solid var(--line-soft);
       transition:transform .3s var(--e);
     }
-    .lib-card:hover img{transform:translateY(-6px)}
+    @media (hover:hover) and (pointer:fine){.lib-card:hover img{transform:translateY(-6px)}}
     .lib-card b{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.2}
     .lib-card span{font-size:13px;color:var(--muted)}
     @media(max-width:760px){.lib-grid{grid-template-columns:repeat(2,1fr)}}
@@ -350,7 +367,8 @@
     .trust-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600;color:var(--ink-soft)}
     .trust-line b{color:var(--amber-deep)}
     .lib-card--more{justify-content:center;align-items:center;min-height:100%;border:1.5px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;background:var(--paper);transition:border-color .2s var(--e),transform .2s var(--e)}
-    .lib-card--more:hover{border-color:var(--ink);transform:translateY(-4px)}
+    @media (hover:hover) and (pointer:fine){.lib-card--more:hover{border-color:var(--ink);transform:translateY(-4px)}}
+    .lib-card--more:active{transform:scale(.985)}
     .lib-card--more i{font-style:normal;font-family:var(--serif);font-size:58px;line-height:1;color:var(--amber-deep);display:block;margin-bottom:8px}
     .lib-card--more b{font-family:var(--serif);font-size:19px}
     .lib-card--more span{font-size:13px;color:var(--muted)}
@@ -438,8 +456,10 @@
     .os-map{position:relative;height:330px;margin:8px 0 14px}
     .os-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
     .os-node{position:absolute;transform:translate(-50%,-50%);border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 12px var(--sans);cursor:pointer;white-space:nowrap;transition:background .18s var(--e),color .18s var(--e),border-color .18s var(--e),transform .18s var(--e);box-shadow:0 8px 18px -14px rgba(18,26,43,.5)}
-    .os-node:hover{border-color:var(--amber-deep)}
+    @media (hover:hover) and (pointer:fine){.os-node:hover{border-color:var(--amber-deep)}}
+    .os-node:active{transform:translate(-50%,-50%) scale(.96)}
     .os-node.on{background:var(--ink);color:var(--cream);border-color:var(--ink);transform:translate(-50%,-50%) scale(1.06)}
+    .os-node.on:active{transform:translate(-50%,-50%) scale(1.02)}
     .os-node small{display:block;font-size:9.5px;font-weight:500;opacity:.7}
     .os-detail{border-radius:14px;background:var(--cream);border:1px solid var(--line-soft);padding:14px;min-height:96px}
     .os-detail b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px}
@@ -447,11 +467,13 @@
     .os-detail .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
     .os-detail .chips span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft)}
     .os-steps{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
-    .os-step{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 10px;font:600 11px var(--sans);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-    .os-step:hover{border-color:var(--amber-deep)}
+    .os-step{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 10px;font:600 11px var(--sans);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .16s var(--e)}
+    @media (hover:hover) and (pointer:fine){.os-step:hover{border-color:var(--amber-deep)}}
+    .os-step:active{transform:scale(.96)}
     .os-step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-    .ui-story__foot button{border:0;background:none;color:inherit;font:600 11px var(--sans);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px}
-    .ui-story__foot button:hover{text-decoration:underline}
+    .ui-story__foot button{border:0;background:none;color:inherit;font:600 11px var(--sans);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;transition:transform .16s var(--e),opacity .16s var(--e)}
+    .ui-story__foot button:active{transform:scale(.92)}
+    @media (hover:hover) and (pointer:fine){.ui-story__foot button:hover{text-decoration:underline}}
     .ui-story__foot button.on{color:#d7263d}
     .ui-comment{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line-soft);font-size:11.5px;line-height:1.45;color:var(--muted);display:flex;gap:6px;align-items:center}
     .ui-comment b{color:var(--ink);white-space:nowrap}
@@ -466,11 +488,16 @@
     /* reduced motion: show everything, no transforms */
     @media (prefers-reduced-motion: reduce){
       .rv{opacity:1!important;transform:none!important}
-      .btn{transition:none}
+      .btn,.head-nav .nav-cta,.head-nav .nav-login,.lib-card,.lib-card--more,.os-node,.os-step,.ui-story__foot button{transition:none}
+      .btn:active,.head-nav .nav-cta:active,.lib-card:active,.lib-card--more:active,.os-step:active,.ui-story__foot button:active{transform:none}
+      .os-node:active{transform:translate(-50%,-50%)}
+      .os-node.on:active{transform:translate(-50%,-50%) scale(1.06)}
       .plan-media{position:static}
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are book summaries worth it, or a waste of time?","acceptedAnswer":{"@type":"Answer","text":"They are worth it when they keep the book's real ideas and give you one action step. A good summary saves the search; the full book still wins when you want the stories and depth. Start with a summary, then buy the book that earns it."}},{"@type":"Question","name":"How can I remember what I read?","acceptedAnswer":{"@type":"Answer","text":"Read less at one time, then write one line in your own words and use it the same day. Memory comes from using the idea. Every book here ends with a five-step plan so the idea has somewhere to go."}},{"@type":"Question","name":"Which books should I read to build discipline?","acceptedAnswer":{"@type":"Answer","text":"Start with Atomic Habits for the system, Can't Hurt Me for the hard days and Deep Work for focus. Read one lesson, do the step today, then move to the next book."}},{"@type":"Question","name":"What is the best way to read more books in a year?","acceptedAnswer":{"@type":"Answer","text":"Read one book at a time, keep a short daily slot and quit books that do not earn the page. Finishing one short book a week beats starting twenty."}},{"@type":"Question","name":"Which books are best for money and investing for beginners?","acceptedAnswer":{"@type":"Answer","text":"Start with The Psychology of Money for behaviour, then Rich Dad Poor Dad for the basics of assets and cash flow. Each summary gives you the core lessons and one step to start."}},{"@type":"Question","name":"How long does it take to read a summary on TheSmallBook?","acceptedAnswer":{"@type":"Answer","text":"About eight minutes for most books, and you can listen instead. Every title has lessons, examples and an action step, so you finish with something to do rather than a pile of notes."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TheSmallBook","url":"https://thesmallbook.in/","potentialAction":{"@type":"SearchAction","target":"https://thesmallbook.in/home.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TheSmallBook","url":"https://thesmallbook.in/","logo":"https://thesmallbook.in/favicon.png","founder":{"@type":"Person","name":"Jash Gandhi"},"sameAs":["https://www.linkedin.com/in/meetjashgandhi"]}</script>
 </head>
 <body>
 
@@ -507,11 +534,11 @@
           <a class="btn btn--ghost" href="#library">Browse the library</a>
         </div>
         <p class="hero-note">Free to read and to join Stories and The Reading Room. Paid plans add more Ask the Library messages and Listen Mode.</p>
-        <div class="trust-line"><b>1,00,000+</b> visitors till date · <b>950</b> books · <b>7,063</b> lessons · free to start</div>
+        <div class="trust-line"><b>1,00,000+</b> impressions till date · <b>1,000</b> books · <b>7,313</b> lessons · free to start</div>
         <div class="hero-stats" aria-label="TheSmallBook in numbers">
-          <dl><dt>7,063</dt><dd>Lessons</dd></dl>
-          <dl><dt>950</dt><dd>Books</dd></dl>
-          <dl><dt>712</dt><dd>Case files</dd></dl>
+          <dl><dt>7,313</dt><dd>Lessons</dd></dl>
+          <dl><dt>1,000</dt><dd>Books</dd></dl>
+          <dl><dt>756</dt><dd>Case files</dd></dl>
           <dl><dt>25</dt><dd>Languages</dd></dl>
         </div>
       </div>
@@ -584,9 +611,9 @@
   <section class="library" id="library" aria-labelledby="library-title">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow">The Library · 950 books</span>
+        <span class="eyebrow">The Library · 1,000 books</span>
         <h2 id="library-title">Pick a book. <em>Any book.</em></h2>
-        <p>950 books across psychology, money, habits, strategy and history, including 46 new titles in this build. Every cover is free to open. Search any title, pick a mood, start reading in one tap.</p>
+        <p>1,000 books across psychology, money, habits, strategy and history, including 50 new titles in this build. Every cover is free to open. Search any title, pick a mood, start reading in one tap.</p>
       </div>
       <div class="lib-grid" id="libGrid">
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Datomic-habits"><img src="assets/covers/atomic-habits.jpg" width="300" height="450" alt="Atomic Habits cover" loading="lazy"><b>Atomic Habits</b><span>James Clear</span></a>
@@ -600,12 +627,12 @@
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Drich-dad-poor-dad"><img src="assets/covers/rich-dad-poor-dad.jpg" width="300" height="450" alt="Rich Dad Poor Dad cover" loading="lazy"><b>Rich Dad Poor Dad</b><span>Robert Kiyosaki</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3Dthe-lie-of-books"><img src="assets/covers/the-lie-of-books.jpg" width="300" height="450" alt="The Lie of Books cover" loading="lazy"><b>The Lie of Books</b><span>TheSmallBook Original</span></a>
         <a class="lib-card" href="login.html?next=book.html%3Fid%3D33-strategies-war"><img src="assets/covers/33-strategies-war.jpg" width="300" height="450" alt="The 33 Strategies of War cover" loading="lazy"><b>The 33 Strategies of War</b><span>Robert Greene</span></a>
-        <a class="lib-card lib-card--more" href="login.html?next=home.html%23library" aria-label="Open all 950 books"><i>+</i><b>+939 more books</b><span>Every cover opens free</span></a>
+        <a class="lib-card lib-card--more" href="login.html?next=home.html%23library" aria-label="Open all 1,000 books"><i>+</i><b>+989 more books</b><span>Every cover opens free</span></a>
       </div>
       <div class="sec-cta rv">
         <a class="btn btn--ink" href="login.html?next=home.html%23library">Start reading free <span aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="login.html">Log in</a>
-        <small>1,00,000+ visitors have opened the shelf.</small>
+        <small>1,00,000+ impressions till date.</small>
       </div>
     </div>
   </section>
@@ -614,7 +641,7 @@
   <section class="grave" id="graveyard" aria-labelledby="grave-title">
     <div class="wrap grave-grid">
       <div class="rv">
-        <span class="eyebrow">The Graveyard · 712 case files</span>
+        <span class="eyebrow">The Graveyard · 756 case files</span>
         <h2 id="grave-title">Real failures. <em>Real costs. Real lessons.</em></h2>
         <p class="lead">From Kodak to Kingfisher, every case file gives you four things: the story, the fatal mistake, what it cost, and the book that teaches the antidote. It sits inside the same app as the library.</p>
         <ol class="grave-steps">
@@ -700,7 +727,6 @@
         <div class="ui-mock rv" aria-label="Example of The Reading Room chat screen">
           <div class="ui-mock__bar">
             <span><b>💬 The Reading Room</b></span>
-            <span class="ui-readers"><span class="ui-dot"></span>14 readers online now</span>
           </div>
           <div class="ui-commons">
             <div class="ui-room"><span class="on"># General</span><span># Wins</span><span># Questions</span><span># Book talk</span></div>
@@ -802,7 +828,7 @@
           <button type="button" class="os-node" data-os="book" style="left:50%;top:32%">Atomic Habits<small>your current book</small></button>
           <button type="button" class="os-node" data-os="today" style="left:19%;top:14%">Today's pick<small>time-aware</small></button>
           <button type="button" class="os-node" data-os="note" style="left:81%;top:14%">Your note<small>highlight</small></button>
-          <button type="button" class="os-node" data-os="room" style="left:17%;top:46%">Reading Room<small>14 readers online</small></button>
+          <button type="button" class="os-node" data-os="room" style="left:17%;top:46%">Reading Room<small>live rooms</small></button>
           <button type="button" class="os-node" data-os="stories" style="left:83%;top:46%">Stories<small>comments &amp; replies</small></button>
           <button type="button" class="os-node" data-os="plan" style="left:18%;top:70%">5-step plan<small>2 of 5 done</small></button>
           <button type="button" class="os-node" data-os="streak" style="left:82%;top:70%">Streak<small>6 days</small></button>
@@ -854,8 +880,8 @@
           <div class="price-amt">₹0</div>
           <p class="price-note">Everything you need to build a reading habit.</p>
           <ul>
-            <li>950 books and 7,063 lessons</li>
-            <li>712 Graveyard case files</li>
+            <li>1,000 books and 7,313 lessons</li>
+            <li>756 Graveyard case files</li>
             <li>5-step action plan on every book</li>
             <li>About 3 Ask the Library messages a day</li>
             <li>Stories, replies and direct messages</li>
@@ -886,10 +912,10 @@
     <div class="wrap">
       <span class="eyebrow" style="color:#c9cfda">By the numbers</span>
       <div class="numbers-grid" style="margin-top:26px">
-        <div class="num"><b>1,00,000+</b><span>visitors till date</span></div>
-        <div class="num"><b>950</b><span>books, growing every release</span></div>
-        <div class="num"><b>7,063</b><span>clear, practical lessons</span></div>
-        <div class="num"><b>712</b><span>real case files</span></div>
+        <div class="num"><b>1,00,000+</b><span>impressions till date</span></div>
+        <div class="num"><b>1,000</b><span>books, growing every release</span></div>
+        <div class="num"><b>7,313</b><span>clear, practical lessons</span></div>
+        <div class="num"><b>756</b><span>real case files</span></div>
       </div>
       <p class="numbers-note">Book count and lesson count grow with each update. Last updated December 2026.</p>
     </div>
@@ -918,7 +944,7 @@
           <div class="orbit__cover"><img src="assets/covers/33-strategies-war.jpg" alt="" loading="lazy"></div>
         </div>
       </div>
-      <p class="orbit__legend rv"><b>TheSmallBook shelf</b> · 950 titles · 712 case files · scroll to turn it</p>
+      <p class="orbit__legend rv"><b>TheSmallBook shelf</b> · 1,000 titles · 756 case files · scroll to turn it</p>
       <div class="orbit__cta rv">
         <a class="btn btn--amber" href="login.html?next=home.html%23library">Open the shelf <span aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" style="color:var(--cream);border-color:rgba(255,255,255,.28)" href="#library">See the covers</a>
@@ -1017,7 +1043,7 @@
       streak: { t: "Streak · 6 days", p: "One page or one lesson keeps the streak alive. The OS protects it with a reminder at the time you usually read.", c: ["6 days", "Best: 14 days"] },
       grave: { t: "Graveyard · the antidote link", p: "This book is linked to Kodak's case file. When a company defends yesterday, The Innovator's Dilemma teaches the way out.", c: ["Case file 001", "1 book antidote"] },
       stories: { t: "Stories · Sana's morning habit", p: "Sana posted what Atomic Habits changed in her mornings. 42 readers liked it and 7 replied with their own small change. Your notes can become a story in one tap.", c: ["42 likes", "7 replies", "Write from your notes"] },
-      room: { t: "The Reading Room · 14 readers online", p: "A live room for readers. Share a photo, a voice note up to 5 minutes, or a book pick. The active count tells you who is around without showing names. 1,00,000+ visitors till date.", c: ["14 readers online", "Voice notes up to 5 min", "1,00,000+ visitors"] }
+      room: { t: "The Reading Room · live rooms", p: "A live room for readers. Share a photo, a voice note up to 5 minutes, or a book pick. 1,00,000+ impressions till date.", c: ["Live rooms", "Voice notes up to 5 min", "1,00,000+ impressions"] }
     };
     function show(key) {
       var d = INFO[key];
@@ -1156,5 +1182,7 @@
     });
   });
 </script>
+<script src="js/visit.js?v=438" defer></script>
+  <script src="js/top-account.js?v=439" defer></script>
 </body>
 </html>

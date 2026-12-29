@@ -78,10 +78,10 @@
             '<div class="v435p__cover"><img src="' + c2 + '" alt="The 1-Page Marketing Plan cover" loading="lazy"></div>' +
             '<div class="v435p__cover"><img src="' + c3 + '" alt="Behave cover" loading="lazy"></div>' +
           "</div>" +
-          '<div class="v435p__chips" style="margin-top:12px"><span class="v435p__chip">950 titles</span><span class="v435p__chip">712 autopsies</span><span class="v435p__chip">New covers</span></div>',
+          '<div class="v435p__chips" style="margin-top:12px"><span class="v435p__chip">950 titles</span><span class="v435p__chip">756 autopsies</span><span class="v435p__chip">New covers</span></div>',
         title: "46 new books joined the shelf.",
         text: "The library now holds 950 titles. Every new book comes with a full summary, real examples and one action step, plus its own cover.",
-        list: ["950 titles and 7,063 lessons", "Fresh covers for all 46 new books", "Graveyard grows to 712 case files"]
+        list: ["950 titles and 7,063 lessons", "Fresh covers for all 46 new books", "Graveyard grows to 756 case files"]
       },
       {
         update: true,
@@ -98,13 +98,13 @@
       },
       {
         update: true,
-        kicker: "The Graveyard · now 712 cases",
+        kicker: "The Graveyard · now 756 cases",
         cta: { href: "graveyard.html", label: "Open the Graveyard" },
-        art: '<span class="v435p__stat">712</span><span class="v435p__statlabel">failure case files · 108 new write-ups</span>' +
+        art: '<span class="v435p__stat">756</span><span class="v435p__statlabel">failure case files · 108 new write-ups</span>' +
           '<div class="v435p__chips" style="margin-top:8px"><span class="v435p__chip">Tyco</span><span class="v435p__chip">WeWork</span><span class="v435p__chip">Quibi</span><span class="v435p__chip">Fortis</span><span class="v435p__chip">Cendant</span><span class="v435p__chip">Kodak</span></div>',
         title: "Why did they fail? 108 new answers.",
         text: "Tyco, WeWork, Quibi, Fortis, Cendant and more. Each case page tells the story, the fatal mistake, the lesson, the warning signs and the antidote book.",
-        list: ["712 case files · every page 600+ words", "Answers searches like 'why did Tyco fail'", "Each case links straight to its antidote book"]
+        list: ["756 case files · every page 600+ words", "Answers searches like 'why did Tyco fail'", "Each case links straight to its antidote book"]
       },
       {
         update: true,
@@ -229,6 +229,9 @@
 
   function startSequence() {
     if (document.getElementById("v435p")) return;
+    /* v438: seen the moment it opens. A reload, closed tab or killed webview
+       can never bring the same update message back. */
+    mark();
     openCarousel({
       label: "What is new in Build " + BUILD,
       slides: allSlides(),

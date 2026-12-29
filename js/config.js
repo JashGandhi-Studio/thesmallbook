@@ -294,7 +294,9 @@ window.TSB_CONFIG = {
     "phone-free-childhood",
     "second-act-advantage",
     "slow-web-manifesto",
-    "the-lie-of-books"
+    "the-lie-of-books",
+    "art-of-persuasion",
+    "talking-to-psychopaths"
   ],
 
   /* 💛 PAYWALL / TSB GOLD - CENTRAL SWITCH (v248).

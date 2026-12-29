@@ -292,10 +292,12 @@
       }
 
       var likeBtn = root.querySelector("[data-like]");
+      var likeCount = (like && typeof like.count === "number") ? like.count : 0;
       function paintLike(info) {
         if (!likeBtn) return;
+        likeCount = info.count || 0;
         likeBtn.classList.toggle("on", info.mine);
-        likeBtn.querySelector("b").textContent = info.count + " like" + (info.count === 1 ? "" : "s");
+        likeBtn.querySelector("b").textContent = likeCount + " like" + (likeCount === 1 ? "" : "s");
       }
       function popLike() {
         if (!likeBtn) return;
@@ -309,12 +311,13 @@
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var on = !likeBtn.classList.contains("on");
         likeBtn.classList.toggle("on", on);
+        paintLike({ mine: on, count: Math.max(0, likeCount + (on ? 1 : -1)) });
         if (on) popLike();
         try {
           await C.setLike(id, on);
-          paintLike(await C.likeInfo(id));
         } catch (e) {
           likeBtn.classList.toggle("on", !on);
+          paintLike({ mine: !on, count: Math.max(0, likeCount + (on ? -1 : 1)) });
           C.say("Like failed, " + (e && e.message ? e.message : e));
         }
       });
@@ -328,10 +331,13 @@
         setTimeout(function () { h.remove(); }, 950);
         if (likeBtn.classList.contains("on")) return;
         likeBtn.classList.add("on"); popLike();
+        paintLike({ mine: true, count: likeCount + 1 });
         try {
           await C.setLike(id, true);
-          paintLike(await C.likeInfo(id));
-        } catch (err) {}
+        } catch (err) {
+          likeBtn.classList.remove("on");
+          paintLike({ mine: false, count: Math.max(0, likeCount - 1) });
+        }
       });
       var fb = root.querySelector("[data-follow]");
       if (fb) fb.addEventListener("click", async function () {
@@ -477,5 +483,6 @@
 <script src="js/pip-mind.js?v=438" defer></script>
 <script src="js/pip-ui.js?v=438" defer></script>
 <script src="js/visit.js?v=438" defer></script>
+  <script src="js/top-account.js?v=439" defer></script>
 </body>
 </html>

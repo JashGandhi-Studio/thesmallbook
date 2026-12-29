@@ -1,0 +1,83 @@
+/* v439 · Listen room polish layer (loads after listen-apple.css / listen-435.css) */
+body.ddpage {
+  background:
+    radial-gradient(1000px 520px at 12% -8%, rgba(255, 200, 0, .13), transparent 60%),
+    radial-gradient(900px 520px at 96% 8%, rgba(255, 120, 80, .07), transparent 58%),
+    #F4F1EA !important;
+}
+html.dark body.ddpage {
+  background:
+    radial-gradient(1000px 520px at 12% -8%, rgba(255, 200, 0, .06), transparent 60%),
+    #141109 !important;
+}
+.pc-hero { position: relative; padding-bottom: 6px; }
+.pc-hero::after {
+  content: ""; display: block; height: 1px; margin-top: 18px;
+  background: linear-gradient(90deg, rgba(23, 17, 11, .16), rgba(23, 17, 11, 0));
+}
+.ln-ico { display: inline-block; vertical-align: -1px; margin-right: 5px; flex: none; }
+button .ln-ico { pointer-events: none; }
+.ln-hold__in {
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(23, 17, 11, .08) !important;
+  background: linear-gradient(145deg, #fffdf8 0%, #fbf4e4 100%) !important;
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease !important;
+}
+.ln-hold__in::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 6px;
+  background: linear-gradient(180deg, #ffd43b, #e8a33d);
+}
+.ln-hold__in:hover { transform: translateY(-2px); box-shadow: 0 30px 54px -26px rgba(30, 25, 15, .42) !important; }
+.ln-hold__go {
+  background: linear-gradient(135deg, #ffd84f 0%, #f0a91a 100%) !important;
+  color: #17110b !important;
+  border: 1px solid rgba(23, 17, 11, .18) !important;
+  box-shadow: 0 14px 26px -12px rgba(180, 130, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+.ln-hold__go svg { width: 22px; height: 22px; }
+.pc-search {
+  border: 1px solid rgba(23, 17, 11, .1) !important;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+}
+.pc-search:focus-within {
+  border-color: rgba(200, 140, 0, .55) !important;
+  box-shadow: 0 0 0 4px rgba(255, 200, 0, .18), 0 14px 30px -20px rgba(30, 25, 15, .4) !important;
+}
+.pc-play, .pc-orig__play, .pc-myshelf__btn, .pc-ab__minechip, .pc-show__acts button, .ln-jump button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 999px !important;
+  font-weight: 700; letter-spacing: .02em;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, background-color .2s ease;
+}
+.pc-play, .pc-orig__play {
+  background: linear-gradient(135deg, #ffd84f 0%, #f0a91a 100%) !important;
+  color: #17110b !important;
+  border: 1px solid rgba(23, 17, 11, .16) !important;
+  box-shadow: 0 8px 18px -12px rgba(180, 130, 0, .7) !important;
+}
+.pc-play:hover, .pc-orig__play:hover, .pc-myshelf__btn:hover, .pc-ab__minechip:hover { transform: translateY(-1px); }
+.pc-play:active, .pc-orig__play:active, .pc-myshelf__btn:active, .pc-ab__minechip:active { transform: scale(.96); }
+.ln-daily h2, .ln-similar h2, .ln-foryou h2 { letter-spacing: -.02em; }
+.ln-roomline {
+  display: inline-block; padding: 5px 11px; border-radius: 999px;
+  background: rgba(255, 200, 0, .16); color: #5b4300;
+}
+html.dark .ln-roomline { background: rgba(255, 200, 0, .1); color: #f1d477; }
+.pc-ab, .pc-shows, .pc-orig, .ln-daily, .ln-similar, .ln-foryou { scroll-margin-top: 82px; }
+.pc-search input:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid #17110b; outline-offset: 2px; border-radius: 10px;
+}
+html.dark button:focus-visible, html.dark a:focus-visible { outline-color: #ffd43b; }
+@media (max-width: 640px) {
+  .al-h1 { font-size: 34px !important; letter-spacing: -.03em !important; }
+  .pc-hero { padding-top: 4px; }
+  .ln-hold__in { border-radius: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-hold__in, .pc-search, .pc-play, .pc-orig__play, .pc-myshelf__btn, .pc-ab__minechip, .pc-search input, button, a { transition: none !important; }
+  .ln-hold__in:hover, .pc-play:hover, .pc-orig__play:hover { transform: none !important; }
+}
+
+/* v439: keep the sticky mini player clear of the top-right account orb */
+html.tsb-has-orb .ld-deck { padding-right: 64px; }
+@media (max-width: 560px) { html.tsb-has-orb .ld-deck { padding-right: 56px; } html.tsb-has-orb .ld-more { right: 58px; } }

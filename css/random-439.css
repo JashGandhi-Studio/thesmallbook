@@ -1,0 +1,94 @@
+/* v439 · random.html visual upgrade layer (loads last) */
+:root { --rnd-gold: #f0b429; --rnd-ink: #17110b; --rnd-cream: #fbf4e6; }
+body {
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgba(240, 180, 41, .16), transparent 62%),
+    radial-gradient(900px 600px at 88% 108%, rgba(180, 120, 60, .16), transparent 60%),
+    linear-gradient(180deg, #1b140e 0%, #120d08 52%, #0a0705 100%) !important;
+}
+.desk-view { position: relative; }
+.desk-view::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    repeating-linear-gradient(93deg, rgba(255, 238, 205, .025) 0 2px, transparent 2px 9px),
+    radial-gradient(closest-side at 50% 42%, transparent 48%, rgba(0, 0, 0, .46) 100%);
+  mix-blend-mode: soft-light;
+}
+.book-theater { perspective: 1800px; }
+.book-physical { filter: drop-shadow(0 34px 46px rgba(0, 0, 0, .55)); }
+.book-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .28) 46%, transparent 72%) !important;
+  filter: blur(10px);
+}
+.cover-specular-sheen { opacity: .85; }
+.rnd-nav-btn, .btn, .btn-spread-save, .btn-read-breakdown-full, .rnd-hint-badge, .rnd-shared-pill {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .22s cubic-bezier(.2, .9, .2, 1), box-shadow .22s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.rnd-nav-btn { border-radius: 14px !important; }
+.rnd-nav-btn:hover, .btn:hover, .btn-spread-save:hover, .btn-read-breakdown-full:hover { transform: translateY(-2px); }
+.rnd-nav-btn:active, .btn:active, .btn-spread-save:active, .btn-read-breakdown-full:active { transform: translateY(0) scale(.97); }
+.rnd-nav-btn--roll {
+  background: linear-gradient(135deg, #ffd45a 0%, #f0a91a 100%) !important;
+  color: #17110b !important;
+  box-shadow: 0 10px 24px -12px rgba(240, 169, 26, .8), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+.rnd-nav-btn--save.is-saved { background: #1f6f4a !important; color: #fff !important; }
+.rnd-hint-badge {
+  border: 1px solid rgba(255, 228, 170, .24) !important;
+  background: rgba(23, 17, 11, .72) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  color: #f7ebd4 !important; border-radius: 999px !important;
+}
+.rnd-shared-pill {
+  border: 1px solid rgba(255, 228, 170, .28) !important;
+  background: rgba(23, 17, 11, .78) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7) !important;
+}
+.editorial-title { letter-spacing: -.028em; text-wrap: balance; }
+.bigidea-editorial-card,
+.quote-editorial-box {
+  border-radius: 16px !important;
+  box-shadow: 0 14px 30px -24px rgba(38, 24, 8, .55);
+}
+.lessons-editorial-stack > *, .plan-editorial-stack > * { transition: transform .2s ease, background-color .2s ease; }
+.lessons-editorial-stack > *:hover, .plan-editorial-stack > *:hover { transform: translateX(3px); }
+.btn-spread-save {
+  border-radius: 14px !important;
+  font-weight: 700; letter-spacing: .03em;
+  background: #fff7e4 !important; color: #17110b !important;
+  border: 1px solid rgba(23, 17, 11, .2) !important;
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .6) !important;
+}
+.btn-read-breakdown-full {
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #ffd45a, #f0a91a) !important;
+  color: #17110b !important;
+  box-shadow: 0 10px 22px -14px rgba(240, 169, 26, .85) !important;
+}
+.rnd-clean-footer {
+  color: rgba(251, 244, 230, .58) !important;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-size: 10.5px !important;
+}
+.rnd-nav-btn:focus-visible, .btn:focus-visible, .btn-spread-save:focus-visible, .btn-read-breakdown-full:focus-visible {
+  outline: 2px solid #ffd45a; outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .book-physical { filter: drop-shadow(0 20px 28px rgba(0, 0, 0, .5)); }
+  .rnd-hint-badge { font-size: 11px !important; padding: 7px 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rnd-nav-btn, .btn, .btn-spread-save, .btn-read-breakdown-full, .lessons-editorial-stack > *, .plan-editorial-stack > * { transition: none !important; }
+  .rnd-nav-btn:hover, .btn:hover, .btn-spread-save:hover, .btn-read-breakdown-full:hover, .lessons-editorial-stack > *:hover, .plan-editorial-stack > *:hover { transform: none !important; }
+}
+
+/* v439: beat the html.film body paper override so the desk actually shows */
+html.film body {
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgba(240, 180, 41, .18), transparent 62%),
+    radial-gradient(900px 600px at 88% 108%, rgba(180, 120, 60, .18), transparent 60%),
+    linear-gradient(180deg, #1b140e 0%, #120d08 52%, #0a0705 100%) !important;
+}

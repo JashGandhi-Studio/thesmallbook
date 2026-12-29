@@ -395,7 +395,7 @@
           '</div>' +
         '</div>' +
         '<div class="csr__head" style="margin-top:3mm;text-align:left;font-size:11.5px;opacity:.8">' + (own ? "Written in your own words." : "A starting review. Write yours on the next sheet.") + '</div>' +
-        '<div class="csr__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + (gold ? " · GOLD SHEET" : "") + '</div>' +
+        '<div class="csr__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + (gold ? " · GOLD SHEET" : "") + ' · for your personal study - please buy the book</div>' +
       '</div></div>';
   }
 
@@ -428,7 +428,7 @@
           '<div class="csi__col">' + card(takes[3], 4) + card(takes[4], 5) + card(takes[5], 6) + '</div>' +
         '</div>' +
         '<div class="csi__grid" style="grid-template-columns:1fr;margin-top:4mm">' + card(takes[6], 7) + '</div>' +
-        '<div class="csi__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + '</div>' +
+        '<div class="csi__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + ' · for your personal study - please buy the book</div>' +
       '</div>';
   }
 

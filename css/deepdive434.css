@@ -77,3 +77,14 @@
   .ddpage .dd-main { padding: 18px 14px 44px; }
   .ddpage .dd-p { font-size: 16.5px; line-height: 1.72; }
 }
+
+/* v439 · fonts declared on the page itself + yellow speaking pill */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/assets/fonts/newsreader.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("/assets/fonts/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/assets/fonts/spacegrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/archivoblack.woff2") format("woff2"); }
+.ddpage .dd-paper, .ddpage .dd-p, .ddpage .dd-h1, .ddpage .dd-h2, .ddpage .dd-hook { -webkit-font-smoothing: antialiased; }
+.ddpage .dd-p { border-radius: 14px; padding: 5px 12px; margin: 0 -12px 12px; }
+.ddpage .dd-p.is-reading { background: #FFE45C; color: #121A2B; box-shadow: inset 0 0 0 2px #121A2B, 0 4px 0 #121A2B; }
+.ddpage .dd-h2.is-reading { color: #8A5A00; }
+@media (prefers-reduced-motion: reduce) { .ddpage .dd-p { transition: none; } }

@@ -27,7 +27,10 @@
     var _p = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     /* v434: book pages stay public so a visitor from search sees the summary
        first. The READ button there asks for a free account, then returns. */
-    var _GATED = { "home.html":1,"audio.html":1,"stories.html":1,"story.html":1,"write.html":1,"you.html":1,"settings.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"review.html":1,"quotes.html":1,"random.html":1,"scan.html":1,"store.html":1,"deepdive.html":1,"reader.html":1,"podcasts.html":1,"graveyard.html":1,"commons.html":1 };
+    /* v439: reading is free, signed in or not. random.html, reader.html and the
+       deep-dive sample stay public for shared links and search visitors;
+       deep dives show their own Gold gate on non-samples. */
+    var _GATED = { "home.html":1,"audio.html":1,"stories.html":1,"story.html":1,"write.html":1,"you.html":1,"settings.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"review.html":1,"quotes.html":1,"scan.html":1,"store.html":1,"podcasts.html":1,"commons.html":1 };
     if (_GATED[_p]) {
       var _s = null;
       try { _s = JSON.parse(localStorage.getItem("tsb_auth_session") || "null"); } catch (_e) {}

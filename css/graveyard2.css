@@ -64,6 +64,7 @@ html.gy2-on .gy-old { display: none !important; }
 .gy-chips::-webkit-scrollbar { display: none; }
 .gy-chip { flex: none; display: inline-flex !important; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--f-card) !important; box-shadow: 0 0 0 1px var(--f-line); font: 500 13.5px/1 var(--f-sans) !important; white-space: nowrap; transition: background .2s, color .2s, transform .2s var(--f-out); }
 .gy-chip b { width: 7px; height: 7px; border-radius: 50%; }
+.gy-chip { height: 40px; min-height: 40px; }
 .gy-chip:active { transform: scale(.95); }
 .gy-chip.on { background: var(--f-ink) !important; color: var(--f-paper) !important; box-shadow: none; }
 
@@ -229,4 +230,18 @@ html.dark .gyc-veil { background: rgba(0, 0, 0, .6); }
   .gy-tools { gap: 8px; margin-left: 16px; margin-right: 16px; }
   .gy-tool { padding: 12px; }
   .gy-chips { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- pointer-only hover lift + reduced motion (animate pass) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .gy-tool:hover, .gyc-book:hover, .gy-today:hover { transform: translateY(-2px); }
+  .gyc-btn:hover, .gyc-btn--ink:hover { transform: translateY(-1px); }
+  .gy-row:hover, .gy-ib:hover { background: var(--f-line); }
+  .gy-sort button:hover { color: var(--f-ink) !important; }
+}
+.gy-sort button { transition: background .2s, color .2s, transform .16s var(--f-out); }
+@media (prefers-reduced-motion: reduce) {
+  .gy-today__fog, .gy-today__stone, .gy-today__stone::after, .gyc-stone { animation: none; }
+  .gy-tool, .gy-chip, .gy-sort button, .gy-today, .gy-row, .gy-ib, .gyc-btn, .gyc-book { transition-property: background, color, box-shadow, border-color; }
+  .gy-tool:active, .gy-chip:active, .gy-sort button:active, .gy-today:active, .gy-row:active, .gy-ib:active, .gyc-btn:active, .gyc-book:active { transform: none; }
 }

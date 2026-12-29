@@ -349,7 +349,7 @@
   /* ============================================================
      TODAY + LIBRARY (home.html)
      ============================================================ */
-  function graveDoor(kind) { return kind === "library" ? '<a class="f-libgrave" href="graveyard.html"><b>THE GRAVEYARD</b><span>634 real falls, turned into sharper decisions</span><i>→</i></a>' : '<a class="ft-tile ft-tile--grave" href="graveyard.html"><b>The Graveyard</b><span>Real falls. Useful lessons.</span></a>'; }
+  function graveDoor(kind) { return kind === "library" ? '<a class="f-libgrave" href="graveyard.html"><b>THE GRAVEYARD</b><span>756 real falls, turned into sharper decisions</span><i>→</i></a>' : '<a class="ft-tile ft-tile--grave" href="graveyard.html"><b>The Graveyard</b><span>Real falls. Useful lessons.</span></a>'; }
   function todayHtml() {
     var d = new Date(), h = d.getHours();
     var hi = h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";

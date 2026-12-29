@@ -42,8 +42,35 @@ function htmlFiles(dir) {
   return out;
 }
 
+function buildImageSitemap(books) {
+  const esc = XML_ESC;
+  const img = (loc, title, caption) =>
+    "<image:image><image:loc>" + esc(BASE + loc) + "</image:loc><image:title>" + esc(title) + "</image:title><image:caption>" + esc(caption) + "</image:caption></image:image>";
+  const h = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'];
+  const add = (page, imgs) => {
+    h.push("<url><loc>" + esc(BASE + page) + "</loc>");
+    for (const i of imgs) h.push(i);
+    h.push("</url>");
+  };
+  add("about.html", [img("assets/jash-gandhi.jpg", "Jash Gandhi, Founder of TheSmallBook", "Jash Gandhi, founder of TheSmallBook, Mumbai India")]);
+  add("", [img("assets/og-image.png", "TheSmallBook — free book summaries", "TheSmallBook library"), img("assets/brand-book.png", "TheSmallBook book", "TheSmallBook")]);
+  add("kit.html", [img("assets/og-image.png", "TheSmallBook Case File Kit — Case 002", "Case File Kit")]);
+  for (const b of books) {
+    if (!b.cover || !fs.existsSync(path.join(ROOT, b.cover))) continue;
+    add("book/" + b.id + "/", [img(b.cover, b.title + " — book summary | TheSmallBook", b.title + " cover")]);
+  }
+  h.push("</urlset>", "");
+  return h.join("\n");
+}
+
 function main() {
   const books = L.loadBooks();
+  if (process.argv.includes("--images-only")) {
+    const xml = buildImageSitemap(books);
+    fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), xml, "utf8");
+    console.log("sitemap-images.xml", (xml.match(/<url>/g) || []).length, "URLs", (xml.match(/<image:image>/g) || []).length, "images");
+    return;
+  }
   const graves = L.loadGraveyard();
   const sets = {};
 
@@ -87,13 +114,14 @@ function main() {
   sets["sitemap-pseo.xml"] = urlset(pEntries, false);
 
   /* root pages + books hub + directory */
-  const rootPages = ["index.html", "audio.html", "stories.html", "deepdive.html", "about.html", "notes.html", "quotes.html", "graveyard.html", "kids.html", "legal.html", "random.html", "store.html", "casefile.html", "story.html", "review.html", "write.html", "book.html", "login.html"];
+  const rootPages = ["index.html", "audio.html", "stories.html", "deepdive.html", "about.html", "notes.html", "quotes.html", "graveyard.html", "kids.html", "legal.html", "random.html", "store.html", "casefile.html", "story.html", "review.html", "write.html", "book.html"];
   const p = [];
   for (const f of rootPages) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
     p.push({ loc: BASE + (f === "index.html" ? "" : f), changefreq: f === "index.html" ? "daily" : "weekly", priority: f === "index.html" ? "1.0" : "0.7" });
   }
   p.push({ loc: BASE + "books/", changefreq: "weekly", priority: "0.9" });
+  p.push({ loc: BASE + "ask/", changefreq: "weekly", priority: "0.8" });
   p.push({ loc: BASE + "directory/", changefreq: "weekly", priority: "0.8" });
   for (const f of htmlFiles("directory")) p.push({ loc: BASE + "directory/" + f, changefreq: "weekly", priority: "0.7" });
   sets["sitemap-pages.xml"] = urlset(p, false);
@@ -116,6 +144,9 @@ function main() {
     }
   } catch (e) {}
   sets["sitemap-locales.xml"] = urlset(locEntries, false);
+
+  /* image sitemap: all book covers + brand images */
+  fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), buildImageSitemap(books), "utf8");
 
   /* write children + index */
   const idx = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];

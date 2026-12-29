@@ -975,19 +975,26 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       var cardEl = cov.closest("[data-post]");
       var id = cardEl && cardEl.getAttribute("data-post");
       if (!id) return;
-      try {
-        await C.setLike(id, true);
-        var info = await C.likeInfo(id);
+      var already = false;
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) { already = already || b.classList.contains("on"); });
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
+        var cb = b.querySelector("b"); var cwas = cb ? (parseInt(cb.textContent, 10) || 0) : 0;
+        b.classList.add("on");
+        if (cb) cb.textContent = cwas + (already ? 0 : 1);
+      });
+      var h = document.createElement("span");
+      h.className = "cm-heart";
+      h.textContent = "♥";
+      cov.appendChild(h);
+      setTimeout(function () { h.remove(); }, 900);
+      try { await C.setLike(id, true); } catch (err) {
         cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
-          b.classList.add("on");
-          b.querySelector("b").textContent = info.count;
+          var cb2 = b.querySelector("b");
+          if (cb2) cb2.textContent = Math.max(0, (parseInt(cb2.textContent, 10) || 0) - (already ? 0 : 1));
+          if (!already) b.classList.remove("on");
         });
-        var h = document.createElement("span");
-        h.className = "cm-heart";
-        h.textContent = "♥";
-        cov.appendChild(h);
-        setTimeout(function () { h.remove(); }, 900);
-      } catch (err) {}
+        C.say("Like failed, " + (err && err.message ? err.message : err));
+      }
     });
 
     /* ---------- double-tap a cover = like (heart burst) ---------- */
@@ -999,19 +1006,26 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       var cardEl = cov.closest("[data-post]");
       var id = cardEl && cardEl.getAttribute("data-post");
       if (!id) return;
-      try {
-        await C.setLike(id, true);
-        var info = await C.likeInfo(id);
+      var already = false;
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) { already = already || b.classList.contains("on"); });
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
+        var cb = b.querySelector("b"); var cwas = cb ? (parseInt(cb.textContent, 10) || 0) : 0;
+        b.classList.add("on");
+        if (cb) cb.textContent = cwas + (already ? 0 : 1);
+      });
+      var h = document.createElement("span");
+      h.className = "cm-heart";
+      h.textContent = "♥";
+      cov.appendChild(h);
+      setTimeout(function () { h.remove(); }, 900);
+      try { await C.setLike(id, true); } catch (err) {
         cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
-          b.classList.add("on");
-          b.querySelector("b").textContent = info.count;
+          var cb2 = b.querySelector("b");
+          if (cb2) cb2.textContent = Math.max(0, (parseInt(cb2.textContent, 10) || 0) - (already ? 0 : 1));
+          if (!already) b.classList.remove("on");
         });
-        var h = document.createElement("span");
-        h.className = "cm-heart";
-        h.textContent = "♥";
-        cov.appendChild(h);
-        setTimeout(function () { h.remove(); }, 900);
-      } catch (err) {}
+        C.say("Like failed, " + (err && err.message ? err.message : err));
+      }
     });
 
     /* ---------- 24h Profile Note Modal & Popup (Pure Thoughts & Inspire Desk Quotes) ---------- */
@@ -1178,14 +1192,15 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
         e.preventDefault();
         if (!C.signedIn()) { location.href = "login.html"; return; }
         var on = !t.classList.contains("on");
+        var lid = t.getAttribute("data-like");
+        var lb = t.querySelector("b"); var lwas = lb ? (parseInt(lb.textContent, 10) || 0) : 0;
         t.classList.toggle("on", on);
+        if (lb) lb.textContent = Math.max(0, lwas + (on ? 1 : -1));
         try {
-          await C.setLike(t.getAttribute("data-like"), on);
-          var info = await C.likeInfo(t.getAttribute("data-like"));
-          t.classList.toggle("on", info.mine);
-          t.querySelector("b").textContent = info.count;
+          await C.setLike(lid, on);
         } catch (err) {
           t.classList.toggle("on", !on);
+          if (lb) lb.textContent = lwas;
           C.say("Like failed, " + (err && err.message ? err.message : err));
         }
         return;
@@ -1262,15 +1277,14 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       if ((t = e.target.closest("[data-rlike]"))) {
         if (!C.signedIn()) { location.href = "login.html"; return; }
         t.disabled = true;
+        var rid = t.getAttribute("data-rlike");
+        var onR = !t.classList.contains("on");
+        var rb = t.querySelector("b"); var rwas = rb ? (parseInt(rb.textContent, 10) || 0) : 0;
+        t.classList.toggle("on", onR);
+        if (rb) rb.textContent = Math.max(0, rwas + (onR ? 1 : -1));
         try {
-          var rid = t.getAttribute("data-rlike");
-          var onR = !t.classList.contains("on");
-          t.classList.toggle("on", onR);
           await C.setLike(rid, onR);
-          var infoR = await C.likeInfo(rid);
-          t.classList.toggle("on", !!infoR.mine);
-          t.querySelector("b").textContent = infoR.count;
-        } catch (err) { t.classList.toggle("on", !onR); C.say("Like failed, " + (err && err.message ? err.message : err)); }
+        } catch (err) { t.classList.toggle("on", !onR); if (rb) rb.textContent = rwas; C.say("Like failed, " + (err && err.message ? err.message : err)); }
         t.disabled = false;
         return;
       }
@@ -1312,19 +1326,26 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
       var cardEl = cov.closest("[data-post]");
       var id = cardEl && cardEl.getAttribute("data-post");
       if (!id) return;
-      try {
-        await C.setLike(id, true);
-        var info = await C.likeInfo(id);
+      var already = false;
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) { already = already || b.classList.contains("on"); });
+      cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
+        var cb = b.querySelector("b"); var cwas = cb ? (parseInt(cb.textContent, 10) || 0) : 0;
+        b.classList.add("on");
+        if (cb) cb.textContent = cwas + (already ? 0 : 1);
+      });
+      var h = document.createElement("span");
+      h.className = "cm-heart";
+      h.textContent = "♥";
+      cov.appendChild(h);
+      setTimeout(function () { h.remove(); }, 900);
+      try { await C.setLike(id, true); } catch (err) {
         cardEl.querySelectorAll('[data-like="' + id + '"]').forEach(function (b) {
-          b.classList.add("on");
-          b.querySelector("b").textContent = info.count;
+          var cb2 = b.querySelector("b");
+          if (cb2) cb2.textContent = Math.max(0, (parseInt(cb2.textContent, 10) || 0) - (already ? 0 : 1));
+          if (!already) b.classList.remove("on");
         });
-        var h = document.createElement("span");
-        h.className = "cm-heart";
-        h.textContent = "♥";
-        cov.appendChild(h);
-        setTimeout(function () { h.remove(); }, 900);
-      } catch (err) {}
+        C.say("Like failed, " + (err && err.message ? err.message : err));
+      }
     });
 
 
@@ -1441,7 +1462,8 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
   <script src="js/data.js?v=438"></script>
   <script src="js/books-435.js?v=438"></script>
   <script src="js/books-435-more.js?v=438"></script>
-<script src="js/books-438.js?v=438" defer></script>
+<script src="js/books-438.js?v=438"></script>
+<script src="js/books-439.js?v=438"></script>
   <script src="js/osint.js?v=438"></script>
   <script src="js/bar.js?v=438" defer></script>
   <script src="js/soft-motion.js?v=438" defer></script>
@@ -1458,5 +1480,6 @@ document.getElementById("quoteBtn").addEventListener("click", function () { loca
 <script src="js/pip-mind.js?v=438" defer></script>
 <script src="js/pip-ui.js?v=438" defer></script>
 <script src="js/visit.js?v=438" defer></script>
+  <script src="js/top-account.js?v=439" defer></script>
 </body>
 </html>
