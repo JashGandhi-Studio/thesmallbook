@@ -114,7 +114,7 @@ function main() {
   sets["sitemap-pseo.xml"] = urlset(pEntries, false);
 
   /* root pages + books hub + directory */
-  const rootPages = ["index.html", "audio.html", "stories.html", "deepdive.html", "about.html", "notes.html", "quotes.html", "graveyard.html", "kids.html", "legal.html", "random.html", "store.html", "casefile.html", "story.html", "review.html", "write.html", "book.html"];
+  const rootPages = ["index.html", "how-to-remember-what-you-read.html", "best-business-books.html", "audio.html", "stories.html", "deepdive.html", "about.html", "notes.html", "quotes.html", "graveyard.html", "kids.html", "legal.html", "random.html", "store.html", "casefile.html", "story.html", "review.html", "write.html", "book.html"];
   const p = [];
   for (const f of rootPages) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -124,6 +124,9 @@ function main() {
   p.push({ loc: BASE + "ask/", changefreq: "weekly", priority: "0.8" });
   p.push({ loc: BASE + "directory/", changefreq: "weekly", priority: "0.8" });
   for (const f of htmlFiles("directory")) p.push({ loc: BASE + "directory/" + f, changefreq: "weekly", priority: "0.7" });
+  /* v443: practical guides hub + pages */
+  if (fs.existsSync(path.join(ROOT, "guides", "index.html"))) p.push({ loc: BASE + "guides/", changefreq: "weekly", priority: "0.8" });
+  for (const f of htmlFiles("guides")) { if (f !== "index.html") p.push({ loc: BASE + "guides/" + f, changefreq: "monthly", priority: "0.7" }); }
   sets["sitemap-pages.xml"] = urlset(p, false);
 
   /* localized book editions (v438): /book/<slug>/<code>/ — all indexable, 400+ words each.
@@ -143,7 +146,9 @@ function main() {
       }
     }
   } catch (e) {}
-  sets["sitemap-locales.xml"] = urlset(locEntries, false);
+  /* v440: auto-translated locale editions are noindex,follow (thin pages).
+     They stay reachable for readers, but leave the sitemap and the index. */
+  delete sets["sitemap-locales.xml"];
 
   /* image sitemap: all book covers + brand images */
   fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), buildImageSitemap(books), "utf8");

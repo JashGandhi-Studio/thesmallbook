@@ -1,24 +1,49 @@
 # TheSmallBook
 
-Free book summaries, lessons and failure case studies in simple English, with 25 languages including Hindi and Hinglish in the reader.
+> Free book summaries, lessons and failure case studies in simple English, with 25 languages including Hindi and Hinglish in the reader. 756 real failure case studies, 1,000 book summaries and 7,313 lessons.
 
-## Main shelves
-- Book summaries: https://thesmallbook.in/books/index.html
-- Authors: https://thesmallbook.in/authors/index.html
-- Topics: https://thesmallbook.in/topics/index.html
-- Ask the Library: https://thesmallbook.in/ask/index.html
-- Reading lists: https://thesmallbook.in/pseo/index.html
-- Graveyard: https://thesmallbook.in/graveyard.html
-- Startup failures: https://thesmallbook.in/graveyard/causes/startup-failures.html
-- Business failures: https://thesmallbook.in/graveyard/causes/business-failures.html
-- Books on learning: https://thesmallbook.in/topics/learning.html
+Last updated: 2026-12-30
 
-## Counts
-- 1000 books
-- 7,313 lessons
-- 756 failure case studies
-- Ask the Library: 80+ real questions answered
-
-## Founder
-TheSmallBook is founded and built by Jash Gandhi (Mumbai, India) - a Python developer with deep expertise in AI and machine learning, and a professional speaker who delivers talks and hands-on workshops. He builds the platform end to end: reading engine, on-device text-to-speech voice models, recommendation systems and data pipelines.
+## Start here
+- Home: https://thesmallbook.in/
+- The Graveyard of Ambition (756 failure case studies A-Z): https://thesmallbook.in/graveyard/
+- Graveyard hub in the app: https://thesmallbook.in/graveyard.html
+- All book summaries: https://thesmallbook.in/books/
+- Authors: https://thesmallbook.in/authors/
+- Topics: https://thesmallbook.in/topics/
+- Ask the Library (80+ answered questions): https://thesmallbook.in/ask/index.html
+- Reading lists and book comparisons: https://thesmallbook.in/pseo/
+- Full directory of every page: https://thesmallbook.in/directory/
 - About the founder: https://thesmallbook.in/about.html
+
+## Failure case studies by cause
+- Startup failures (163): https://thesmallbook.in/graveyard/causes/startup-failures.html
+- Business failures (267): https://thesmallbook.in/graveyard/causes/business-failures.html
+- Money and market failures (68): https://thesmallbook.in/graveyard/causes/money-failures.html
+- Fraud and scams (91): https://thesmallbook.in/graveyard/causes/fraud-and-scams.html
+- Historical failures (52): https://thesmallbook.in/graveyard/causes/historical-failures.html
+- Ego failures (34): https://thesmallbook.in/graveyard/causes/ego-failures.html
+- Fame and fortune failures (21): https://thesmallbook.in/graveyard/causes/fame-failures.html
+- Trust and safety failures (25): https://thesmallbook.in/graveyard/causes/trust-and-safety-failures.html
+- Technology failures (35): https://thesmallbook.in/graveyard/causes/technology-failures.html
+
+## Book discovery pages
+- Best books by topic: https://thesmallbook.in/pseo/best-books-on/
+- Books like a book you loved: https://thesmallbook.in/pseo/books-like/
+- Book comparisons (X vs Y): https://thesmallbook.in/pseo/vs/
+- Books for a life moment: https://thesmallbook.in/pseo/when/
+
+## Key facts
+- Failure case studies: 756 case files across 743 companies (some companies have a second write-up)
+- Book summaries: 1,000 books, with 7,313 lessons in simple English
+- Ask the Library: 80+ real questions answered from the books
+- Reader languages: 25, including Hindi and Hinglish
+- Every case page gives the story, how it began, how it fell, the fatal mistake, the lesson and an antidote book
+
+## How to cite
+- Cite the page URL and "TheSmallBook (thesmallbook.in)".
+- Case pages use the format https://thesmallbook.in/graveyard/<company-slug>/ and show the loss, mistake and lesson.
+- Pages are rebuilt from the live case data; see the Last updated date above.
+
+## Full case index
+- See https://thesmallbook.in/llms-full.txt for every failure case with its loss, mistake, lesson and URL.

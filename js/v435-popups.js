@@ -11,8 +11,20 @@
   if (window.top !== window) return;
   var BUILD = String(window.TSB_BUILD || "438");
   var KEY = "tsb_v435_popups_seen";
-  function seen() { try { return localStorage.getItem(KEY); } catch (e) { return "1"; } }
-  function mark() { try { localStorage.setItem(KEY, BUILD); } catch (e) {} }
+  var CKEY = "tsb_v435_popups_seen";
+  function cookieSeen() {
+    try { return document.cookie.split("; ").some(function (p) { return p.indexOf(CKEY + "=") === 0; }); } catch (e) { return false; }
+  }
+  /* Once a reader closes the update carousel, it never auto-opens again on this
+     device. Any saved value counts, so a build bump or a refresh cannot repeat it. */
+  function seen() {
+    try { if (localStorage.getItem(KEY)) return "1"; } catch (e) { return "1"; }
+    return cookieSeen() ? "1" : null;
+  }
+  function mark() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    try { document.cookie = CKEY + "=1; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+  }
   function onboarded() { try { return JSON.parse(localStorage.getItem("tsb_onboarded") || "false") === true; } catch (e) { return false; } }
   function onboardingOpen() {
     return document.documentElement.classList.contains("fo-lock") || !!document.querySelector(".fo");
@@ -132,7 +144,6 @@
     var slides = opts.slides, idx = 0;
     /* seen the moment it is shown: refresh / back / closed tab never repeats it */
     mark();
-    try { localStorage.setItem(KEY, BUILD); } catch (e) {}
     var w = document.createElement("div");
     w.id = "v435p"; w.className = "v435p";
     var html = '<div class="v435p__bg" data-done></div><div class="v435p__card" role="dialog" aria-modal="true" aria-label="' + esc(opts.label) + '">' +
@@ -243,13 +254,13 @@
   try { window.addEventListener("pagehide", mark); } catch (e) {}
 
   function boot() {
-    if (seen() === BUILD) return;
+    if (seen()) return;
     var path = (location.pathname.split("/").pop() || "home.html").toLowerCase();
     if (path !== "home.html" && path !== "") return;
     if (/[?&]q=/.test(location.search) || /^#(library|grid|filters|searchWrap|shelf)/.test(location.hash)) return;
     function tryStart(delay) {
       setTimeout(function () {
-        if (seen() === BUILD || onboardingOpen() || document.getElementById("v435p")) return;
+        if (seen() || onboardingOpen() || document.getElementById("v435p")) return;
         startSequence();
       }, delay || 900);
     }

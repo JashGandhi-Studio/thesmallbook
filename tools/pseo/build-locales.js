@@ -133,7 +133,7 @@ function editionPage(b, lang, parsed, all, avail) {
   const h = [];
   h.push(head({
     title: locTitle, desc, canonical: url, lang: lang.code === "hinglish" ? "hi-Latn" : lang.code,
-    dir: lang.dir, depth: 3, robots: "index,follow,max-image-preview:large,max-snippet:-1",
+    dir: lang.dir, depth: 3, robots: "noindex,follow,max-image-preview:large,max-snippet:-1",
     alternates: altList, jsonld, image: BASE + "assets/og-image.png"
   }));
   h.push('<nav class="seocrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/books/">Books</a> › <a href="' + bookUrl(b.id) + '">' + esc(b.title) + '</a> › ' + esc(lang.name) + '</nav>');

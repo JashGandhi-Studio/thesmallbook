@@ -86,6 +86,7 @@ setTimeout(ready,20000);
 <link rel="stylesheet" href="css/listen-deck.css?v=438">
 <link rel="stylesheet" href="css/listen-435.css?v=438">
   <link rel="stylesheet" href="css/listen-439.css?v=438">
+  <link rel="stylesheet" href="css/listen-modes.css?v=438">
 </head>
 <body class="ddpage">
 
@@ -419,6 +420,7 @@ setTimeout(ready,20000);
   <script src="js/audioplayer.js?v=438"></script>
   <script src="js/listen-deck.js?v=438" defer></script>
   <script src="js/listen-435.js?v=438" defer></script>
+  <script src="js/listen-modes.js?v=438" defer></script>
   <script src="js/listen-meter.js?v=438" defer></script>
   <script src="js/taste431.js?v=438" defer></script>
   <script src="js/deepgate.js?v=438" defer></script>
@@ -602,7 +604,7 @@ setTimeout(ready,20000);
           '<div class="pc-myshelf__imgwrap">' +
             '<img class="pc-myshelf__cover" src="' + esc(item.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';">' +
             '<div class="pc-myshelf__fallback" style="display:none;">' +
-              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? "<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> AUDIOBOOK" : "<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> PODCAST") + '</span>' +
+              '<span class="pc-myshelf__fb-tag">' + (item.type === "ab" ? '<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> AUDIOBOOK' : '<svg class="ln-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> PODCAST') + '</span>' +
               '<b class="pc-myshelf__fb-title">' + esc(item.title) + '</b>' +
               '<i class="pc-myshelf__fb-sub">' + esc(item.subtitle) + '</i>' +
             '</div>' +

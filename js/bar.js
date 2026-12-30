@@ -416,9 +416,11 @@
       return;
     }
 
-    /* Optimistic UI: instant tab highlight & gentle tactile haptic */
+    /* Optimistic UI: instant tab highlight, ripple, and a short tactile tick */
     setActive(id);
-    try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+    item.classList.remove("tsb-ripple"); void item.offsetWidth; item.classList.add("tsb-ripple");
+    setTimeout(function () { item.classList.remove("tsb-ripple"); }, 480);
+    try { if (navigator.vibrate) navigator.vibrate(id === "home" ? [6, 14, 8] : [8, 12, 6]); } catch (err) {}
     /* Native immediate browser navigation proceeds smoothly */
   });
 
@@ -550,8 +552,13 @@
     st.textContent = `
       .tsb-bar__item svg{transition:transform .18s cubic-bezier(.23,1,.32,1);transform-origin:center}
       .tsb-bar__item:active svg{transform:scale(.86)}
-      .tsb-bar__item.tsb-tap svg{animation:tsbTapPop .44s cubic-bezier(.23,1,.32,1)}
-      @keyframes tsbTapPop{0%{transform:scale(1)}28%{transform:scale(.8) rotate(-7deg)}62%{transform:scale(1.16) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+      .tsb-bar__item{position:relative}
+      .tsb-bar__item.tsb-tap svg{animation:tsbTapPop .48s cubic-bezier(.23,1,.32,1)}
+      @keyframes tsbTapPop{0%{transform:scale(1)}22%{transform:scale(.76) rotate(-8deg)}58%{transform:scale(1.2) rotate(4deg)}80%{transform:scale(.96) rotate(-1deg)}100%{transform:scale(1) rotate(0)}}
+      .tsb-bar__item.is-active svg{animation:tsbActiveBob 2.8s ease-in-out infinite}
+      @keyframes tsbActiveBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+      .tsb-bar__item.tsb-ripple::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,200,0,.55),rgba(255,200,0,0) 70%);animation:tsbBarRipple .46s ease-out forwards}
+      @keyframes tsbBarRipple{0%{transform:scale(.35);opacity:.95}100%{transform:scale(2);opacity:0}}
       .tsb-bar__lbl{transition:opacity .22s ease,transform .22s cubic-bezier(.23,1,.32,1)}
       @media(max-width:699px){
         .tsb-bar{transition:transform .3s cubic-bezier(.23,1,.32,1),opacity .22s ease}
@@ -560,7 +567,7 @@
       }
       @media(prefers-reduced-motion:reduce){
         .tsb-bar__item svg,.tsb-bar,.tsb-bar__lbl{transition:none}
-        .tsb-bar__item.tsb-tap svg{animation:none}
+        .tsb-bar__item.tsb-tap svg,.tsb-bar__item.is-active svg,.tsb-bar__item.tsb-ripple::after{animation:none!important}
       }
     `;
     document.head.appendChild(st);

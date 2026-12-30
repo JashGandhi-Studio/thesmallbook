@@ -178,7 +178,7 @@ function loadGraveyard() {
       const m = sec[0].match(/href="\.\.\/books\/([a-z0-9-]+)\.html"/);
       if (m && m[1] !== "index") antidote = m[1];
     }
-    out.push({ slug, file: f, h1, title: gt, emoji: em, badge: badge.replace(/^💀\s*CASE STUDY\s*·\s*/i, "").trim(), loss: loss.replace(/^💸\s*/, "").trim(), name, antidote, html: t });
+    out.push({ slug, file: f, h1, title: gt, emoji: em, badge: badge.replace(/^.*?·\s*/, "").trim(), loss: loss.replace(/^💸\s*/, "").trim(), name, antidote, html: t });
   }
   loadGraveyard._cache = out;
   return out;

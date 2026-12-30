@@ -27,6 +27,14 @@ function rewriteBody(inner) {
   return s;
 }
 
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+
 function headLd(t) {
   const out = [];
   const pre = t.slice(0, t.indexOf("<main"));
@@ -39,12 +47,13 @@ function headLd(t) {
 }
 
 function main() {
+  const NOW = new Date().toISOString().slice(0, 10);
   const all = L.loadGraveyard();
   const cases = all.map((g) => {
     const t = g.html;
     const url = graveUrl(g.slug);
-    const title = (t.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || (g.h1 + " | TheSmallBook");
-    const desc = (t.match(/<meta name="description" content="([^"]*)"/) || [])[1] || clip(g.h1 + " - the full case study: what happened, the fatal mistake, the lesson and the antidote book.", 158);
+    const title = decodeEntities((t.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || (g.h1 + " | TheSmallBook"));
+    const desc = decodeEntities((t.match(/<meta name="description" content="([^"]*)"/) || [])[1] || clip(g.h1 + " - the full case study: what happened, the fatal mistake, the lesson and the antidote book.", 158));
     const mainTag = t.match(/<main[^>]*>/);
     const inner = t.slice(t.indexOf("<main") + (mainTag ? mainTag[0].length : 6), t.indexOf("</main>"));
     const oldLd = headLd(t);
@@ -57,7 +66,20 @@ function main() {
         { q: "What is the lesson from " + g.name + "?", a: "The full case study breaks down the fatal mistake and the antidote. Read the lesson section on this page." },
       ]));
     }
-    return { g, url, title, desc, text, ld };
+    const art = {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": String(title).replace(/\s*\|\s*TheSmallBook\s*$/, ""),
+      "description": desc,
+      "datePublished": NOW, "dateModified": NOW,
+      "author": { "@type": "Person", "name": "Jash Gandhi", "url": BASE + "about.html" },
+      "publisher": { "@type": "Organization", "name": "TheSmallBook", "url": BASE, "logo": { "@type": "ImageObject", "url": BASE + "assets/og-image.png" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+      "about": { "@type": "Organization", "name": g.name },
+      "articleSection": "Graveyard",
+      "isPartOf": { "@type": "WebSite", "name": "TheSmallBook", "url": BASE }
+    };
+    if (!ld.some((x) => x && x["@type"] === "Article")) ld.push(art);
+    return { g, url, title, desc, text, ld, art };
   });
   const bySlug = {};
   for (const c of cases) bySlug[c.g.slug] = c;
@@ -68,7 +90,15 @@ function main() {
   let made = 0;
   for (const c of cases) {
     const g = c.g;
-    if (fs.existsSync(path.join(ROOT, "graveyard", g.slug, "index.html")) && /http-equiv="refresh"/.test(fs.readFileSync(path.join(ROOT, "graveyard", g.slug + ".html"), "utf8"))) { made++; continue; }
+    const builtPath = path.join(ROOT, "graveyard", g.slug, "index.html");
+    if (fs.existsSync(builtPath) && fs.existsSync(path.join(ROOT, "graveyard", g.slug + ".html")) && /http-equiv="refresh"/.test(fs.readFileSync(path.join(ROOT, "graveyard", g.slug + ".html"), "utf8"))) {
+      const before = fs.readFileSync(builtPath, "utf8");
+      let page = before;
+      if (!/"@type":\s*"Article"/.test(page)) page = page.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(c.art).replace(/<\//g, "<\\/") + "</script></head>");
+      page = page.replace(/Browse 1,000 book summaries/g, "Browse 1,000 book summaries");
+      if (page !== before) L.writeFile("graveyard/" + g.slug + "/index.html", page);
+      made++; continue;
+    }
     const relatedCases = cases.filter((x) => x.g.slug !== g.slug && x.g.badge === g.badge).slice(0, 3);
     const anti = g.antidote && byId[g.antidote] ? byId[g.antidote] : null;
     const pool = anti ? books.filter((x) => x.category === anti.category && x.id !== anti.id) : books.filter((x) => x.category === "Business & Startups");
@@ -135,7 +165,7 @@ function main() {
   hub.push('<nav class="seocrumb"><a href="/">Home</a> › Graveyard</nav>');
   hub.push('<header class="pseo-hero" style="grid-template-columns:1fr"><div><p class="pseo-kicker">The anti-library · ' + sorted.length + ' case files</p>');
   hub.push('<h1 class="pseo-h1">The Graveyard of Ambition</h1><p class="pseo-sub">' + sorted.length + ' real failures, opened up: what happened, the fatal mistake, what it cost and the antidote book that teaches the opposite.</p>');
-  hub.push('<div class="pseo-actions"><a class="pseo-cta" href="/books/">Browse 950 book summaries</a><a class="pseo-cta pseo-cta--ghost" href="/directory/">Full directory</a></div></div></header>');
+  hub.push('<div class="pseo-actions"><a class="pseo-cta" href="/books/">Browse 1,000 book summaries</a><a class="pseo-cta pseo-cta--ghost" href="/directory/">Full directory</a></div></div></header>');
   hub.push('<section class="pseo-block pseo-block--soft"><p class="pseo-eyebrow">How to read the Graveyard</p><h2>Learn from someone else\'s expensive mistake</h2><p>Every case file is short: the story, the fatal mistake, the lesson and the book that teaches the antidote. Start with a company you know, then follow the category that worries you most - your money, your startup, your ego or your reputation.</p>');
   hub.push('<ul class="pseo-pills">');
   const CAUSE_FILE = { STARTUP: "startup-failures.html", BUSINESS: "business-failures.html", MONEY: "money-failures.html", FRAUD: "fraud-and-scams.html", EGO: "ego-failures.html", HISTORY: "historical-failures.html", TRUST: "trust-and-safety-failures.html", FAME: "fame-failures.html", TECH: "technology-failures.html" };

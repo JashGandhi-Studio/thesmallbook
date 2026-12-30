@@ -466,7 +466,7 @@
     Promise.resolve(G.renderGraveCard(f)).then(function (cv) {
       return G.shareGraveCanvas(cv, "graveyard-" + f.id + ".png",
         "Read why " + f.name + " failed: " + (f.lesson || f.loss || "the fatal mistake and the lesson.") + " #graveyard",
-        "https://thesmallbook.in/graveyard/" + f.id + ".html");
+        "https://thesmallbook.in/graveyard/" + f.id + "/");
     }).catch(function (err) {
       /* v346: never fail silently - a dead button is worse than an honest line */
       try { if (G.toast) G.toast("❌ Could not make the card. Try again."); } catch (e) {}

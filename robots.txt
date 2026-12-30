@@ -72,5 +72,6 @@ Disallow: /dm.html
 Disallow: /notifications.html
 Disallow: /scan.html
 
+# LLM index: https://thesmallbook.in/llms.txt
 Sitemap: https://thesmallbook.in/sitemap.xml
 Sitemap: https://thesmallbook.in/sitemap-images.xml

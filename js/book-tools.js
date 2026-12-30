@@ -62,16 +62,21 @@
     } catch (e) { return null; }
   }
   function palette(b) { return PALETTES[b && b.category] || FALLBACK; }
-  function currentMonthKey() {
-    var now = new Date();
-    return "tsb_pdf_m_" + now.getFullYear() + "_" + (now.getMonth() + 1);
-  }
-  function pdfCount() {
+  /* v440: free quota is two cheat-sheets in any rolling 7 days, not a
+     calendar month. Timestamps let a sheet count for 7 days from the moment
+     it was made; no monthly reset surprise. */
+  var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var SHEETS_KEY = "tsb_pdf_times";
+  var SHEET_ARCHIVE = "tsb_sheets";
+  function weekTimes() {
     try {
-      var k = currentMonthKey();
-      return +(localStorage.getItem(k) || 0);
-    } catch (e) { return 0; }
+      var arr = JSON.parse(localStorage.getItem(SHEETS_KEY) || "[]");
+      if (!Array.isArray(arr)) return [];
+      var cut = Date.now() - WEEK_MS;
+      return arr.filter(function (t) { return typeof t === "number" && t > cut; });
+    } catch (e) { return []; }
   }
+  function pdfCount() { return weekTimes().length; }
   /* v433: cheat-sheet plans
      · free            : 2 sheets a month
      · Gold monthly    : 2 + 5 = 7 sheets a month (unlimited is NOT included)
@@ -99,17 +104,26 @@
     if (isUnlimited()) { updateQuota(); return true; }
     if (pdfCount() >= allowance()) {
       var msg = isMonthlyGold()
-        ? "You have used your " + allowance() + " cheat-sheets this month. The ₹149 PDF pass (75 days) gives unlimited cheat-sheets. Open Gold?"
-        : "You have used your " + allowance() + " cheat-sheets this month. The ₹149 PDF pass (75 days) gives unlimited sheets, or Gold monthly adds 5 more each month. Open Gold?";
+        ? "You have used your " + allowance() + " cheat-sheets this week. The ₹149 PDF pass (75 days) gives unlimited cheat-sheets. Open Gold?"
+        : "You have used your " + allowance() + " cheat-sheets this week. The ₹149 PDF pass (75 days) gives unlimited sheets, or Gold monthly adds 5 more each week. Open Gold?";
       if (!window.confirm(msg)) return false;
       location.href = "gold.html";
       return false;
     }
     try {
-      var k = currentMonthKey();
-      var nextCount = pdfCount() + 1;
-      localStorage.setItem(k, String(nextCount));
-      localStorage.setItem(STORE_KEY, String(nextCount));
+      var arr = weekTimes();
+      arr.push(Date.now());
+      localStorage.setItem(SHEETS_KEY, JSON.stringify(arr));
+      localStorage.setItem(STORE_KEY, String(arr.length));
+      /* keep a copy of every made sheet so it can be reopened in You > Purchases */
+      try {
+        var b = book();
+        var arch = JSON.parse(localStorage.getItem(SHEET_ARCHIVE) || "[]");
+        if (!Array.isArray(arch)) arch = [];
+        arch.unshift({ id: (b && b.id) || "", title: (b && b.title) || "Cheat-sheet", at: Date.now() });
+        localStorage.setItem(SHEET_ARCHIVE, JSON.stringify(arch.slice(0, 60)));
+        try { document.dispatchEvent(new CustomEvent("tsb:sheet-made")); } catch (eD) {}
+      } catch (eA) {}
     } catch (e) {}
     updateQuota();
     return true;
@@ -273,7 +287,9 @@
     "@media print{body.tsb-printing>*:not(#tsbCheat){display:none!important}body.tsb-printing #tsbCheat{position:static}}" +
     ".csr,.csi{--font-hand:'Patrick Hand','Caveat','Newsreader',Georgia,serif;--font-head:'Space Grotesk',system-ui,sans-serif;font-family:var(--font-hand);color:var(--ink);background:var(--p);padding:0;margin:0 auto;max-width:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
     ".csr{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.016) 0 1px,transparent 1px 26px),radial-gradient(circle at 12% 8%,rgba(255,255,255,.75),transparent 42%);padding:11mm 10mm}" +
-    ".csr__page{width:100%}" +
+    ".csr__page{width:100%;display:flex;flex-direction:column}" +
+    ".csr__note{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7mm;margin-top:3mm}" +
+    ".csr__line{display:block;height:0;border-bottom:1.6px dashed rgba(0,0,0,.3)}" +
     ".csr__head{text-align:center;margin:0 0 5mm}" +
     ".csr__t{font-family:var(--font-hand);font-size:31px;letter-spacing:2px;margin:0;line-height:1;color:var(--ink)}" +
     ".csr__pill{display:inline-block;margin-top:5px;padding:3px 14px;border-radius:999px;background:var(--a);color:var(--ink);font-size:13px;letter-spacing:.6px}" +
@@ -339,6 +355,8 @@
     ".csr__rec{font-size:12.5px!important;line-height:1.35!important}" +
     ".csr__rec b{font-size:10.5px!important;margin-bottom:1mm!important}" +
     ".csr__foot{margin-top:2mm!important;font-size:8px!important}" +
+    ".csr__note{flex:1 1 auto!important;margin-top:3mm!important;gap:8mm!important;justify-content:center!important}" +
+    ".csr__line{border-bottom-width:1.4px!important}" +
     ".csr div[style*='margin-top:3mm']{margin-top:2mm!important;font-size:10.5px!important}" +
     ".csi{padding:9mm 8mm!important}" +
     ".csi__top{margin-bottom:3mm!important;gap:4mm!important}" +
@@ -394,6 +412,7 @@
             '<div class="csr__box csr__box--outline"><p class="csr__rec"><b>Would I Recommend?</b>Absolutely! ' + esc(rate.label) + ' ♥</p></div>' +
           '</div>' +
         '</div>' +
+        '<div class="csr__box csr__box--outline csr__note"><h2 class="csr__h">One thing I will do this week</h2><span class="csr__line"></span><span class="csr__line"></span></div>' +
         '<div class="csr__head" style="margin-top:3mm;text-align:left;font-size:11.5px;opacity:.8">' + (own ? "Written in your own words." : "A starting review. Write yours on the next sheet.") + '</div>' +
         '<div class="csr__foot">THE SMALL BOOK · thesmallbook.in · ' + todayKey() + (gold ? " · GOLD SHEET" : "") + ' · for your personal study - please buy the book</div>' +
       '</div></div>';
@@ -482,7 +501,7 @@
     pickCss();
     var old = $("tsbCheatPick"); if (old) old.parentNode.removeChild(old);
     var gold = isGold();
-    var left = isUnlimited() ? "Unlimited sheets" : Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month";
+    var left = isUnlimited() ? "Unlimited sheets" : Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this week";
     var wrap = document.createElement("div");
     wrap.id = "tsbCheatPick";
     wrap.innerHTML =
@@ -581,8 +600,8 @@
   function updateQuota() {
     var txt, cls;
     if (isUnlimited()) { txt = "Unlimited sheets · PDF pass"; cls = "bookcta__q bookcta__q--gold"; }
-    else if (isMonthlyGold()) { txt = "Gold · " + Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month"; cls = "bookcta__q bookcta__q--gold"; }
-    else { txt = Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this month"; cls = "bookcta__q"; }
+    else if (isMonthlyGold()) { txt = "Gold · " + Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this week"; cls = "bookcta__q bookcta__q--gold"; }
+    else { txt = Math.max(0, allowance() - pdfCount()) + " of " + allowance() + " sheets left this week"; cls = "bookcta__q"; }
     all("[data-tsb-quota]").forEach(function (n) { n.textContent = txt; n.className = cls; });
   }
 

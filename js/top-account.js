@@ -11,6 +11,12 @@
   window.TSB_ACCOUNT_ORB = true;
   var path = (location.pathname.split("/").pop() || "").toLowerCase();
   if (path === "login.html") return;
+  /* v440: the floating profile ball lives on the Listen tab and on static
+     pages only. App tabs that already carry their own header controls hide it,
+     so it never blocks notifications or page actions. Stories is excluded
+     because the bell lives in that corner. */
+  var ORB_HIDE = { "index.html":1,"home.html":1,"stories.html":1,"story.html":1,"you.html":1,"notes.html":1,"chat.html":1,"dm.html":1,"profile.html":1,"notifications.html":1,"commons.html":1,"write.html":1,"settings.html":1,"reader.html":1,"random.html":1,"gold.html":1,"store.html":1,"404.html":1 };
+  if (ORB_HIDE[path]) return;
   /* works on root pages and on nested static pages (script src starts with /) */
   var ROOT = (function () {
     try {
@@ -121,7 +127,17 @@
   function render() {
     css();
     if (path === "you.html" || path === "profile.html") return;
-    if (!document.querySelector(".seopage") && hasAccountControl()) return;
+    /* v442: if the page carries a login/profile slot at all, the floating ball
+       never renders. That covers login.html, app pages, static pages with
+       #tsb-nav-auth or [data-nav-auth], even when the slot is empty or hidden.
+       The ball shows only on pages with no profile or login slot at all. */
+    var slot = document.getElementById("tsb-nav-auth") || document.querySelector("[data-nav-auth]");
+    if (slot || hasAccountControl()) {
+      var stale = document.getElementById("tsbOrb");
+      if (stale) stale.remove();
+      try { document.documentElement.classList.remove("tsb-has-orb"); } catch (eC) {}
+      return;
+    }
     try { document.documentElement.classList.add("tsb-has-orb"); } catch (e) {}
     var el = document.getElementById("tsbOrb");
     if (!el) {
@@ -155,6 +171,9 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
+  /* auth.js can paint its LOG IN chip after this script runs; check once more
+     after load so the ball is removed when a real account control appears. */
+  try { window.addEventListener("load", function () { setTimeout(render, 350); }); } catch (eL) {}
   try { window.addEventListener("tsb:auth", render); } catch (e) {}
   try { window.addEventListener("storage", function (ev) { if (!ev.key || ev.key === "tsb_auth_session" || ev.key === "tsb_avatar_url") render(); }); } catch (e2) {}
 })();

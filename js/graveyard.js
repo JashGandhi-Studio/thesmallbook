@@ -469,6 +469,17 @@
     wash.addColorStop(0, "rgba(255,200,0,.20)");
     wash.addColorStop(1, "rgba(255,200,0,0)");
     ctx.fillStyle = wash; ctx.fillRect(0, 0, W, 760);
+    /* oversized ghost year: gives the card a poster feel */
+    if (f.year) {
+      ctx.fillStyle = "rgba(22,19,15,.05)"; ctx.font = face(330, 900); ctx.textAlign = "right"; ctx.textBaseline = "top";
+      ctx.fillText(String(f.year), W - 34, 470);
+      ctx.textAlign = "left";
+    }
+    /* corner registration marks, like an autopsy file */
+    ctx.strokeStyle = "rgba(22,19,15,.28)"; ctx.lineWidth = 4;
+    [[W - 54, 132], [54, 132]].forEach(function (c) {
+      ctx.beginPath(); ctx.moveTo(c[0] - 12, c[1]); ctx.lineTo(c[0] + 12, c[1]); ctx.moveTo(c[0], c[1] - 12); ctx.lineTo(c[0], c[1] + 12); ctx.stroke();
+    });
 
     /* ---------- top strip ---------- */
     ctx.fillStyle = INK; ctx.fillRect(0, 0, W, 92);
@@ -549,7 +560,7 @@
     ctx.beginPath(); ctx.moveTo(M, L.endTop); ctx.lineTo(W - M, L.endTop); ctx.stroke();
     ctx.setLineDash([]);
     var endSize = Math.round(23 * L.S);
-    var linkTxt = "thesmallbook.in/graveyard/" + f.id + ".html";
+    var linkTxt = "thesmallbook.in/graveyard/" + f.id + "/";
     ctx.font = face(endSize, 800, BODY_F);
     while (endSize > 15 && ctx.measureText(linkTxt).width > BOXW * 0.56) {
       endSize -= 1; ctx.font = face(endSize, 800, BODY_F);
@@ -573,6 +584,8 @@
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(251,248,241,.80)"; ctx.font = face(22, 500, BODY_F);
     ctx.fillText("THEY PAID FULL PRICE. YOUR LESSON IS FREE.", W - M, H - L.footH / 2 + 4);
+    /* thin gold rule along the footer top for a finished edge */
+    ctx.fillStyle = YELLOW; ctx.fillRect(M, H - L.footH + 16, 72, 5);
     ctx.textAlign = "left";
     return canvas;
   }
@@ -732,7 +745,7 @@
       const canvas = await renderGraveCard(f);
       const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
       if (!blob) { toast("❌ Could not create the image"); return; }
-      var shareUrl = "https://thesmallbook.in/graveyard/" + f.id + ".html";
+      var shareUrl = "https://thesmallbook.in/graveyard/" + f.id + "/";
       openShareSheet(blob, "graveyard-" + f.id + ".png",
         "Read why " + f.name + " failed: " + (f.lesson || "the fatal mistake and the lesson.") + " #graveyard", shareUrl);
       if (window.TSB) TSB.achv.award("sharer");

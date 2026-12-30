@@ -1110,7 +1110,7 @@ const C = window.TSB_COMMUNITY;
       ok("the card sits in the same 1100px column as the text", /\.bookkit \{ max-width:1100px/.test(cssSrc) && /\.plan \{[^}]*max-width: 1100px/.test(cssSrc));
       ok("it is a real two-up on desktop and stacks on phones", /min-width:760px\) \{ \.bookkit__row \{ grid-template-columns:1\.15fr 1fr/.test(cssSrc));
       ok("the old bottom row is gone", !/class="booktools"/.test(bh));
-      ok("the quota is shown on the button itself", /data-tsb-quota/.test(bh) && /sheets left this month/.test(bt));
+      ok("the quota is shown on the button itself", /data-tsb-quota/.test(bh) && /sheets left this week/.test(bt));
       ok("the fuel sheet has an amount picker that drives the UPI link", /AMOUNTS = \[199, 499, 999\]/.test(bt) && /data-amt/.test(bt) && /am=" \+ amt/.test(bt));
       ok("the fuel sheet previews the sponsor line with a real name slot", /fuelmodal__blank/.test(bt));
       ok("the fuel sheet closes with Escape and a backdrop tap", /Escape/.test(bt) && /e\.target === m/.test(bt));

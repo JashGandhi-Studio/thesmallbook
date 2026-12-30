@@ -9,6 +9,7 @@
   <meta name="description" content="8-minute summaries of best-selling books, a 5-step action plan on every book, Listen Mode, Ask the Library, and a community of readers. Free to read in 25 languages, including Hindi and Hinglish.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://thesmallbook.in/">
+  <link rel="alternate" type="text/plain" title="LLM index" href="/llms.txt">
   <meta property="og:title" content="TheSmallBook — Read the world's best books in 8 minutes">
   <meta property="og:description" content="Summaries, 5-step action plans, Listen Mode, Ask the Library and a community of readers. Free to read.">
   <meta property="og:url" content="https://thesmallbook.in/">
@@ -154,6 +155,10 @@
 
     /* ---------- hero ---------- */
     .hero{position:relative;padding:clamp(120px,15vw,180px) 0 clamp(60px,8vw,100px);overflow:hidden}
+    .hero-3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+    .hero-3d.is-on{opacity:1}
+    .hero>.wrap{position:relative;z-index:1}
+    @media (prefers-reduced-motion: reduce){.hero-3d{display:none}}
     .hero-grid{
       display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center;
     }
@@ -1092,6 +1097,8 @@
 <link rel="stylesheet" href="css/landing-435.css?v=438">
 <script src="js/lively.js?v=438" defer></script>
 <script src="js/landing-435.js?v=438" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" defer></script>
+<script src="js/landing-3d.js?v=441" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
